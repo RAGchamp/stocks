@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Designer Brands — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#5c2b0e;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-pink:#c1541c;
+    --nav-blue:#2b1a12;
+    --nav-yellow:#f2cda0;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #2b1a12 0%, #7a3418 55%, #c1541c 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-pink{ border-left:5px solid var(--biz-pink); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-pink);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-pink); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:var(--biz-blue-dark); border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:var(--biz-blue-dark) !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:var(--nav-blue); color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#ffb877;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">DBI</code> · Retail / Footwear Specialty · 6 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Designer Brands Inc. — Investment Playbook</h1>
+        <p class="lead mb-0">A ~$267 million market-cap footwear retailer/wholesaler that has round-tripped hard in a single year: from ~$4.17 a year ago (guidance withdrawn on tariff fear, comps down 5%), to over $8.70 by early June 2026 on two consecutive beat-and-raise quarters, and back down to $5.26 today after a "beat but still-soft-comps" print triggered a sell-the-news reversal. Five straight quarters of negative comparable sales sit alongside steadily improving gross margin, a Brand Portfolio segment (Vince Camuto, Keds, Topo Athletic, plus licensed Lucky Brand and Jessica Simpson) whose direct-to-consumer comp has swung from −29% to +3% in a year, and a balance sheet that leans on a $600M ABL revolver with buyback capacity nearly exhausted.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-pink mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Retail → Footwear Specialty</div>
+          <div class="col-md-4"><strong>Ticker:</strong> DBI (NYSE) &nbsp;·&nbsp; <strong>SEC CIK:</strong> 1319947 &nbsp;·&nbsp; <strong>HQ:</strong> Columbus, OH</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> 52/53-week year ending the Saturday nearest Jan 31 (FY2025 ended <strong>Jan 31, 2026</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-06</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> $5.26 &nbsp;·&nbsp; <strong>Shares out:</strong> ~50.8M (43.04M Class A + 7.73M Class B, per Q1 FY2026 10-Q cover, 6/2/26)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$0.27B / ~$267M <span class="text-muted">(≈ price × ~50.8M shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended May 2, 2026 (Q1 FY2026), filed Jun 9, 2026: <a href="https://www.sec.gov/Archives/edgar/data/1319947/000131994726000041/dsw-20260502.htm">dsw-20260502.htm</a></li>
+          <li>10-K, fiscal year ended Jan 31, 2026 (FY2025), filed Mar 30, 2026: <a href="https://www.sec.gov/Archives/edgar/data/1319947/000131994726000022/dsw-20260131.htm">dsw-20260131.htm</a></li>
+          <li>Q2 FY2025 earnings release (Sept 9, 2025): <a href="https://www.sec.gov/Archives/edgar/data/1319947/000131994725000044/q220258-kex991pressrelease.htm">8-K exhibit 99.1</a></li>
+          <li>Q3 FY2025 earnings release (Dec 9, 2025): <a href="https://www.sec.gov/Archives/edgar/data/1319947/000131994725000062/q320258-kex991pressrelease.htm">8-K exhibit 99.1</a></li>
+          <li>Q4 &amp; FY2025 earnings release (Mar 26, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1319947/000131994726000017/q420258xkex991pressrelease.htm">8-K exhibit 99.1</a></li>
+          <li>Q1 FY2026 earnings release (Jun 9, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1319947/000131994726000038/q120268-kex991pressrelease.htm">8-K exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> A handful of items could not be pulled from a primary filing in the excerpts reviewed and are flagged explicitly where used: e-commerce % of sales, credit ratings, interest rates on the ABL Revolver/Term Loan, department-level revenue disaggregation, and a full 10-year P/E history. Current stock price, 52-week range, market cap, P/E and sell-side consensus were sourced from a third-party aggregator (stockanalysis.com, as of Sept 4, 2026) rather than a primary filing, since live quotes aren't in EDGAR. The FY2025 10-K and the Q1 FY2026 10-Q also show small (~$2-4M) differences in the Jan 31, 2026 comparative balances for receivables, total assets and equity — likely an immaterial subsequent reclassification; each table below uses the figures as printed in its own source filing. Price, multiples and analyst targets move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-pink);"></span>Rust — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Designer Brands Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Designer Brands Inc. (NYSE: DBI) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-dbi"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-dbi",
+          "symbols": [
+            [
+              "DBI"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(242, 205, 160, 1)",
+          "trendLineColor": "rgba(193, 84, 28, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW DBI MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Designer Brands Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Designer Brands Inc. (formerly DSW Inc.) is a footwear and accessories company that both <strong>retails</strong> and <strong>designs/wholesales</strong> shoes. It operates two reportable segments: <strong>Retail</strong> — 665 stores at fiscal year-end 2025 (down from 669 a year earlier) under the DSW Designer Shoe Warehouse banner (U.S. and Canada), The Shoe Co. (Canada), and Rubino (Quebec, acquired April 8, 2024) — and <strong>Brand Portfolio</strong>, which designs, develops and sources footwear and accessories sold wholesale to other retailers and direct-to-consumer under owned brands <strong>Vince Camuto, Keds and Topo Athletic</strong>, plus licensed/exclusive brands <strong>Lucky Brand and Jessica Simpson</strong>. The company employs approximately 13,000 associates, ~11,000 of them in the U.S.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — customer pools</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Customer</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td>DSW / The Shoe Co. / Rubino shopper</td><td>Value- and selection-seeking footwear buyer across dress, casual, athletic and kids' categories</td><td>Price, brand-assortment breadth, VIP loyalty rewards, in-store execution</td></tr>
+              <tr><td>Wholesale retail partners</td><td>Other department stores and footwear retailers carrying Vince Camuto, Keds, Lucky Brand, Jessica Simpson product</td><td>Brand equity, seasonal fashion cycles, order timing</td></tr>
+              <tr><td>Brand Portfolio DTC shopper</td><td>End consumer buying directly from owned-brand e-commerce sites</td><td>Brand marketing spend, full-price mix, digital conversion</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue lines</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th>What it is</th><th class="num">FY2025</th><th>Margin character</th></tr></thead>
+            <tbody>
+              <tr><td>Retail segment net sales</td><td>DSW / The Shoe Co. / Rubino stores + e-commerce</td><td class="num">$2,656.8M</td><td>~8.0% segment operating margin; store labor &amp; occupancy heavy</td></tr>
+              <tr><td>Brand Portfolio net sales (incl. intersegment)</td><td>Wholesale to other retailers + owned-brand DTC</td><td class="num">$362.9M</td><td>Wholesale lower-margin, working-capital intensive; DTC higher-margin</td></tr>
+              <tr><td>Intersegment elimination</td><td>Brand Portfolio product sold into DSW stores (10% of Retail's purchases in FY2025 sourced from Brand Portfolio's exclusive/licensed lines)</td><td class="num">$(127.0)M</td><td>Eliminated in consolidation</td></tr>
+              <tr><td><strong>Consolidated net sales</strong></td><td></td><td class="num"><strong>$2,892.7M</strong></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— Loyalty and vertical integration</span></div>
+      <div class="step-body">
+        <p class="mb-0">The DSW VIP / The Shoe Co. VIP loyalty programs counted <strong>30.0 million members</strong> at FYE2025, representing <strong>89% of Retail segment net sales</strong> — an unusually high loyalty-attribution rate for specialty footwear. Roughly 10% of Retail's merchandise purchases are sourced from Brand Portfolio's own exclusive/licensed brands, giving the company partial vertical integration between the two segments.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Store footprint and geography</span></div>
+      <div class="step-body">
+        <p class="mb-0">United States operations generated <strong>$2,599.4 million (90%)</strong> of FY2025 consolidated net sales; Canada and other international markets contributed <strong>$293.3 million (10%)</strong>. Stores are almost entirely leased (operating lease assets of $675.6M and combined operating lease liabilities of ~$772.1M at FYE2025) — store count has been contracting modestly (665 vs 669 stores) even after the 2024 Rubino acquisition added a Quebec banner, consistent with a portfolio-rationalization rather than growth posture.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>E-commerce penetration was not disclosed as a standalone % of sales</strong> in the sections of the 10-K reviewed for this playbook — treat any inferred digital-mix figure as an estimate and re-verify directly against the filing.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Strategic initiatives</p>
+    <ul>
+      <li>Rubino acquisition (April 2024) — Quebec market entry for the Retail segment.</li>
+      <li>Brand Portfolio DTC re-acceleration — direct-to-consumer comps swung from −29.2% (Q2 FY2025) to +3.0% (Q1 FY2026) over four quarters, the sharpest inflection of any metric in this playbook.</li>
+      <li>Cost discipline — corporate shared-service costs fell from $189.3M (FY2024) to $175.2M (FY2025).</li>
+      <li>Loyalty-driven traffic — 30.0M VIP members now underpin 89% of Retail sales.</li>
+    </ul>
+
+    <p class="fw-semibold mb-2">Capital allocation (stated priority)</p>
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0">1) Reinvest in stores/segments (capex guided ~$45-55M for FY2026), 2) maintain the quarterly dividend ($0.05/share, ~$0.20/yr, ~$10M/yr cash cost), 3) opportunistic share repurchase. The $500.0M repurchase authorization had only <strong>$19.7 million remaining</strong> as of March 12, 2026, and the company bought back <strong>zero shares in FY2025</strong> (vs. $68.6M in FY2024 and $102.2M in FY2023) — capital-return priority has shifted almost entirely to preserving liquidity and paying down the ABL revolver.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Operations — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (ended 1/31/26)</th><th class="num">FY2024 (ended 2/1/25)</th><th class="num">FY2023 (ended 2/3/24)</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">2,892.7</td><td class="num">3,009.3</td><td class="num">3,075.0</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>1,260.4</strong></td><td class="num"><strong>1,286.0</strong></td><td class="num"><strong>1,324.0</strong></td></tr>
+              <tr><td>Operating expenses</td><td class="num">(1,219.2)</td><td class="num">(1,245.8)</td><td class="num">(1,256.2)</td></tr>
+              <tr><td>Income from equity investments</td><td class="num">11.0</td><td class="num">13.1</td><td class="num">9.4</td></tr>
+              <tr><td>Impairment charges</td><td class="num">(4.4)</td><td class="num">(18.3)</td><td class="num">(4.8)</td></tr>
+              <tr><td><strong>Operating profit</strong></td><td class="num"><strong>47.8</strong></td><td class="num"><strong>34.9</strong></td><td class="num"><strong>72.4</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">(45.3)</td><td class="num">(45.3)</td><td class="num">(32.2)</td></tr>
+              <tr><td>Non-operating expenses, net</td><td class="num">(0.2)</td><td class="num">(0.4)</td><td class="num">(0.0)</td></tr>
+              <tr><td>Pre-tax income (loss)</td><td class="num">2.2</td><td class="num">(10.7)</td><td class="num">40.2</td></tr>
+              <tr><td>Income tax (provision) benefit</td><td class="num">(7.0)</td><td class="num">0.8</td><td class="num">(11.0)</td></tr>
+              <tr><td>Loss from equity investment</td><td class="num">(0.8)</td><td class="num">0.0</td><td class="num">0.0</td></tr>
+              <tr><td>Net income (loss)</td><td class="num">(5.6)</td><td class="num">(10.0)</td><td class="num">29.2</td></tr>
+              <tr><td>Net income to noncontrolling interest</td><td class="num">(2.8)</td><td class="num">(0.6)</td><td class="num">(0.2)</td></tr>
+              <tr><td><strong>Net income (loss) to Designer Brands Inc.</strong></td><td class="num"><strong>(8.4)</strong></td><td class="num"><strong>(10.5)</strong></td><td class="num"><strong>29.1</strong></td></tr>
+              <tr><td>Diluted EPS (GAAP)</td><td class="num"><strong>$(0.17)</strong></td><td class="num">$(0.20)</td><td class="num">$0.46</td></tr>
+              <tr><td>Diluted weighted-avg shares (M)</td><td class="num">49.1</td><td class="num">53.7</td><td class="num">63.4</td></tr>
+              <tr><td>Adjusted diluted EPS (non-GAAP, per mgmt)</td><td class="num">$0.16</td><td class="num">$0.27</td><td class="num">$0.68</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales growth</td><td class="num text-danger">−3.9%</td><td class="num text-danger">−2.1%</td><td class="num">n/a</td></tr>
+              <tr><td>Gross margin %</td><td class="num">43.6%</td><td class="num">42.7%</td><td class="num">43.1%</td></tr>
+              <tr><td>Operating margin %</td><td class="num">1.65%</td><td class="num">1.16%</td><td class="num">2.35%</td></tr>
+              <tr><td>Net margin % (to DBI)</td><td class="num">−0.29%</td><td class="num">−0.35%</td><td class="num">0.95%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">not meaningful (pre-tax income ≈$2.2M)</td><td class="num">~7.0% benefit</td><td class="num">27.3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> Net sales have declined for at least two straight years (−2.1% FY2024, −3.9% FY2025) while gross margin dipped slightly in FY2024 (42.7%, from 43.1%) before rebounding to a three-year high of 43.6% in FY2025 on lower promotions and a better mix. GAAP operating profit has been volatile — $72.4M (FY2023) → $34.9M (FY2024, hit by an $18.3M impairment charge) → $47.8M (FY2025, a partial recovery but still well below FY2023). GAAP net income flipped to a loss in FY2024 and stayed negative in FY2025, driven mainly by a step-up in interest expense (from $32.2M in FY2023 to ~$45.3M in both FY2024 and FY2025, reflecting added Term Loan debt) landing on a shrinking sales base. Management's own adjusted EPS shows the same three-year erosion ($0.68 → $0.27 → $0.16) before FY2026 guidance ($0.28-$0.38) calls for the first rebound.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K Note — Segment Reporting)</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Designer Brands reports <strong>two reportable segments: Retail and Brand Portfolio</strong>. The Retail segment aggregates what were previously separate U.S. and Canada retail operations "due to the similar nature of their operations and economic characteristics" (the earnings releases still disclose U.S. Retail and Canada Retail comparable sales separately as sub-metrics — see Section 6). The CEO serves as Chief Operating Decision Maker (CODM) and uses <strong>segment operating profit (loss)</strong> "predominantly in the annual budget and projection process" to evaluate performance and allocate resources. There is no acquired "Other" distribution business as in some retail peers; instead, a <strong>Corporate Non-Segment</strong> cost center holds shared-service costs that sit below both segments' operating profit.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Segment P&amp;L ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td colspan="4"><strong>Retail</strong></td></tr>
+              <tr><td>Net sales</td><td class="num">2,656.8</td><td class="num">2,749.1</td><td class="num">2,798.1</td></tr>
+              <tr><td>Cost of sales</td><td class="num">(1,504.1)</td><td class="num">(1,562.9)</td><td class="num">(1,569.9)</td></tr>
+              <tr><td><strong>Segment operating profit</strong></td><td class="num"><strong>211.6</strong></td><td class="num"><strong>249.4</strong></td><td class="num"><strong>286.3</strong></td></tr>
+              <tr><td>Operating margin %</td><td class="num">8.0%</td><td class="num">9.1%</td><td class="num">10.2%</td></tr>
+              <tr><td colspan="4"><strong>Brand Portfolio</strong> (incl. intersegment sales)</td></tr>
+              <tr><td>Net sales</td><td class="num">362.9</td><td class="num">398.9</td><td class="num">349.0</td></tr>
+              <tr><td>Cost of sales</td><td class="num">(260.1)</td><td class="num">(289.1)</td><td class="num">(256.4)</td></tr>
+              <tr><td>Income from equity investments</td><td class="num">11.0</td><td class="num">13.1</td><td class="num">9.4</td></tr>
+              <tr><td><strong>Segment operating profit (loss)</strong></td><td class="num"><strong>10.9</strong></td><td class="num"><strong>3.2</strong></td><td class="num"><strong>(26.7)</strong></td></tr>
+              <tr><td>Operating margin % (on segment net sales)</td><td class="num">3.0%</td><td class="num">0.8%</td><td class="num">(7.7%)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Segments → Consolidated bridge ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th></th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Retail operating profit</td><td class="num">211.6</td><td class="num">249.4</td><td class="num">286.3</td></tr>
+              <tr><td>Brand Portfolio operating profit (loss)</td><td class="num">10.9</td><td class="num">3.2</td><td class="num">(26.7)</td></tr>
+              <tr><td><strong>Total operating segments profit</strong></td><td class="num"><strong>222.5</strong></td><td class="num"><strong>252.7</strong></td><td class="num"><strong>259.6</strong></td></tr>
+              <tr><td>Corporate shared-service costs</td><td class="num">(175.2)</td><td class="num">(189.3)</td><td class="num">(185.6)</td></tr>
+              <tr><td>Impairment charges</td><td class="num">(4.4)</td><td class="num">(18.3)</td><td class="num">(4.8)</td></tr>
+              <tr><td>Intersegment elimination adjustment (gross profit)</td><td class="num">4.9</td><td class="num">(10.1)</td><td class="num">3.3</td></tr>
+              <tr><td><strong>Consolidated operating profit</strong></td><td class="num"><strong>47.8</strong></td><td class="num"><strong>34.9</strong></td><td class="num"><strong>72.4</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Net sales by geography ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th></th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>United States</td><td class="num">2,599.4</td><td class="num">2,709.4</td><td class="num">2,792.6</td></tr>
+              <tr><td>Canada and other international</td><td class="num">293.3</td><td class="num">299.8</td><td class="num">282.4</td></tr>
+              <tr><td><strong>Total net sales</strong></td><td class="num"><strong>2,892.7</strong></td><td class="num"><strong>3,009.3</strong></td><td class="num"><strong>3,075.0</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">Net sales by merchandising department and long-lived assets by geography were not identified in the sections of the 10-K reviewed for this playbook — re-verify directly against the filing's segment-reporting note if that level of detail is needed.</p>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> Retail is the much larger segment (~92% of gross segment sales) but its operating margin has been eroding steadily — 10.2% (FY2023) → 9.1% (FY2024) → 8.0% (FY2025) — even as gross sales shrank. Brand Portfolio, by contrast, has swung from a $(26.7)M operating loss in FY2023 (a year that likely included acquisition/integration costs and elevated clearance activity) to a genuine recovery — $3.2M (FY2024) → $10.9M (FY2025) — and its direct-to-consumer comp trend (Section 6) is now the single most positive data point in the whole story. The much smaller international book (10% of sales) has been roughly flat in dollar terms across all three years.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter (10-Q, quarter ended May 2, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q1 FY2026 (13 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q1 FY2026 (5/2/26)</th><th class="num">Q1 FY2025 (5/3/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">696.4</td><td class="num">686.9</td><td class="num text-success">+1.4%</td></tr>
+              <tr><td>Cost of sales</td><td class="num">(381.0)</td><td class="num">(392.4)</td><td class="num">−2.9%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>315.3</strong></td><td class="num"><strong>294.5</strong></td><td class="num text-success">+7.1%</td></tr>
+              <tr><td>Gross margin</td><td class="num">45.3%</td><td class="num">42.9%</td><td class="num text-success">+240bps</td></tr>
+              <tr><td>Operating expenses</td><td class="num">(299.2)</td><td class="num">(301.9)</td><td class="num">−0.9%</td></tr>
+              <tr><td>Income from equity investments</td><td class="num">2.8</td><td class="num">2.4</td><td class="num">+13.8%</td></tr>
+              <tr><td>Impairment charges</td><td class="num">0.0</td><td class="num">(3.0)</td><td class="num">—</td></tr>
+              <tr><td><strong>Operating profit (loss)</strong></td><td class="num"><strong>18.9</strong></td><td class="num"><strong>(7.9)</strong></td><td class="num text-success">n/m</td></tr>
+              <tr><td>Interest expense, net</td><td class="num">(10.1)</td><td class="num">(12.0)</td><td class="num">−15.4%</td></tr>
+              <tr><td>Pre-tax income (loss)</td><td class="num">8.7</td><td class="num">(19.9)</td><td class="num text-success">n/m</td></tr>
+              <tr><td>Income tax (provision) benefit</td><td class="num">(4.8)</td><td class="num">2.2</td><td class="num">—</td></tr>
+              <tr><td><strong>Net income (loss) to DBI</strong></td><td class="num"><strong>1.2</strong></td><td class="num"><strong>(17.8)</strong></td><td class="num text-success">n/m</td></tr>
+              <tr><td>Diluted EPS (GAAP)</td><td class="num">$0.02</td><td class="num">$(0.37)</td><td class="num text-success">n/m</td></tr>
+              <tr><td>Adjusted diluted EPS (non-GAAP)</td><td class="num">$0.07</td><td class="num">$(0.27)</td><td class="num text-success">n/m</td></tr>
+              <tr><td>Adjusted operating income</td><td class="num">19.4</td><td class="num">(1.1)</td><td class="num text-success">n/m</td></tr>
+              <tr><td>Diluted weighted-avg shares (M)</td><td class="num">55.9</td><td class="num">48.2</td><td class="num">+15.9%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">Diluted share count jumped y/y (48.2M → 55.9M) because dilutive securities that are anti-dilutive in a loss period (Q1 FY2025) become dilutive once the company returns to a GAAP profit (Q1 FY2026) — a mechanical EPS headwind that will recur whenever the company is profitable.</p>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Quarterly commentary (from MD&amp;A / earnings release)</p>
+        <ul class="mb-0">
+          <li><strong>Comparable sales:</strong> total −1.1% (Retail −1.2%; Brand Portfolio DTC +3.0%). Retail's decline was driven by "lower comparable transactions of approximately 7% primarily due to reduced conversion and slightly lower traffic," partially offset by a higher average transaction value — a ticket-not-traffic offset, the lower-quality kind of resilience.</li>
+          <li><strong>Gross margin bridge (+240bps):</strong> lower promotional activity in Retail, higher penetration of non-product services, improved product mix and lower clearance activity in Brand Portfolio, and fixed royalty-expense leverage on higher Brand Portfolio sales.</li>
+          <li><strong>Segment contribution:</strong> Brand Portfolio net sales +19.4% ($114.5M vs $95.9M) and segment operating profit swung to $15.4M from $1.9M; Retail net sales were roughly flat ($626.7M vs $627.1M, −0.1%) despite the negative comp, cushioned by store-count/mix effects.</li>
+          <li><strong>Guidance:</strong> reaffirmed FY2026 net sales (−1% to +1%) and adjusted diluted EPS ($0.28-$0.38), with CEO Doug Howe expressing confidence in reaching "the high end of our fiscal 2026 EPS guidance range, even amidst ongoing uncertainty in the macroeconomic environment."</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through May 2, 2026 — derived: FY2025 − Q1 FY2025 + Q1 FY2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 (Net sales 2,892.7 / Op profit 47.8 / Net inc (8.4) / Adj EPS 0.16) − Q1 FY2025 + Q1 FY2026</span></div>
+<pre><code>Net sales ................................ ~$2.90B    (2,892.7 - 686.9 + 696.4)
+Operating profit .......................... ~$74.5M   (47.8 - (-7.9) + 18.9), op margin ~2.6%
+Net income to DBI ......................... ~$10.6M   (-8.4 - (-17.8) + 1.2)
+Diluted EPS (derived, GAAP) ............... ~$0.22    (-0.17 - (-0.37) + 0.02)
+Diluted EPS (derived, adjusted, approx.) .. ~$0.50    (0.16 - (-0.27) + 0.07)</code></pre>
+    </div>
+    <p class="small text-muted">TTM figures are simple derivations (full FY2025 minus the year-ago quarter plus the latest quarter) and are sensitive to which quarter is swapped in/out given how volatile results have been quarter to quarter — re-verify against a live TTM calculation before relying on precisely.</p>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions (as reported in the Q1 FY2026 10-Q)</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">May 2, 2026</th><th class="num">Jan 31, 2026</th><th class="num">May 3, 2025</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">50.1</td><td class="num">50.9</td><td class="num">46.0</td></tr>
+                  <tr><td>Inventories</td><td class="num">586.6</td><td class="num">563.5</td><td class="num">623.6</td></tr>
+                  <tr><td>Total current assets</td><td class="num">764.2</td><td class="num">710.4</td><td class="num">775.5</td></tr>
+                  <tr><td>Operating lease assets</td><td class="num">673.7</td><td class="num">675.6</td><td class="num">719.7</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>1,998.2</strong></td><td class="num"><strong>1,949.9</strong></td><td class="num"><strong>2,093.3</strong></td></tr>
+                  <tr><td>Current maturities of LT debt</td><td class="num">6.8</td><td class="num">6.8</td><td class="num">6.8</td></tr>
+                  <tr><td>Long-term debt</td><td class="num">468.5</td><td class="num">428.2</td><td class="num">516.2</td></tr>
+                  <tr><td><strong>Total debt</strong></td><td class="num"><strong>475.3</strong></td><td class="num"><strong>435.0</strong></td><td class="num"><strong>523.0</strong></td></tr>
+                  <tr><td>Operating lease liabilities (curr + LT)</td><td class="num">751.2</td><td class="num">772.1</td><td class="num">808.6</td></tr>
+                  <tr><td>Total liabilities</td><td class="num">1,713.7</td><td class="num">1,668.3</td><td class="num">1,827.6</td></tr>
+                  <tr><td><strong>Total shareholders' equity</strong></td><td class="num"><strong>280.9</strong></td><td class="num"><strong>280.0</strong></td><td class="num"><strong>263.5</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow — 13 weeks ended, $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Q1 FY2026</th><th class="num">Q1 FY2025</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash used in operations</td><td class="num">(22.0)</td><td class="num">(20.4)</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">(9.9)</td><td class="num">(7.2)</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>(31.9)</strong></td><td class="num"><strong>(27.6)</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">(2.5)</td><td class="num">(2.4)</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">0.0</td><td class="num">0.0</td></tr>
+                  <tr><td>Net financing activities</td><td class="num">31.3</td><td class="num">27.7</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Q1 is seasonally cash-negative</strong> for this business (inventory build ahead of spring/summer selling) — FY2025 full-year OCF was a positive <strong>$109.9M</strong> and FY2025 full-year FCF (OCF $109.9M − capex $31.6M) was <strong>~$78.3M</strong>.</li>
+              <li><strong>FY2026 guided capex:</strong> ~$45-55M (10-Q MD&amp;A), up from $31.6M spent in FY2025.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Total debt fell from $523.0M (May 2025) to $475.3M (May 2026)</strong> — genuine deleveraging, made up of an ABL Revolver ($319.1M drawn at FYE2025) and a Term Loan ($119.6M at FYE2025); the Q1 FY2026 10-Q separately describes a $600.0M ABL Revolver facility with $331.2M drawn, $22.6M in letters of credit, and <strong>$138.5M of available borrowing capacity</strong>, plus a $29.5M FILO Term Loan draw. The company confirmed compliance with all financial covenants as of May 2, 2026 (a fixed-charge-coverage covenant applies when availability drops below a specified threshold; a net-leverage covenant applies if liquidity falls below $100.0M).</li>
+          <li><strong>Net debt / TTM EBITDA ≈ 3.2×</strong> (net debt ~$425.2M at May 2026 ÷ TTM EBITDA proxy ~$133.2M, using TTM operating profit + TTM D&amp;A) — an approximation, not a covenant-defined leverage ratio; re-verify against the credit agreement's own definition before relying on it. Credit rating was not sourced for this playbook.</li>
+          <li><strong>Equity has been roughly flat</strong> (~$263-282M over the past year) even though retained earnings have been shrinking (from $77.9M at FYE2024, to $59.9M at FYE2025 per the 10-K, to $56.1M at Q1 FY2026) on continued net losses — offset by additional paid-in capital growth from stock compensation and an unchanged treasury-stock balance now that the buyback has effectively stopped.</li>
+          <li><strong>Working capital:</strong> inventory is down y/y ($623.6M → $586.6M, −5.9%) even as sales grew +1.4% y/y — a clean signal, not a markdown-risk one, though it did build sequentially from FYE2025's $563.5M as normal spring/summer inventory staging.</li>
+          <li><strong>Dividend:</strong> $0.05/share/quarter (~$0.20/yr, ~3.8% yield at $5.26); ~$10M/yr aggregate cash cost against a FY2026 guided adjusted EPS midpoint of $0.33 — a payout ratio near 60%, worth monitoring given earnings volatility, though the absolute dollar amount is small relative to OCF.</li>
+          <li><strong>Buyback:</strong> $19.7M remaining on the $500.0M authorization as of March 12, 2026; zero repurchases in FY2025. Effectively paused in favor of balance-sheet preservation.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Quarter</th><th class="num">Total comp sales</th><th class="num">Retail comp (US / Canada)</th><th class="num">Brand Portfolio DTC comp</th><th class="num">Adj. diluted EPS</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Q2 FY2025 (rep. Sept 9, 2025)</td><td class="num text-danger">−5.0%</td><td class="num text-danger">−4.9% / −0.6%</td><td class="num text-danger">−29.2%</td><td class="num">$0.34</td><td>FY guidance <strong>withdrawn</strong> citing tariff uncertainty; stock ~$4.17</td></tr>
+              <tr><td>Q3 FY2025 (rep. Dec 9, 2025)</td><td class="num text-danger">−2.4%</td><td class="num text-danger">−1.5% / −6.6%</td><td class="num text-danger">−21.5%</td><td class="num">$0.38</td><td>Guidance reinstated; "positive momentum extended into early Q4"</td></tr>
+              <tr><td>Q4 FY2025 (rep. Mar 26, 2026)</td><td class="num text-danger">−1.9%</td><td class="num text-danger">−1.7% (combined)</td><td class="num text-danger">−11.4%</td><td class="num">$(0.31)</td><td>FY2025 adj. operating income beat guidance high end</td></tr>
+              <tr><td>Q1 FY2026 (rep. Jun 9, 2026)</td><td class="num text-danger">−1.1%</td><td class="num text-danger">−1.2% (combined)</td><td class="num text-success"><strong>+3.0%</strong></td><td class="num">$0.07</td><td><strong>First positive comp of the window</strong> (Brand Portfolio DTC); stock peaked ~$8.72 around this report, then sold off</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">FY2025 full-year comparable sales were −4.3% on net sales of $2.9B (−3.9%); FY2025 full-year adjusted EPS was $0.16. Total comparable sales have not yet turned positive at the consolidated or Retail level in this four-quarter window — every improvement so far has come from a decelerating rate of decline, plus the Brand Portfolio DTC inflection.</p>
+
+    <p class="fw-semibold mb-2">Scale</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Store count</td><td class="num">665 (FYE2025) vs 669 (FYE2024)</td></tr>
+              <tr><td>Banners</td><td class="num">DSW (US/Canada), The Shoe Co. (Canada), Rubino (Quebec)</td></tr>
+              <tr><td>Loyalty / VIP members</td><td class="num">30.0 million (89% of Retail segment net sales)</td></tr>
+              <tr><td>Employees</td><td class="num">~13,000 (~11,000 in the U.S.)</td></tr>
+              <tr><td>Retail purchases sourced from Brand Portfolio exclusive/licensed lines</td><td class="num">~10% (FY2025)</td></tr>
+              <tr><td>E-commerce % of sales</td><td class="num">not sourced for this playbook — re-verify</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> management cited "extended tariff increases" and broader macroeconomic volatility as the explicit reason for withdrawing FY2025 guidance in September 2025. Every quarter since has shown a smaller comp decline than the one before (−5.0% → −2.4% → −1.9% → −1.1%), and the CEO's own language has shifted accordingly — from acknowledging "ongoing macroeconomic volatility" (Sept 2025) to citing "stronger consumer demand and improved in-store execution" (Dec 2025) to expressing confidence in the "high end" of FY2026 guidance (Jun 2026). Footwear is a mid-ticket discretionary category; the read here is a business still declining in aggregate, but decelerating, with the smaller Brand Portfolio DTC piece already inflected positive.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ The user-supplied price path for this stock is: ~$4.17 a year ago → ~$8.72 by June 2026 → $5.26 now. Third-party market data (stockanalysis.com) shows a 52-week range of $3.11-$9.17, which brackets but doesn't exactly match those two endpoints — plausibly because the $4.17/$8.72 marks are specific closing prices on specific dates while $3.11/$9.17 are the intraday 52-week extremes hit on different days. Both are used below; treat the narrative arc (a genuine round-trip, roughly doubling then giving back most of the gain) as the reliable part, and treat any single interim $ level as approximate.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup: guidance withdrawn on tariff fear (~Sept 2025, stock ~$4.17)</span></div>
+      <div class="step-body">
+        <p class="mb-0">Q2 FY2025 (reported Sept 9, 2025): net sales −4.2%, total comparable sales −5.0% (U.S. Retail −4.9%, Canada Retail −0.6%, Brand Portfolio DTC a steep −29.2%). Adjusted EPS of $0.34 actually beat the prior year's $0.29 — cost discipline was already working — but the company <strong>withdrew full-year FY2025 guidance</strong> entirely, citing "ongoing macroeconomic volatility with recent extended tariff increases." The market priced a demand-and-policy-uncertainty discount into the stock, and the 52-week low of $3.11 was likely hit somewhere in the weeks that followed (exact date not sourced for this playbook).</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: the re-acceleration begins (Oct-Dec 2025, Q3 FY2025 report)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2025 (Dec 9, 2025):</strong> comp decline narrowed sharply to −2.4% (from −5.0%), adjusted EPS jumped to $0.38 (+40% y/y), gross margin expanded 210bps. CEO Doug Howe: "stronger consumer demand and improved in-store execution drove improved comparable sales... positive momentum extended into the early part of the fourth quarter." Guidance was reinstated (FY2025 net sales −3% to −5%, adjusted operating profit $50-55M).</li>
+          <li>This is the print that plausibly turned the stock higher off its autumn lows.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: beat-and-raise carries the stock to its high (Mar-Jun 2026)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q4 &amp; FY2025 (Mar 26, 2026):</strong> FY2025 adjusted operating income of $65.2M came in "significantly above" the high end of the $50-55M guided range; Q4 comp improved further to −1.9%. <strong>Initial FY2026 guidance</strong> called for net sales stabilizing (−1% to +1%) and adjusted EPS of $0.28-$0.38 — roughly double the $0.16 just reported for FY2025.</li>
+          <li>The combination of a big guidance beat plus a strong forward EPS ramp drove a real re-rating: UBS raised its price target to $8 from $6 on June 1, 2026, and the stock traded up toward the 52-week high of $9.17, closing around $8.72 (per the user-supplied price path) just before the next earnings report.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.4 <span class="step-title">— Leg 3: "beat but still-soft-comps" triggers the reversal (Jun-Sept 2026)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q1 FY2026 (Jun 9, 2026):</strong> results actually beat estimates — adjusted EPS $0.07 vs. a $0.02 consensus, net sales $696.4M slightly above the ~$695M estimate — and management reaffirmed FY2026 guidance at the high end. But total comparable sales were still negative (−1.1%), and the reaffirmed EPS guidance midpoint ($0.33) sat below the ~$0.40 Street estimate implied by the stock's post-rally price. Shares fell ~5.6% at the pre-market open and were reported down as much as ~21% in the sessions that followed, as investors "focused on the company's still-soft underlying demand trends" rather than the headline beat.</li>
+          <li><strong>Through the summer:</strong> UBS cut its price target from $8.00 to $7.50 immediately post-earnings, then to $6.00 in late August 2026, citing weak quarter-to-date trends and elevated macro uncertainty ahead of the next report. The stock drifted from its ~$8.72 peak down to $5.26 by Sept 4-6, 2026 — less a single crash than a slow bleed of confidence over roughly three months.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> the past year is a genuine round-trip — a washed-out trough near $3-4 on tariff-driven guidance withdrawal, a v-shaped re-rating past $8-9 on two consecutive beat-and-raise quarters, and then a "prove it" reversal back to ~$5 once the market registered that sequential comp improvement (−5.0% → −2.4% → −1.9% → −1.1%) still hadn't crossed into positive territory at the Retail or total level. The live debate heading into the Sept 10, 2026 Q2 report (four days after this playbook's write-up date): does the Brand Portfolio DTC comp inflection (−29% → −21% → −11% → +3% over four quarters) broaden into the much larger Retail segment, or does the business settle into a flattish, low-single-digit-decline pattern that the market is now pricing near a distressed mid-single-digit adjusted multiple.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of $5.26, Sept 4-6, 2026)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>$5.26</td></tr>
+              <tr><td>TTM P/E (GAAP, per stockanalysis.com)</td><td>~25.3× <span class="text-muted">(on a very small trailing GAAP EPS base — not very informative)</span></td></tr>
+              <tr><td>TTM P/E (adjusted, derived TTM adj. EPS ~$0.50)</td><td>~10.5×</td></tr>
+              <tr><td>FY2026E P/E (guided adj. EPS $0.28-$0.38, midpoint $0.33)</td><td>~15.9× off management's own midpoint</td></tr>
+              <tr><td>Forward P/E (per stockanalysis.com, consensus basis)</td><td>~12.85× <span class="text-muted">(implies ~$0.41 consensus EPS — above the top of management's own guided range; treat as a blended/next-FY consensus figure, not identical to guidance)</span></td></tr>
+              <tr><td>Dividend yield</td><td>~3.8% ($0.20/yr ÷ $5.26)</td></tr>
+              <tr><td>FCF yield (derived TTM FCF ~$74M ÷ market cap $267M)</td><td>~27.7% <span class="text-muted">(a striking headline number for a name this size — sensitive to which trailing 12 months are used given seasonal OCF swings; re-verify independently)</span></td></tr>
+              <tr><td>10-yr forward P/E range</td><td>not sourced for this playbook — adjusted EPS has ranged from $0.68 (FY2023) to a net GAAP loss within the last three years alone, making a single "normal" multiple hard to anchor; re-verify against a live data provider</td></tr>
+              <tr><td>Price 12 months ago (user-supplied)</td><td>~$4.17</td></tr>
+              <tr><td>52-week low / high (stockanalysis.com)</td><td>$3.11 / $9.17</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>$7.00 average (2 analysts, consensus rating "Hold"); UBS Neutral, PT cut $8.00 (Jun 1) → $7.50 (post-Q1) → $6.00 (late Aug 2026)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Designer Brands has <strong>~50.8 million shares outstanding</strong> (43.04M Class A + 7.73M Class B, per the Q1 FY2026 10-Q cover page, June 2, 2026), so <strong>market cap ($M) ≈ share price ($) × 50.8</strong> — e.g. at $5.26 → ~$267M, which matches the third-party-reported $267.09M almost exactly. This is somewhat above a rough "~$260M / 49.4M shares" back-of-envelope estimate; the difference is largely the Class B super-voting shares (held mostly by insider/founder-family interests), which are easy to omit in a quick share count. The buyback is effectively exhausted ($19.7M left on a $500M authorization), so this multiplier should stay close to constant unless a new authorization is approved.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$1.05</td><td class="num">~$53M</td><td>Bear-case implied price</td></tr>
+              <tr><td class="num">$2.52</td><td class="num">~$128M</td><td>Low-base implied price</td></tr>
+              <tr><td class="num">$3.11</td><td class="num">~$158M</td><td>52-week low</td></tr>
+              <tr><td class="num">$4.17</td><td class="num">~$212M</td><td>~1-yr-ago level</td></tr>
+              <tr><td class="num">$5.26</td><td class="num">~$267M</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$5.25</td><td class="num">~$267M</td><td>Base-case implied price</td></tr>
+              <tr><td class="num">$7.00</td><td class="num">~$356M</td><td>Street average target</td></tr>
+              <tr><td class="num">$8.40</td><td class="num">~$427M</td><td>Bull-case implied price</td></tr>
+              <tr><td class="num">$9.17</td><td class="num">~$466M</td><td>52-week high</td></tr>
+              <tr><td class="num">$13.60</td><td class="num">~$691M</td><td>Blue-sky implied price</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">(The multiplier holds only while the share count is stable — dilutive securities becoming in-the-money as the company returns to profitability, as happened in Q1 FY2026, can push the effective diluted count up faster than a normal retailer's.)</p>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-pink mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $5.26</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — comp declines re-accelerate, Brand Portfolio DTC inflection reverses, tariff costs rise further, dividend at risk</td><td>FY2027E adj. EPS ~$0.15</td><td class="num">7×</td><td class="num"><strong>$1.05</strong></td><td class="num">−80%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — growth stalls near flat, Retail stays slightly negative, Brand Portfolio holds recent gains but doesn't broaden</td><td>FY2027E adj. EPS ~$0.28</td><td class="num">9×</td><td class="num"><strong>$2.52</strong></td><td class="num">−52%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — FY2026 guidance (high end $0.38) is met and grows modestly into FY2027 as Brand Portfolio broadens and Retail comps approach flat</td><td>FY2027E adj. EPS ~$0.42</td><td class="num">12.5×</td><td class="num"><strong>$5.25</strong></td><td class="num">~0%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — Retail comps turn positive, Brand Portfolio wholesale and DTC both grow, new buyback authorization approved</td><td>FY2027E adj. EPS ~$0.60</td><td class="num">14×</td><td class="num"><strong>$8.40</strong></td><td class="num">+60%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — multi-year footwear demand upcycle, market-share gains, meaningful debt paydown, multiple re-rates on a growth-plus-de-levering story</td><td>FY2028E adj. EPS ~$0.85</td><td class="num">16×</td><td class="num"><strong>$13.60</strong></td><td class="num">+159%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $5.26 ≈ 52-80%</strong> (to the Bear/Low-base zone $1.05-$2.52) if comp declines re-accelerate and the Brand Portfolio DTC inflection proves temporary; nearer soft floor at the actual 52-week low ≈ $3.11 / −41%, a level the stock already traded at within the past year under a comparable (arguably worse) uncertainty backdrop.</li>
+          <li><strong>Upside potential from $5.26 ≈ 60-159% over 1-2 years</strong> if the Brand Portfolio DTC comp inflection broadens into the much larger Retail segment and FY2027-28 adjusted EPS approaches or exceeds the FY2023 peak of $0.68, plus a modest ~3.8%/yr dividend.</li>
+          <li><strong>Skew:</strong> the Base case lands almost exactly at today's $5.26 — the market appears to be pricing something close to "meet guidance, grow modestly, comps stay flattish" as its central case already. That makes the near-term setup roughly <strong>symmetric</strong>, but the 2+ year skew is <strong>favorable</strong> if the DTC inflection broadens, given how cheap the stock is on TTM adjusted earnings (~10.5×) and derived FCF yield (~28%) for a business that is still shrinking, not growing. This is genuinely the widest dispersion in this comparison set — the stock already proved it can round-trip ~110% up and ~40% back down within a single year on sentiment alone.</li>
+          <li><strong>Better entry:</strong> risk/reward improves meaningfully near <strong>$3.50-$4.00</strong> (~9-10× low-base EPS), close to where the stock already found real support during the Sept 2025 guidance-withdrawal panic — a genuine, recently-tested floor rather than a theoretical one.</li>
+          <li><strong>Trim / avoid zone:</strong> above <strong>$8-9</strong> (the June 2026 peak / 52-week high) without at least two consecutive quarters of <em>positive</em> total comparable sales — that is exactly the setup that already reversed once this year on a mere "beat and reaffirm" quarter.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-pink">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Brand Portfolio DTC comp swung from −29.2% (Q2 FY2025) to +3.0% (Q1 FY2026) over four quarters — the sharpest inflection in this playbook</td><td>Total comparable sales have been negative for five straight quarters, and the much larger Retail segment has never turned positive in this entire window</td></tr>
+              <tr><td>Gross margin expanded every recent quarter (+240bps Q1 FY2026, +210bps Q3 FY2025, +280bps Q4 FY2025) on lower promotions/clearance and mix</td><td>FY2025 was a second straight GAAP net loss to DBI ($(8.4)M); ~$45M/yr of interest expense is a real fixed drag on a shrinking revenue base</td></tr>
+              <tr><td>FY2025 adjusted operating income ($65.2M) beat the high end of guidance meaningfully; FY2026 guidance implies adjusted EPS more than doubling off the FY2025 trough</td><td>The $500M buyback authorization is down to $19.7M remaining — capital-return capacity via repurchase is effectively gone, leaving only the dividend</td></tr>
+              <tr><td>~$267M market cap against ~$74M derived TTM free cash flow implies a headline FCF yield near 28% if that cash generation holds</td><td>Balance sheet leans on a $600M ABL revolver (~$331M drawn) plus a Term Loan; net debt/TTM EBITDA ≈ 3.2× leaves limited room in a renewed downturn</td></tr>
+              <tr><td>Loyalty penetration is very high (89% of Retail sales from 30.0M VIP members) — a real, hard-to-replicate data and marketing asset</td><td>The market already proved in June 2026 that an EPS beat plus reaffirmed guidance can still trigger a >20% drawdown when the underlying comp stays negative</td></tr>
+              <tr><td>Stock has already de-rated ~40% from its June 2026 high; much of the "sell the news" reaction may be priced in</td><td>FY2026 guidance itself (net sales −1% to +1%) assumes stabilization, not growth — the bull case still needs to be earned, not just guided to</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q2 FY2026 report (Sept 10, 2026 — four days after this playbook's write-up date)</strong> — the very next print. Does total comp finally turn positive, and does the Brand Portfolio DTC inflection broaden into Retail? This is the single most important near-term event.</li>
+          <li><strong>Guidance direction</strong> — reaffirming the $0.28-$0.38 FY2026 adjusted EPS range triggered a selloff in June; the market has effectively raised the bar to "raise," not merely "meet."</li>
+          <li><strong>Retail segment comparable sales</strong> — the ~92%-of-portfolio segment has not posted a positive comp quarter in this entire window; a first positive print would be the biggest single confirming signal available.</li>
+          <li><strong>Analyst target trend</strong> — UBS has cut its price target twice since the June 2026 peak ($8.00 → $7.50 → $6.00); a third cut or a reversal is a real-time read on Street sentiment.</li>
+          <li><strong>ABL revolver utilization and covenant headroom</strong> — the fixed-charge-coverage covenant triggers below a specified availability threshold, and the net-leverage covenant triggers if liquidity falls under $100.0M; worth checking each quarter for a small-cap balance sheet like this one.</li>
+          <li><strong>Buyback authorization renewal</strong> — only $19.7M remains; a fresh, larger authorization would signal balance-sheet confidence, while none at all keeps the diluted share count exposed to further increases as profitability returns.</li>
+          <li><strong>Holiday/back-to-school seasonality (Q3/Q4 FY2026, reporting ~Dec 2026/Mar 2027)</strong> — real seasonal weighting for footwear; one soft holiday quarter would be a much stronger bear signal than any single quarter so far.</li>
+          <li><strong>Tariffs / sourcing costs</strong> — the explicit reason guidance was withdrawn in Sept 2025; any incremental tariff action on imported footwear flows straight through to Brand Portfolio's wholesale margins.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1319947/000131994726000041/dsw-20260502.htm">10-Q Q1 FY2026</a> — period ended May 2, 2026, filed Jun 9, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1319947/000131994726000022/dsw-20260131.htm">10-K FY2025</a> — period ended Jan 31, 2026, filed Mar 30, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1319947/000131994725000044/q220258-kex991pressrelease.htm">Q2 FY2025 earnings release</a> (Sept 9, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1319947/000131994725000062/q320258-kex991pressrelease.htm">Q3 FY2025 earnings release</a> (Dec 9, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1319947/000131994726000017/q420258xkex991pressrelease.htm">Q4 &amp; FY2025 earnings release</a> (Mar 26, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1319947/000131994726000038/q120268-kex991pressrelease.htm">Q1 FY2026 earnings release</a> (Jun 9, 2026)</li>
+          <li><a href="https://stockanalysis.com/stocks/dbi/">stockanalysis.com — DBI overview</a> (current price, 52-week range, market cap, P/E, analyst targets as of Sept 4, 2026)</li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001319947&type=10-K">SEC EDGAR — all Designer Brands Inc. filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Designer Brands Inc. SEC filings and earnings releases; fiscal year is a 52/53-week year ending the Saturday nearest Jan 31 (FY2025 ended Jan 31, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

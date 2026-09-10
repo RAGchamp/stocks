@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kohl's — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-maroon:#8c1c3f;
+    --nav-blue:#4a0e1f;
+    --nav-yellow:#ffffff;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #4a0e1f 0%, #8c1c3f 55%, #b02a53 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-maroon{ border-left:5px solid var(--biz-maroon); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-maroon);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-maroon); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#4a0e1f; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#FFD966;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">KSS</code> · Retail / Department Store · 6 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Kohl's Corporation — Investment Playbook</h1>
+        <p class="lead mb-0">A department-store turnaround story told almost entirely through one quarter's whiplash. A permanent CEO named after a seven-month interim search, and a Q3 FY2025 earnings print showing the comp decline narrowing, drove the stock from ~$17 to ~$24 in a single week (Nov 19-25, 2025). A surprise Q1 FY2026 net loss then sent it back down to ~$12 by May 2026 — before a sharp Q2 FY2026 margin beat and a big guidance raise (adjusted EPS $1.00-$1.60 → $1.80-$2.40) pulled it back to ~$19.44. Comp sales have been negative for five straight quarters shown here, but the trend has been improving since a Q4 FY2025 trough, and the stock still trades at a distressed ~8-9× multiple on trailing and guided earnings.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-maroon mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Discretionary → Retail → Department Store</div>
+          <div class="col-md-4"><strong>Ticker:</strong> KSS (NYSE) &nbsp;·&nbsp; <strong>HQ:</strong> Menomonee Falls, WI</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the Saturday closest to Jan 31 (FY2025 ended <strong>Jan 31, 2026</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-06</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$19.44 (early Sept 2026) &nbsp;·&nbsp; <strong>Shares out:</strong> ~113M (basic wtd-avg, per 10-Q)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$2.20B <span class="text-muted">(≈ price × ~113M shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended Aug 1, 2026 (Q2 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/885639/000119312526381893/kss-20260801.htm">kss-20260801.htm</a></li>
+          <li>10-K, fiscal year ended Jan 31, 2026 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/885639/000119312526115982/kss-20260131.htm">kss-20260131.htm</a></li>
+          <li>8-K, CEO appointment (Nov 24, 2025): <a href="https://www.sec.gov/Archives/edgar/data/885639/000119312525292314/kss-ex99_1.htm">Ex-99.1 press release</a></li>
+          <li>Q3 FY2025 earnings release (Nov 25, 2025): <a href="https://www.sec.gov/Archives/edgar/data/885639/000119312525294511/d38495dex991.htm">8-K exhibit 99.1</a></li>
+          <li>Q4 &amp; FY2025 earnings release (Mar 10, 2026): <a href="https://www.sec.gov/Archives/edgar/data/885639/000119312526099319/d65722dex991.htm">8-K exhibit 99.1</a></li>
+          <li>Q1 FY2026 earnings release (May 28, 2026): <a href="https://www.sec.gov/Archives/edgar/data/885639/000119312526242967/d84873dex991.htm">8-K exhibit 99.1</a></li>
+          <li>Q2 FY2026 earnings release (Aug 26, 2026): <a href="https://www.sec.gov/Archives/edgar/data/885639/000119312526365860/d171200dex991.htm">8-K exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Kohl's Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Kohl's Corporation (NYSE: KSS) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-kss"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-kss",
+          "symbols": [
+            [
+              "KSS"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(255, 217, 102, 1)",
+          "trendLineColor": "rgba(140, 28, 63, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW KOHL'S MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Kohl's Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Kohl's is a department-store retailer selling moderately-priced proprietary and national-brand apparel, footwear, accessories, beauty and home products through <strong>1,153 stores</strong> in 49 states (81 million selling square feet, as of Jan 31, 2026 — 1,151 stores by Aug 1, 2026) plus Kohls.com. Stores skew off-mall: 936 in strip centers, 159 freestanding, and only 58 in traditional malls; of the real estate, 402 stores are owned, 509 leased, and 242 on ground leases.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— Owned and exclusive brands</span></div>
+      <div class="step-body">
+        <p class="mb-0">Proprietary/owned brands named in the 10-K include <strong>Apt. 9, Croft &amp; Barrow, FLX, Jumping Beans, SO, Sonoma Goods for Life,</strong> and <strong>Tek Gear</strong>, supplemented by exclusive licensed lines including <strong>LC Lauren Conrad, Nine West,</strong> and <strong>Simply Vera Vera Wang</strong>. Kohl's also operates the widely-known <strong>Sephora at Kohl's</strong> beauty shop-in-shop partnership as a stated strategic initiative and traffic driver for the beauty category; the specific current shop count and sales contribution were not surfaced in the 10-K excerpt reviewed for this playbook and should be verified separately before being relied on.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Leadership: a permanent CEO, finally</span></div>
+      <div class="step-body">
+        <p class="mb-0">On <strong>November 23, 2025</strong>, Kohl's Board unanimously appointed <strong>Michael J. Bender</strong> as permanent CEO, ending a search that began when he took over as <strong>interim CEO on May 1, 2025</strong>. Bender brings ~30 years of retail/consumer experience — President &amp; CEO of Eyemart Express (2018-2022), Chief Operating Officer of Global eCommerce at Walmart, and prior executive roles at L Brands, Cardinal Health and PepsiCo — and remains on the Board. Board Chair John Schlifske credited him with "progressively improving results, driving short and long-term strategy" during the interim period.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation reset:</strong> the cash-flow statement shows dividends paid fell from <strong>$222M in FY2024 to just $56M in FY2025</strong> — a roughly 75% cut from the prior ~$0.50/quarter rate down to the <strong>$0.125/quarter</strong> rate now in place (declared again Aug 18, 2026). Alongside that cut, management announced a fresh <strong>$100 million share-repurchase authorization</strong> on Aug 18, 2026 — the first buyback capacity flagged in this window — and separately repurchased <strong>$113M face value of its own debt</strong> at a $15M gain (i.e., below par) year-to-date through Q2 FY2026, a small opportunistic, credit-quality-supportive move.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Operations — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-3">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (1/31/26)</th><th class="num">FY2024 (2/1/25)</th><th class="num">FY2023 (2/3/24)</th></tr></thead>
+            <tbody>
+              <tr><td>Total revenue</td><td class="num">15,527</td><td class="num">16,221</td><td class="num">17,476</td></tr>
+              <tr><td>Cost of merchandise sold</td><td class="num">9,228</td><td class="num">9,661</td><td class="num">10,498</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>6,299</strong></td><td class="num"><strong>6,560</strong></td><td class="num"><strong>6,978</strong></td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">5,089</td><td class="num">5,308</td><td class="num">5,512</td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">700</td><td class="num">743</td><td class="num">749</td></tr>
+              <tr><td>Impairments, store closing &amp; other costs</td><td class="num">15</td><td class="num">76</td><td class="num">0</td></tr>
+              <tr><td>(Gain) on legal settlement</td><td class="num">(129)</td><td class="num">0</td><td class="num">0</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>624</strong></td><td class="num"><strong>433</strong></td><td class="num"><strong>717</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">288</td><td class="num">319</td><td class="num">344</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>336</strong></td><td class="num"><strong>114</strong></td><td class="num"><strong>373</strong></td></tr>
+              <tr><td>Provision for income taxes</td><td class="num">64</td><td class="num">5</td><td class="num">56</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>272</strong></td><td class="num"><strong>109</strong></td><td class="num"><strong>317</strong></td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$2.38</strong></td><td class="num">$0.98</td><td class="num">$2.85</td></tr>
+              <tr><td>Basic EPS</td><td class="num">$2.43</td><td class="num">$0.98</td><td class="num">$2.88</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">Note: "Total revenue" (the GAAP income-statement line above) includes ~$700M+ of other revenue (e.g. credit-card program income) beyond the "net sales" figure Kohl's highlights in its earnings releases — FY2025 net sales were <strong>$14.8B</strong> (down 4.0%), the basis for the comp-sales and gross-margin percentages management discusses (see box below).</p>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns (total-revenue basis)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td class="num">40.6%</td><td class="num">40.4%</td><td class="num">39.9%</td></tr>
+              <tr><td>SG&amp;A % of revenue</td><td class="num">32.8%</td><td class="num">32.7%</td><td class="num">31.5%</td></tr>
+              <tr><td>Operating margin</td><td class="num">4.0%</td><td class="num">2.7%</td><td class="num">4.1%</td></tr>
+              <tr><td>Net margin</td><td class="num">1.8%</td><td class="num">0.7%</td><td class="num">1.8%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">19.0%</td><td class="num">4.4%</td><td class="num">15.0%</td></tr>
+              <tr><td>ROIC <span class="text-muted">(NOPAT ÷ (debt+finance leases+equity−cash), approx.)</span></td><td class="num">~7.0%</td><td class="num">n/a<span class="text-muted">¹</span></td><td class="num">n/a<span class="text-muted">¹</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">¹ Prior-year balance-sheet detail needed for the ROIC denominator was not pulled for this playbook, so ROIC is shown for FY2025 only.</p>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Management's "net sales" view (per earnings releases):</strong> FY2025 net sales $14.8B (down 4.0%), comparable sales down 3.1%, gross margin 37.5% of net sales (up 34 bps), adjusted diluted EPS <strong>$1.62</strong> (vs. the $2.38 GAAP figure above, which benefited from the one-time $129M legal-settlement gain and a low FY2024 tax rate creating an easy comparison).</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> revenue has declined for three straight years shown ($17.48B → $16.22B → $15.53B), driven by negative comps every year. GAAP operating income "recovered" to $624M (FY2025) from a depressed $433M (FY2024, which carried $76M of store-closing/impairment charges), but both years remain well below FY2023's $717M — this is a business still finding a bottom, not yet growing. The $129M legal-settlement gain and a materially lower effective tax rate flatter the FY2025 GAAP net-income and EPS lines; adjusted diluted EPS of $1.62 is the cleaner read on run-rate earnings power.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information</h2>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0">Kohl's is a <strong>single reportable segment</strong>; the FY2025 10-K's 55-report XBRL filing package contains no separate segment-reporting note or geographic/product-line sales disaggregation beyond the store-footprint detail already captured in Section 1 (all domestic, 49 states). The CEO manages the business on a consolidated basis. No further segment detail is disclosed — this is common for single-banner department-store retailers and matches this template's fallback guidance for that case.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter (10-Q, period ended Aug 1, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 (13 weeks) vs. Q2 FY2025 — as disclosed in the Aug 26, 2026 earnings release</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Q2 FY2026 (8/1/26)</th><th class="num">y/y change</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">$3,318M</td><td class="num">−0.9%</td></tr>
+              <tr><td>Comparable sales</td><td class="num">−0.9%</td><td class="num">—</td></tr>
+              <tr><td>Gross margin</td><td class="num">43.0%</td><td class="num">+305 bps</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>$261M</strong></td><td class="num">—</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>$151M</strong></td><td class="num">—</td></tr>
+              <tr><td>Diluted EPS (GAAP = adjusted)</td><td class="num"><strong>$1.28</strong></td><td class="num">—</td></tr>
+              <tr><td>Diluted weighted-avg shares</td><td class="num">~118M</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">Prior-year (Q2 FY2025) absolute dollar figures for operating income, net income and EPS were not independently sourced for this playbook — only the y/y deltas disclosed in the Q2 FY2026 release are shown; net sales and gross-margin prior-year levels are implied by those disclosed deltas (~$3,348M net sales, ~39.95% gross margin).</p>
+
+    <div class="card shadow-sm accent-green mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Q2 FY2026 was a real inflection:</strong> a 305-bps gross-margin gain swung the company from Q1's net loss to $151M of net income and $1.28 of diluted EPS — matching the prior-year quarter's implied strength despite a slightly lower net-sales base. Management responded by raising full-year adjusted EPS guidance from $1.00-$1.60 to <strong>$1.80-$2.40</strong>, declaring a $0.125/share dividend, and announcing a new $100M buyback authorization.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through Aug 1, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = Q3 FY2025 + Q4 FY2025 + Q1 FY2026 + Q2 FY2026</span></div>
+<pre><code>Net sales ............... ~$14.7B
+Operating income (GAAP) .. ~$592M   (op margin ~4.0%)
+Net income ............... ~$270M
+Diluted EPS (GAAP), sum of quarters ... ~$2.29</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Aug 1, 2026<br><span class="fw-normal small">Q2 FY2026</span></th><th class="num">Jan 31, 2026<br><span class="fw-normal small">FY2025</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$821M</td><td class="num">$674M</td><td class="num">+$147M</td></tr>
+                  <tr><td>Merchandise inventories</td><td class="num">$2,913M</td><td class="num">$2,745M</td><td class="num">+$168M</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$4,019M</td><td class="num">$3,691M</td><td class="num">+$328M</td></tr>
+                  <tr><td>Property &amp; equipment, net</td><td class="num">$6,661M</td><td class="num">$6,914M</td><td class="num">−$253M</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$13,410M</strong></td><td class="num"><strong>$13,362M</strong></td><td class="num"><strong>+$48M</strong></td></tr>
+                  <tr><td>Long-term debt</td><td class="num">$1,325M</td><td class="num">$1,436M</td><td class="num">−$111M</td></tr>
+                  <tr><td>Current portion of long-term debt</td><td class="num">$92M</td><td class="num">$85M</td><td class="num">+$7M</td></tr>
+                  <tr><td><strong>Total stockholders' equity</strong></td><td class="num"><strong>$4,168M</strong></td><td class="num"><strong>$4,048M</strong></td><td class="num"><strong>+$120M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="small text-muted">Finance-lease/financing-obligation balances at Aug 1, 2026 were not separately re-pulled for this playbook; the Q2 FY2026 release states total debt fell ~$195M year-to-date, broader than the $111M long-term-debt decline shown above alone.</p>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$1,380M</td><td class="num">$648M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$372M</td><td class="num">$466M</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>$1,008M</strong></td><td class="num"><strong>$182M</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$56M</td><td class="num">$222M</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>26 weeks ended Aug 1, 2026:</strong> OCF $478M, capex $146M → FCF ≈ $332M; dividends paid $28M; $0 spent on buybacks (new $100M authorization only announced Aug 18, 2026).</li>
+              <li><strong>Dividend:</strong> $0.125/share quarterly (~$0.50/yr); yield at $19.44 ≈ <strong>2.6%</strong> — down ~75% from the ~$2.00/yr rate implied by FY2024's $222M payout.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Real leverage, and a rating-linked coupon risk:</strong> total debt (LT debt + current LTD + finance leases/financing obligations) was ≈$3.9B against $674M cash at FYE FY2025 — net debt ≈$3.2B vs. FY2025 EBITDA (op income + D&amp;A) ≈$1.32B, or <strong>net debt/EBITDA ≈2.4×</strong>. The 10-Q discloses that notes due May 2031 carry a <strong>coupon step-up if the rating falls below BBB-/Baa3</strong> — the rate has already risen a cumulative 175 bps from prior downgrades.</li>
+          <li><strong>FY2025's free-cash-flow jump to $1,008M</strong> (from $182M) was driven substantially by a large working-capital swing — inventory fell $200M+ and payables grew — alongside lower capex ($372M vs. $466M); this level of FCF improvement should not be assumed to repeat every year.</li>
+          <li><strong>Inventory discipline looks clean:</strong> FY2025 inventory fell 6.8% (to $2,745M) against a 4.0% net-sales decline; Q2 FY2026 inventory was reported down 3% year-over-year even as it built seasonally quarter-over-quarter — no markdown-risk flag evident in either window.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Quarter</th><th class="num">Net sales y/y</th><th class="num">Comparable sales</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Q3 FY2025 (Nov 2025)</td><td class="num text-danger">−2.8%</td><td class="num text-danger">−1.7%</td><td>Sequential improvement vs. −3.2% for 9M FY2025</td></tr>
+              <tr><td>Q4 FY2025 (Jan 2026)</td><td class="num text-danger">−3.9%</td><td class="num text-danger"><strong>−2.8%</strong></td><td>Comp decline widened again — the trough of this window</td></tr>
+              <tr><td>Q1 FY2026 (May 2026)</td><td class="num text-danger">−1.7%</td><td class="num text-danger">−1.1%</td><td>Improving, but a surprise GAAP net loss overshadowed it</td></tr>
+              <tr><td>Q2 FY2026 (Aug 2026)</td><td class="num text-danger">−0.9%</td><td class="num text-danger"><strong>−0.9%</strong></td><td>Best comp print in this window; near flat</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scale</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Store count</td><td class="num">1,153 (Jan 31, 2026) → 1,151 (Aug 1, 2026)</td></tr>
+              <tr><td>Selling square footage</td><td class="num">~81 million (49 states)</td></tr>
+              <tr><td>Store format mix</td><td class="num">936 strip centers · 159 freestanding · 58 mall</td></tr>
+              <tr><td>Real-estate ownership</td><td class="num">402 owned · 509 leased · 242 ground-leased</td></tr>
+              <tr><td>Store closures, Q4 FY2024-Q1 FY2025</td><td class="num">27 underperforming stores</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> department-store apparel spend is discretionary and sensitive to real wage growth and consumer confidence. Kohl's comp trend has been choppy but net-improving — it worsened to −2.8% in Q4 FY2025 before improving for two straight quarters to −0.9% in Q2 FY2026 — running alongside a now-resolved leadership overhang (permanent CEO named Nov 2025) and continued rationalization of the weakest stores (27 closed in the Q4 FY2024/Q1 FY2025 window). The trend is toward flat, not yet toward growth.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (~Sept 2025, stock ~$17) — leadership limbo</span></div>
+      <div class="step-body">
+        <p class="mb-0">Kohl's had been operating under <strong>interim CEO leadership since May 1, 2025</strong>, against a backdrop of negative comps (9-month FY2025 net sales down 4.0%, comp −3.2% through Q3). The market was pricing a depressed, rudderless department-store name with no confirmed permanent leadership and no clear inflection point in sight.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: the one-week re-rating (Nov 19-25, 2025, $17 → $24)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Nov 23, 2025:</strong> the Board unanimously named interim CEO Michael Bender to the role <em>permanently</em>, following a seven-month search — removing the single biggest governance overhang on the stock.</li>
+          <li><strong>Nov 25, 2025 (Q3 FY2025 earnings):</strong> comp sales improved to −1.7% (from −3.2% for the 9 months), adjusted diluted EPS came in at $0.10, and FY2025 guidance was reaffirmed within a bounded, if still-negative, range (comp −2.5% to −3.0%, adjusted EPS $1.25-$1.45).</li>
+          <li>The combination — permanent leadership plus a "not getting worse" print — was enough to re-rate a deeply depressed stock sharply higher in days.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: giving it all back (Nov 2025 → May 2026, $24 → $12)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Mar 10, 2026 (Q4 &amp; FY2025 earnings):</strong> the comp decline actually <em>widened</em> to −2.8% for Q4 (FY2025 full year −3.1%), and initial FY2026 guidance (comp −2% to flat, adjusted EPS $1.00-$1.60) was a wide, unconvincing range for a market looking for confirmation of a turn.</li>
+          <li><strong>May 28, 2026 (Q1 FY2026 earnings):</strong> despite a further-improving comp of −1.1%, the company posted an actual <strong>GAAP net loss of $14M (−$0.13 diluted EPS)</strong> — the first loss quarter in this window — while merely <em>affirming</em>, not raising, guidance. A market that had re-rated the stock up on turnaround hopes punished the miss hard, round-tripping the stock all the way to ~$12.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.4 <span class="step-title">— Leg 3: the margin beat (May 2026 → Sept 2026, $12 → $19.44)</span></div>
+      <div class="step-body">
+        <p class="mb-0"><strong>Aug 26, 2026 (Q2 FY2026 earnings):</strong> gross margin jumped 305 bps to 43.0%, driving a swing to $151M of net income and $1.28 diluted EPS from Q1's loss, on a comp that improved further to −0.9%. Management <strong>raised</strong> full-year adjusted EPS guidance sharply, from $1.00-$1.60 to <strong>$1.80-$2.40</strong>, declared the maintained $0.125 dividend, and announced a new $100M buyback authorization — the first real capital-return signal in this window. The stock recovered from $12 to ~$19.44 on that combination.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> the market has now seen this stock re-rate sharply on good news twice (Nov 2025 leadership + earnings, Aug 2026 margin beat + guidance raise) and round-trip just as sharply once (May 2026's surprise loss). The live debate is whether Q2 FY2026's margin inflection is structural — proof the worst of the comp decline and cost pressure is behind Kohl's — or another single-quarter data point in a series that has whipsawed both ways every few months. Comp sales remain negative in every quarter shown; "improving" is not yet "growing."</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of ~$19.44)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>~$19.44</td></tr>
+              <tr><td>TTM P/E (GAAP TTM EPS ~$2.29, sum of last 4 quarters)</td><td>~8.5×</td></tr>
+              <tr><td>FY2026E P/E (guided adjusted EPS $1.80-$2.40, midpoint $2.10)</td><td>~9.3×</td></tr>
+              <tr><td>Dividend yield ($0.50/share annualized)</td><td>~2.6%</td></tr>
+              <tr><td>Net debt / FY2025 EBITDA (approx.)</td><td>~2.4×</td></tr>
+              <tr><td>1-yr-ago price (~Sept 2025)</td><td>~$17</td></tr>
+              <tr><td>Nov 2025 high (post-CEO/earnings re-rate)</td><td>~$24</td></tr>
+              <tr><td>May 2026 low (post-Q1 loss)</td><td>~$12</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>n/a — not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the user-provided anchor of <strong>~$2.20B market cap at $19.44</strong> (implied ~113M shares — matching the ~113M basic weighted-average shares reported in the 10-Q almost exactly), <strong>market cap ($B) ≈ share price ($) × 0.113</strong>.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$9</td><td class="num">~$1.0B</td><td>Bear-case low</td></tr>
+              <tr><td class="num">$10</td><td class="num">~$1.1B</td><td>Bear-case high</td></tr>
+              <tr><td class="num">$12</td><td class="num">~$1.4B</td><td>May 2026 low</td></tr>
+              <tr><td class="num">$14</td><td class="num">~$1.6B</td><td>Low-base</td></tr>
+              <tr><td class="num">$17</td><td class="num">~$1.9B</td><td>~1-yr-ago (Sept 2025) level</td></tr>
+              <tr><td class="num">$19.44</td><td class="num">~$2.20B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$20</td><td class="num">~$2.3B</td><td>Base-case</td></tr>
+              <tr><td class="num">$24</td><td class="num">~$2.7B</td><td>Nov 2025 high</td></tr>
+              <tr><td class="num">$25</td><td class="num">~$2.8B</td><td>Bull-case</td></tr>
+              <tr><td class="num">$32</td><td class="num">~$3.6B</td><td>Blue-sky low</td></tr>
+              <tr><td class="num">$35</td><td class="num">~$4.0B</td><td>Blue-sky high</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $19.44</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — comp decline reaccelerates, Q2's margin gain proves a one-off, further ratings pressure raises interest expense</td><td>FY2027E EPS ~$1.35</td><td class="num">7×</td><td class="num"><strong>$9-$10</strong></td><td class="num">−49% to −54%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — comps stay slightly negative, FY2026 guidance lands near the low end</td><td>FY2027E EPS ~$1.70</td><td class="num">8×</td><td class="num"><strong>$14</strong></td><td class="num">−28%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — FY2026 guided midpoint ($2.10) roughly repeats in FY2027; comps approach flat</td><td>FY2027E EPS ~$2.10</td><td class="num">9.5×</td><td class="num"><strong>$20</strong></td><td class="num">+3%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — Q2's margin inflection proves durable, guidance top end ($2.40) becomes the new base, buyback shrinks share count</td><td>FY2027E EPS ~$2.40</td><td class="num">10.5×</td><td class="num"><strong>$25</strong></td><td class="num">+29%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — comps turn positive, multiple re-rates off distressed levels toward a normal off-mall specialty/department-store multiple</td><td>FY2028E EPS ~$2.70</td><td class="num">12-13×</td><td class="num"><strong>$32-$35</strong></td><td class="num">+65% to +80%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">Every multiple above is a scenario assumption, not a figure sourced from a historical 10-year P/E range pulled for this playbook — Kohl's has traded at a persistently depressed multiple through this window and no precise historical range was independently verified.</p>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $19.44 ≈ 28-54%</strong> if the comp decline reaccelerates or Q2's margin gain does not repeat.</li>
+          <li><strong>Upside potential from $19.44 ≈ 29-80% over 1-2 years</strong> if Q2's margin inflection holds and comps continue drifting toward flat, plus a ~2.6%/yr dividend.</li>
+          <li><strong>Skew:</strong> modestly favorable given how depressed the starting multiple already is (~8.5× TTM, ~9.3× forward guided EPS) relative to a normal department/specialty-retail multiple — but real balance-sheet risk (net debt/EBITDA ~2.4×, a sub-investment-grade-adjacent coupon step-up already triggered once) and a comp trend that is still negative in every quarter shown keep this a higher-risk, "prove-it" name rather than a clean value case.</li>
+          <li><strong>Better entry:</strong> risk/reward improves near <strong>$12-$14</strong> (the May 2026 low / low-base zone), ~6-8× depressed EPS.</li>
+          <li><strong>Trim / avoid zone:</strong> above <strong>$24-$26</strong> without at least two consecutive quarters of positive comps confirming Q2's inflection is durable, not a one-quarter margin anomaly — exactly the kind of single-good-quarter re-rating that already reversed once (Nov 2025 → May 2026).</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Comp trend improved for two straight quarters (−2.8% Q4 FY2025 → −1.1% Q1 FY2026 → −0.9% Q2 FY2026), nearing flat</td><td>Comp sales have been negative in every one of the last four quarters — "improving" is still shrinking</td></tr>
+              <tr><td>Q2 FY2026 delivered a real margin inflection: +305 bps gross margin, swinging Q1's loss to $151M of net income</td><td>Q1 FY2026 posted an actual GAAP net loss ($14M) — proof this business can still surprise to the downside</td></tr>
+              <tr><td>FY2026 guidance raised sharply (adjusted EPS $1.00-$1.60 → $1.80-$2.40) — a real confidence signal, not just meeting a low bar</td><td>Dividend was cut ~75% (from ~$2.00/yr to $0.50/yr) entering FY2025 — a real signal of prior cash-flow stress</td></tr>
+              <tr><td>Leadership uncertainty resolved: permanent CEO (Bender) named Nov 2025 after a seven-month search, ~30 years of retail/e-comm experience</td><td>Net debt/EBITDA ≈2.4× with a coupon step-up already triggered on debt maturing 2031 (175 bps of cumulative increases from downgrades)</td></tr>
+              <tr><td>Capital return resuming: first buyback authorization ($100M) in this window, dividend maintained (~2.6% yield)</td><td>FY2025's large free-cash-flow jump ($182M → $1,008M) leaned heavily on working-capital swings that are unlikely to repeat every year</td></tr>
+              <tr><td>Already-depressed starting multiple (~8.5× TTM, ~9.3× forward) limits further de-rating room if stabilization holds</td><td>Total revenue has declined for three consecutive years shown ($17.48B → $16.22B → $15.53B) — no growth yet, just a slower decline</td></tr>
+              <tr><td>Opportunistic below-par debt buybacks ($113M face value, $15M gain) signal balance-sheet self-confidence</td><td>Q2 FY2026's 305-bps margin beat is one quarter — not yet confirmed as structural improvement vs. timing/mix benefit</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 comp print (report expected ~late November 2026)</strong> — needs to confirm the Q1→Q2 improving trend continues toward positive territory, not reverse like Q3→Q4 FY2025 did.</li>
+          <li><strong>Whether the raised $1.80-$2.40 FY2026 EPS guidance holds</strong> — this exact "raise, then walk back" pattern already played out once between Q3 FY2025 and Q1 FY2026.</li>
+          <li><strong>Credit-rating trajectory</strong> — any further downgrade below the current level triggers additional coupon step-ups on the 2031 notes.</li>
+          <li><strong>Buyback execution pace</strong> against the new $100M authorization — $0 spent as of the 26 weeks ended Aug 1, 2026.</li>
+          <li><strong>Holiday-quarter (Q4 FY2026) results</strong> — the profit quarter for a department store, and the next real test of whether Q2's margin gain is durable.</li>
+          <li><strong>Further store-closure or impairment activity</strong> beyond the 27 stores already closed in the Q4 FY2024/Q1 FY2025 window.</li>
+          <li><strong>FY2027 initial guidance (~March 2027)</strong> — the market's next real referendum on whether Q2's margin inflection is structural.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/885639/000119312526381893/kss-20260801.htm">10-Q Q2 FY2026</a> — period ended Aug 1, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/885639/000119312526115982/kss-20260131.htm">10-K FY2025</a> — period ended Jan 31, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/885639/000119312526115982/R4.htm">10-K — Consolidated Statements of Operations (R4.htm)</a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/885639/000119312526115982/R2.htm">10-K — Consolidated Balance Sheets (R2.htm)</a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/885639/000119312526115982/R6.htm">10-K — Consolidated Statements of Cash Flows (R6.htm)</a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/885639/000119312525292314/kss-ex99_1.htm">8-K — CEO appointment press release</a> (Nov 24, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/885639/000119312525294511/d38495dex991.htm">Q3 FY2025 earnings release</a> (Nov 25, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/885639/000119312526099319/d65722dex991.htm">Q4 &amp; FY2025 earnings release</a> (Mar 10, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/885639/000119312526242967/d84873dex991.htm">Q1 FY2026 earnings release</a> (May 28, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/885639/000119312526365860/d171200dex991.htm">Q2 FY2026 earnings release</a> (Aug 26, 2026)</li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000885639&type=10-K">SEC EDGAR — all Kohl's filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Kohl's Corporation SEC filings and earnings releases; fiscal year ends the Saturday closest to Jan 31 (FY2025 ended Jan 31, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

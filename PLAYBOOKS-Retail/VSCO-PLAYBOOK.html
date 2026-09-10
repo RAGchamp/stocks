@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Victoria's Secret & Co. — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-pink:#d6006e;
+    --nav-blue:#1a0a12;
+    --nav-yellow:#ff5c9a;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #1a0a12 0%, #7a0a3c 55%, #d6006e 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-pink{ border-left:5px solid var(--biz-pink); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-pink);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-pink); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#1a0a12; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#ff8fbf;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">VSCO</code> · Retail / Intimate Apparel &amp; Beauty Specialty · 6 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Victoria's Secret &amp; Co. — Investment Playbook</h1>
+        <p class="lead mb-0">A textbook specialty-retail turnaround. Under CEO Hillary Super's "Path to Potential" strategy, comparable sales have accelerated for five straight quarters — from +4% (Q2 FY2025) to +8%, +8%, and a blowout +13% (Q1 FY2026) — driving the stock from ~$25 a year ago to a ~$100 high on Aug 7, 2026, more than tripling. A Q2 FY2026 print that beat estimates and raised full-year guidance again nonetheless showed comp growth decelerating to +9%, and the stock has since pulled back to ~$75 — a reminder that after a 3x-plus run, even a genuine "beat and raise" can be sold if the pace of improvement slows.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-pink mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Discretionary → Retail → Intimate Apparel / Beauty Specialty</div>
+          <div class="col-md-4"><strong>Ticker:</strong> VSCO (NYSE) &nbsp;·&nbsp; <strong>HQ:</strong> Reynoldsburg, OH</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the Saturday closest to Jan 31 (FY2025 ended <strong>Jan 31, 2026</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-06</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$75 (early Sept 2026) &nbsp;·&nbsp; <strong>Shares out:</strong> ~79.8M (per 10-Q cover page, Aug 28, 2026)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$6.0B <span class="text-muted">(≈ price × ~79.8M shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended Aug 1, 2026 (Q2 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/1856437/000185643726000021/vsco-20260801.htm">vsco-20260801.htm</a></li>
+          <li>10-K, fiscal year ended Jan 31, 2026 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/1856437/000185643726000004/vsco-20260131.htm">vsco-20260131.htm</a> — single reportable segment per "Segment Information" note</li>
+          <li>Q2 FY2025 earnings release (Aug 28, 2025): <a href="https://www.sec.gov/Archives/edgar/data/1856437/000185643725000037/ex991vscoq22025earningsrel.htm">8-K exhibit 99.1</a></li>
+          <li>Q3 FY2025 earnings release (Dec 5, 2025): <a href="https://www.sec.gov/Archives/edgar/data/1856437/000185643725000044/ex991vscoq32025earningsrel.htm">8-K exhibit 99.1</a></li>
+          <li>Q4 &amp; FY2025 earnings release (Mar 5, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1856437/000185643726000002/ex991vscoq42025earningsrel.htm">8-K exhibit 99.1</a></li>
+          <li>Q1 FY2026 earnings release (Jun 2, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1856437/000185643726000011/ex991vsxyq12026earningsrel.htm">8-K exhibit 99.1</a></li>
+          <li>Q2 FY2026 earnings release (Sep 3, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1856437/000185643726000019/ex991vsxyq22026earningsrel.htm">8-K exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and any implied targets are as of early September 2026 and move daily. The exact date the stock touched ~$100 (Aug 7, 2026) is a user-supplied price observation, not something disclosed in an SEC filing. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-pink);"></span>Pink — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Victoria's Secret Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; Half (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Victoria's Secret &amp; Co. (NYSE: VSCO) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-vsco"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-vsco",
+          "symbols": [
+            [
+              "VSCO"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(255, 217, 102, 1)",
+          "trendLineColor": "rgba(214, 0, 110, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW VSCO MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Victoria's Secret Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Victoria's Secret &amp; Co. — spun off from L Brands in August 2021 — sells intimate apparel, sleepwear, swim, loungewear and prestige fragrance/body care under three brands: the flagship <strong>Victoria's Secret</strong> (bras, panties, lingerie, and award-winning Beauty fragrance/body-care line), <strong>PINK</strong> (a younger, more casual lifestyle brand spanning apparel, intimates, swim and accessories), and <strong>Adore Me</strong> (a direct-to-consumer, size- and budget-inclusive lingerie brand, alongside the DailyLook subscription-styling service). As of Jan 31, 2026 the company ran <strong>790 company-operated stores</strong> in the U.S. and Canada, a <strong>65-store China joint venture</strong>, and 3 Adore Me stores, plus <strong>more than 560 stores in ~70 countries</strong> run by franchise, license and wholesale partners — occupying ~5.5 million square feet of North American selling space. The company employs ~33,000 associates (~77% in stores), and virtually all product is sold under its own proprietary brands rather than third-party national brands.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue lines</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th>What it is</th><th class="num">FY2025 $</th><th class="num">% of sales</th></tr></thead>
+            <tbody>
+              <tr><td>Stores — North America</td><td>Company-operated U.S. &amp; Canada stores</td><td class="num">$3,545M</td><td class="num">54%</td></tr>
+              <tr><td>Direct (e-commerce)</td><td>VictoriasSecret.com, PINK.com, AdoreMe.com, DailyLook.com</td><td class="num">$2,042M</td><td class="num">31%</td></tr>
+              <tr><td>International</td><td>China JV stores, franchise/license royalties, wholesale, EU direct fulfillment</td><td class="num">$967M</td><td class="num">15%</td></tr>
+              <tr><td><strong>Total net sales</strong></td><td></td><td class="num"><strong>$6,553M</strong></td><td class="num"><strong>100%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— The international/franchise model</span></div>
+      <div class="step-body">
+        <p class="mb-0">Franchise and license arrangements typically run 10-year initial terms with renewal options, and partners pay <strong>royalty rates generally in the low-double-digits to low-teens</strong> of their own sales — a high-margin, asset-light way to extend the brand globally without VSCO's own capital at risk. International net sales grew <strong>+27.3% in FY2025</strong> to $967M, the fastest-growing of the three channels, helped by the company taking over EU digital fulfillment directly (from Q3 FY2025) rather than relying solely on partners.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— The non-core drag: Adore Me &amp; DailyLook</span></div>
+      <div class="step-body">
+        <p class="mb-0">VSCO acquired Adore Me in 2023 to add a digitally-native, size-inclusive brand and its DailyLook styling subsidiary. In FY2025 the company recorded a <strong>$119.6M long-lived-asset impairment on Adore Me</strong> and initiated a <strong>strategic review of DailyLook as a "non-core asset."</strong> Unlike DICK'S/Foot Locker-style segment reporting, VSCO discloses only one reportable segment, so Adore Me's standalone profitability isn't separately broken out — but the impairment and strategic review are a clear signal management itself considers this a subscale, underperforming piece of the portfolio.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation:</strong> priority has been 1) reinvesting in the turnaround (marketing, product, store remodels — capex $187M in FY2025), 2) debt service on the post-spinoff capital structure (a $381M term loan due Aug 2028 and $597M of 4.625% senior notes due Jul 2029), and 3) opportunistic buybacks — $0 repurchased in FY2025 but $100M (2.2M shares at $45.27 avg) repurchased in Q1 FY2026 alone as free cash flow improved, with $150M remaining authorized as of that report. VSCO pays no common dividend.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Income — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (1/31/26)</th><th class="num">FY2024 (2/1/25)</th><th class="num">FY2023 (2/3/24)</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">6,553</td><td class="num">6,230</td><td class="num">6,182</td></tr>
+              <tr><td>Costs of goods sold, buying &amp; occupancy</td><td class="num">4,169</td><td class="num">3,946</td><td class="num">3,940</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>2,384</strong></td><td class="num"><strong>2,284</strong></td><td class="num"><strong>2,242</strong></td></tr>
+              <tr><td>General, administrative &amp; store operating expenses</td><td class="num">2,113</td><td class="num">1,974</td><td class="num">1,996</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>271</strong></td><td class="num"><strong>310</strong></td><td class="num"><strong>246</strong></td></tr>
+              <tr><td>Interest expense</td><td class="num">70</td><td class="num">86</td><td class="num">99</td></tr>
+              <tr><td>Other income (loss)</td><td class="num">(7)</td><td class="num">3</td><td class="num">0</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>208</strong></td><td class="num"><strong>221</strong></td><td class="num"><strong>147</strong></td></tr>
+              <tr><td>Provision for income taxes</td><td class="num">19</td><td class="num">52</td><td class="num">31</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>189</strong></td><td class="num"><strong>169</strong></td><td class="num"><strong>116</strong></td></tr>
+              <tr><td>Less: noncontrolling interest</td><td class="num">28</td><td class="num">4</td><td class="num">7</td></tr>
+              <tr><td><strong>Net income attributable to VS&amp;Co</strong></td><td class="num"><strong>161</strong></td><td class="num"><strong>165</strong></td><td class="num"><strong>109</strong></td></tr>
+              <tr><td>GAAP diluted EPS</td><td class="num"><strong>$1.93</strong></td><td class="num">$2.05</td><td class="num">$1.39</td></tr>
+              <tr><td>Adjusted diluted EPS (per mgmt)</td><td class="num"><strong>$3.00</strong></td><td class="num">n/a<span class="text-muted">¹</span></td><td class="num">n/a</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">¹ FY2024/FY2023 adjusted (non-GAAP) EPS was not disclosed in the earnings releases pulled for this playbook — only FY2025's adjusted figures were sourced.</p>
+
+    <p class="fw-semibold mb-2">Margins</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td class="num">36.4%</td><td class="num">36.7%</td><td class="num">36.3%</td></tr>
+              <tr><td>SG&amp;A % of sales</td><td class="num">32.3%</td><td class="num">31.7%</td><td class="num">32.3%</td></tr>
+              <tr><td>Operating margin (GAAP)</td><td class="num">4.1%</td><td class="num">5.0%</td><td class="num">4.0%</td></tr>
+              <tr><td>Adjusted operating margin</td><td class="num">6.1%</td><td class="num">n/a</td><td class="num">n/a</td></tr>
+              <tr><td>Net margin (attributable, GAAP)</td><td class="num">2.5%</td><td class="num">2.6%</td><td class="num">1.8%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">9.1%</td><td class="num">23.5%</td><td class="num">21.1%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>FY2025 GAAP operating income actually fell</strong> (from $310M to $271M) despite +5% comp growth — the entire gap is explained by one-time items: a <strong>$119.6M Adore Me impairment</strong>, $36.3M of fulfillment-center restructuring, and $20.3M of organizational restructuring, partially offset by a $69.2M interchange-fee-settlement gain. Strip those out and management's <strong>adjusted operating income actually rose to $403M</strong> — a genuine improvement, but it means the headline GAAP trend understates how much the underlying turnaround has already progressed.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> net sales growth (+5% FY2025) was entirely comp-driven, not acquisition-fueled — VSCO made no acquisitions in the period. Gross margin held roughly flat (36.7% → 36.4%) even while absorbing ~$85M of incremental tariff pressure, because reduced promotional activity and higher regular-price selling offset the tariff drag — a genuine mix/pricing-power improvement, not a one-off. The unusually low 9.1% effective tax rate (vs ~23.5% prior year) reflects a one-time $11.5M China deferred-tax-asset release and shelters some of the reported EPS growth from being pure operating improvement.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K)</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">VS&amp;Co states it <strong>"operate[s] as a single segment designed to seamlessly serve customers worldwide through stores and digital channels"</strong> — no reportable-segment breakout exists. The closest available disaggregation is net sales by channel (Section 1's revenue-lines table: Stores–North America, Direct, International), which functions as this playbook's product-line-equivalent view since no departmental/merchandise-category revenue split was disclosed in the excerpts reviewed.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Channel net sales, 3-year trend ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Channel</th><th class="num">FY2025</th><th class="num">FY2025 growth</th></tr></thead>
+            <tbody>
+              <tr><td>Stores — North America</td><td class="num">$3,545M</td><td class="num text-success">+3.4%</td></tr>
+              <tr><td>Direct</td><td class="num">$2,042M</td><td class="num">0.0%<span class="text-muted">*</span></td></tr>
+              <tr><td>International</td><td class="num">$967M</td><td class="num text-success">+27.3%</td></tr>
+              <tr><td><strong>Total</strong></td><td class="num"><strong>$6,553M</strong></td><td class="num"><strong>+5.2%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">*Direct was held flat by a ~$20M sales hit from a security-related website closure in Q2 FY2025.</p>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> every channel grew, but International is both the smallest and by far the fastest-growing — a genuine structural tailwind (royalty economics + newly-direct EU fulfillment) layered on top of the North America turnaround. Stores-NA growing (+3.4%) even as VSCO closed more stores than it opened net in FY2025 (111 opened, 78 net reduction implied by store-count math) confirms the comp gains are real productivity improvement, not just square-footage growth.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; Half (10-Q, period ended Aug 1, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 (13 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026 (8/1/26)</th><th class="num">Q2 FY2025 (8/2/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">1,611.0</td><td class="num">1,459.1</td><td class="num">+10.4%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>759.3</strong></td><td class="num"><strong>519.0</strong></td><td class="num">+46.3%</td></tr>
+              <tr><td><strong>Operating income (GAAP)</strong></td><td class="num"><strong>256.6</strong></td><td class="num"><strong>41.0</strong></td><td class="num">—</td></tr>
+              <tr><td>Adjusted operating income</td><td class="num">124.0</td><td class="num">55.1</td><td class="num">+125.0%</td></tr>
+              <tr><td><strong>Net income (GAAP, attributable)</strong></td><td class="num"><strong>183.0</strong></td><td class="num"><strong>16.2</strong></td><td class="num">—</td></tr>
+              <tr><td>Adjusted net income</td><td class="num">80.2</td><td class="num">26.9</td><td class="num">+198.1%</td></tr>
+              <tr><td>GAAP diluted EPS</td><td class="num">$2.18</td><td class="num">$0.20</td><td class="num">—</td></tr>
+              <tr><td>Adjusted diluted EPS</td><td class="num">$0.95</td><td class="num">$0.33</td><td class="num">+187.9%</td></tr>
+              <tr><td>Diluted weighted-avg shares (M)</td><td class="num">84.2</td><td class="num">n/a</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>The GAAP figures are dramatically inflated by a one-time item:</strong> VSCO received <strong>&gt;$140M of IEEPA tariff refunds</strong> in the quarter (representing over 95% of tariffs it had paid), with ~$135M booked as a reduction to cost of goods sold. That is why GAAP operating income ($256.6M) is more than double adjusted operating income ($124.0M) — management's own adjusted metrics strip the refund out as non-recurring, and <strong>adjusted figures are the right lens for run-rate earnings power</strong>, not the GAAP headline.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Channel performance, Q2 FY2026 vs Q2 FY2025</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Channel</th><th class="num">Q2 FY2026</th><th class="num">Q2 FY2025</th><th class="num">Growth</th></tr></thead>
+            <tbody>
+              <tr><td>Stores — North America</td><td class="num">$897.9M</td><td class="num">$824.8M</td><td class="num text-success">+8.9%</td></tr>
+              <tr><td>Direct</td><td class="num">$439.4M</td><td class="num">$406.5M</td><td class="num text-success">+8.1%</td></tr>
+              <tr><td>International</td><td class="num">$273.4M</td><td class="num">$227.8M</td><td class="num text-success">+20.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through Aug 1, 2026 — derived: FY2025 − H1 FY2025 + H1 FY2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 (6,553 / 271 / 161) − H1 FY2025 (2,812 / 60.7 / 14.6) + H1 FY2026 (3,170 / 333.0 / 230.7)</span></div>
+<pre><code>Net sales ................................. ~$6.91B
+Operating income (GAAP, incl. tariff refund) ~$543M   (op margin ~7.9%)
+Net income attributable (GAAP) ............ ~$377M
+Diluted EPS (GAAP, approx. on ~84.5M sh) .. ~$4.46
+
+Adjusted operating income ................. ~$520M   (adj. margin ~7.5%)
+Adjusted net income ........................ ~$347M
+Adjusted diluted EPS (approx.) ............ ~$4.10</code></pre>
+    </div>
+    <p class="small text-muted">Note: GAAP TTM figures include the one-time tariff-refund benefit; adjusted TTM figures exclude it and are the cleaner run-rate reference used in Section 8.</p>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Aug 1, 2026</th><th class="num">Jan 31, 2026</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$522M</td><td class="num">$518M</td><td class="num">+$4M</td></tr>
+                  <tr><td>Inventories</td><td class="num">$1,146M</td><td class="num">$1,071M</td><td class="num">+$75M</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$1,962M</td><td class="num">$1,883M</td><td class="num">+$79M</td></tr>
+                  <tr><td>Property &amp; equipment, net</td><td class="num">$760M</td><td class="num">$731M</td><td class="num">+$29M</td></tr>
+                  <tr><td>Operating lease ROU assets</td><td class="num">$1,685M</td><td class="num">$1,631M</td><td class="num">+$54M</td></tr>
+                  <tr><td>Goodwill</td><td class="num">$367M</td><td class="num">$367M</td><td class="num">—</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$5,155M</strong></td><td class="num"><strong>$5,013M</strong></td><td class="num"><strong>+$142M</strong></td></tr>
+                  <tr><td>Accounts payable</td><td class="num">$489M</td><td class="num">$493M</td><td class="num">−$4M</td></tr>
+                  <tr><td>Long-term debt</td><td class="num">$971M</td><td class="num">$971M</td><td class="num">—</td></tr>
+                  <tr><td>Operating lease liabilities (curr.+LT)</td><td class="num">$1,924M</td><td class="num">$1,871M</td><td class="num">+$53M</td></tr>
+                  <tr><td>Total liabilities</td><td class="num">$4,104M</td><td class="num">$4,103M</td><td class="num">+$1M</td></tr>
+                  <tr><td><strong>Total shareholders' equity</strong></td><td class="num"><strong>$990M</strong></td><td class="num"><strong>$856M</strong></td><td class="num"><strong>+$134M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow — 26 weeks ended Aug 1, 2026</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">H1 FY2026</th><th class="num">H1 FY2025</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$265M</td><td class="num">$6M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$(128)M</td><td class="num">$(111)M</td></tr>
+                  <tr><td><strong>Free cash flow</strong></td><td class="num"><strong>$137M</strong></td><td class="num"><strong>$(105)M</strong></td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$(100)M</td><td class="num">$0</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>No dividend</strong> — VSCO has never paid one since the 2021 spinoff.</li>
+              <li><strong>Buyback resumed:</strong> $100M / 2.2M shares repurchased in Q1 FY2026 at $45.27 avg (well below today's $75); $150M remained authorized as of that report.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Debt structure:</strong> a $381M term loan (Term SOFR + 2.75%, ~6.42% effective, maturing Aug 2028) plus $597M of 4.625% senior notes due Jul 2029 — total long-term debt ~$971M, essentially unchanged since the spinoff. A $750M ABL revolver (undrawn, $649M available) provides additional liquidity headroom. Net debt ≈ $971M + $4M current − $522M cash ≈ <strong>$453M</strong>; against TTM adjusted EBITDA (adjusted operating income ~$520M + D&amp;A ~$238M ≈ $758M), <strong>net debt/EBITDA ≈ 0.6×</strong> — a manageable, investment-grade-adjacent leverage profile for a company that was thinly profitable just a year ago.</li>
+          <li><strong>The tariff-refund cash ($148M received) drove the swing from $6M to $265M of operating cash flow</strong> H1-over-H1 — a real, if partly non-recurring, liquidity boost that funded the resumed buyback.</li>
+          <li><strong>Equity note:</strong> shareholders' equity has more than doubled since Feb 2025 ($640M → $990M) on retained-earnings rebuild, not a share count change — a sign the balance sheet is healing alongside the P&amp;L.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <p class="fw-semibold mb-2">Comparable sales — the five-quarter acceleration (then deceleration)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Quarter</th><th class="num">Comp sales</th><th class="num">Net sales growth</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Q2 FY2025 (Aug 2025)</td><td class="num text-success">+4%</td><td class="num">+3.0%</td><td>Stock ~$25 around this print</td></tr>
+              <tr><td>Q3 FY2025 (Nov 2025)</td><td class="num text-success">+8%</td><td class="num">+9%</td><td>Guidance raised</td></tr>
+              <tr><td>Q4 FY2025 (Jan 2026)</td><td class="num text-success">+8%</td><td class="num">+8%</td><td>Guidance beat again</td></tr>
+              <tr><td>FY2025 full year</td><td class="num text-success">+5%</td><td class="num">+5.2%</td><td></td></tr>
+              <tr><td>Q1 FY2026 (May 2026)</td><td class="num text-success"><strong>+13%</strong></td><td class="num">+15%</td><td><strong>Blowout — the rally's key catalyst</strong></td></tr>
+              <tr><td>Q2 FY2026 (Aug 2026)</td><td class="num text-success">+9%</td><td class="num">+10%</td><td><strong>Deceleration from +13% — the pullback's likely trigger</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scale (as of Aug 1, 2026)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Total stores</td><td class="num">1,430 (762 US company-op. + 26 Canada + 61 China JV + 578 partner-op. + 3 Adore Me)</td></tr>
+              <tr><td>Direct % of net sales (FY2025)</td><td class="num">31%</td></tr>
+              <tr><td>International % of net sales (FY2025)</td><td class="num">15%, +27.3% y/y</td></tr>
+              <tr><td>Associates</td><td class="num">~33,000 (~77% in stores)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> management attributes the acceleration to "Path to Potential" execution — reduced promotional cadence and higher regular-price selling, product innovation (double-digit new-customer growth across Victoria's Secret, PINK and Beauty), and expanded storytelling/marketing moments (the returning Victoria's Secret Fashion Show, an "Angels Among Us" docuseries). This reads as a genuine, company-specific execution story rather than a macro tailwind — a discretionary, mall-based apparel retailer posting +9-13% comps in a period without a broad consumer-spending boom is unusual and merchandising-led.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="card shadow-sm accent-pink mb-4">
+      <div class="card-body">
+        <p class="mb-0">This is an unusually large one-year move for a mature specialty retailer — more than a tripling. The filings support a real, accelerating fundamental turnaround as the main driver, but the size of the move also reflects the stock starting from a deeply depressed, "left for dead" valuation a year ago. Both are true at once, and the recent pullback shows the market re-testing which one dominates going forward.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (~Sept 2025, stock ~$25 / a beaten-down turnaround story)</span></div>
+      <div class="step-body">
+        <p class="mb-0">Coming off the Q2 FY2025 print (Aug 28, 2025): net sales +3.0%, comp +4%, GAAP diluted EPS just $0.20, FY2025 guidance modest ($6.33-6.41B sales, adjusted operating income only $270-320M). The market was pricing VSCO as a structurally challenged mall-based apparel retailer years removed from its cultural peak, carrying post-spinoff debt, with an unproven CEO turnaround plan ("Path to Potential") still to be judged by results.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: the re-rating (Sept 2025 → early Aug 2026, $25 → ~$100)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2025 (Dec 5, 2025):</strong> comp accelerated to +8%, net sales +9% to $1.472B beating guidance; FY2025 guidance raised sharply (adjusted operating income guide raised from $270-320M to $350-375M; adjusted EPS guide introduced at $2.40-2.65).</li>
+          <li><strong>Q4 &amp; FY2025 (Mar 5, 2026):</strong> comp held at +8%; FY2025 closed with adjusted EPS of $3.00 (+22% y/y ex a gift-card adjustment); initial FY2026 guidance issued (sales $6.85-6.95B, operating income $430-460M) — solid but not yet the number that would justify a $100 stock.</li>
+          <li><strong>Q1 FY2026 (Jun 2, 2026) — the single biggest catalyst:</strong> comp accelerated again to <strong>+13%</strong>, net sales +15% to $1.560B, both far ahead of guidance; adjusted EPS of $0.60 crushed the $0.20-0.30 guided range. Management raised full-year adjusted operating income guidance from $430-460M all the way to <strong>$550-580M</strong> — a >20% guidance raise off one quarter. This is the print that most plausibly carried the stock from the $40s/$50s area into its ~$100 peak by Aug 7, 2026, as the market re-rated the turnaround from "promising" to "proven."</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: the pullback (Aug 7 peak ~$100 → early Sept, ~$75)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q2 FY2026 (Sep 3, 2026):</strong> on paper, another beat-and-raise — net sales +10% to $1.611B (near the high end of guidance), adjusted EPS $0.95 vs $0.33 prior year, and full-year adjusted EPS guidance raised again to $4.45-4.70. GAAP results were further inflated by &gt;$140M of one-time IEEPA tariff refunds.</li>
+          <li>But comp growth <strong>decelerated to +9%</strong> from Q1's +13% — after a stock had already tripled largely on the strength of that one blowout quarter, a deceleration (even to a still-strong +9%) reads as the peak rate of improvement being behind it, not ahead of it.</li>
+          <li>Q3 FY2026 guidance of only $10-20M of operating income (a normal seasonally-low quarter for this business, but a small absolute number) likely did little to counter profit-taking after a >3x run in under a year.</li>
+          <li>Net result: the stock gave back roughly a quarter of its gains from the Aug 7 high, settling near <strong>$75</strong> even as the underlying guidance kept rising — a "sell the deceleration, not the number" reaction.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> five consecutive quarters of positive, and mostly accelerating, comp growth is a genuine, filings-verified turnaround — not a one-quarter fluke. The live debate is purely about <em>pace</em>: was Q1 FY2026's +13% comp a new sustainable run-rate that Q2's +9% merely dipped from, or was Q1 the outlier and +9% (still strong, still guidance-beating) the more realistic go-forward number? At ~$75 the market is pricing something in between — no longer the "left for dead" retailer of a year ago, but also no longer assuming Q1's blowout pace repeats indefinitely.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of ~$75)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>~$75</td></tr>
+              <tr><td>TTM adjusted diluted EPS (~$4.10)</td><td>~18.3×</td></tr>
+              <tr><td>FY2026E P/E (guided adjusted EPS $4.45-4.70, midpoint $4.575)</td><td>~16.4×</td></tr>
+              <tr><td>Dividend yield</td><td>0% — VSCO pays no dividend</td></tr>
+              <tr><td>Net debt / TTM adjusted EBITDA</td><td>~0.6×</td></tr>
+              <tr><td>Price 1 year ago (~Sept 2025)</td><td>~$25 (~12× trailing GAAP EPS-equivalent, deeply discounted turnaround valuation)</td></tr>
+              <tr><td>Aug 7, 2026 high</td><td>~$100 (~22× guided FY2026 adjusted EPS at the time — a rich, "proven turnaround" multiple)</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>n/a — not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using ~<strong>79.8M shares outstanding</strong> (10-Q cover page, Aug 28, 2026), <strong>market cap ($B) ≈ share price ($) × 0.0798</strong> — matching the user-provided ~$6.0B anchor at $75 almost exactly.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$25</td><td class="num">~$2.0B</td><td>1-yr-ago level</td></tr>
+              <tr><td class="num">$33</td><td class="num">~$2.6B</td><td>Bear-case</td></tr>
+              <tr><td class="num">$52</td><td class="num">~$4.1B</td><td>Low-base</td></tr>
+              <tr><td class="num">$75</td><td class="num">~$6.0B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$74</td><td class="num">~$5.9B</td><td>Base-case</td></tr>
+              <tr><td class="num">$95</td><td class="num">~$7.6B</td><td>Bull-case</td></tr>
+              <tr><td class="num">$100</td><td class="num">~$8.0B</td><td>Aug 7, 2026 high</td></tr>
+              <tr><td class="num">$126</td><td class="num">~$10.1B</td><td>Blue-sky</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-pink mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $75</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — comp growth turns negative as tough compares bite, promotional pressure returns, Adore Me/DailyLook remains a drag</td><td>FY2027E adj. EPS ~$3.30</td><td class="num">10×</td><td class="num"><strong>$33</strong></td><td class="num">−56%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — comp growth stalls to low-single-digits, margin gains stop expanding</td><td>FY2027E adj. EPS ~$4.00</td><td class="num">13×</td><td class="num"><strong>$52</strong></td><td class="num">−31%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — FY2026 guidance is met, comps moderate to mid-single-digits, current re-rated multiple holds</td><td>FY2027E adj. EPS ~$4.60</td><td class="num">16×</td><td class="num"><strong>$74</strong></td><td class="num">−1%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — comp growth stabilizes near +8-10%, margin keeps expanding, Path to Potential fully validated</td><td>FY2027E adj. EPS ~$5.25</td><td class="num">18×</td><td class="num"><strong>$95</strong></td><td class="num">+26%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — turnaround fully re-rates toward best-in-class specialty-retail multiples on sustained double-digit comps</td><td>FY2028E adj. EPS ~$6.00</td><td class="num">21×</td><td class="num"><strong>$126</strong></td><td class="num">+68%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $75 ≈ 31-56%</strong> if the Q2 deceleration proves to be the start of a broader slowdown rather than a one-quarter breather from an unsustainable Q1 pace.</li>
+          <li><strong>Upside potential from $75 ≈ 26-68% over 1-2 years</strong> if comp growth stabilizes in the high-single to low-double digits and the market re-rates toward the multiple it briefly awarded at the Aug 7 high — VSCO pays no dividend, so all of the return case is price appreciation.</li>
+          <li><strong>Skew:</strong> roughly balanced to modestly unfavorable near-term — the stock already re-rated from a ~12× "left for dead" multiple to a mid-teens "turnaround confirmed" multiple within a single year, so most of the easy re-rating gain is arguably behind it. The skew turns more favorable over 2+ years <em>if</em> the five-quarter comp-acceleration trend proves structural (new leadership, reduced promotions, Path to Potential) rather than a post-trough sugar high.</li>
+          <li><strong>Better entry:</strong> risk/reward improves near <strong>$50-55</strong> (~11-12× FY2026 guided adjusted EPS) — close to where VSCO's own Q1 FY2026 buyback executed ($45.27 avg) and well below the multiple the market paid at the August peak.</li>
+          <li><strong>Trim / avoid zone:</strong> back above <strong>$95-$100</strong> without at least two consecutive quarters confirming comp growth has re-accelerated (not just stabilized) — that level re-prices in a "peak-pace-is-permanent" assumption that Q2's own deceleration already called into question.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-pink">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Five straight quarters of accelerating-then-strong comp growth (+4% → +8% → +8% → +13% → +9%) — a real, verified turnaround</td><td>Comp growth just decelerated from +13% to +9% — the easiest, highest-growth quarter of the turnaround may already be behind it</td></tr>
+              <tr><td>Margin expansion is genuine: adjusted operating margin rose even while absorbing ~$85M of tariff headwind, via reduced promotions and higher regular-price selling</td><td>GAAP results are heavily flattered by a one-time $140M+ tariff refund — the clean run-rate (adjusted EPS) is meaningfully lower than the headline suggests</td></tr>
+              <tr><td>International (+27% FY2025, +20% in Q2 FY2026) is a high-margin, asset-light royalty/JV growth engine still in early innings</td><td>Adore Me/DailyLook remains a disclosed drag — a $119.6M impairment and an active strategic review of a "non-core" asset</td></tr>
+              <tr><td>Balance sheet has healed fast — net debt/EBITDA ~0.6×, equity has grown from $640M to $990M in 18 months, buyback resumed at $45-avg prices well below today's</td><td>No dividend — the entire return case depends on continued multiple re-rating or EPS growth, with no yield cushion if the thesis stalls</td></tr>
+              <tr><td>Even after tripling, the stock trades at ~16.4× FY2026E adjusted EPS — below the ~22× multiple it briefly commanded at the Aug high, leaving room to re-rate back up if comps re-accelerate</td><td>A discretionary, mall-based apparel retailer can see comp trends reverse quickly on a single soft product/marketing cycle — Fashion Show and holiday execution now carry high expectations</td></tr>
+              <tr><td>Single-segment simplicity and proprietary-brand mix (no reliance on third-party national brands) gives management full pricing/promotional control</td><td>The stock's own 1-year round trip ($25 → $100 → $75) shows how quickly sentiment — not just fundamentals — can swing a story this momentum-driven</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 comp (report expected ~early December 2026)</strong> — the single most important number in this playbook: does comp growth stabilize near +9%, reaccelerate toward Q1's +13%, or decelerate further?</li>
+          <li><strong>Holiday quarter (Q4 FY2026) execution</strong> — the returning Victoria's Secret Fashion Show and "Angels Among Us" docuseries are explicit, verifiable marketing catalysts management is counting on.</li>
+          <li><strong>Adore Me / DailyLook strategic review outcome</strong> — a sale, further write-down, or wind-down would remove a disclosed drag; continued ambiguity leaves it as an overhang.</li>
+          <li><strong>Regular-price selling / promotional cadence</strong> — the core margin-expansion lever; any reversion to heavier discounting would signal demand softening beneath the comp headline.</li>
+          <li><strong>International growth durability</strong> — can the newly-direct EU fulfillment and China JV keep compounding at +20%+ as the base gets larger?</li>
+          <li><strong>Buyback pace vs. FCF</strong> — whether repurchases continue at a measured pace (Q1's $100M) or accelerate now that leverage is low and the stock has pulled back from its high.</li>
+          <li><strong>Tariff policy</strong> — the $140M+ refund was a real but non-recurring benefit; any change in tariff exposure going forward affects the clean (adjusted) margin run-rate.</li>
+          <li><strong>FY2027 initial guidance (~March 2027)</strong> — the market's next real referendum on whether the turnaround's pace is a new normal or a post-trough bounce that's now normalizing.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1856437/000185643726000021/vsco-20260801.htm">10-Q Q2 FY2026</a> — period ended Aug 1, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1856437/000185643726000004/vsco-20260131.htm">10-K FY2025</a> — period ended Jan 31, 2026 (single reportable segment)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1856437/000185643725000037/ex991vscoq22025earningsrel.htm">Q2 FY2025 earnings release</a> (Aug 28, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1856437/000185643725000044/ex991vscoq32025earningsrel.htm">Q3 FY2025 earnings release</a> (Dec 5, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1856437/000185643726000002/ex991vscoq42025earningsrel.htm">Q4 &amp; FY2025 earnings release</a> (Mar 5, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1856437/000185643726000011/ex991vsxyq12026earningsrel.htm">Q1 FY2026 earnings release</a> (Jun 2, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1856437/000185643726000019/ex991vsxyq22026earningsrel.htm">Q2 FY2026 earnings release</a> (Sep 3, 2026)</li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001856437&type=10-K">SEC EDGAR — all Victoria's Secret &amp; Co. filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Victoria's Secret &amp; Co. SEC filings and earnings releases; fiscal year ends the Saturday closest to Jan 31 (FY2025 ended Jan 31, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

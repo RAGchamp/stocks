@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDD Holdings — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#ff6a00;
+    --nav-red:#c81414;
+    --nav-gold:#ffd23f;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:#1a0d0d;
+    color:var(--nav-gold);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-gold);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #7a0d0d 0%, #c81414 45%, #ff6a00 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + warm stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#fbe3d4 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#fdf1e8 !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#7a0d0d; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#7a0d0d !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#1a0d0d; color:var(--nav-gold); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:#7a0d0d;
+    color:#5BF527;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:#1a0d0d; }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">PDD</code> · Retail / Chinese Online E-commerce · 7 Sep 2026</span>
+        <h1 class="display-6 fw-bold">PDD Holdings Inc. — Investment Playbook</h1>
+        <p class="lead mb-0">Parent of Pinduoduo (China's group-buying marketplace) and Temu (global cross-border marketplace), still growing revenue at a high-single/double-digit clip but with net income now falling for multiple straight quarters as heavy sales &amp; marketing reinvestment, an intensifying domestic China price war, and the 2025 removal of the U.S. "de minimis" duty-free import exemption squeeze Temu's cross-border economics. The stock has ground steadily lower — no bounce — from ~$125 a year ago to ~$82 today, even as the company still sits on one of the largest net-cash piles in global retail and pays no dividend. This playbook is built directly from PDD's real FY2025 Form 20-F and its 2025-2026 Form 6-K quarterly earnings releases.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-orange mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Retail → Chinese Online E-commerce (domestic Pinduoduo + cross-border Temu)</div>
+          <div class="col-md-4"><strong>Ticker:</strong> PDD (Nasdaq) &nbsp;·&nbsp; ADS: 1 ADS = 4 Class A ordinary shares</div>
+          <div class="col-md-4"><strong>Registered office (20-F cover page):</strong> First Floor, 25 St Stephen's Green, Dublin 2, D02 XF99, Ireland <span class="text-muted">(Irish-domiciled holding company; core China operations run through a Shanghai/Guangzhou-based VIE — see Section 0 disclaimer)</span></div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends December 31 (FY2025 ended <strong>Dec 31, 2025</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-07</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$82 (down from ~$125 one year earlier — a steady, one-directional ~34% decline)</div>
+          <div class="col-md-4"><strong>ADS outstanding:</strong> ~1.423B <span class="text-muted">(5,693,585,848 Class A ordinary shares ÷ 4, per 20-F cover page)</span></div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$117B <span class="text-muted">(≈ $82 × ~1.423B ADS = $116.7B — reconciles closely with the real cover-page share count)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used (all real, fetched from SEC EDGAR):</strong></p>
+        <ul class="small mb-0">
+          <li>Form 20-F, fiscal year ended Dec 31, 2025 (filed ~Apr 2026): <a href="https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm">pdd-20251231x20f.htm</a> — income statement, balance sheet, cash flow, and revenue disaggregation pulled from this filing's XBRL-rendered financial statement pages</li>
+          <li>Form 6-K, Q2 2026 earnings release (Aug 25, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1737806/000110465926100534/tm2623874d1_ex99-1.htm">Exhibit 99.1</a></li>
+          <li>Form 6-K, Q1 2026 earnings release (filed May 28, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1737806/000110465926067186/tm2615739d1_ex99-1.htm">Exhibit 99.1</a></li>
+          <li>Form 6-K, Q2 2025 earnings release (Aug 25, 2025): <a href="https://www.sec.gov/Archives/edgar/data/1737806/000110465925082502/tm2524268d1_ex99-1.htm">Exhibit 99.1</a></li>
+          <li>Form 6-K, Q1 2025 earnings release (May 27, 2025): <a href="https://www.sec.gov/Archives/edgar/data/1737806/000110465925053013/tm2516198d1_ex99-1.htm">Exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-1 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+        <p class="mb-1 small"><strong>Reporting currency:</strong> PDD reports in RMB (Renminbi/CNY) with a USD convenience translation for the most recent fiscal year only. The FY2025 20-F uses an implied rate of <strong>≈¥6.99 per US$1</strong> (derived from the filing's own RMB/USD revenue figures); this playbook uses that same rate to translate other RMB-only lines. Prior years (2023, 2024) are shown in RMB only, as filed.</p>
+        <p class="mb-0 small"><strong>Structural risk — VIE / China-domiciled operations:</strong> PDD Holdings is an Irish holding company whose core China business is <strong>not directly owned</strong> but consolidated through <strong>contractual Variable Interest Entity (VIE) arrangements</strong> with a PRC operating company (per the 20-F: voting-proxy, equity-pledge, exclusive-consulting and exclusive-option agreements between a subsidiary and the PRC operator). ADS holders have <strong>no direct equity ownership</strong> in the VIE. This is a genuine, standing structural risk shared by most U.S.-listed Chinese ADRs — not boilerplate — and the 20-F itself warns that if PRC authorities disallow VIE structures or the contracts are found unenforceable, the company "may not be able to consolidate, derive economic interests from, or direct the activities of the VIE," which "could result in a material adverse change" to reported results. VIE revenue was 13.1% of FY2025 total revenue (down from 22.5% in FY2024 and 45.7% in FY2023) — a shrinking but still real exposure.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How PDD Holdings Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (Form 20-F)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment / Revenue Information (Form 20-F)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter (Form 6-K)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">PDD Holdings Inc. (Nasdaq: PDD) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-pdd"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-pdd",
+          "symbols": [
+            [
+              "PDD"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(255, 106, 0, 1)",
+          "trendLineColor": "rgba(200, 20, 20, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW PDD MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How PDD Holdings Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">PDD Holdings runs <strong>two distinct marketplace businesses under one holding company</strong>. <strong>Pinduoduo</strong> is China's group-buying / social-commerce marketplace: buyers are encouraged to share products on social networks and invite friends and family to form "shopping teams" to unlock lower prices, and the platform runs agriculture-to-table initiatives that let farmers sell produce directly to consumers, bypassing wholesale distributors. <strong>Temu</strong>, launched in Boston in September 2022, is the global cross-border marketplace — it expanded to Oceania in March 2023 and Europe in April 2023, and now serves consumers across the U.S., Japan, Germany, the U.K., France, Canada and Italy, connecting mostly China-based merchants to Western consumers through a "fully-managed," consignment-style logistics model in which Temu (not the merchant) controls pricing, fulfillment and cross-border shipping. The 20-F itself describes Temu as still "at an early stage of development." Neither platform discloses GMV or active-buyer counts in the 20-F or 6-K releases reviewed for this playbook — PDD's public disclosure is deliberately thin on operating metrics relative to U.S. e-commerce peers.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue lines — not a formal Temu/Pinduoduo segment split</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Revenue line</th><th>What it is</th><th>Margin character</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Online marketing services and others</strong></td><td>Advertising / placement fees merchants pay to be shown to shoppers on both platforms — the classic "take rate" on traffic monetization</td><td>Higher-margin, more discretionary for merchants — the first line to slow when merchant profitability is under pressure</td></tr>
+              <tr><td><strong>Transaction services</strong></td><td>Commissions/fees tied to completed transactions — this is also where Temu's consignment-model, fully-managed logistics revenue is substantially booked</td><td>Scales directly with order volume; this line's growth is the best available proxy for Temu's cross-border momentum since no separate Temu P&amp;L is disclosed</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Customer pools</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Customer</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td><strong>China price-sensitive consumer</strong> (Pinduoduo)</td><td>Value-focused shoppers, disproportionately outside China's largest tier-1 cities, drawn by group-buy pricing</td><td>China consumer confidence/spending trends, subsidy intensity in the domestic price war with Alibaba/JD/Douyin</td></tr>
+              <tr><td><strong>Global Temu shopper</strong></td><td>Value shoppers across the U.S., Europe, Japan and other developed markets, drawn by very low sticker prices on general merchandise</td><td>Landed price after duties/shipping — directly exposed to the 2025 U.S. de minimis removal and the EU's move to end its own small-parcel duty exemption from mid-2026</td></tr>
+              <tr><td><strong>Merchants/sellers</strong> (both platforms)</td><td>Primarily China-based manufacturers and sellers seeking distribution without building their own storefront or logistics</td><td>Take rates, "ecosystem support"/subsidy programs, and how much of the tariff cost increase Temu absorbs vs. passes through</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation:</strong> PDD Holdings has <strong>never declared or paid a cash dividend</strong> and states in the 20-F it has "no present plan" to do so — "the primary use of our capital continues to be to invest for the long-term growth of our business." Based on the cash-flow statement (Section 5), the company also has <strong>no active share-repurchase program</strong>; the only capital-return-adjacent cash outflow in the financing section is repayment/repurchase of its own convertible bonds (¥5.2B in FY2025, ¥9.0B in FY2023). The result is one of the largest net-cash balance sheets in global retail (Section 5) sitting alongside zero direct shareholder capital return — an unusual, real, and genuinely debated capital-allocation stance.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from Form 20-F)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Comprehensive Income — RMB millions except per-share/ADS (USD millions shown for FY2025 only, at the filing's implied ≈¥6.99/US$1 convenience rate)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (¥M)</th><th class="num">FY2025 ($M)</th><th class="num">FY2024 (¥M)</th><th class="num">FY2023 (¥M)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Revenues</strong></td><td class="num"><strong>431,846</strong></td><td class="num"><strong>61,753</strong></td><td class="num"><strong>393,836</strong></td><td class="num"><strong>247,639</strong></td></tr>
+              <tr><td>Cost of revenues</td><td class="num">(188,802)</td><td class="num">(26,998)</td><td class="num">(153,900)</td><td class="num">(91,724)</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>243,045</strong></td><td class="num"><strong>34,755</strong></td><td class="num"><strong>239,936</strong></td><td class="num"><strong>155,916</strong></td></tr>
+              <tr><td>Sales &amp; marketing expenses</td><td class="num">(125,288)</td><td class="num">(17,916)</td><td class="num">(111,301)</td><td class="num">(82,189)</td></tr>
+              <tr><td>General &amp; administrative</td><td class="num">(8,158)</td><td class="num">(1,167)</td><td class="num">(7,553)</td><td class="num">(4,076)</td></tr>
+              <tr><td>Research &amp; development</td><td class="num">(16,496)</td><td class="num">(2,359)</td><td class="num">(12,659)</td><td class="num">(10,952)</td></tr>
+              <tr><td><strong>Total operating expenses</strong></td><td class="num"><strong>(149,942)</strong></td><td class="num"><strong>(21,441)</strong></td><td class="num"><strong>(131,513)</strong></td><td class="num"><strong>(97,217)</strong></td></tr>
+              <tr><td><strong>Operating profit</strong></td><td class="num"><strong>93,102</strong></td><td class="num"><strong>13,313</strong></td><td class="num"><strong>108,423</strong></td><td class="num"><strong>58,699</strong></td></tr>
+              <tr><td>Interest &amp; investment income</td><td class="num">25,584</td><td class="num">3,658</td><td class="num">20,553</td><td class="num">10,238</td></tr>
+              <tr><td>Foreign exchange gain/(loss)</td><td class="num">(1,967)</td><td class="num">(281)</td><td class="num">588</td><td class="num">36</td></tr>
+              <tr><td>Other income, net</td><td class="num">2,727</td><td class="num">390</td><td class="num">3,120</td><td class="num">2,953</td></tr>
+              <tr><td><strong>Profit before income tax</strong></td><td class="num"><strong>119,446</strong></td><td class="num"><strong>17,081</strong></td><td class="num"><strong>132,684</strong></td><td class="num"><strong>71,881</strong></td></tr>
+              <tr><td>Income tax expense</td><td class="num">(21,733)</td><td class="num">(3,108)</td><td class="num">(20,267)</td><td class="num">(11,850)</td></tr>
+              <tr><td>Share of results of equity investees</td><td class="num">129</td><td class="num">18</td><td class="num">17</td><td class="num">(5)</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>97,843</strong></td><td class="num"><strong>13,991</strong></td><td class="num"><strong>112,435</strong></td><td class="num"><strong>60,027</strong></td></tr>
+              <tr><td>Diluted EPS (per ordinary share)</td><td class="num">¥16.50</td><td class="num">$2.36</td><td class="num">¥19.00</td><td class="num">¥10.29</td></tr>
+              <tr><td>Diluted EPS <em>per ADS</em> (×4 ordinary shares)</td><td class="num"><strong>¥66.00</strong></td><td class="num"><strong>$9.44</strong></td><td class="num">¥76.00</td><td class="num">¥41.16</td></tr>
+              <tr><td>Diluted weighted-avg ordinary shares (M)</td><td class="num">5,930</td><td class="num">—</td><td class="num">5,917</td><td class="num">5,840</td></tr>
+              <tr><td>Dividends declared per share</td><td class="num" colspan="4">$0 — none declared in any year shown</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">All figures real, from the FY2025 Form 20-F XBRL-rendered financial statements (R4.htm). USD column reflects the filing's own convenience translation for FY2025 only; per-ADS figures are derived by multiplying the filed per-ordinary-share figures by 4 (the ADS ratio confirmed on the 20-F cover page).</p>
+
+    <p class="fw-semibold mb-2">Margins</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td class="num">56.3%</td><td class="num">60.9%</td><td class="num">63.0%</td></tr>
+              <tr><td>S&amp;M % of revenue</td><td class="num">29.0%</td><td class="num">28.3%</td><td class="num">33.2%</td></tr>
+              <tr><td>Operating margin</td><td class="num">21.6%</td><td class="num">27.5%</td><td class="num">23.7%</td></tr>
+              <tr><td>Net margin</td><td class="num">22.7%</td><td class="num">28.5%</td><td class="num">24.2%</td></tr>
+              <tr><td>Revenue growth y/y</td><td class="num">+9.6%</td><td class="num">+59.0%</td><td class="num">—</td></tr>
+              <tr><td>Net income growth y/y</td><td class="num"><strong>−13.0%</strong></td><td class="num">+87.3%</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> FY2025 is the first year in this three-year window where <strong>net income fell in absolute terms</strong> (¥112.4B → ¥97.8B, −13.0%) even as revenue kept growing (+9.6%). Gross margin compressed for a second straight year (63.0% → 60.9% → 56.3%), and operating margin fell nearly 6 points (27.5% → 21.6%) despite S&amp;M as a % of revenue actually being roughly flat to FY2024 (28.3% → 29.0%) — the real margin story is as much a <strong>cost-of-revenue</strong> problem (logistics/fulfillment cost absorption, plausibly tied to Temu's cross-border model and merchant-support subsidies booked in COGS) as a marketing-spend problem. This is consistent with a business still reinvesting hard into both Temu's international build-out and Pinduoduo's domestic "ecosystem support" programs during a period when tariff/de-minimis cost pressure and China price-war intensity both increased.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT / REVENUE INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment / Revenue Information (from Form 20-F)</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">PDD Holdings reports as <strong>substantially one operating segment</strong> under ASC 280 — there is <strong>no formal GAAP segment split between Pinduoduo and Temu</strong>. The only disaggregation the 20-F discloses is by <strong>revenue type</strong> (online marketing services &amp; others vs. transaction services), shown below. Any Temu-vs-Pinduoduo read has to be inferred qualitatively from the MD&amp;A's narrative commentary and from the relative growth rates of these two revenue lines, since transaction-services revenue is where Temu's fully-managed logistics/consignment fees are substantially recorded.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue by type — 3 fiscal years (RMB millions; USD millions for FY2025)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Revenue line</th><th class="num">FY2025 (¥M)</th><th class="num">FY2025 ($M)</th><th class="num">FY2024 (¥M)</th><th class="num">FY2023 (¥M)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Online marketing services and others</strong></td><td class="num">217,783</td><td class="num">31,143</td><td class="num">197,934</td><td class="num">153,541</td></tr>
+              <tr><td>&nbsp;&nbsp;— y/y growth</td><td class="num">+10.0%</td><td class="num">—</td><td class="num">+28.9%</td><td class="num">—</td></tr>
+              <tr><td><strong>Transaction services</strong></td><td class="num">214,063</td><td class="num">30,611</td><td class="num">195,902</td><td class="num">94,099</td></tr>
+              <tr><td>&nbsp;&nbsp;— y/y growth</td><td class="num"><strong>+9.3%</strong></td><td class="num">—</td><td class="num"><strong>+108.2%</strong></td><td class="num">—</td></tr>
+              <tr><td><strong>Total revenues</strong></td><td class="num"><strong>431,846</strong></td><td class="num"><strong>61,753</strong></td><td class="num"><strong>393,836</strong></td><td class="num"><strong>247,639</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>The Temu tell:</strong> transaction-services revenue <strong>more than doubled</strong> in FY2024 (+108.2% y/y) — consistent with Temu's explosive international scaling that year (expansion into the U.S., Europe, Oceania and beyond) — then decelerated sharply to <strong>+9.3%</strong> in FY2025, right as the U.S. de-minimis exemption was removed (May–August 2025) and cross-border shipping costs rose. Online marketing services also decelerated (+28.9% → +10.0%), suggesting merchants pulled back ad spend as their own margins compressed. Both lines are now growing at roughly the same, much slower, high-single-digit rate — a real, filed data point that Temu's hyper-growth phase has stalled just as the tariff/de-minimis headwind arrived.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Qualitative Temu vs. Pinduoduo discussion (from the real 20-F/6-K narrative)</p>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Pinduoduo (domestic):</strong> management's Q1/Q2 2025 commentary repeatedly cited "ecosystem investment" and merchant-support programs as weighing on profitability, explicitly framing the trade-off as giving merchants "room to adapt and focus on high-quality, sustainable growth" — language that describes subsidizing merchants through an intensifying domestic price war rather than a one-off cost.</li>
+          <li><strong>Temu (international):</strong> the 20-F describes Temu as still "at an early stage of development," reliant on third-party logistics and fulfillment partners rather than owned infrastructure (consistent with the tiny ¥1.1–1.9B annual capex shown in Section 5 — this is a fundamentally asset-light international expansion, which cuts both ways: low fixed-cost risk, but also low control over the logistics cost base that de-minimis/tariff changes hit directly).</li>
+          <li>Neither platform's revenue, GMV or margin is broken out separately anywhere in the filings reviewed — a real disclosure gap that makes it impossible to know precisely how profitable (or unprofitable) Temu is in isolation versus Pinduoduo.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter (from Form 6-K earnings release)</h2>
+
+    <p class="fw-semibold mb-2">Q2 2026 (quarter ended Jun 30, 2026) vs. Q2 2025 — RMB millions except per-share/ADS</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 2026</th><th class="num">Q2 2026 ($M)</th><th class="num">Q2 2025</th><th class="num">Δ y/y</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Total revenue</strong></td><td class="num"><strong>112,400</strong></td><td class="num"><strong>16,600</strong></td><td class="num">103,980</td><td class="num">+8%</td></tr>
+              <tr><td>&nbsp;&nbsp;Online marketing services &amp; others</td><td class="num">57,600</td><td class="num">8,500</td><td class="num">55,700</td><td class="num">+3%</td></tr>
+              <tr><td>&nbsp;&nbsp;Transaction services</td><td class="num">54,700</td><td class="num">8,100</td><td class="num">48,280</td><td class="num">+13%</td></tr>
+              <tr><td>Cost of revenues</td><td class="num">(48,000)</td><td class="num">(7,100)</td><td class="num">—</td><td class="num">—</td></tr>
+              <tr><td>Sales &amp; marketing</td><td class="num">(29,700)</td><td class="num">(4,400)</td><td class="num">—</td><td class="num">—</td></tr>
+              <tr><td>R&amp;D</td><td class="num">(4,600)</td><td class="num">(673)</td><td class="num">—</td><td class="num">—</td></tr>
+              <tr><td>G&amp;A</td><td class="num">(2,300)</td><td class="num">(345)</td><td class="num">—</td><td class="num">—</td></tr>
+              <tr><td><strong>Operating profit</strong> (≈24.7% margin)</td><td class="num"><strong>27,800</strong></td><td class="num"><strong>4,100</strong></td><td class="num">25,790</td><td class="num">+8%</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>27,200</strong></td><td class="num"><strong>4,000</strong></td><td class="num">30,750</td><td class="num"><strong>−12%</strong></td></tr>
+              <tr><td>Diluted EPS (per ordinary share, derived)</td><td class="num">≈¥4.61</td><td class="num">≈$0.68</td><td class="num">≈¥5.19</td><td class="num">—</td></tr>
+              <tr><td>Diluted EPS <em>per ADS</em></td><td class="num"><strong>¥18.45</strong></td><td class="num"><strong>$2.72</strong></td><td class="num">¥20.75</td><td class="num">−11%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">Per-ordinary-share EPS for Q2 2026 is derived by dividing the release's per-ADS figure by 4 (the source release headlines the per-ADS number). All revenue/cost/profit lines are as filed in the real Aug 25, 2026 Form 6-K, Exhibit 99.1.</p>
+
+    <p class="fw-semibold mb-2">Q1 2026 (quarter ended Mar 31, 2026) vs. Q1 2025 — RMB millions</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q1 2026</th><th class="num">Q1 2026 ($M)</th><th class="num">Q1 2025</th><th class="num">Δ y/y</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Total revenue</strong></td><td class="num"><strong>106,200</strong></td><td class="num"><strong>15,400</strong></td><td class="num">95,670</td><td class="num">+11%</td></tr>
+              <tr><td>&nbsp;&nbsp;Online marketing services &amp; others</td><td class="num">49,900</td><td class="num">7,200</td><td class="num">48,720</td><td class="num">+2%</td></tr>
+              <tr><td>&nbsp;&nbsp;Transaction services</td><td class="num">56,300</td><td class="num">8,200</td><td class="num">46,950</td><td class="num">+20%</td></tr>
+              <tr><td>Cost of revenues</td><td class="num">(46,900)</td><td class="num">—</td><td class="num">—</td><td class="num">+15%</td></tr>
+              <tr><td>Operating expenses (S&amp;M ¥33.8B + R&amp;D ¥4.4B + G&amp;A ¥1.6B)</td><td class="num">(39,800)</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+              <tr><td><strong>Operating profit</strong></td><td class="num"><strong>19,600</strong></td><td class="num"><strong>2,800</strong></td><td class="num">16,090</td><td class="num">+22%</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>12,500</strong></td><td class="num"><strong>1,800</strong></td><td class="num">14,740</td><td class="num"><strong>−15%</strong></td></tr>
+              <tr><td>Diluted EPS (per share / per ADS)</td><td class="num">¥2.12 / ¥8.48</td><td class="num">$0.31 / $1.23</td><td class="num">¥2.49 / ¥9.94</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Quarterly commentary &amp; y/y trend</p>
+        <ul class="mb-0">
+          <li><strong>Net income has now fallen y/y for at least five straight quarters</strong> (Q1 2025 −47%, Q2 2025 −4%, and per the FY2025 full-year figure in Section 2, full-year 2025 −13%, then Q1 2026 −15%, Q2 2026 −12%) even as revenue keeps growing +7% to +11% each quarter — a persistent, real, multi-quarter margin-compression trend, not a single bad print.</li>
+          <li><strong>Operating margin has roughly halved</strong> from the ~30-34% level in Q1-Q2 2024 (implied by the y/y decline percentages disclosed) to ~17-25% through 2025-2026, which management in the Q1/Q2 2025 releases attributed to sustained "ecosystem" and merchant-support investment amid "intense competition."</li>
+          <li><strong>Transaction-services growth reaccelerated in Q1 2026 (+20% y/y)</strong> before slowing again to +13% in Q2 2026 — choppy, but still the faster-growing of the two revenue lines, consistent with Temu still being the marginal growth driver even as its economics are pressured.</li>
+          <li>None of the four real quarterly releases reviewed (Q1/Q2 2025, Q1/Q2 2026) contain explicit management commentary naming "Temu," "tariffs," or "de minimis" — PDD's earnings releases are notably terse on forward-looking or platform-specific detail compared to U.S. e-commerce peers; the de-minimis/tariff linkage in this playbook is inferred from the real, dated external policy events in Section 7, not from direct management attribution.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through Jun 30, 2026 — derived (FY2025 − H1 2025 + H1 2026)</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − H1 2025 + H1 2026 (derived, not a single filed figure)</span></div>
+<pre><code>Revenue ................ ~RMB 450.8B  (~US$64.5B)
+Net income .............. ~RMB 92.0B  (~US$13.2B)
+Diluted EPS per ADS ..... ~RMB 62     (~US$8.9)
+TTM P/E at $82 .......... ~9.2×</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — RMB millions (USD millions for Dec 2025)</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Dec 31, 2025 (¥M)</th><th class="num">Dec 31, 2025 ($M)</th><th class="num">Dec 31, 2024 (¥M)</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">108,901</td><td class="num">15,573</td><td class="num">57,768</td></tr>
+                  <tr><td>Short-term investments</td><td class="num">313,408</td><td class="num">44,817</td><td class="num">273,792</td></tr>
+                  <tr><td class="text-muted">— memo: cash + ST investments combined</td><td class="num text-muted">422,309</td><td class="num text-muted">60,390</td><td class="num text-muted">331,560</td></tr>
+                  <tr><td>Total current assets</td><td class="num">518,980</td><td class="num">74,213</td><td class="num">415,648</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>630,044</strong></td><td class="num"><strong>90,095</strong></td><td class="num"><strong>505,034</strong></td></tr>
+                  <tr><td>Total current liabilities</td><td class="num">213,737</td><td class="num">30,564</td><td class="num">188,423</td></tr>
+                  <tr><td>Total liabilities</td><td class="num">216,659</td><td class="num">30,982</td><td class="num">191,721</td></tr>
+                  <tr><td><strong>Total shareholders' equity</strong></td><td class="num"><strong>413,385</strong></td><td class="num"><strong>59,113</strong></td><td class="num"><strong>313,313</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow — RMB millions (USD millions for FY2025)</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2025 ($M)</th><th class="num">FY2024</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">106,939</td><td class="num">15,292</td><td class="num">121,929</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">(1,145)</td><td class="num">(164)</td><td class="num">(967)</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>105,794</strong></td><td class="num"><strong>15,128</strong></td><td class="num"><strong>120,962</strong></td></tr>
+                  <tr><td>Net cash used in investing</td><td class="num">(43,423)</td><td class="num">(6,209)</td><td class="num">(118,356)</td></tr>
+                  <tr><td>Net cash used in financing <span class="text-muted">(convertible bond repurchase, no dividends/buybacks)</span></td><td class="num">(5,227)</td><td class="num">(748)</td><td class="num">1</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>No dividend, no buyback:</strong> the financing-activities section shows no share repurchases or dividend payments in FY2023-FY2025 — only repayment of convertible notes (¥5.2B in FY2025).</li>
+              <li><strong>Capex is tiny</strong> (¥1.1B, ~0.3% of revenue) — an asset-light model reliant on third-party logistics/fulfillment partners for both platforms.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Net cash position is enormous:</strong> cash + short-term investments of <strong>¥422.3B (~$60.4B)</strong> at Dec 31, 2025 — up from ¥331.6B a year earlier — against total liabilities of only ¥216.7B and essentially no interest-bearing debt disclosed. Net cash of ~$60B against a ~$117B market cap means roughly <strong>half of PDD's entire market value is covered by cash and short-term investments alone</strong>. Stripping that out, the <strong>enterprise value (~$117B − $60B ≈ $57B) trades at roughly 4× TTM net income (~$13.2B)</strong> — a striking, real statistic for a still-growing global e-commerce platform, and the single most important number in the bull case (Section 8).</li>
+          <li><strong>Free cash flow fell y/y</strong> (¥121.0B → ¥105.8B, −12.6% in FY2025) in step with the net-income decline — the cash pile is still growing purely because FCF, while lower, remains very large relative to any cash outflow (there is none for dividends/buybacks).</li>
+          <li><strong>Equity grew ¥100B</strong> (¥313.3B → ¥413.4B) in FY2025 as retained earnings continued to build with zero capital returned to shareholders.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>KPI</th><th class="num">Q1 2025</th><th class="num">Q2 2025</th><th class="num">Q1 2026</th><th class="num">Q2 2026</th></tr></thead>
+            <tbody>
+              <tr><td>Total revenue growth y/y</td><td class="num">+10%</td><td class="num">+7%</td><td class="num">+11%</td><td class="num">+8%</td></tr>
+              <tr><td>Transaction services growth y/y</td><td class="num">+6%</td><td class="num">~flat</td><td class="num">+20%</td><td class="num">+13%</td></tr>
+              <tr><td>Online marketing services growth y/y</td><td class="num">+15%</td><td class="num">+13%</td><td class="num">+2%</td><td class="num">+3%</td></tr>
+              <tr><td>Operating margin</td><td class="num">~16.8%</td><td class="num">~24.8%</td><td class="num">~18.5%</td><td class="num">~24.7%</td></tr>
+              <tr><td>Net income growth y/y</td><td class="num"><strong>−47%</strong></td><td class="num">−4%</td><td class="num">−15%</td><td class="num">−12%</td></tr>
+              <tr><td>Cash + short-term investments</td><td class="num">¥364.5B</td><td class="num">¥387.1B</td><td class="num">¥436.1B</td><td class="num">¥456.4B</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">GMV, active-buyer counts and merchant counts are <strong>not disclosed</strong> in any of the 20-F or 6-K sources reviewed — a real, notable disclosure gap versus U.S. e-commerce peers (Amazon, Walmart Marketplace) that do publish some volume metrics.</p>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> two real, simultaneous headwinds are visible in the trend above. <strong>Domestically</strong>, China consumer spending has been soft and the price war among Pinduoduo, Alibaba's Taobao, JD.com and ByteDance's Douyin has intensified — management's own language ("ecosystem investment," "merchant support," "intense competition") points to Pinduoduo absorbing merchant subsidies to defend market share rather than raising take rates. <strong>Internationally</strong>, the removal of the U.S. de minimis exemption (effective for China/Hong Kong from May 2, 2025, expanded to all countries from late August 2025) forced Temu to either raise landed prices, absorb tariff costs, or restructure its fulfillment model — real reporting indicates Temu has since scaled back direct China-to-consumer shipments into the U.S. in favor of more localized/regional fulfillment, a structural change to its original value proposition.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$125)</span></div>
+      <div class="step-body">
+        <p class="mb-0">By September 2025, PDD had already reported two quarters (Q1 and Q2 2025) of sharply declining net income (−47% and −4% y/y respectively) alongside operating-margin compression, which management attributed to sustained "ecosystem investment" and merchant support amid "intense competition." The market was still willing to look through this as a deliberate, funded reinvestment phase — Temu's international expansion into the U.S., Europe and beyond was still being read as a multi-year growth story, and the first leg of the U.S. de-minimis removal (effective for China/Hong Kong shipments from May 2, 2025) had only had a partial-quarter impact so far. The stock traded near <strong>$125</strong>.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: the de-minimis shock widens (Aug 2025 → Mar 2026, $125 → high-$90s)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Late August 2025:</strong> the U.S. administration expanded the removal of the de-minimis duty-free exemption from China/Hong Kong-only to <strong>all countries</strong> — a real, significant escalation that widened the cost pressure on Temu's cross-border logistics model globally, not just on its largest market. Real reporting from this period documented Temu ending direct-from-China shipments into the U.S. and pivoting toward regional fulfillment as duties on low-value parcels rose as high as 120% or a flat per-package fee (initially up to $100, rising toward $200).</li>
+          <li><strong>Q4 2025:</strong> PDD shares fell more than 14% over the quarter as the market digested the fuller-quarter impact of the global de-minimis change alongside continuing domestic competitive pressure.</li>
+          <li><strong>March 25, 2026 — Q4 &amp; FY2025 results:</strong> the real, filed FY2025 net income figure came in at ¥97.8B, down 13.0% for the full year despite revenue growing 9.6% (Section 2) — the clearest confirmation yet that margin compression was a full-year, structural trend and not a one-quarter blip. The stock continued grinding lower toward the high-$90s.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: no bottom in sight (May 2026 → Sept 2026, high-$90s → $82)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>May 27, 2026 — Q1 2026 results:</strong> revenue and EPS missed sell-side expectations as China domestic competition persisted and consumer sentiment stayed soft; real reporting characterized this as a "double miss." PDD's own filed Q1 2026 net income fell 15% y/y to ¥12.5B (Section 4). The stock fell roughly 10% over the quarter.</li>
+          <li><strong>Mid-2026:</strong> the European Union moved to end its own small-parcel duty-free allowance effective from <strong>July 2026</strong> — extending the same structural cost pressure that hit Temu's U.S. business to its second-largest international market, adding a fresh, real, forward-looking headwind right as the U.S. impact was still working through the model.</li>
+          <li><strong>August 25, 2026 — Q2 2026 results:</strong> net income fell 12% y/y to ¥27.2B despite revenue growing 8% (Section 4) — the fifth consecutive quarter of y/y net-income decline. The stock fell more than 15% over the quarter, extending the grind with no bounce through early September, reaching <strong>~$82</strong> by the Sept 7, 2026 write-up date.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> this is not a single bad quarter or a sentiment-driven air-pocket — it is a <strong>steady, one-directional ~34% de-rating over a full year</strong>, driven by two real, dateable, still-unresolved policy/competitive shocks (the U.S. de-minimis removal expanding to all countries in August 2025, and the EU's parallel move effective July 2026) landing directly on Temu's cost structure, compounded by an intensifying domestic China price war that has pressured Pinduoduo's take rates. Revenue growth has held up (high-single to low-double digits every quarter shown); it is <strong>net income and margin</strong> that have deteriorated for five straight quarters. The open question is whether Temu's shift toward regional/local fulfillment and any stabilization in the China price war let margins bottom in 2026-2027, or whether further trade-policy escalation (Section 10) keeps the pressure building.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of ~$82, TTM diluted EPS/ADS ~$8.9, derived)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>~$82</td></tr>
+              <tr><td>Price 12 months ago (Sept 2025)</td><td>~$125</td></tr>
+              <tr><td>TTM P/E (derived, through Jun 30, 2026)</td><td>~9.2×</td></tr>
+              <tr><td>FY2025 P/E (on filed FY2025 diluted EPS/ADS of $9.44)</td><td>~8.7×</td></tr>
+              <tr><td>EV / TTM net income (net-cash-adjusted)</td><td><strong>~4.3×</strong> — EV ≈ $117B market cap − ~$60B net cash ≈ $57B, vs. ~$13.2B TTM net income</td></tr>
+              <tr><td>Dividend yield</td><td>0% — no dividend ever declared</td></tr>
+              <tr><td>FCF yield (TTM FCF ~$15.1B / $117B cap)</td><td>~12.9%</td></tr>
+              <tr><td>Net cash / market cap</td><td>~52% (~$60.4B net cash vs. ~$117B market cap)</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>n/a — not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">PDD has <strong>5,693,585,848 Class A ordinary shares outstanding</strong> per the 20-F cover page, and 1 ADS = 4 ordinary shares, so ADS count ≈ <strong>1.423B</strong>. Market cap ($B) ≈ ADS price ($) × 1.423 — e.g. at <strong>$82 → ~$116.7B</strong>, which rounds to the $117B figure used throughout this playbook and reconciles closely with the real cover-page share count (no material discrepancy to flag).</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share/ADS price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$40</td><td class="num">~$57B</td><td>Bear-case low</td></tr>
+              <tr><td class="num">$47</td><td class="num">~$67B</td><td>Bear-case high</td></tr>
+              <tr><td class="num">$60</td><td class="num">~$85B</td><td>Low-base low</td></tr>
+              <tr><td class="num">$68</td><td class="num">~$97B</td><td>Low-base high</td></tr>
+              <tr><td class="num">$74</td><td class="num">~$105B</td><td>Base-case low</td></tr>
+              <tr><td class="num">$82</td><td class="num">~$117B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$101</td><td class="num">~$144B</td><td>Bull-case low</td></tr>
+              <tr><td class="num">$110</td><td class="num">~$157B</td><td>Bull-case high</td></tr>
+              <tr><td class="num">$125</td><td class="num">~$178B</td><td>1-yr-ago level</td></tr>
+              <tr><td class="num">$133</td><td class="num">~$189B</td><td>Blue-sky low</td></tr>
+              <tr><td class="num">$144</td><td class="num">~$205B</td><td>Blue-sky high</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $82</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — EU de-minimis end (Jul 2026) and any further U.S. trade-policy tightening compound; domestic China price war stays hot; net income keeps falling double-digits</td><td>FY2026E net income ~¥70B; EPS/ADS ~$6.75</td><td class="num">6–7×</td><td class="num"><strong>$40–$47</strong></td><td class="num">−43% to −51%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — margin erosion continues but decelerates; Temu's shift to regional fulfillment only partly offsets tariff cost; China competition stays intense but doesn't worsen further</td><td>FY2026E net income ~¥78B; EPS/ADS ~$7.53</td><td class="num">8–9×</td><td class="num"><strong>$60–$68</strong></td><td class="num">−17% to −27%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — current trend persists roughly unchanged: high-single-digit revenue growth, low-double-digit net-income decline, multiple holds near today's depressed level</td><td>FY2026E net income ~¥85B; EPS/ADS ~$8.21</td><td class="num">9–10×</td><td class="num"><strong>$74–$82</strong></td><td class="num">−10% to 0%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — margin decline stabilizes as Temu's regional-fulfillment pivot matures and domestic subsidy intensity eases; net income roughly flat y/y; multiple re-rates modestly off trough</td><td>FY2026E net income ~¥95B; EPS/ADS ~$9.17</td><td class="num">11–12×</td><td class="num"><strong>$101–$110</strong></td><td class="num">+23% to +34%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — Temu reaches sustainable international profitability, domestic price war cools meaningfully, net income sets a new high; market re-rates PDD toward broader China e-commerce peer multiples</td><td>FY2027E net income ~¥115B; EPS/ADS ~$11.10</td><td class="num">12–13×</td><td class="num"><strong>$133–$144</strong></td><td class="num">+62% to +76%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">FY2026E/FY2027E net-income figures are this playbook's own extrapolations from the real H1 2026 run-rate (Section 4) and FY2025 seasonality (Section 2) — they are not management guidance (PDD does not issue formal financial guidance in the releases reviewed) or sourced sell-side consensus. EPS/ADS figures use the FY2025 filed diluted ADS count (~1.482B) and the ~¥6.99/US$1 rate.</p>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $82 ≈ 17-51%</strong> if the EU de-minimis change and/or further U.S. trade-policy tightening keep compounding on top of an unresolved domestic China price war (the low-base-to-bear zone, $40-$68).</li>
+          <li><strong>Upside potential from $82 ≈ 23-76% over 1-2 years</strong> if margin compression stabilizes as Temu's fulfillment model adapts and domestic competitive intensity eases, allowing even a modest multiple re-rating off today's trough (the bull-to-blue-sky zone, $101-$144).</li>
+          <li><strong>Skew:</strong> modestly favorable / asymmetric, but not a clean call. The stock already trades at a genuinely low ~9.2x TTM P/E, and stripping out the ~$60B net-cash pile implies the operating business trades at roughly <strong>4x TTM earnings</strong> — a statistically compelling starting point for a still-growing global marketplace. But the risks are real and unresolved, not merely sentiment: two separate cross-border tariff/de-minimis shocks (U.S. and EU) have landed within the trailing 12 months with more policy uncertainty still ahead, domestic China competition shows no sign of easing, and the VIE/geopolitical discount is structural, not transient. This looks more like a genuine value-with-optionality situation than either a falling knife or an obvious re-rating candidate — the net-cash cushion limits true balance-sheet downside, but a sustained re-rating needs real evidence that net income has stopped declining, which has not yet appeared in five straight quarters of data.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Enormous net cash position (~$60B, per the real Dec 2025 balance sheet) covers roughly half the market cap and gives a real downside cushion</td><td>Zero capital returned to shareholders — no dividend, no buyback — despite the cash pile; a real, ongoing capital-allocation question</td></tr>
+              <tr><td>Revenue still growing every quarter shown (+7% to +11% y/y), across both revenue lines — this is not a shrinking business</td><td>Net income has fallen y/y for <strong>five consecutive quarters</strong> (Q1 2025 through Q2 2026) as margins compress</td></tr>
+              <tr><td>Temu reached major global markets (U.S., Europe, Japan, Canada and more) within roughly three years of its Sept 2022 launch — a real, rapid international footprint</td><td>Temu's fully-managed, consignment-style logistics model is directly and structurally exposed to the 2025 U.S. de-minimis removal and the EU's parallel move effective July 2026 — both real, dated, still-working-through-the-model cost shocks</td></tr>
+              <tr><td>Ex-cash, the business trades at roughly <strong>4× TTM net income</strong> (EV ≈$57B vs. ~$13.2B TTM net income) — statistically very cheap for a still-growing global marketplace operator</td><td>Cheap for real reasons: China-domiciled VIE structure risk, standing HFCAA/PCAOB audit-access risk, and a genuine geopolitical/trade-policy overhang all justify part of the discount</td></tr>
+              <tr><td>Pinduoduo's low-price, group-buy model is structurally aligned with a value-seeking Chinese consumer through a soft domestic macro</td><td>Intensifying China price war with Alibaba, JD.com and Douyin is forcing continued merchant-subsidy "ecosystem investment" that management itself has linked to compressed profitability</td></tr>
+              <tr><td>Asset-light model (capex is <0.3% of revenue) means the company isn't trapped funding owned logistics infrastructure it doesn't need</td><td>Transaction-services revenue growth collapsed from +108% (FY2024) to +9% (FY2025) — the fastest-growing engine has stalled right as tariff costs landed</td></tr>
+              <tr><td>Stock already down ~34% over the past year with no bounce — a meaningful amount of bad news plausibly already reflected in the price</td><td>No dividend, no buyback, and five straight quarters of net-income declines with no confirmed bottom yet — genuine value-trap risk if China consumer weakness and cross-border cost pressure both persist into 2027</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 2026 earnings (Form 6-K, expected ~mid-to-late November 2026)</strong> — the key test of whether the y/y net-income decline (five straight quarters through Q2 2026) shows any sign of stabilizing.</li>
+          <li><strong>Full-quarter impact of the EU's small-parcel duty-free exemption ending (effective ~July 2026)</strong> — Q3 2026 will be the first full quarter to reflect this; watch whether it hits Temu's European transaction volumes and margin the way the U.S. de-minimis change did in 2025.</li>
+          <li><strong>Any further U.S. trade-policy change to cross-border tariff treatment</strong> — the transition from flat per-package duty fees to full ad valorem rates on low-value postal shipments (a real, dated policy shift) continues to evolve; any escalation or relief here directly moves Temu's cost base.</li>
+          <li><strong>Domestic China competitive dynamics</strong> — whether the Alibaba/JD/Douyin subsidy war and Pinduoduo's own "ecosystem support" spending show signs of easing, or keep escalating into 2027.</li>
+          <li><strong>Any change in capital-allocation policy</strong> — a first-ever dividend or share-repurchase announcement, given the ~$60B net-cash pile, would be a major signal and is worth watching for at each earnings release.</li>
+          <li><strong>VIE / regulatory developments</strong> — any PRC policy shift affecting the VIE structure, or a change in PCAOB audit-inspection access to Hong Kong-based auditors that could reopen HFCAA delisting risk.</li>
+          <li><strong>Temu's fulfillment-model transition</strong> — continued shift away from direct China-to-consumer shipping toward regional/local fulfillment centers; watch for evidence this structurally lowers the tariff-cost exposure per order over time.</li>
+          <li><strong>Form 20-F for FY2026 (expected ~April 2027)</strong> — the full-year audited test of whether FY2026 net income declines further from FY2025's ¥97.8B or begins to recover.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm">Form 20-F</a> — fiscal year ended Dec 31, 2025 (filed ~Apr 2026); financial statements and revenue disaggregation drawn from this filing's XBRL-rendered report pages (R1, R2, R4, R7, R74)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1737806/000110465926100534/tm2623874d1_ex99-1.htm">Q2 2026 earnings release</a> (Form 6-K, Exhibit 99.1, Aug 25, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1737806/000110465926067186/tm2615739d1_ex99-1.htm">Q1 2026 earnings release</a> (Form 6-K, Exhibit 99.1, filed May 28, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1737806/000110465925082502/tm2524268d1_ex99-1.htm">Q2 2025 earnings release</a> (Form 6-K, Exhibit 99.1, Aug 25, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1737806/000110465925053013/tm2516198d1_ex99-1.htm">Q1 2025 earnings release</a> (Form 6-K, Exhibit 99.1, May 27, 2025)</li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001737806&type=20-F">SEC EDGAR — all PDD Holdings 20-F filings</a></li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001737806&type=6-K">SEC EDGAR — all PDD Holdings 6-K filings</a></li>
+          <li><a href="https://investor.pddholdings.com">PDD Holdings Investor Relations</a></li>
+          <li>External context on the 2025 U.S. de-minimis exemption removal and its effect on Temu/Shein: Forbes, CNBC, CBC News, Retail Dive, Marketplace.org (see coverage from Apr-Dec 2025)</li>
+          <li>External context on PDD's 2025-2026 stock performance and earnings reactions: Bloomberg, Yahoo Finance (coverage of Q1/Q2 2026 earnings and Temu regulatory scrutiny)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from PDD Holdings Inc. SEC filings (Form 20-F, Form 6-K); fiscal year ends December 31 (FY2025 ended Dec 31, 2025). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

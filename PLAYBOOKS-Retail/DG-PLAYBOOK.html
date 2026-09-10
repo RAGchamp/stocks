@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dollar General Corporation — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#B8860B;
+    --nav-blue:#0d0d0d;
+    --nav-yellow:#f5c518;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #050505 0%, #1f1706 32%, #4a3603 62%, #7a5c00 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#141414; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.35); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#141414 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#f5c518 !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#0d0d0d; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">DG</code> · Retail / Dollar Store (Extreme Value) · 5 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Dollar General Corporation — Investment Playbook</h1>
+        <p class="lead mb-0">A genuinely volatile, multi-leg round trip sitting on top of steadily improving fundamentals. Comparable sales have been positive and traffic-led for at least five straight quarters (+2.8% to +3.5%, Q2 FY2025 through Q2 FY2026), and the "Back to Basics" shrink-and-inventory cleanup cut disclosed shrink from 2.35% of sales in FY2023 to 1.48% in FY2025 — a real, filed ~80-basis-point margin tailwind. Yet the stock whipsawed from ~$110 a year ago to a ~$100 low (Nov 2025), up to a ~$156 high (Feb 2026), back down to ~$100 (May 2026), and now sits near $133 — swings driven far more by multiple re-rating, an initial-guidance disappointment, and a macro consumer-sentiment shock than by any deterioration in the underlying business. This playbook separates the operating story (real, disclosed, and improving) from the sentiment story (violent) using only numbers Dollar General has actually filed.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-orange mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Staples / Discretionary → Retail → Dollar Store / Extreme Value (small-box, rural &amp; underserved-market focus)</div>
+          <div class="col-md-4"><strong>Ticker:</strong> DG (NYSE) &nbsp;·&nbsp; <strong>HQ:</strong> Goodlettsville, TN &nbsp;·&nbsp; <strong>SEC CIK:</strong> 0000029534</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the Friday closest to Jan 31 (FY2025 ended <strong>Jan 30, 2026</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-05</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> $133 (Sep 5, 2026) &nbsp;·&nbsp; <strong>Shares out:</strong> ~220.6M (diluted, per 10-Q cover page, Jul 31, 2026)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$29.39B <span class="text-muted">(as given; ≈$29.35B using the 220,616,790 shares on the 10-Q cover × $133 — within 0.2% rounding)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended Jul 31, 2026 (Q2 FY2026), filed Aug 27, 2026: <a href="https://www.sec.gov/Archives/edgar/data/29534/000110465926101932/dg-20260731x10q.htm">dg-20260731x10q.htm</a></li>
+          <li>10-K, fiscal year ended Jan 30, 2026 (FY2025), filed Mar 20, 2026: <a href="https://www.sec.gov/Archives/edgar/data/29534/000110465926032325/dg-20260130x10k.htm">dg-20260130x10k.htm</a> — segment/category and shrink detail from the "Segment Reporting" note</li>
+          <li>10-K, fiscal year ended Jan 31, 2025 (FY2024), filed Mar 21, 2025: <a href="https://www.sec.gov/Archives/edgar/data/29534/000155837025003413/0001558370-25-003413-index.htm">filing index</a> — used for the FY2023 comparative balance sheet</li>
+          <li>Q2 FY2025 earnings release (8-K Ex-99), Aug 28, 2025: <a href="https://www.sec.gov/Archives/edgar/data/29534/000110465925084297/tm2524307d1_ex99.htm">tm2524307d1_ex99.htm</a></li>
+          <li>Q3 FY2025 earnings release (8-K Ex-99), Dec 4, 2025: <a href="https://www.sec.gov/Archives/edgar/data/29534/000110465925118286/tm2532496d1_ex99.htm">tm2532496d1_ex99.htm</a></li>
+          <li>Q4 &amp; FY2025 earnings release (8-K Ex-99), Mar 12, 2026: <a href="https://www.sec.gov/Archives/edgar/data/29534/000110465926026697/tm268519d1_ex99.htm">tm268519d1_ex99.htm</a></li>
+          <li>Q1 FY2026 earnings release (8-K Ex-99), Jun 2, 2026: <a href="https://www.sec.gov/Archives/edgar/data/29534/000110465926069198/tm2616084d1_ex99.htm">tm2616084d1_ex99.htm</a></li>
+          <li>Q2 FY2026 earnings release (8-K Ex-99), Aug 27, 2026: <a href="https://www.sec.gov/Archives/edgar/data/29534/000110465926101918/tm2623914d1_ex99.htm">tm2623914d1_ex99.htm</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Dollar General Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; YTD (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Dollar General Corporation (NYSE: DG) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-dg"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-dg",
+          "symbols": [
+            [
+              "DG"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(245, 197, 24, 1)",
+          "trendLineColor": "rgba(0, 0, 0, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW DOLLAR GENERAL MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Dollar General Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p>Dollar General is a small-box, deep-discount ("extreme value") retailer operating <strong>20,959 stores</strong> as of Feb 27, 2026 (10-K date; 21,148 as of the most recent 10-Q, Jul 31, 2026), overwhelmingly under the traditional DG banner, averaging <strong>~7,500 sq ft of selling space</strong> (its newer format runs ~8,500 sq ft). The company deliberately targets <strong>"low and fixed income households often underserved by other retailers"</strong> — per its own 10-K, <strong>~80% of stores sit in towns of 20,000 people or fewer</strong>. It employed <strong>~194,000 full-time and part-time</strong> store, distribution, fleet and administrative employees as of Feb 27, 2026.</p>
+        <p class="mb-0">Beyond the core DG banner, the company operates <strong>DG Market</strong> (a larger format with expanded produce and perishables), <strong>DGX</strong> (a small urban/campus format), <strong>pOpshelf</strong> (a higher-margin discretionary home-décor/beauty concept — expansion was <em>paused</em> in FY2025, with a net 45 stores closed), and <strong>Mi Súper Dollar General</strong> (a small Mexico test launched in 2023, immaterial to consolidated results to date).</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Customer &amp; occasion — who shops Dollar General, and why</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Customer / occasion</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td>Core fill-in shopper</td><td>Low/fixed-income rural &amp; small-town household</td><td>Proximity and convenience for a small basket; everyday consumables priced to compete with a distant grocery/mass retailer</td></tr>
+              <tr><td>Trade-down shopper</td><td>Middle-income household under macro/budget stress</td><td>Value vs. grocery or mass retail when real wages, gas prices or tariff-driven inflation squeeze budgets — a partly countercyclical demand pool</td></tr>
+              <tr><td>Seasonal / occasion shopper</td><td>All income tiers, opportunistic</td><td>Holiday, back-to-school and home/seasonal décor impulse purchases (Seasonal + Home Products categories, Section 3)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>One dominant revenue line, four disclosed categories.</strong> Unlike a club or big-box peer, Dollar General has essentially a single revenue line — merchandise net sales — which the SEC's segment-expense-disaggregation rules now require it to break into four categories (Section 3: Consumables, Seasonal, Home Products, Apparel). There is no membership fee, no material third-party wholesale/distribution revenue, and e-commerce is neither separately broken out nor described as material in the filings reviewed for this playbook — this is a physical, small-box, cash-and-carry business almost in its entirety.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— Merchandising, private brands &amp; the "Back to Basics" reset</span></div>
+      <div class="step-body">
+        <p>Management's "Back to Basics" program — store standards, a labor-investment push, shrink mitigation, and SKU rationalization — is the operating story behind Section 2's margin recovery. Per public reporting cross-referenced against the disclosed shrink figures in Section 3, the company removed roughly 1,000 underperforming SKUs, cutting per-store inventory by ~7%, while incremental "Back to Basics" labor spend (reported at ~$150M) targeted store cleanliness and loss prevention.</p>
+        <p class="mb-0">Owned/exclusive brands are part of the assortment and a stated merchandising lever, but the 10-K sections reviewed for this playbook did not disclose a specific private-brand % of net sales — flagged here rather than estimated.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Distribution: DG Fresh &amp; private fleet</span></div>
+      <div class="step-body">
+        <p class="mb-0">The 10-K references <strong>"multiple temperature-controlled distribution facilities"</strong> supporting <strong>DG Fresh</strong>, the company's self-distribution network for frozen and refrigerated freight, and a company-operated <strong>private fleet</strong> (fleet employees are counted within the ~194,000 headcount). Neither the exact facility count nor the % of frozen/refrigerated volume now self-distributed was quantified in the sections reviewed — noted rather than assumed.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.3 <span class="step-title">— Store economics: growth engine shifting from "more boxes" to "better boxes"</span></div>
+      <div class="step-body">
+        <p>Operating leases dominate the balance sheet: operating lease assets of <strong>$11.07B</strong> and combined current+long-term operating lease liabilities of <strong>$11.14B</strong> at FY2025 year-end — both larger than net property &amp; equipment ($6.40B). New-unit growth has decelerated sharply from Dollar General's historical multi-year pace: FY2025 saw <strong>589 gross openings against 290 closures (net +299, roughly +1.5% unit growth)</strong>, and FY2026 guidance calls for only <strong>~450 U.S. + ~10 Mexico new stores (~460 gross)</strong>.</p>
+        <p class="mb-0">That slower new-store pace sits alongside <strong>~4,730 total planned real-estate projects</strong> for FY2026 once <strong>Project Renovate (~2,000 store remodels)</strong> and <strong>Project Elevate (~2,250 store remodels)</strong> are added to new openings — the arithmetic (2,000 + 2,250 + ~460 ≈ 4,710, close to the guided ~4,730) confirms the growth algorithm has shifted decisively from adding boxes to fixing and remodeling the existing ~21,000-store base.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation (stated priority):</strong> (1) reinvest in stores/remodels and pay down debt — capex guided $1.4-1.5B for FY2026, total debt cut from $7.00B (FY2023) to $4.58B (FY2025); (2) maintain the dividend — $0.59/quarter ($2.36/year), unchanged since fiscal 2023 after 8 consecutive years of increases (2015-2023), yield ≈1.8% at $133; (3) buybacks — <strong>paused since FY2022/2023</strong> (no repurchases appear in the FY2023-FY2025 cash-flow statements reviewed), newly guided to resume at <strong>"up to $700 million" for FY2026</strong> per the Aug 27, 2026 release, alongside the fourth consecutive full-year guidance raise of the cycle.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Income — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (1/30/26)</th><th class="num">FY2024 (1/31/25)</th><th class="num">FY2023 (2/2/24)</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">42,724.4</td><td class="num">40,612.3</td><td class="num">38,691.6</td></tr>
+              <tr><td>Cost of goods sold</td><td class="num">29,624.7</td><td class="num">28,594.8</td><td class="num">26,972.6</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>13,099.7</strong></td><td class="num"><strong>12,017.5</strong></td><td class="num"><strong>11,719.0</strong></td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">10,896.0</td><td class="num">10,303.4</td><td class="num">9,272.7</td></tr>
+              <tr><td><strong>Operating profit</strong></td><td class="num"><strong>2,203.7</strong></td><td class="num"><strong>1,714.1</strong></td><td class="num"><strong>2,446.3</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">230.6</td><td class="num">274.3</td><td class="num">326.8</td></tr>
+              <tr><td>Other (income) expense, net</td><td class="num">8.5</td><td class="num">—</td><td class="num">—</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>1,964.6</strong></td><td class="num"><strong>1,439.8</strong></td><td class="num"><strong>2,119.5</strong></td></tr>
+              <tr><td>Income tax expense</td><td class="num">452.3</td><td class="num">314.5</td><td class="num">458.2</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>1,512.3</strong></td><td class="num"><strong>1,125.3</strong></td><td class="num"><strong>1,661.3</strong></td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$6.85</strong></td><td class="num">$5.11</td><td class="num">$7.55</td></tr>
+              <tr><td>Diluted weighted-avg shares (M)</td><td class="num">220.8</td><td class="num">220.0</td><td class="num">219.9</td></tr>
+              <tr><td>Dividends per share</td><td class="num">$2.36</td><td class="num">$2.36</td><td class="num">$2.36</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td class="num">30.66%</td><td class="num">29.59%</td><td class="num">30.29%</td></tr>
+              <tr><td>SG&amp;A % of sales</td><td class="num">25.50%</td><td class="num">25.37%</td><td class="num">23.97%</td></tr>
+              <tr><td>Operating margin</td><td class="num">5.16%</td><td class="num">4.22%</td><td class="num">6.32%</td></tr>
+              <tr><td>Net margin</td><td class="num">3.54%</td><td class="num">2.77%</td><td class="num">4.29%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">23.02%</td><td class="num">21.85%</td><td class="num">21.62%</td></tr>
+              <tr><td>ROIC <span class="text-muted">(NOPAT ÷ (debt+equity−cash), period-end balances, approx.)</span></td><td class="num">~14.2%</td><td class="num">~10.5%</td><td class="num">~14.5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>This is a real, quantified margin round trip — not a generic "dollar-store struggles" story.</strong> Operating margin fell from 6.32% (FY2023) to 4.22% (FY2024) — a 210-basis-point collapse driven by SG&amp;A deleverage (23.97% → 25.37% of sales, +140bps, on incentive comp, repairs/maintenance and benefits) that outran a modest gross-margin dip. FY2025 recovered 94bps of operating margin to 5.16%, powered almost entirely by gross margin (+107bps to 30.66%) as disclosed <strong>shrink fell from 2.35% of sales (FY2023) to 2.29% (FY2024) to just 1.48% (FY2025)</strong> — an ~80bp swing quantified directly from the 10-K's segment-expense note (Section 3). SG&amp;A, however, has <em>not</em> given back its FY2024 deleverage (25.50% of sales in FY2025, essentially flat to FY2024) — the recovery so far is a gross-margin/shrink story, not yet a full round trip in operating leverage.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> revenue growth was organic and steady (+5.2% FY2025, +5.0% FY2024) — no acquisitions or unit-count surge behind it, since store growth itself has slowed (Section 1). Earnings troughed in FY2024 (diluted EPS $5.11, down 32.4% from FY2023's $7.55) on the SG&amp;A/shrink squeeze, then rebounded 34.1% in FY2025 to $6.85 as shrink mitigation took hold — a partial, gross-margin-led recovery that has not yet restored FY2023's operating margin or SG&amp;A ratio.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K, "Segment Reporting")</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Dollar General reports <strong>a single operating and reportable segment</strong>. As with many single-segment retailers under the amended ASC 280 disclosure rules, the 10-K instead discloses "significant expense categories" within cost of sales and SG&amp;A — and, notably for a shrink-sensitive small-box retailer, it separately breaks out <strong>shrink included in cost of goods sold</strong>, which is the single most useful disclosed number in this entire filing for understanding the FY2024→FY2025 earnings recovery.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Significant segment expense items, incl. disclosed shrink — 3 fiscal years ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">42,724.4</td><td class="num">40,612.3</td><td class="num">38,691.6</td></tr>
+              <tr><td><strong>Shrink included in cost of goods sold</strong></td><td class="num"><strong>634.3</strong></td><td class="num"><strong>928.9</strong></td><td class="num"><strong>910.7</strong></td></tr>
+              <tr><td>— shrink as % of net sales</td><td class="num"><strong>1.48%</strong></td><td class="num">2.29%</td><td class="num">2.35%</td></tr>
+              <tr><td>Cost of goods sold, excluding shrink</td><td class="num">28,990.4</td><td class="num">27,665.9</td><td class="num">26,061.9</td></tr>
+              <tr><td><strong>Total cost of goods sold</strong></td><td class="num"><strong>29,624.7</strong></td><td class="num"><strong>28,594.8</strong></td><td class="num"><strong>26,972.6</strong></td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">10,896.0</td><td class="num">10,303.4</td><td class="num">9,272.7</td></tr>
+              <tr><td><strong>Operating profit</strong></td><td class="num"><strong>2,203.7</strong></td><td class="num"><strong>1,714.1</strong></td><td class="num"><strong>2,446.3</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Net sales by product category ($ millions; % of total net sales)</p>
+    <div class="card shadow-sm accent-yellow mb-3">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Category</th><th class="num">FY2025 $</th><th class="num">FY2025 %</th><th class="num">FY2024 $</th><th class="num">FY2024 %</th><th class="num">FY2023 $</th><th class="num">FY2023 %</th></tr></thead>
+            <tbody>
+              <tr><td>Consumables</td><td class="num">35,053.2</td><td class="num">82.0%</td><td class="num">33,370.9</td><td class="num">82.2%</td><td class="num">31,342.6</td><td class="num">81.0%</td></tr>
+              <tr><td>Seasonal</td><td class="num">4,327.4</td><td class="num">10.1%</td><td class="num">4,073.3</td><td class="num">10.0%</td><td class="num">4,083.8</td><td class="num">10.6%</td></tr>
+              <tr><td>Home products</td><td class="num">2,213.5</td><td class="num">5.2%</td><td class="num">2,074.4</td><td class="num">5.1%</td><td class="num">2,163.8</td><td class="num">5.6%</td></tr>
+              <tr><td>Apparel</td><td class="num">1,130.3</td><td class="num">2.6%</td><td class="num">1,093.7</td><td class="num">2.7%</td><td class="num">1,101.4</td><td class="num">2.8%</td></tr>
+              <tr><td><strong>Total net sales</strong></td><td class="num"><strong>42,724.4</strong></td><td class="num"><strong>100.0%</strong></td><td class="num"><strong>40,612.3</strong></td><td class="num"><strong>100.0%</strong></td><td class="num"><strong>38,691.6</strong></td><td class="num"><strong>100.0%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> Consumables (~82% of sales — paper/cleaning, packaged and perishable food, health &amp; beauty, pet) is the low-margin, high-resilience traffic driver and grew +5.0% in FY2025. The three smaller, more-discretionary categories all <em>decelerated or shrank</em> in FY2024 (Seasonal −0.3%, Home Products −4.1%, Apparel −0.7% vs FY2023) before all three re-accelerated in FY2025 (Seasonal +6.2%, Home Products +6.7%, Apparel +3.3%) — a broad-based recovery across the assortment, not just a Consumables/traffic effect, consistent with management's own description of FY2025 comp growth as spanning "consumables, seasonal, home products, and apparel" (Q3 FY2025 release). No "Other"/acquired-distribution bucket exists to dilute margin — DG's blended margin moves entirely on its own merchandise mix, shrink and cost discipline.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; YTD (10-Q, period ended Jul 31, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 (13 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026 (7/31/26)</th><th class="num">Q2 FY2025 (8/1/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">11,290.4</td><td class="num">10,727.7</td><td class="num">+5.2%</td></tr>
+              <tr><td>Cost of goods sold</td><td class="num">7,609.5</td><td class="num">7,366.1</td><td class="num">+3.3%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>3,680.9</strong></td><td class="num"><strong>3,361.7</strong></td><td class="num">+9.5%</td></tr>
+              <tr><td>SG&amp;A</td><td class="num">2,911.8</td><td class="num">2,766.2</td><td class="num">+5.3%</td></tr>
+              <tr><td><strong>Operating profit</strong></td><td class="num"><strong>769.2</strong></td><td class="num"><strong>595.4</strong></td><td class="num"><strong>+29.2%</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">42.9</td><td class="num">57.7</td><td class="num">−25.7%</td></tr>
+              <tr><td>Income before taxes</td><td class="num">726.3</td><td class="num">537.7</td><td class="num">+35.1%</td></tr>
+              <tr><td>Income tax expense</td><td class="num">176.0</td><td class="num">126.3</td><td class="num">+39.4%</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>550.3</strong></td><td class="num"><strong>411.4</strong></td><td class="num">+33.8%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$2.48</strong></td><td class="num">$1.86</td><td class="num">+33.3%</td></tr>
+              <tr><td>Diluted shares (M, implied)</td><td class="num">~221.9</td><td class="num">~221.2</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">YTD (26 weeks)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">YTD FY2026</th><th class="num">YTD FY2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">22,077.3</td><td class="num">21,163.7</td><td class="num">+4.3%</td></tr>
+              <tr><td>Operating profit</td><td class="num">1,407.7</td><td class="num">1,171.5</td><td class="num">+20.1%</td></tr>
+              <tr><td>Net income</td><td class="num">994.4</td><td class="num">803.4</td><td class="num">+23.8%</td></tr>
+              <tr><td>Diluted EPS (sum of quarters)</td><td class="num">$4.48</td><td class="num">$3.64</td><td class="num">+23.1%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">The Q2 FY2026 beat is partly a one-time tariff refund — here's the clean version</p>
+        <p>Following the February 2026 Supreme Court ruling invalidating tariffs imposed under the International Emergency Economic Powers Act (IEEPA) — the same ruling that produced Target's tariff refund in the same quarter — Dollar General recognized <strong>IEEPA tariff-refund benefits in Q2 FY2026</strong>. Per the earnings release: an <strong>~81 basis-point gross-margin benefit</strong> and <strong>~66 basis-point operating-margin benefit</strong> after reinvestment, worth roughly <strong>$0.25 per share</strong> in the quarter, with management estimating the same ~$0.25/share for the full FY2026 year (i.e., no further incremental benefit expected in H2).</p>
+        <ul class="mb-0">
+          <li><strong>Ex-tariff-refund Q2 FY2026 gross margin ≈ 31.8%</strong> (32.6% − 0.81pt) — still up ~50bps y/y on shrink/LIFO/distribution-cost improvement alone.</li>
+          <li><strong>Ex-tariff-refund Q2 FY2026 operating margin ≈ 6.15%</strong> (6.81% − 0.66pt) — up from 5.55% a year ago, a genuine ~60bp improvement even excluding the refund.</li>
+          <li>The FY2026 guidance raise to <strong>$7.80-$8.00 diluted EPS</strong> (from $7.20-$7.45) bakes in the ~$0.25/share tariff benefit; a cleaner run-rate for FY2026 is closer to <strong>$7.55-$7.75</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Quarterly commentary (management, Q2 FY2026 release)</p>
+        <ul class="mb-0">
+          <li><strong>Comparable sales +3.5%</strong> — traffic +2.0%, average ticket +1.5%. <strong>Both traffic and ticket positive</strong> — broad, not price/mix-only, growth across all four merchandise categories.</li>
+          <li>SG&amp;A held essentially flat at 25.79% of sales (vs. 25.79% prior year) — higher depreciation/amortization offset by lower rent as a % of sales.</li>
+          <li>Store count reached 21,148 (up 255 net YTD: 321 openings, 66 closures).</li>
+          <li>Guidance raised for the second time in FY2026: net sales growth 4.0-4.3% (was 3.7-4.2%), comp sales 2.5-2.9% (was 2.2-2.7%), diluted EPS $7.80-$8.00 (was $7.20-$7.45); capex maintained at $1.4-1.5B; <strong>new: share repurchases of up to $700 million</strong> — the first buyback guidance in several years.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through Jul 31, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − YTD FY2025 + YTD FY2026</span></div>
+<pre><code>Net sales ................ ~$43.64B
+Operating income .......... ~$2.44B   (op margin ~5.6%, includes ~$0.25/sh tariff refund in H1)
+Net income ................ ~$1.70B
+Diluted EPS (TTM) ......... ~$7.69</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Jan 30, 2026<br><span class="fw-normal small">FY2025</span></th><th class="num">Jan 31, 2025<br><span class="fw-normal small">FY2024</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">1,138.5</td><td class="num">932.6</td><td class="num">+205.9</td></tr>
+                  <tr><td>Merchandise inventories</td><td class="num">6,331.9</td><td class="num">6,711.2</td><td class="num">−379.4</td></tr>
+                  <tr><td>Total current assets</td><td class="num">7,897.8</td><td class="num">8,163.9</td><td class="num">−266.1</td></tr>
+                  <tr><td>Net property &amp; equipment</td><td class="num">6,398.6</td><td class="num">6,209.5</td><td class="num">+189.1</td></tr>
+                  <tr><td>Operating lease assets</td><td class="num">11,072.5</td><td class="num">11,163.8</td><td class="num">−91.3</td></tr>
+                  <tr><td>Goodwill + intangibles</td><td class="num">5,538.6</td><td class="num">5,538.3</td><td class="num">+0.3</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>30,963.7</strong></td><td class="num"><strong>31,132.7</strong></td><td class="num"><strong>−169.0</strong></td></tr>
+                  <tr><td>Accounts payable</td><td class="num">4,051.6</td><td class="num">3,833.1</td><td class="num">+218.5</td></tr>
+                  <tr><td>Current portion of LT obligations</td><td class="num">14.4</td><td class="num">519.5</td><td class="num">−505.1</td></tr>
+                  <tr><td>Long-term obligations</td><td class="num">4,565.9</td><td class="num">5,719.0</td><td class="num">−1,153.1</td></tr>
+                  <tr><td><strong>Total debt</strong></td><td class="num"><strong>4,580.3</strong></td><td class="num"><strong>6,238.5</strong></td><td class="num"><strong>−1,658.2</strong></td></tr>
+                  <tr><td>Operating lease liabilities (curr.+LT)</td><td class="num">11,138.4</td><td class="num">11,224.9</td><td class="num">−86.5</td></tr>
+                  <tr><td>Total liabilities</td><td class="num">22,451.8</td><td class="num">23,719.0</td><td class="num">−1,267.2</td></tr>
+                  <tr><td><strong>Total shareholders' equity</strong></td><td class="num"><strong>8,512.0</strong></td><td class="num"><strong>7,413.7</strong></td><td class="num"><strong>+1,098.3</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">3,634.5</td><td class="num">2,996.1</td><td class="num">+638.4</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">1,241.2</td><td class="num">1,309.9</td><td class="num">−68.7</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>2,393.3</strong></td><td class="num"><strong>1,686.2</strong></td><td class="num"><strong>+707.1</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">519.5</td><td class="num">519.0</td><td class="num">+0.5</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+                  <tr><td>Long-term debt repaid, net</td><td class="num">(1,677.2)</td><td class="num">(770.2)</td><td class="num">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Dividend:</strong> $0.59/quarter, $2.36/year — unchanged since FY2023 after 8 straight annual increases (2015-2023). Yield at $133 ≈ <strong>1.77%</strong>; payout ≈ <strong>34%</strong> of FY2025 EPS (≈31% of TTM EPS).</li>
+              <li><strong>Buyback:</strong> ~$1.4B authorization outstanding but <strong>no repurchases FY2023-FY2025</strong>; FY2026 guidance newly adds <strong>up to $700M</strong> — first repurchase signal in years.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Leverage fell sharply:</strong> total debt cut from <strong>$7.00B (FY2023)</strong> to <strong>$6.24B (FY2024)</strong> to <strong>$4.58B (FY2025)</strong>, and held roughly flat at <strong>$4.57B</strong> through Q2 FY2026. Net debt: $5.31B (FY2024) → $3.44B (FY2025) → ~$2.98B (Q2 FY2026). <strong>Net debt / FY2025 EBITDA ≈ 1.06×</strong>, improving to <strong>~0.85×</strong> on a TTM basis through Q2 FY2026 — genuinely low leverage for DG's own history. Dollar General carries investment-grade credit ratings (widely reported; not independently re-verified against a rating-agency source for this playbook).</li>
+          <li><strong>Equity grew $1.10B</strong> to $8.51B on retained-earnings build (net income less dividends), consistent with no buybacks pulling equity down.</li>
+          <li><strong>Working capital is clean, arguably better than clean:</strong> merchandise inventories <em>fell</em> 5.7% in FY2025 even as sales grew 5.2% — inventory turns improved from ~4.17× (FY2024) to ~4.54× (FY2025). This directly reflects the "Back to Basics" SKU-rationalization program (~1,000 SKUs removed, per-store inventory down ~7% per public reporting) — the opposite of the markdown-risk pattern the retail template warns about.</li>
+          <li><strong>FCF rose 41.9%</strong> to $2.39B in FY2025 on higher OCF (working-capital tailwind, stronger earnings) and lower capex. On a rolling TTM basis through Q2 FY2026, FCF is ~$2.01B (H1 FY2026 FCF of $738M trailed H1 FY2025's $1,121M on an inventory rebuild ahead of guided sales growth and a modest capex step-up) — still a healthy ~6.9% FCF yield on the ~$29.35B market cap.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Quarter</th><th class="num">Comp sales</th><th class="num">Traffic</th><th class="num">Ticket</th><th class="num">Diluted EPS</th><th>Guidance action</th></tr></thead>
+            <tbody>
+              <tr><td>Q2 FY2025 (Aug 2025)</td><td class="num text-success">+2.8%</td><td class="num">+1.5%</td><td class="num">+1.2%</td><td>$1.86 (+9.4%)</td><td>Raised (2nd time, FY25)</td></tr>
+              <tr><td>Q3 FY2025 (Nov 2025)</td><td class="num text-success">+2.5%</td><td class="num">+2.5%</td><td class="num">0.0%</td><td>$1.28 (+43.8%)</td><td>Raised (3rd time, FY25)</td></tr>
+              <tr><td>Q4 FY2025 (Jan 2026)</td><td class="num text-success"><strong>+4.3%</strong></td><td class="num">+2.6%</td><td class="num">+1.7%</td><td>$1.93 (+121.8%)</td><td>FY25 final: comp +3.0%, EPS $6.85</td></tr>
+              <tr><td>Q1 FY2026 (May 2026)</td><td class="num text-success">+2.0%</td><td class="num">+1.4%</td><td class="num">+0.5%</td><td>$2.00 (+12.4%)</td><td>Raised (1st time, FY26)</td></tr>
+              <tr><td>Q2 FY2026 (Jul 2026)</td><td class="num text-success">+3.5%</td><td class="num">+2.0%</td><td class="num">+1.5%</td><td>$2.48 (+33.3%)<span class="text-muted">*</span></td><td>Raised (2nd time, FY26)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">*Q2 FY2026 EPS includes ~$0.25/share of one-time IEEPA tariff-refund benefit (Section 4). Traffic and ticket have both been positive every quarter shown — a high-quality, broad-based comp trend, not a price/mix-only effect.</p>
+
+    <p class="fw-semibold mb-2">Footprint, scale &amp; inventory efficiency</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Store count (10-K date, Feb 27, 2026)</td><td class="num">20,959</td></tr>
+              <tr><td>Store count (10-Q date, Jul 31, 2026)</td><td class="num">21,148</td></tr>
+              <tr><td>FY2025 openings / closures / net</td><td class="num">589 / 290 / +299 (~+1.5%)</td></tr>
+              <tr><td>FY2026 planned new stores</td><td class="num">~450 US + ~10 Mexico (~460 gross)</td></tr>
+              <tr><td>FY2026 total real-estate projects (new + remodels)</td><td class="num">~4,730 (incl. Project Renovate ~2,000 &amp; Project Elevate ~2,250)</td></tr>
+              <tr><td>Avg. selling square footage</td><td class="num">~7,500 sq ft (new format ~8,500 sq ft)</td></tr>
+              <tr><td>Employees (Feb 27, 2026)</td><td class="num">~194,000 FT/PT</td></tr>
+              <tr><td>Inventory turns</td><td class="num">FY2025 ~4.54× (FY2024 ~4.17×)</td></tr>
+              <tr><td>Inventory growth vs. sales growth, FY2025</td><td class="num text-success">−5.7% vs. +5.2% (no markdown-risk buildup)</td></tr>
+              <tr><td>Shrink, % of net sales</td><td class="num">FY2025 1.48% (FY2024 2.29%, FY2023 2.35%)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> Dollar General's core customer is a low-and-fixed-income, often rural household — a segment exposed on both sides of the current macro backdrop: downside from thinner wallets, gas prices and tariff-driven price sensitivity, but partly countercyclical upside as a trade-down destination when middle-income households get squeezed. The May 2026 stock sell-off (Section 7) tracked a record-low University of Michigan consumer-sentiment reading and elevated year-ahead inflation expectations — yet DG's own comp-sales trend stayed positive and traffic-led through that same window, underscoring that the operating business and the macro narrative moved on different tracks over the past year.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (~Sept 2025, stock ~$110, ~20× approx. TTM EPS)</span></div>
+      <div class="step-body">
+        <p class="mb-0">Coming off Q2 FY2025 results (Aug 28, 2025: comp +2.8%, EPS $1.86 up 9.4%, guidance raised for the second time), DG had rallied roughly 21.5% over the prior three months — enough to push technical indicators (RSI) into "overbought" territory per contemporaneous financial-media coverage, even as the fundamental picture was steadily improving.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: technical pullback, not fundamental (Sept → Nov 2025, $110 → $100)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li>The stock slid to ~$100 by November 2025 largely on <strong>profit-taking after the "overbought" run</strong> rather than any negative company news — a routine Nov 13, 2025 8-K (COO promotion of Emily C. Taylor, elimination of the EVP Strategy &amp; Development role) was a minor governance item, not a market-moving event.</li>
+          <li>No earnings print fell in this window — Q3 FY2025 results were still three weeks away.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: the beat-and-raise streak to a 52-week high (Nov 2025 → Feb 2026, $100 → $156)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2025 earnings (Dec 4, 2025):</strong> comp sales +2.5%, entirely traffic-driven (traffic +2.5%, ticket flat); diluted EPS $1.28, up 43.8% y/y and well above the ~$0.92 consensus estimate per contemporaneous reporting; guidance raised for the third time in FY2025 (net sales growth to 4.7-4.9%, comp to 2.5-2.7%, EPS to $6.30-$6.50).</li>
+          <li>The print extended a run of consecutive quarterly beats and drew analyst upgrades through January-February 2026; the stock reached a <strong>52-week high near $155-$156</strong> in early February 2026, up double digits year-to-date at that point.</li>
+          <li>Approximate multiple at the peak: TTM EPS around that date (~$5.79, using FY2024 EPS rolled forward through Q3 FY2025) implies <strong>~27× trailing</strong> — a rich multiple by DG's own recent history, reflecting the market paying up for "proof" that Back to Basics was working.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.4 <span class="step-title">— Leg 3: guidance-disappointment de-rating into a macro shock (Feb → May 2026, $156 → $100)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q4 &amp; FY2025 earnings (Mar 12, 2026):</strong> the quarter itself was strong (Q4 comp +4.3%, Q4 EPS $1.93 up 121.8%; full-year comp +3.0%, full-year EPS $6.85 up 34.1%), but <strong>initial FY2026 guidance of $7.10-$7.35 diluted EPS (+3.7-6.6% y/y)</strong> looked conservative against the expectations built up during the Jan-Feb run — the stock fell roughly 9% on the print, the market's real referendum on the recovery's durability.</li>
+          <li>The slide continued into May 2026: on <strong>May 11, 2026 the stock fell ~7.6% intraday with no company-specific news</strong>, coinciding with a <strong>record-low preliminary University of Michigan consumer-sentiment reading (48.2)</strong> and elevated year-ahead inflation expectations (~4.5%, with roughly 30% of consumers spontaneously citing tariffs) — a broad, macro-driven de-rating of consumer-facing stocks, not a DG-specific problem.</li>
+          <li>By mid-May 2026 the stock had round-tripped back to <strong>~$100</strong>, down more than 20% year-to-date at that point, at an approximate <strong>~15× multiple on FY2025's actual $6.85 EPS</strong> — nearly half the Feb-2026 peak multiple on almost no change in the underlying comp trend.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.5 <span class="step-title">— Leg 4: reassurance via two more beat-and-raises (May → Sept 2026, $100 → $133)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q1 FY2026 earnings (Jun 2, 2026):</strong> comp +2.0% (traffic +1.4%, ticket +0.5%), diluted EPS $2.00 up 12.4%; guidance raised for the first time in FY2026, to $7.20-$7.45 — evidence the March-2026 guidance had been conservative, not a sign of a slowing business.</li>
+          <li><strong>Q2 FY2026 earnings (Aug 27, 2026):</strong> comp +3.5% (traffic +2.0%, ticket +1.5%), diluted EPS $2.48 up 33.3% (aided by the ~$0.25/share IEEPA tariff refund, Section 4); guidance raised again to $7.80-$8.00, and management newly guided to <strong>up to $700 million of share repurchases</strong> for FY2026 — the clearest capital-return confidence signal in years.</li>
+          <li>The stock recovered to <strong>~$133</strong> by the Sept 5, 2026 playbook date — roughly a <strong>17× TTM multiple</strong>, meaningfully below the Feb-2026 peak (~27×) but above the May-2026 trough (~15×).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> across this entire 12-month round trip, Dollar General's own comp sales never went negative and were traffic-led in every quarter reported — the operating business (Back to Basics shrink and inventory gains, disclosed directly in the 10-K) improved steadily throughout. The stock's ~55% peak-to-trough-to-partial-recovery swing was driven almost entirely by (1) a technical overbought correction, (2) a guidance-expectations mismatch after a euphoric run, and (3) a macro consumer-sentiment shock unrelated to DG's own execution. The live debate now is whether $133 (~17×) fairly splits the difference between "proven, durable turnaround" (which would argue for re-testing the Feb-2026 multiple) and "still just a dollar-store business with slowing unit growth and a low-income customer exposed to tariff/inflation policy" (which would argue the May-2026 multiple was closer to fair value).</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of ~$133)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>$133</td></tr>
+              <tr><td>TTM P/E (through Q2 FY2026, TTM EPS ~$7.69)</td><td>~17.3×</td></tr>
+              <tr><td>FY2026E P/E (guided EPS $7.80-$8.00, midpoint $7.90, incl. tariff refund)</td><td>~16.8×</td></tr>
+              <tr><td>FY2026E P/E, ex-tariff-refund (clean midpoint ~$7.65)</td><td>~17.4×</td></tr>
+              <tr><td>EV / EBIT (EV incl. operating lease liabilities; TTM EBIT ~$2.44B)</td><td>~18.0×</td></tr>
+              <tr><td>Dividend yield ($2.36/share)</td><td>~1.8%</td></tr>
+              <tr><td>FCF yield (TTM FCF ~$2.01B / ~$29.35B mkt cap)</td><td>~6.9%</td></tr>
+              <tr><td>10-yr forward P/E range (approx., not filing-sourced)</td><td>~14× (2024 crisis low) to ~28× (2021-22 boom / Feb-2026 peak); "normal" ~18-20×</td></tr>
+              <tr><td>Approx. multiple, ~1-yr-ago (Sept 2025, ~$110)</td><td>~20× (approx., TTM EPS ~$5.40 then)</td></tr>
+              <tr><td>Approx. multiple, Feb-2026 peak (~$156)</td><td>~27× (approx.)</td></tr>
+              <tr><td>Approx. multiple, May-2026 low (~$100)</td><td>~15× (on FY2025 actual $6.85 EPS)</td></tr>
+              <tr><td>52-week low / high</td><td>$100 / $156</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>n/a — not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Dollar General has <strong>~220.6M diluted shares</strong> (10-Q cover page, Jul 31, 2026), so <strong>market cap ($B) ≈ share price ($) × 0.2206</strong> — e.g. at <strong>$133 → ~$29.35B</strong>, closely reconciling with the ~$29.39B figure given for this playbook (implied share count 220.98M, within 0.2%). Buybacks have been paused for years but FY2026 guidance newly includes up to $700M of repurchases — if executed, the multiplier will bend down modestly as shares retire.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$81</td><td class="num">~$17.9B</td><td>Bear-case</td></tr>
+              <tr><td class="num">$100</td><td class="num">~$22.1B</td><td>Nov-2025 &amp; May-2026 lows / 52-week low</td></tr>
+              <tr><td class="num">$106</td><td class="num">~$23.4B</td><td>Low-base case</td></tr>
+              <tr><td class="num">$110</td><td class="num">~$24.3B</td><td>~1-yr-ago level (Sept 2025)</td></tr>
+              <tr><td class="num">$133</td><td class="num">~$29.4B</td><td>Price at write-up (as given)</td></tr>
+              <tr><td class="num">$141</td><td class="num">~$31.1B</td><td>Base-case</td></tr>
+              <tr><td class="num">$156</td><td class="num">~$34.4B</td><td>Feb-2026 peak / 52-week high</td></tr>
+              <tr><td class="num">$180</td><td class="num">~$39.7B</td><td>Bull-case</td></tr>
+              <tr><td class="num">$224</td><td class="num">~$49.4B</td><td>Blue-sky case</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid — FY2027E (fiscal year ending ~Jan 2028; forward-looking, clean-EPS basis excluding one-time items)</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $133</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — comp growth reverses, shrink gains give back some of the FY2025 improvement, SG&amp;A stays deleveraged, tariff costs return without an offsetting refund</td><td>FY2027E clean EPS ~$6.75</td><td class="num">12×</td><td class="num"><strong>$81</strong></td><td class="num">−39%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — comp growth stalls near flat, clean FY2026 run-rate (~$7.65) barely grows as unit-growth slowdown and macro headwinds offset shrink gains</td><td>FY2027E clean EPS ~$7.60</td><td class="num">14×</td><td class="num"><strong>$106</strong></td><td class="num">−20%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — Back to Basics comps (+2-3%) and shrink discipline persist; SG&amp;A leverage improves modestly; multiple holds near today's level</td><td>FY2027E clean EPS ~$8.30</td><td class="num">17×</td><td class="num"><strong>$141</strong></td><td class="num">+6%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — comps sustain +3-4% traffic-led growth, the new $700M buyback executes and reduces share count, operating margin continues recovering toward FY2023 levels</td><td>FY2027E clean EPS ~$9.00</td><td class="num">20×</td><td class="num"><strong>$180</strong></td><td class="num">+35%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — durable multi-year re-rating back toward the Feb-2026 peak multiple on proven, sustained execution rather than a single good quarter</td><td>FY2028E clean EPS ~$9.75</td><td class="num">23×</td><td class="num"><strong>$224</strong></td><td class="num">+68%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $133 ≈ 20-39%</strong> (to the bear/low-base zone $81-$106; the nearer soft floor sits at $100, the actual level the stock touched twice this year, ≈ −25%).</li>
+          <li><strong>Upside potential from $133 ≈ 6-69%</strong> over 1-2 years if Back to Basics comp/shrink gains prove durable and the new $700M buyback executes, plus a ~1.8%/yr dividend.</li>
+          <li><strong>Skew:</strong> modestly favorable but not obviously cheap — even the "low base" case ($106) sits only slightly below this year's two actual $100 lows, the base case is roughly flat-to-slightly-positive from here, and bull/blue-sky require only a return toward multiples DG has already traded at twice in the past year (17× now, ~27× at the Feb-2026 peak). The stock is not statistically cheap on trailing P/E (~17.3×) but is reasonably priced on FCF yield (~6.9%) given the shrink/inventory tailwinds are real and disclosed, not promotional.
+          <li><strong>Better entry:</strong> risk/reward improved materially near <strong>$100-$110</strong> (~13-16× clean forward EPS, ~2.1-2.4% yield) — around the two actual 2025-2026 lows.</li>
+          <li><strong>Trim / avoid zone:</strong> above <strong>$155-$160</strong> without confirmation that FY2027 guidance holds a durable 17-20× multiple — that level re-rates back to the Feb-2026 peak multiple (~27×) on the strength of a single good quarter, precisely the setup that unwound between March and May 2026.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Comp sales positive and <strong>traffic-led every quarter</strong> for at least five straight prints (+2.8% to +4.3%) — high-quality, broad-based demand, not price/mix</td><td>The stock's own 12-month history (a 42% round trip and back) shows how fast sentiment can swing on the same set of facts</td></tr>
+              <tr><td>"Back to Basics" shrink program is real and quantified: shrink fell from 2.35% (FY2023) to 1.48% (FY2025) of sales — an ~80bp structural margin tailwind directly disclosed in the 10-K</td><td>FY2026 guided EPS ($7.80-$8.00) is inflated by ~$0.25/share of one-time IEEPA tariff refund that will not repeat in FY2027 — clean run-rate is closer to $7.55-$7.75</td></tr>
+              <tr><td>Inventory discipline: merchandise inventories fell 5.7% in FY2025 even as sales grew 5.2% (inventory turns 4.17× → 4.54×) — the opposite of a markdown-risk buildup</td><td>SG&amp;A has not given back its FY2024 deleverage (25.50% of sales in FY2025 vs. 23.97% in FY2023) — the margin recovery so far is gross-margin/shrink-led only, not a full round trip</td></tr>
+              <tr><td>Balance sheet dramatically de-levered: total debt cut from $7.00B (FY2023) to $4.58B (FY2025); net debt/TTM EBITDA ~0.85× — among the lowest leverage in DG's recent history</td><td>Operating margin (5.16% FY2025) remains well below FY2023's 6.32% — the "recovery" is partial, not complete</td></tr>
+              <tr><td>First buyback guidance in years (up to $700M for FY2026) alongside a fourth consecutive guidance raise — balance-sheet confidence and an EPS-accretion tailwind</td><td>Unit growth has slowed sharply (net +299 stores FY2025, ~460 planned FY2026 gross vs. DG's historical multi-year pace) and pOpshelf expansion was paused with net closures — the store-growth engine is running much slower while the base business is repaired</td></tr>
+              <tr><td>~6.9% FCF yield at $133, alongside a ~1.8% dividend — real cash generation, not a story stock</td><td>Deeply exposed to the low-and-fixed-income consumer and to tariff/import-cost policy swings — management flagged "the dynamic and uncertain tariff environment" extensively in every release reviewed</td></tr>
+              <tr><td>Multiple has already de-rated from the Feb-2026 peak (~27×) back to ~17×, i.e., some of the "priced for perfection" risk has already been worked off</td><td>The May-2026 -7.6% single-day drop happened with "no company-specific news" — the stock trades as much on macro/consumer-sentiment headlines as on its own execution, which cuts both ways</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 earnings (expected ~early December 2026)</strong> — the next read on whether traffic-led comps and shrink gains continue at the same pace.</li>
+          <li><strong>Holiday-quarter results &amp; initial FY2027 guidance (Q4 FY2026, report ~March 2027)</strong> — given that an underwhelming initial guide in March 2026 triggered the prior leg down, this print's guidance-vs-expectations gap matters as much as the quarter itself.</li>
+          <li><strong>Shrink trend</strong> — needs to hold near FY2025's 1.48%-of-sales level or keep improving; a reversal would remove the single largest disclosed margin tailwind.</li>
+          <li><strong>Buyback execution</strong> — whether Dollar General actually deploys the newly guided "up to $700 million" in FY2026, and at what pace and price.</li>
+          <li><strong>Consumer-sentiment and macro data</strong> (University of Michigan sentiment, real wages, tariff policy, SNAP/benefit changes) — DG's low-and-fixed-income customer base makes it unusually exposed to these swings even when its own operations are healthy.</li>
+          <li><strong>Unit growth trajectory</strong> — watch whether the ~460-store FY2026 plan holds, whether pOpshelf expansion resumes, and progress on Project Renovate/Project Elevate remodels.</li>
+          <li><strong>Tariff policy path</strong> — the ~$0.25/share FY2026 refund benefit is a known, one-time item; watch for new tariff actions that could reverse the benefit or add fresh cost pressure.</li>
+          <li><strong>SG&amp;A leverage</strong> — sales growth needs to outpace cost growth for the operating-margin recovery to extend past shrink alone; FY2025's SG&amp;A ratio (25.50%) is still above FY2023's (23.97%).</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow mb-3">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Primary SEC filings (all figures in Sections 1-8 are sourced from these)</p>
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/29534/000110465926101932/dg-20260731x10q.htm">10-Q, quarter ended Jul 31, 2026 (Q2 FY2026)</a> — filed Aug 27, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/29534/000110465926032325/dg-20260130x10k.htm">10-K, fiscal year ended Jan 30, 2026 (FY2025)</a> — filed Mar 20, 2026; segment/category and shrink detail in the "Segment Reporting" note; Item 1 Business for store format, employee count and customer description</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/29534/000155837025003413/0001558370-25-003413-index.htm">10-K, fiscal year ended Jan 31, 2025 (FY2024)</a> — filed Mar 21, 2025; used for the comparative FY2023 (Feb 2, 2024) balance sheet</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/29534/000110465925084297/tm2524307d1_ex99.htm">Q2 FY2025 earnings release (8-K Ex-99)</a> — Aug 28, 2025</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/29534/000110465925111359/tm2530935d1_8k.htm">8-K, Item 5.02 officer changes</a> — Nov 13, 2025 (COO promotion; Section 7 context)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/29534/000110465925118286/tm2532496d1_ex99.htm">Q3 FY2025 earnings release (8-K Ex-99)</a> — Dec 4, 2025</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/29534/000110465926026697/tm268519d1_ex99.htm">Q4 &amp; FY2025 earnings release (8-K Ex-99)</a> — Mar 12, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/29534/000110465926069198/tm2616084d1_ex99.htm">Q1 FY2026 earnings release (8-K Ex-99)</a> — Jun 2, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/29534/000110465926101918/tm2623914d1_ex99.htm">Q2 FY2026 earnings release (8-K Ex-99)</a> — Aug 27, 2026</li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000029534&type=10-K">SEC EDGAR — all Dollar General filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Secondary / market-context sources (not SEC filings — used only for stock-price-reaction color in Section 7; not independently verified against a primary source)</p>
+        <ul class="mb-0 small">
+          <li><a href="https://finance.yahoo.com/news/why-dollar-general-dg-stock-165119502.html">Yahoo Finance — "Why Dollar General (DG) Stock Is Falling Today"</a> (Nov-2025 overbought-pullback context)</li>
+          <li><a href="https://ca.finance.yahoo.com/news/dollar-general-corporation-dg-hit-141502125.html">Yahoo Finance — "Dollar General Corporation (DG) Hit a 52-Week High"</a> (Feb-2026 peak context)</li>
+          <li><a href="https://www.tikr.com/blog/dollar-general-nyse-dg-stock-drops-9-despite-earnings-beat">TIKR — "Dollar General Stock Drops 9% Despite Earnings Beat"</a> (Mar-2026 guidance-reaction context)</li>
+          <li><a href="https://www.tikr.com/blog/dollar-general-fell-7-this-week-heres-why-the-selloff-may-be-overdone">TIKR — "Dollar General Fell 7% This Week"</a> (May-2026 consumer-sentiment-shock context)</li>
+          <li><a href="https://markets.financialcontent.com/stocks/article/stockstory-2026-8-27-dollar-general-dg-stock-trades-up-here-is-why">StockStory — Q2 FY2026 earnings reaction</a> (Aug-2026)</li>
+          <li><a href="https://finance.yahoo.com/news/back-basics-back-growth-inside-143900027.html">Yahoo Finance / Zacks — "Back to Basics or Back to Growth? Inside Dollar General's 2025 Plan"</a> (strategy-name and SKU-rationalization context)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Dollar General Corporation SEC filings and earnings releases; fiscal year ends the Friday closest to Jan 31 (FY2025 ended Jan 30, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Rankings — Upside vs. Downside (Retail)</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --nav-blue:#04264d;
+    --nav-yellow:#ffd60a;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #1a5c1a 0%, #198754 55%, #2ea043 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-darkred{ border-left:5px solid #7a1420; }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-green);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-green); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table thead th{ background:#eef3fb; }
+  table td.num, table th.num{ text-align:center; white-space:nowrap; }
+
+  /* Ranking table: bands now reflect Permanent-Capital-Loss risk tier (see §1),
+     not raw rank quartile — green (lowest PCL risk) fading to dark red (highest) */
+  table.rank-table thead th.industry-header{
+    background:#198754 !important; color:#fff; text-align:center;
+    font-weight:700; letter-spacing:.08em; font-style:normal;
+  }
+  table.rank-table tbody tr.tier-q1 > *{ background:#c9e7d5 !important; }
+  table.rank-table tbody tr.tier-q2 > *{ background:#fff1c2 !important; }
+  table.rank-table tbody tr.tier-q3 > *{ background:#fbe2c8 !important; }
+  table.rank-table tbody tr.tier-q4 > *{ background:#f8d0d5 !important; }
+  table.rank-table tbody tr.tier-q5 > *{ background:#e79aa4 !important; }
+  table.rank-table td.rank-num{ font-weight:700; font-size:1.05rem; text-align:center; }
+  table.rank-table td.ticker-cell{ font-weight:700; white-space:nowrap; }
+  table.rank-table td.pcl-cell{ white-space:nowrap; font-weight:600; font-size:.85rem; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#04264d; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes — one per ranked ticker */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#5BF527;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.4rem;
+  }
+  .step-box .step-bar .step-title{
+    font-weight:700;
+  }
+  .step-box .step-bar .pcl-pill{
+    background:rgba(255,255,255,.14); color:#fff; font-weight:700;
+    border-radius:999px; padding:.15rem .7rem; font-size:.78rem; letter-spacing:0;
+  }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK RANKINGS</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Rankings · <code style="background:rgba(0,0,0,.15);">Retail</code> · Sept 2026</span>
+        <h1 class="display-6 fw-bold">Stock Rankings: Upside vs. Downside — Retail Industry</h1>
+        <p class="lead mb-0">Thirty-nine retailers, ranked #1 (lowest chance of permanent capital loss combined with the best available upside) to #39 (highest chance of permanent capital loss). <strong>Re-ranked 2026-09</strong> around a single governing rule — see §1, "Main Rule Followed for Ranking" — after a reader asked why Home Depot ranked below thinly-capitalized names like Cars.com and 1-800-Flowers. Built entirely from the downside-risk range, upside-potential range, balance-sheet leverage, and "skew" verdict stated in each stock's own valuation section in <code style="background:rgba(0,0,0,.15);">PLAYBOOKS-Retail/</code>, cross-checked against <code style="background:rgba(0,0,0,.15);">PE-Retail.html</code> and the five-year charts in <code style="background:rgba(0,0,0,.15);">CHARTS/USA-RETAIL-INDUSTRY.pdf</code> — no external sources used.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Tier 1 — lowest permanent-capital-loss risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Tier 2 — low</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:#fbe2c8;"></span>Tier 3 — moderate</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Tier 4 — high</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:#7a1420;"></span>Tier 5 — very high (avoid / speculative-only)</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the ranking works</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#mainrule">Main Rule Followed for Ranking</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#ranking">The Ranking — Retail Industry</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#method">How the Ranking Was Derived</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">4</span><a href="#detail">Per-Ticker Detail</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bottomline">Bottom Line</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. MAIN RULE -->
+  <section id="mainrule" class="mb-5">
+    <h2 class="section-title">1. Main Rule Followed for Ranking — Focus First on Chances of Permanent Capital Loss</h2>
+
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body">
+        <p class="mb-2"><strong>Governing philosophy: "Heads I win, tails I don't lose."</strong> Between two stocks, the one with the lower chance of a <em>permanent</em> capital loss is preferred even if its headline upside is smaller. Example: Stock A offers 15% upside with a 2% chance of permanent capital loss; Stock B offers 50% upside with a 20% chance of permanent capital loss. Stock A is the better holding — the much larger chance of an unrecoverable loss on B is not compensated for by its bigger headline number.</p>
+        <p class="mb-0"><strong>Definition of permanent capital loss used on this page:</strong> buy the stock today, hold it for five years, and the price simply keeps going down over that window — at the five-year mark it is worth <em>less</em> than what was paid, with no recovery. This is different from a temporary drawdown that later round-trips back above the purchase price; a permanent loss is capital that never comes back.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-2"><strong>This isn't hypothetical inside this same universe.</strong> <a href="../CHARTS/USA-RETAIL-INDUSTRY.pdf#page=36" target="_blank">CHARTS/USA-RETAIL-INDUSTRY.pdf, page 36</a> shows AAP's five-year chart — a real, realized example of a stock that kept declining and never recovered. <a href="../CHARTS/USA-RETAIL-INDUSTRY.pdf#page=31" target="_blank">CHARTS/USA-RETAIL-INDUSTRY.pdf, page 31</a> shows the same pattern for FLWS. Both names sit in this ranking's Tier 5 (§2) as a direct result — not because their headline upside numbers are small (they aren't: AAP 49-109%, FLWS 60-162%, two of the largest in the entire set), but because the balance sheet and business-quality evidence underneath those numbers is the same kind of evidence that preceded the realized permanent losses shown on those two chart pages.</p>
+        <p class="mb-0"><strong>Practical effect on the ranking below:</strong> every ticker is first sorted into one of five Permanent-Capital-Loss (PCL) risk tiers, built from each stock's own playbook — net debt/EBITDA, negative stockholders' equity, explicit going-concern or active-dilution language, and whether a business's decline reads as structural rather than merely cyclical. <strong>Only within a tier</strong> is the stock then ordered by its stated upside/downside spread and skew. A stock is never promoted into a safer-looking rank just because its upside number is large — this is the direct fix for why HD (investment-grade balance sheet, ~2.2-2.3x leverage) previously ranked behind CARS and FLWS (a leverage-scare history and a user-flagged realized permanent-loss chart, respectively) purely because those two had wider raw spreads.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. THE RANKING -->
+  <section id="ranking" class="mb-5">
+    <h2 class="section-title">2. The Ranking — Retail Industry</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 rank-table">
+            <thead>
+              <tr><th colspan="4" class="industry-header">RETAIL INDUSTRY — sorted first by Permanent-Capital-Loss risk tier, then by upside/downside within tier</th></tr>
+              <tr><th style="width:6%" class="text-center">Rank</th><th style="width:9%">Ticker</th><th style="width:16%">PCL Risk</th><th>Analysis</th></tr>
+            </thead>
+            <tbody>
+              <tr class="tier-q1"><td class="rank-num">1</td><td class="ticker-cell">LOW</td><td class="pcl-cell">Tier 1 · Very Low</td><td>Investment-grade Dividend King, uninterrupted decades of dividend growth; 12-18% down vs 15-45% up, favorable skew.</td></tr>
+              <tr class="tier-q1"><td class="rank-num">2</td><td class="ticker-cell">LEVI</td><td class="pcl-cell">Tier 1 · Very Low</td><td>Near-net-cash (~0.1x net debt/EBIT); 8-35% down vs 60-105% up, explicitly favorable skew.</td></tr>
+              <tr class="tier-q1"><td class="rank-num">3</td><td class="ticker-cell">GAP</td><td class="pcl-cell">Tier 1 · Very Low</td><td>Net-cash balance sheet (~$356M); 15-42% down vs 52-105% up, explicitly favorable skew.</td></tr>
+              <tr class="tier-q1"><td class="rank-num">4</td><td class="ticker-cell">DKS</td><td class="pcl-cell">Tier 1 · Very Low</td><td>Lowest leverage of the numeric set (~0.3x net debt/EBITDA); 19-45% down vs 35-94% up, favorable ("price already compensates").</td></tr>
+              <tr class="tier-q1"><td class="rank-num">5</td><td class="ticker-cell">DLTR</td><td class="pcl-cell">Tier 1 · Very Low</td><td>~0.8x net debt/EBITDA; 15-36% down vs 38-92% up, balanced to modestly favorable.</td></tr>
+              <tr class="tier-q1"><td class="rank-num">6</td><td class="ticker-cell">TSCO</td><td class="pcl-cell">Tier 1 · Very Low</td><td>Investment-grade, ~0.8-1.1x leverage, 17 consecutive dividend-increase years; 11-30% down vs 28-80% up (corrected).</td></tr>
+              <tr class="tier-q1"><td class="rank-num">7</td><td class="ticker-cell">LQDT</td><td class="pcl-cell">Tier 1 · Very Low</td><td>Debt-free, net cash ~$118M; 21-35% down vs 31-73% up, balanced to modestly favorable.</td></tr>
+              <tr class="tier-q1"><td class="rank-num">8</td><td class="ticker-cell">CART</td><td class="pcl-cell">Tier 1 · Very Low</td><td>Net cash ~$2.0B (~1/5 of market cap); 24-43% down vs 29-65% up, modestly positive.</td></tr>
+              <tr class="tier-q1"><td class="rank-num">9</td><td class="ticker-cell">SHOP</td><td class="pcl-cell">Tier 1 · Very Low</td><td>Essentially debt-free, net cash ~$5.4B; 24-46% down vs 32-68% up, balanced to modestly favorable.</td></tr>
+              <tr class="tier-q1"><td class="rank-num">10</td><td class="ticker-cell">PDD</td><td class="pcl-cell">Tier 1 · Very Low</td><td>~$60B net-cash cushion dwarfs the live tariff risk; 17-51% down vs 23-76% up.</td></tr>
+              <tr class="tier-q1"><td class="rank-num">11</td><td class="ticker-cell">COST</td><td class="pcl-cell">Tier 1 · Very Low</td><td>Net cash ~$9.6B, essentially no leverage; 21-24% down vs 25-44% up, lowest business risk in the group.</td></tr>
+              <tr class="tier-q1"><td class="rank-num">12</td><td class="ticker-cell">TJX</td><td class="pcl-cell">Tier 1 · Very Low</td><td>Net-cash balance sheet; 20-39% down vs 25-45% up, balanced to slightly favorable near-term.</td></tr>
+              <tr class="tier-q1"><td class="rank-num">13</td><td class="ticker-cell">WSM</td><td class="pcl-cell">Tier 1 · Very Low</td><td>Debt-free; 27-41% down vs 22-45% up, symmetric-to-favorable but tariff-whipsawed four times.</td></tr>
+              <tr class="tier-q1"><td class="rank-num">14</td><td class="ticker-cell">WMT</td><td class="pcl-cell">Tier 1 · Very Low</td><td>~0.8x leverage, mega-cap scale; 16-35% down vs 10-34% up - priced for perfection, but the balance sheet is not the risk here.</td></tr>
+              <tr class="tier-q1"><td class="rank-num">15</td><td class="ticker-cell">ROST</td><td class="pcl-cell">Tier 1 · Very Low</td><td>Net cash position (~$3.1B); 32-50% down vs 13-41% up - the risk here is valuation, not solvency.</td></tr>
+              <tr class="tier-q2"><td class="rank-num">16</td><td class="ticker-cell">LVMUY</td><td class="pcl-cell">Tier 2 · Low</td><td>Net debt/equity ~12%, family-controlled; 22-41% down vs 41-80% up, symmetric-modestly favorable.</td></tr>
+              <tr class="tier-q2"><td class="rank-num">17</td><td class="ticker-cell">KR</td><td class="pcl-cell">Tier 2 · Low</td><td>Investment-grade ~1.7x leverage; 13-35% down vs 28-66% up, modestly favorable.</td></tr>
+              <tr class="tier-q2"><td class="rank-num">18</td><td class="ticker-cell">AZO</td><td class="pcl-cell">Tier 2 · Low</td><td>~2.1-2.6x leverage (buyback-driven negative equity, elite FCF/ROIC); 23-37% down vs 27-58% up.</td></tr>
+              <tr class="tier-q2"><td class="rank-num">19</td><td class="ticker-cell">AEO</td><td class="pcl-cell">Tier 2 · Low</td><td>No material leverage flag; 26-44% down vs 30-78% up, balanced to modestly favorable.</td></tr>
+              <tr class="tier-q2"><td class="rank-num">20</td><td class="ticker-cell">DG</td><td class="pcl-cell">Tier 2 · Low</td><td>~1.0x leverage; 20-39% down vs 6-69% up, modestly favorable.</td></tr>
+              <tr class="tier-q2"><td class="rank-num">21</td><td class="ticker-cell">ORLY</td><td class="pcl-cell">Tier 2 · Low</td><td>~1.6x leverage (buyback-driven negative equity, elite FCF); 18-33% down vs 17-48% up.</td></tr>
+              <tr class="tier-q2"><td class="rank-num">22</td><td class="ticker-cell">TGT</td><td class="pcl-cell">Tier 2 · Low</td><td>~1.4x leverage, ~6% FCF yield cushion; 28-58% down vs 24-67% up - a binary but not an insolvent turnaround.</td></tr>
+              <tr class="tier-q2"><td class="rank-num">23</td><td class="ticker-cell">HD</td><td class="pcl-cell">Tier 2 · Low</td><td>~2.2-2.3x leverage, investment-grade, uninterrupted dividend; 20-27% down vs 20-35% up, roughly symmetric.</td></tr>
+              <tr class="tier-q2"><td class="rank-num">24</td><td class="ticker-cell">VSCO</td><td class="pcl-cell">Tier 2 · Low</td><td>~0.6x leverage; 31-56% down vs 26-68% up, balanced to modestly unfavorable near-term.</td></tr>
+              <tr class="tier-q2"><td class="rank-num">25</td><td class="ticker-cell">BBY</td><td class="pcl-cell">Tier 2 · Low</td><td>Net-cash balance sheet; 41-56% down vs 26-61% up, balanced to modestly unfavorable near-term.</td></tr>
+              <tr class="tier-q2"><td class="rank-num">26</td><td class="ticker-cell">BJ</td><td class="pcl-cell">Tier 2 · Low</td><td>~0.4-1.7x leverage; 34-39% down vs 10-34% up - good business, already fully priced, skew unfavorable.</td></tr>
+              <tr class="tier-q3"><td class="rank-num">27</td><td class="ticker-cell">PFGC</td><td class="pcl-cell">Tier 3 · Moderate</td><td>~2.2x leverage, improving; 13-34% down vs 30-59% up, modestly favorable.</td></tr>
+              <tr class="tier-q3"><td class="rank-num">28</td><td class="ticker-cell">ULTA</td><td class="pcl-cell">Tier 3 · Moderate</td><td>No major debt flag, but no dividend cushion; 15-36% down vs 31-77% up, roughly symmetric near-term.</td></tr>
+              <tr class="tier-q3"><td class="rank-num">29</td><td class="ticker-cell">BABA</td><td class="pcl-cell">Tier 3 · Moderate</td><td>No balance-sheet distress, but negative trailing FCF and structural ADR/VIE risk; 21-56% down vs 37-104% up - "size accordingly."</td></tr>
+              <tr class="tier-q3"><td class="rank-num">30</td><td class="ticker-cell">CARS</td><td class="pcl-cell">Tier 3 · Moderate</td><td>Leverage improved to ~1.16x from a real past "leverage scare," but a thinly-traded small-cap; 33-70% down vs 80-140% up.</td></tr>
+              <tr class="tier-q3"><td class="rank-num">31</td><td class="ticker-cell">GPC</td><td class="pcl-cell">Tier 3 · Moderate</td><td>~2.8x leverage, but a 70-yr Dividend King floor; 35-57% down vs 22-57% up, modestly unfavorable near-term.</td></tr>
+              <tr class="tier-q4"><td class="rank-num">32</td><td class="ticker-cell">KSS</td><td class="pcl-cell">Tier 4 · High</td><td>~2.4x leverage, a coupon step-up already triggered, comps still negative every quarter; 28-54% down vs 29-80% up.</td></tr>
+              <tr class="tier-q4"><td class="rank-num">33</td><td class="ticker-cell">ACI</td><td class="pcl-cell">Tier 4 · High</td><td>~2.4-3.1x leverage and negative stockholders' equity; 20-61% down vs 45-110% up, skew explicitly unfavorable-to-neutral.</td></tr>
+              <tr class="tier-q4"><td class="rank-num">34</td><td class="ticker-cell">CPRI</td><td class="pcl-cell">Tier 4 · High</td><td>Balance sheet now clean (~1.2x), but Michael Kors' revenue decline just accelerated; 23-41% down vs 73-157% up - cheap on math, not on fundamentals.</td></tr>
+              <tr class="tier-q5"><td class="rank-num">35</td><td class="ticker-cell">BBWI</td><td class="pcl-cell">Tier 5 · Very High</td><td>~$3.6B debt roughly equal to market cap, negative equity from the 2021 spin-off, 5 straight quarters of declining revenue; 21-45% down vs 38-90% up.</td></tr>
+              <tr class="tier-q5"><td class="rank-num">36</td><td class="ticker-cell">DBI</td><td class="pcl-cell">Tier 5 · Very High</td><td>~3.2x leverage on a $5.26 micro-cap that already round-tripped ~110% up / ~40% down within a single year; 52-80% down vs 60-159% up.</td></tr>
+              <tr class="tier-q5"><td class="rank-num">37</td><td class="ticker-cell">FLWS</td><td class="pcl-cell">Tier 5 · Very High</td><td>User-flagged realized permanent-capital-loss example (CHARTS PDF p.31); ~2.4x leverage, unresolved multi-year revenue decline; 43-65% down vs 60-162% up.</td></tr>
+              <tr class="tier-q5"><td class="rank-num">38</td><td class="ticker-cell">AAP</td><td class="pcl-cell">Tier 5 · Very High</td><td>User-flagged realized permanent-capital-loss example (CHARTS PDF p.36); highest leverage in the set (~3.7x) and a chronic guidance-cut track record; 39-75% down vs 49-109% up.</td></tr>
+              <tr class="tier-q5"><td class="rank-num">39</td><td class="ticker-cell">BBBY</td><td class="pcl-cell">Tier 5 · Very High</td><td>Going-concern language appears repeatedly in its own filings-derived playbook; active, ongoing share dilution funds cash losses; 25-37.5% down vs 50-150% up - a speculative "lottery ticket," not a core holding.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. METHOD -->
+  <section id="method" class="mb-5">
+    <h2 class="section-title">3. How the Ranking Was Derived</h2>
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-2">Two-step method, in strict priority order:</p>
+        <ol class="mb-2">
+          <li><strong>Sort into a Permanent-Capital-Loss (PCL) risk tier, 1 (lowest) to 5 (highest).</strong> Built from each stock's own playbook: net debt/EBITDA (or net-cash position), negative stockholders' equity, explicit going-concern or active-dilution language, a credit-stress event already triggered (e.g. a coupon step-up), and whether the business's own decline reads as structural (a shrinking brand, a multi-year revenue slide with no inflection) rather than merely cyclical.</li>
+          <li><strong>Only within a tier</strong>, order by the playbook's stated downside-risk range, upside-potential range, and qualitative "skew" verdict (favorable / roughly symmetric / unfavorable) — the same two numbers this page always used, just no longer allowed to override the tier from step 1.</li>
+        </ol>
+        <p class="mb-0">This replaces the prior method (spread-first, risk-flags-as-a-tie-break only) after a reader asked why HD — an investment-grade ~2.2-2.3x-levered balance sheet with an uninterrupted dividend — ranked below CARS and FLWS, both of which carry real, named balance-sheet or business-durability risk in their own playbooks. See §1 for the full rule and the two realized-permanent-loss chart examples (AAP, FLWS) that motivated it.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-3">
+      <div class="card-body">
+        <p class="mb-2"><strong>Data-consistency fix carried over from the prior update: TSCO's downside/upside range.</strong> Across this playbook series, "Downside risk" is the low-base-scenario return down to the bear-scenario return, and "Upside potential" is the bull-scenario return up to the blue-sky-scenario return. TSCO's playbook had instead stated downside as the bear row alone and upside as the base-to-bull span. Restated on the same basis as every other playbook, TSCO's spread improves from -8.5 to +33.5 (11-30% down vs 28-80% up) — TSCO-PLAYBOOK.html Section 8 has been corrected to match. TSCO sits in PCL Tier 1 (investment-grade, ~0.8-1.1x leverage, 17 consecutive years of dividend increases), so this fix affects only its within-tier position (rank 6 of 39), not its risk tier.</p>
+      </div>
+    </div>
+
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">ranking-inputs.txt (PCL tier, then midpoint of each stated range, in published rank order)</span></div>
+<pre><code>Rank Ticker  PCL Tier         Downside range    Upside range      Skew (per playbook)
+1    LOW     1 - Very Low     12-18%  (~15%)    15-45%  (~30%)    Favorable
+2    LEVI    1 - Very Low     8-35%   (~22%)    60-105% (~83%)    Favorable
+3    GAP     1 - Very Low     15-42%  (~29%)    52-105% (~79%)    Favorable
+4    DKS     1 - Very Low     19-45%  (~32%)    35-94%  (~65%)    Favorable ("price already compensates")
+5    DLTR    1 - Very Low     15-36%  (~26%)    38-92%  (~65%)    Balanced to modestly favorable
+6    TSCO    1 - Very Low     11-30%  (~21%)    28-80%  (~54%)    Favorable, but bull/blue-sky need a real comp turnaround
+7    LQDT    1 - Very Low     21-35%  (~28%)    31-73%  (~52%)    Balanced to modestly favorable
+8    CART    1 - Very Low     24-43%  (~34%)    29-65%  (~47%)    Modestly positive
+9    SHOP    1 - Very Low     24-46%  (~35%)    32-68%  (~50%)    Balanced to modestly favorable
+10   PDD     1 - Very Low     17-51%  (~34%)    23-76%  (~50%)    Modestly favorable/asymmetric, real unresolved risk
+11   COST    1 - Very Low     21-24%  (~23%)    25-44%  (~35%)    Roughly symmetric, lowest business risk
+12   TJX     1 - Very Low     20-39%  (~30%)    25-45%  (~35%)    Balanced to slightly favorable near-term
+13   WSM     1 - Very Low     27-41%  (~34%)    22-45%  (~34%)    Roughly symmetric to modestly favorable
+14   WMT     1 - Very Low     16-35%  (~26%)    10-34%  (~22%)    Balanced to modestly unfavorable
+15   ROST    1 - Very Low     32-50%  (~41%)    13-41%  (~27%)    Unfavorable-to-neutral near-term
+16   LVMUY   2 - Low          22-41%  (~32%)    41-80%  (~61%)    Symmetric to modestly favorable
+17   KR      2 - Low          13-35%  (~24%)    28-66%  (~47%)    Modestly favorable
+18   AZO     2 - Low          23-37%  (~30%)    27-58%  (~43%)    Modestly favorable over 2yr+
+19   AEO     2 - Low          26-44%  (~35%)    30-78%  (~54%)    Balanced to modestly favorable
+20   DG      2 - Low          20-39%  (~30%)    6-69%   (~38%)    Modestly favorable, not obviously cheap
+21   ORLY    2 - Low          18-33%  (~26%)    17-48%  (~33%)    Balanced to modestly favorable
+22   TGT     2 - Low          28-58%  (~43%)    24-67%  (~46%)    "More favorable than it looks"
+23   HD      2 - Low          20-27%  (~24%)    20-35%  (~28%)    Roughly symmetric
+24   VSCO    2 - Low          31-56%  (~44%)    26-68%  (~47%)    Balanced to modestly unfavorable near-term
+25   BBY     2 - Low          41-56%  (~49%)    26-61%  (~44%)    Balanced to modestly unfavorable near-term
+26   BJ      2 - Low          34-39%  (~37%)    10-34%  (~22%)    Unfavorable near-term
+27   PFGC    3 - Moderate     13-34%  (~24%)    30-59%  (~45%)    Modestly favorable
+28   ULTA    3 - Moderate     15-36%  (~26%)    31-77%  (~54%)    Roughly symmetric near-term, favorable if 2yr+
+29   BABA    3 - Moderate     21-56%  (~39%)    37-104% (~71%)    Modestly favorable but high-variance
+30   CARS    3 - Moderate     33-70%  (~52%)    80-140% (~110%)   Modestly upside-skewed, genuinely two-tailed
+31   GPC     3 - Moderate     35-57%  (~46%)    22-57%  (~40%)    Modestly unfavorable near-term
+32   KSS     4 - High         28-54%  (~41%)    29-80%  (~55%)    Modestly favorable, but real balance-sheet risk
+33   ACI     4 - High         20-61%  (~41%)    45-110% (~78%)    Unfavorable-to-neutral near-term
+34   CPRI    4 - High         23-41%  (~32%)    73-157% (~115%)   Favorable on math, not on fundamentals
+35   BBWI    5 - Very High    21-45%  (~33%)    38-90%  (~64%)    Symmetric to modestly favorable; heavy leverage
+36   DBI     5 - Very High    52-80%  (~66%)    60-159% (~110%)   Near-term symmetric; favorable if DTC broadens
+37   FLWS    5 - Very High    43-65%  (~54%)    60-162% (~111%)   Roughly balanced near-term; realized-PCL chart example
+38   AAP     5 - Very High    39-75%  (~57%)    49-109% (~79%)    Bar-belled; leans unfavorable; realized-PCL chart example
+39   BBBY    5 - Very High    25-37.5%(~31%)    50-150% (~100%)   Unfavorable-to-neutral near-term; going-concern language</code></pre>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-3">
+      <div class="card-body">
+        <p class="mb-2"><strong>What changed versus the previous (spread-first) version of this ranking:</strong></p>
+        <ul class="mb-0">
+          <li><strong>HD moved from rank 29 to rank 23</strong> (still Tier 2, but now correctly ordered ahead of every Tier 3-5 name regardless of their raw spread) — its ~2.2-2.3x leverage and uninterrupted dividend are simply a different risk category than a name with negative equity or active dilution, and the rule in §1 says tier always wins.</li>
+          <li><strong>CARS moved from rank 7 to rank 30, and FLWS moved from rank 8 to rank 37</strong> — both had among the largest raw upside/downside spreads in the entire set, which the prior spread-first method rewarded directly. Under the PCL-first rule, CARS's own "leverage scare" history and thin trading liquidity place it in Tier 3, and FLWS's ~2.4x leverage plus its own realized five-year chart (CHARTS PDF p.31) place it in Tier 5 — a large spread no longer buys a top-half rank when the balance sheet or the chart itself says otherwise.</li>
+          <li><strong>AAP moved from rank 33 to rank 38</strong> — already flagged as a "wrong ruler" name in <code>PE-Retail.html</code>, it now also carries the highest leverage ratio in the entire set (~3.7x) and is the second user-flagged realized-permanent-loss example (CHARTS PDF p.36).</li>
+          <li><strong>BBBY stays last (rank 39)</strong> — going-concern-adjacent language appears repeatedly in its own playbook, and active, ongoing dilution is a more direct threat to a permanent-loss-avoidance rule than leverage alone, since it erodes existing shareholders' claim on the business regardless of whether the price ever "recovers."</li>
+          <li><strong>Within each tier</strong>, the previous spread/skew judgment calls (LOW, LEVI, GAP at the top of Tier 1 on an explicit "favorable" verdict plus low absolute downside; COST kept high in its tier for having the lowest business risk despite a middling raw spread) carry over unchanged — the tier assignment is what's new, not the within-tier logic.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. PER-TICKER DETAIL -->
+  <section id="detail" class="mb-5">
+    <h2 class="section-title">4. Per-Ticker Detail</h2>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 1 — LOW (Lowe's)</span><span class="pcl-pill">Tier 1 · Very Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">An investment-grade Dividend King with decades of uninterrupted dividend growth and a housing-critical moat — the kind of balance sheet and cash-return record that makes a five-year permanent loss unlikely even in a weak DIY cycle. On top of that lowest-risk base, LOW also has the single lowest downside-risk range of all thirty-nine (12-18%, with the ~$201 price itself near multi-year support) <em>and</em> a healthy upside range (15-45%), with the playbook's own verdict stated plainly as "favorable."</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 2 — LEVI (Levi Strauss)</span><span class="pcl-pill">Tier 1 · Very Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">Near-net-cash (net debt/TTM EBIT ≈ 0.1x) — about as far from a leverage-driven permanent loss as a name in this set gets. At ~12x TTM/forward adjusted EPS, Levi's is trading near its own 2022 trough multiple despite fundamentals that are unambiguously stronger today — accelerating organic growth, DTC past 50% of revenue, four consecutive guidance raises, a growing dividend, and an active buyback. The playbook's own skew is stated as explicitly favorable, and the 8-35% downside range is one of the lowest in the entire group.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 3 — GAP (The Gap, Inc.)</span><span class="pcl-pill">Tier 1 · Very Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">Net-cash balance sheet (~$1.49B debt against ~$1.85B cash, roughly +$356M net cash) even after a difficult tariff-shock year. A ~9.8x trailing / ~9.6x forward multiple already prices in real skepticism about margin durability, while brand-level evidence (Old Navy stable, Gap brand still gaining share) argues the recent setback is more likely a cost-driven air pocket than a demand problem. The playbook calls the skew explicitly favorable.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 4 — DKS (DICK'S Sporting Goods)</span><span class="pcl-pill">Tier 1 · Very Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">The lowest leverage of any numerically-reported name in this set (net debt/EBITDA ≈ 0.3x) — DKS's Foot Locker integration is a real business-execution risk, but it sits on top of one of the cleanest balance sheets in the group, not a distressed one. Has one of the widest upside ranges (35-94%) and a favorable skew per the filing ("the current price likely already more than compensates").</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 5 — DLTR (Dollar Tree)</span><span class="pcl-pill">Tier 1 · Very Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">~0.8x net debt/EBITDA sits on top of a genuinely stable operating story — comparable sales positive for 20 straight years, one year removed from the Family Dollar divestiture. A wide, sentiment-driven spread (15-36% down vs 38-92% up) reflects how much the stock's <em>multiple</em> swings on tariff-headline sentiment (~13x to ~25x on the same guidance trajectory), not doubt about the underlying business or its ability to service its light debt load.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 6 — TSCO (Tractor Supply) — corrected after reader challenge</span><span class="pcl-pill">Tier 1 · Very Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">Investment-grade, ~0.8-1.1x leverage, and 17 consecutive years of dividend increases through this very downturn — a balance sheet built to survive a cyclical air pocket, which is the whole reason this correction matters: a reader pointed out TSCO sits at a 5-year low ($35) with its 5-year high (~$60.87) hit barely 13 months ago, a directly comparable, recent high-water mark. That prompted a check of the underlying math: TSCO's playbook had stated its downside/upside using a narrower scenario basis than every other playbook in this series. Restated on the same low-base-to-bear / bull-to-blue-sky basis used elsewhere, the spread improves from -8.5 points to +33.5 points (11-30% down vs 28-80% up).</p>
+        <p class="mb-0">TSCO's low is a <em>fresh</em> low driven by a real, first-time-in-two-years negative comp print, a guidance cut, and Petsense store closures — not a stock merely drifting through a familiar range, and its bull/blue-sky cases require the rural consumer to actually normalize. But because the balance sheet itself carries almost no leverage and the dividend keeps growing even through the downturn, this reads as a name working through a real but survivable cyclical air pocket — the profile of Tier 1, not a higher-risk tier — even though "not yet a confirmed bottom" is still the right near-term caveat.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 7 — LQDT (Liquidity Services)</span><span class="pcl-pill">Tier 1 · Very Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">Debt-free, with ~$118M of cash and short-term investments (roughly 9% of the current market cap) and zero funded debt. The one name in the whole 39-stock set with essentially no drawdown to explain — a clean, straight-line +56% one-year re-rating on accelerating GMV growth and margin expansion from pure operating leverage, not financial leverage.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 8 — CART (Instacart)</span><span class="pcl-pill">Tier 1 · Very Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">Net cash of roughly $2.0B — nearly a fifth of the current market cap — funding an aggressive buyback out of free cash flow, not debt. Instacart sits at a fresh all-time high on an advertising-revenue reacceleration; the playbook calls the skew modestly positive, and the net-cash position specifically limits the kind of solvency-driven downside tail a single-segment story stock would otherwise need to price in.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 9 — SHOP (Shopify)</span><span class="pcl-pill">Tier 1 · Very Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">Essentially debt-free — no funded long-term debt, only modest operating leases, against $5.8B of cash and securities for a net-cash position of roughly $5.4B, unusually clean even by software-industry standards. Shopify's base case already implies a price close to today's level, and the scenario spread skews upside on three distinct growth levers (enterprise/Plus, international, AI-commerce infrastructure).</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 10 — PDD (PDD Holdings)</span><span class="pcl-pill">Tier 1 · Very Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">A ~$60B net-cash pile is the key fact here — stripping it out implies the operating business trades at roughly 4x TTM earnings, and that cushion is large enough to absorb a genuinely rough patch (two live cross-border tariff/de-minimis shocks, unresolved domestic China price competition) without threatening solvency. The remaining risk is real and unresolved, but it is a margin/growth risk sitting on top of a fortress balance sheet, not a leverage risk — the playbook calls this value-with-optionality rather than a clean re-rating candidate.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 11 — COST (Costco)</span><span class="pcl-pill">Tier 1 · Very Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">Net cash of roughly $9.6B and essentially no leverage — Costco self-funds growth from operating cash flow and needs no debt to do it. Offers strong upside (25-44%) against moderate downside (21-24%) with the lowest <em>business</em> risk of any name here (membership-fee recurring revenue, ~40% ROIC) — the skew is "roughly symmetric" in dollar terms, but the underlying quality is among the highest in the entire group.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 12 — TJX (The TJX Companies)</span><span class="pcl-pill">Tier 1 · Very Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">Net-cash balance sheet. TJX's post-Q2 pullback from a cycle-high ~32-33x multiple back to ~24.4x TTM has already done most of the work of normalizing the stock, even as Marmaxx — its largest segment — decelerated sharply. The playbook calls the skew balanced to slightly favorable near-term, turning more favorable over 2+ years given TJX's multi-decade record of mid-single-digit comps across all four segments.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 13 — WSM (Williams-Sonoma)</span><span class="pcl-pill">Tier 1 · Very Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">Debt-free. Every one of its nine brands comped positive in the last two quarters — a broad-based demand signal — but the stock has round-tripped four times in twelve months on a recurring tariff-cost headwind. Skew is "roughly symmetric to modestly favorable," but a fifth repeat of that pattern is a real near-term volatility risk, even if the debt-free balance sheet keeps it well clear of a permanent-loss scenario.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 14 — WMT (Walmart)</span><span class="pcl-pill">Tier 1 · Very Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">~0.8x net debt/EBITDA on a mega-cap scale — the balance sheet is not where WMT's risk lives. The downside range's midpoint (16-35%, ~25.5%) exceeds the upside range's midpoint (10-34%, ~22%) — its own playbook calls the skew "balanced to modestly unfavorable," reflecting a multiple still priced for a growth story that has begun decelerating. That is a <em>valuation</em> risk, not a solvency one, which is why WMT still clears Tier 1.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 15 — ROST (Ross Stores)</span><span class="pcl-pill">Tier 1 · Very Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">Net cash position of roughly $3.1B — total debt fell to ~$1.52B against ~$4.59B of cash; net debt/EBITDA "is not a meaningful metric here" because there is no net debt to measure. Has strung together the steadiest comp acceleration of any name in this comparison, but the stock already prices in a continuation of that historically unusual strength at a cycle-high multiple. Its own playbook calls the near-term skew "unfavorable-to-neutral" — the risk here is paying too much for a good business, not losing the business itself.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 16 — LVMUY (LVMH, ADR)</span><span class="pcl-pill">Tier 2 · Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">Net debt/equity of roughly 12%, and net debt fell 26% in FY2025 even while funding the full dividend — a family-controlled, low-leverage balance sheet that lets LVMH keep reinvesting through the cycle while smaller peers retrench. The playbook calls the skew symmetric to modestly favorable; not yet a screaming statistical bargain, but a quality compounder priced for a cyclical trough rather than a distressed situation.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 17 — KR (Kroger)</span><span class="pcl-pill">Tier 2 · Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">Investment-grade balance sheet at ~1.7x net debt/EBITDA, with $3.5-3.6B/yr of FCF comfortably supporting both the dividend and the buyback even if the next quarter disappoints again. At ~11.0x trailing EPS, Kroger already trades near the low end of its own 10-year multiple range — a moderate, single-quarter guidance reset still awaiting confirmation, not a deeply distressed setup.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 18 — AZO (AutoZone)</span><span class="pcl-pill">Tier 2 · Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">~2.1-2.6x net debt/EBITDA, and negative stockholders' equity — but this is a deliberate, buyback-driven capital structure sitting on top of >30% ROIC and a share count that has shrunk every single quarter for over a decade, not equity destroyed by losses. AutoZone's trailing multiple has already compressed from ~27x to ~19.5x, close to its own 10-year "normal" range; the playbook calls the skew modestly favorable over 2+ years, though near-term is closer to balanced since trailing EPS declined for the first time in over a decade.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 19 — AEO (American Eagle Outfitters)</span><span class="pcl-pill">Tier 2 · Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">No material leverage flag in the playbook's own balance-sheet discussion. American Eagle's base scenario already lands almost exactly on today's price, consistent with a stock that has been flat for a year while the market prices something close to "Aerie keeps growing, American Eagle stays roughly flat" as its central case. The playbook calls the skew balanced to modestly favorable.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 20 — DG (Dollar General)</span><span class="pcl-pill">Tier 2 · Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">~1.0x net debt/EBITDA. A real, filed turnaround — shrink cut from 2.35% to 1.48% of sales, comps positive and traffic-led for five straight quarters — wrapped in a wildly volatile tape (17x to 27x and back on the same operating trend). Modestly favorable per its own playbook: not statistically cheap on trailing P/E, but reasonably priced on FCF yield (~6.9%).</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 21 — ORLY (O'Reilly Automotive)</span><span class="pcl-pill">Tier 2 · Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">~1.6x net debt/EBITDA; like AZO, negative equity here is a buyback-driven capital-structure choice sitting on top of elite free cash flow, not distress. O'Reilly has corrected from a priced-for-perfection $106 to $88 on multiple compression rather than any deterioration in the underlying dual-market (DIY + Commercial) operation — no accounting scandal, no failed deal, no traffic collapse. The playbook calls the skew balanced to modestly favorable.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 22 — TGT (Target)</span><span class="pcl-pill">Tier 2 · Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">~1.4x net debt/EBITDA and a ~6% FCF yield that its own playbook calls "real downside ballast that neither WMT nor HD offer" — a cushion that keeps a rocky turnaround from becoming a solvency question. Judged "more favorable than it looks" in its own playbook, but both its downside (28-58%) and upside (24-67%) are among the widest ranges in the group — a high-conviction, still-unresolved turnaround, not a settled risk/reward, though the FCF cushion is why it stays in Tier 2 rather than lower.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 23 — HD (Home Depot)</span><span class="pcl-pill">Tier 2 · Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">~2.2-2.3x net debt/EBITDA, investment-grade, with a dividend that has never been cut — the reason this name now sits well inside the top half of the ranking rather than below thinly-capitalized small-caps with wider headline spreads (see §3 for the full before/after). Roughly symmetric (20-35% upside vs 20-27% downside) — a quality operator with interrupted growth, but no meaningful asymmetric edge in either direction and, more importantly for the rule in §1, no meaningful going-concern or negative-equity risk either.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 24 — VSCO (Victoria's Secret &amp; Co.)</span><span class="pcl-pill">Tier 2 · Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">~0.6x net debt/EBITDA — a genuinely light balance sheet, even though the stock itself has been volatile. One of the largest price moves in the whole group — more than tripled to a $100 high on Aug 7, 2026 before pulling back to ~$75 — but the multiple has already re-rated from ~12x to the mid-teens within a year, so its own playbook calls the near-term skew "balanced to modestly unfavorable": much of the easy re-rating gain is arguably already behind it.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 25 — BBY (Best Buy)</span><span class="pcl-pill">Tier 2 · Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">A genuinely net-cash balance sheet, which is what keeps this name in Tier 2 despite consumer-electronics demand being inherently cyclical. Best Buy already re-rated from a distressed ~10x forward multiple at its $55 low back to ~18x forward guided EPS on the Windows 10/AI-device refresh cycle, meaning most of the "cheap on a trough multiple" opportunity is behind it. The playbook calls the skew balanced to modestly unfavorable near-term.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 26 — BJ (BJ's Wholesale Club)</span><span class="pcl-pill">Tier 2 · Low PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">~0.4-1.7x net debt/EBITDA depending on lease treatment — a manageable balance sheet running the same membership-fee model as Costco. But the stock has been flat for a year (~$97 to ~$93) despite guidance being raised three releases running — its own playbook calls the skew "unfavorable," since the bear case (−34% to −39%) is meaningfully deeper than the base-to-bull range. Good business, low balance-sheet risk, but already fully priced for the good news that has, in fact, arrived.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 27 — PFGC (Performance Food Group)</span><span class="pcl-pill">Tier 3 · Moderate PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">~2.2x net debt/Adjusted EBITDA, improving from prior M&amp;A-funded peaks — moderate, not distressed, but with no dividend cushion and another cash-funded deal a live possibility. Performance Food Group already sits below both the ~23.4x multiple it commanded at its September 2025 setup and again at its July 2026 peak, while the underlying business has never posted a quarter of negative total case growth through the entire round trip.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 28 — ULTA (Ulta Beauty)</span><span class="pcl-pill">Tier 3 · Moderate PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">No major balance-sheet debt flagged, but also no dividend to cushion a rough stretch — comp growth has decelerated every quarter for a year even as EPS and guidance kept rising, sending the multiple from ~20x to ~27x and back to ~16x once already. The playbook's own skew is "roughly symmetric near-term," turning favorable only if the Q2 FY2026 margin uptick proves durable.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 29 — BABA (Alibaba Group Holding)</span><span class="pcl-pill">Tier 3 · Moderate PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">No conventional balance-sheet distress, but negative trailing free cash flow, management guiding to <em>exceed</em> planned AI/cloud capex, and a structural China-ADR/VIE and geopolitical discount that a clean leverage ratio can't offset — a different, less quantifiable species of permanent-loss risk than a debt covenant. The playbook calls the skew modestly favorable on a 1-2 year view for believers in the sum-of-the-parts/AI-Cloud thesis, but is explicit that this is a genuinely two-sided, high-variance setup — "size accordingly" — echoed by public bear calls for a roughly 50% further decline.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 30 — CARS (Cars.com)</span><span class="pcl-pill">Tier 3 · Moderate PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">Net debt/EBITDA has genuinely improved, from ~1.68x to ~1.16x, but the playbook's own language still frames the last year as recovering from a real "leverage scare," and this remains a thinly-traded small-cap that just completed a 200% round trip in twelve months. That combination — a real historical stress event plus low liquidity — is exactly the kind of evidence this ranking's PCL rule (§1) treats as a genuine, if now-improving, risk, which is why a spread this large (33-70% down vs 80-140% up) still only earns a Tier 3 placement rather than a top-tier one.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 31 — GPC (Genuine Parts Company)</span><span class="pcl-pill">Tier 3 · Moderate PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">~2.8x net debt/EBITDA — meaningfully more levered than AZO or ORLY without their offsetting ROIC — though a 70-year Dividend King's uninterrupted cash return provides a real floor. The round trip back to $138 already prices in a competent, continuing recovery; a ~28x TTM multiple is a genuine "prove it" valuation for a company whose trailing earnings are still down 28% from FY2023, and the bear-case downside is larger in magnitude than the base case. The playbook calls the near-term skew modestly unfavorable.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 32 — KSS (Kohl's)</span><span class="pcl-pill">Tier 4 · High PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">~2.4x net debt/EBITDA and a coupon step-up <em>already triggered once</em> — a concrete, realized credit-stress event, not a hypothetical one — with comps still negative in every quarter shown. Trades at a distressed ~8.5x multiple; modestly favorable per its own playbook given how depressed the starting multiple already is, but the real balance-sheet risk is why this is a "prove-it" name, not a clean value case.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 33 — ACI (Albertsons)</span><span class="pcl-pill">Tier 4 · High PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">~2.4-3.1x net debt/EBITDA and negative stockholders' equity — a distressed ~10.5x multiple reflecting elevated leverage as much as soft comps, with the 52-week low only about 4% below today's price. The playbook states the near-term skew explicitly as unfavorable-to-neutral, turning more favorable only over 2+ years if identical sales actually inflect positive and the market re-rates the stock off its current "prove it" multiple.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 34 — CPRI (Capri Holdings)</span><span class="pcl-pill">Tier 4 · High PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">The balance sheet itself is now genuinely clean (net debt/EBITDA ~1.2x, post-Versace sale) — but Michael Kors' revenue decline just <em>accelerated</em> (−7.1% in the most recent quarter, worse than the prior one), and this company has missed or walked back its own guidance repeatedly. That is a structural business-decline risk, not a leverage risk, and it is exactly the kind of evidence this ranking treats as elevating PCL risk even on a clean balance sheet: a shrinking brand can permanently erode intrinsic value with no debt covenant ever being breached. The playbook is explicit that the cheap ~6.3x forward multiple could easily stay cheap, or get cheaper.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 35 — BBWI (Bath &amp; Body Works)</span><span class="pcl-pill">Tier 5 · Very High PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">A ~$3.6B legacy debt load — roughly equal to the entire current market cap — and negative stockholders' equity left from the 2021 L Brands spin-off, on top of five straight quarters of declining revenue. Trades at the cheapest multiple of any name in this comparison set (~5-6x), which mechanically produces one of the widest spreads (21-45% down vs 38-90% up), and both GAAP and adjusted EPS have genuinely improved this quarter even as sales kept shrinking — but a given operating swing moves this stock proportionally more in either direction than at a normally-capitalized retailer, which is precisely the kind of leverage-amplified risk the PCL rule in §1 penalizes regardless of the favorable near-term trend.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 36 — DBI (Designer Brands)</span><span class="pcl-pill">Tier 5 · Very High PCL risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">~3.2x net debt/EBITDA on a $5.26 micro-cap (~$270M market cap) that already proved it can round-trip ~110% up and ~40% back down within a single year on sentiment alone — the combination of real leverage and extreme historical volatility on a tiny equity base is exactly the profile this ranking treats as high PCL risk, whatever the upside math says. The base case lands almost exactly at today's price, making the near-term setup roughly symmetric, but the 2+ year skew turns favorable only if the Brand Portfolio DTC inflection broadens into the much larger Retail segment.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 37 — FLWS (1-800-Flowers.com)</span><span class="pcl-pill">Tier 5 · Very High PCL risk — realized-PCL chart example</span></div>
+      <div class="step-body">
+        <p class="mb-0"><a href="../CHARTS/USA-RETAIL-INDUSTRY.pdf#page=31" target="_blank">CHARTS/USA-RETAIL-INDUSTRY.pdf, page 31</a> shows FLWS's own five-year chart as a real, realized example of the permanent-capital-loss pattern this ranking is built to avoid (see §1) — a stock that kept declining and never recovered. Underneath that chart: ~2.4x net debt/EBITDA and an unresolved, multi-year revenue decline. The stock is statistically cheap (0.15x sales, 6.4x EV/EBITDA) with one of the largest upside ranges in the entire set (60-162%), but a big number on top of a chart that has already realized this exact failure mode is treated as high risk, not a bargain, under the rule in §1. The playbook's own skew is merely "roughly balanced" near-term — turning more favorable only over a 2-3 year horizon if the recent operating-income inflection becomes a durable trend rather than a one-off.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 38 — AAP (Advance Auto Parts)</span><span class="pcl-pill">Tier 5 · Very High PCL risk — realized-PCL chart example</span></div>
+      <div class="step-body">
+        <p class="mb-0"><a href="../CHARTS/USA-RETAIL-INDUSTRY.pdf#page=36" target="_blank">CHARTS/USA-RETAIL-INDUSTRY.pdf, page 36</a> shows AAP's own five-year chart as the second real, realized permanent-capital-loss example behind this ranking's governing rule (§1). Underneath that chart: the highest leverage ratio of any name in the entire 39-stock set (net debt/TTM EBITDA ≈ 3.7x) and a multi-year track record of successive guidance cuts. AAP is also one of the four names in <code>PE-Retail.html</code> where P/E itself is the wrong ruler — TTM EPS of ~$0.48 makes the headline P/E meaningless. Its own scenario distribution is explicitly described as wide and bar-belled, and given the guidance-cut history, the probability-weighted skew still leans unfavorable near-term even though the depressed absolute valuation (~0.3x sales) offers real optionality on a genuine inflection or a take-out bid — optionality, not a base case, which is why this ranks near the very bottom rather than mid-pack.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Rank 39 — BBBY (Bed Bath &amp; Beyond)</span><span class="pcl-pill">Tier 5 · Very High PCL risk — last</span></div>
+      <div class="step-body">
+        <p class="mb-0">Going-concern-adjacent language appears repeatedly in its own filings-derived playbook, and the company is funding ongoing net losses primarily through active, continuous equity issuance (a Kirkland's stock deal, an at-the-market program, warrant exercises) rather than debt — a deliberate choice to avoid a covenant-driven bankruptcy repeat that instead dilutes existing shareholders directly. That combination is arguably worse for a permanent-loss-avoidance rule than leverage alone: dilution erodes an existing shareholder's claim on the business even if the per-share price never technically "breaks" a covenant. BBBY shows the largest nominal upside/downside spread of any name in the entire 39-stock universe (25-37.5% down vs 50-150% up), but the playbook's own skew is unfavorable-to-neutral near-term, turning into a genuine "lottery ticket" only over a 2+ year horizon if the Kirkland's integration and marketplace-mix shift actually inflect — a speculative sizing decision, not a core holding, and the reason it ranks last under the rule in §1 despite the biggest headline number in the group.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BOTTOM LINE -->
+  <section id="bottomline" class="mb-5">
+    <h2 class="section-title">5. Bottom Line</h2>
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p>The single governing idea (§1): a stock is ranked by how unlikely it is to hand back a permanent, unrecoverable loss over a five-year hold, and only then by how much upside is on offer. That single change moves several names a long way from where a pure upside/downside-spread ranking would put them — HD rises from 29 to 23, CARS falls from 7 to 30, FLWS falls from 8 to 37, and AAP falls from 33 to 38 — because a big spread built on top of real leverage, an unresolved past "leverage scare," or a chart that has already realized the exact loss pattern this rule exists to avoid no longer buys a top-half rank.</p>
+        <p class="mb-1"><strong>The practical read, by PCL tier:</strong></p>
+        <ul>
+          <li><strong>Tier 1 — Very Low (ranks 1-15: LOW, LEVI, GAP, DKS, DLTR, TSCO, LQDT, CART, SHOP, PDD, COST, TJX, WSM, WMT, ROST).</strong> Net-cash, debt-free, or investment-grade-and-lightly-levered balance sheets across the board — every name here either carries no meaningful debt or has the FCF and credit quality to service what it does carry through a real downturn. Within the tier, LOW/LEVI/GAP/DKS lead on an explicit "favorable" skew and low absolute downside; WMT and ROST sit at the bottom of the tier not because of any balance-sheet concern but because their own playbooks call the near-term valuation skew unfavorable-to-neutral.</li>
+          <li><strong>Tier 2 — Low (ranks 16-26: LVMUY, KR, AZO, AEO, DG, ORLY, TGT, HD, VSCO, BBY, BJ).</strong> Modest leverage (roughly 0.4x-2.6x net debt/EBITDA), investment-grade or net-cash in most cases, and no going-concern or negative-equity-from-losses flags — AZO and ORLY's negative equity here is a deliberate buyback-funded capital structure sitting on elite ROIC, not distress. This is where HD now sits, correctly ordered ahead of every Tier 3-5 name regardless of raw spread.</li>
+          <li><strong>Tier 3 — Moderate (ranks 27-31: PFGC, ULTA, BABA, CARS, GPC).</strong> Real but not acute risk — moderate leverage (PFGC, GPC), no dividend cushion (ULTA), a structural ADR/geopolitical discount on top of negative FCF (BABA), or a real past "leverage scare" plus thin trading liquidity (CARS) even after the balance sheet itself has genuinely improved.</li>
+          <li><strong>Tier 4 — High (ranks 32-34: KSS, ACI, CPRI).</strong> Each carries a concrete, named red flag — a coupon step-up already triggered (KSS), negative stockholders' equity with comps still not inflected (ACI), or a core brand whose revenue decline is actively accelerating even against a now-clean balance sheet (CPRI). All three still have a genuine bull case; none of the three is a clean risk/reward.</li>
+          <li><strong>Tier 5 — Very High (ranks 35-39: BBWI, DBI, FLWS, AAP, BBBY).</strong> The names this ranking exists to flag. BBWI and DBI carry real leverage (debt roughly equal to market cap, and ~3.2x on a micro-cap, respectively) on top of negative equity or extreme historical volatility. FLWS and AAP are the two names with realized five-year permanent-capital-loss charts in <code>CHARTS/USA-RETAIL-INDUSTRY.pdf</code> (pages 31 and 36) underneath large leverage ratios and, for AAP, a chronic guidance-cut history. BBBY is last: going-concern-adjacent language and active, ongoing shareholder dilution, on the single largest headline upside/downside spread in the entire 39-stock universe — the clearest illustration in this whole ranking of why a big number alone is never enough.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">6. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <p class="mb-2 small">Built solely from this project's own playbooks, the P/E cheat sheet, and this project's own five-year price charts — no external sources were consulted for this page.</p>
+        <ul class="mb-0">
+          <li><a href="../CHARTS/USA-RETAIL-INDUSTRY.pdf" target="_blank">CHARTS/USA-RETAIL-INDUSTRY.pdf</a> — five-year price charts; pages 31 (FLWS) and 36 (AAP) are the realized permanent-capital-loss examples cited in §1</li>
+          <li><a href="STOCK-RANKINGS.md">STOCK-RANKINGS.md</a> — the source markdown for this page</li>
+          <li><a href="../PLAYBOOKS-Retail/LOW-PLAYBOOK.html">LOW-PLAYBOOK.html</a> — Lowe's</li>
+          <li><a href="../PLAYBOOKS-Retail/LEVI-PLAYBOOK.html">LEVI-PLAYBOOK.html</a> — Levi Strauss</li>
+          <li><a href="../PLAYBOOKS-Retail/GAP-PLAYBOOK.html">GAP-PLAYBOOK.html</a> — The Gap, Inc.</li>
+          <li><a href="../PLAYBOOKS-Retail/DKS-PLAYBOOK.html">DKS-PLAYBOOK.html</a> — DICK'S Sporting Goods</li>
+          <li><a href="../PLAYBOOKS-Retail/DLTR-PLAYBOOK.html">DLTR-PLAYBOOK.html</a> — Dollar Tree</li>
+          <li><a href="../PLAYBOOKS-Retail/TSCO-PLAYBOOK.html">TSCO-PLAYBOOK.html</a> — Tractor Supply Company (downside/upside corrected 2026-09)</li>
+          <li><a href="../PLAYBOOKS-Retail/LQDT-PLAYBOOK.html">LQDT-PLAYBOOK.html</a> — Liquidity Services</li>
+          <li><a href="../PLAYBOOKS-Retail/CART-PLAYBOOK.html">CART-PLAYBOOK.html</a> — Instacart</li>
+          <li><a href="../PLAYBOOKS-Retail/SHOP-PLAYBOOK.html">SHOP-PLAYBOOK.html</a> — Shopify</li>
+          <li><a href="../PLAYBOOKS-Retail/PDD-PLAYBOOK.html">PDD-PLAYBOOK.html</a> — PDD Holdings</li>
+          <li><a href="../PLAYBOOKS-Retail/COST-PLAYBOOK.html">COST-PLAYBOOK.html</a> — Costco Wholesale</li>
+          <li><a href="../PLAYBOOKS-Retail/TJX-PLAYBOOK.html">TJX-PLAYBOOK.html</a> — The TJX Companies</li>
+          <li><a href="../PLAYBOOKS-Retail/WSM-PLAYBOOK.html">WSM-PLAYBOOK.html</a> — Williams-Sonoma</li>
+          <li><a href="../PLAYBOOKS-Retail/WMT-PLAYBOOK.html">WMT-PLAYBOOK.html</a> — Walmart</li>
+          <li><a href="../PLAYBOOKS-Retail/ROST-PLAYBOOK.html">ROST-PLAYBOOK.html</a> — Ross Stores</li>
+          <li><a href="../PLAYBOOKS-Retail/LVMUY-PLAYBOOK.html">LVMUY-PLAYBOOK.html</a> — LVMH (ADR)</li>
+          <li><a href="../PLAYBOOKS-Retail/KR-PLAYBOOK.html">KR-PLAYBOOK.html</a> — Kroger</li>
+          <li><a href="../PLAYBOOKS-Retail/AZO-PLAYBOOK.html">AZO-PLAYBOOK.html</a> — AutoZone</li>
+          <li><a href="../PLAYBOOKS-Retail/AEO-PLAYBOOK.html">AEO-PLAYBOOK.html</a> — American Eagle Outfitters</li>
+          <li><a href="../PLAYBOOKS-Retail/DG-PLAYBOOK.html">DG-PLAYBOOK.html</a> — Dollar General</li>
+          <li><a href="../PLAYBOOKS-Retail/ORLY-PLAYBOOK.html">ORLY-PLAYBOOK.html</a> — O'Reilly Automotive</li>
+          <li><a href="../PLAYBOOKS-Retail/TGT-PLAYBOOK.html">TGT-PLAYBOOK.html</a> — Target</li>
+          <li><a href="../PLAYBOOKS-Retail/HD-PLAYBOOK.html">HD-PLAYBOOK.html</a> — The Home Depot</li>
+          <li><a href="../PLAYBOOKS-Retail/VSCO-PLAYBOOK.html">VSCO-PLAYBOOK.html</a> — Victoria's Secret &amp; Co.</li>
+          <li><a href="../PLAYBOOKS-Retail/BBY-PLAYBOOK.html">BBY-PLAYBOOK.html</a> — Best Buy</li>
+          <li><a href="../PLAYBOOKS-Retail/BJ-PLAYBOOK.html">BJ-PLAYBOOK.html</a> — BJ's Wholesale Club</li>
+          <li><a href="../PLAYBOOKS-Retail/PFGC-PLAYBOOK.html">PFGC-PLAYBOOK.html</a> — Performance Food Group</li>
+          <li><a href="../PLAYBOOKS-Retail/ULTA-PLAYBOOK.html">ULTA-PLAYBOOK.html</a> — Ulta Beauty</li>
+          <li><a href="../PLAYBOOKS-Retail/BABA-PLAYBOOK.html">BABA-PLAYBOOK.html</a> — Alibaba Group Holding</li>
+          <li><a href="../PLAYBOOKS-Retail/CARS-PLAYBOOK.html">CARS-PLAYBOOK.html</a> — Cars.com</li>
+          <li><a href="../PLAYBOOKS-Retail/GPC-PLAYBOOK.html">GPC-PLAYBOOK.html</a> — Genuine Parts Company</li>
+          <li><a href="../PLAYBOOKS-Retail/KSS-PLAYBOOK.html">KSS-PLAYBOOK.html</a> — Kohl's</li>
+          <li><a href="../PLAYBOOKS-Retail/ACI-PLAYBOOK.html">ACI-PLAYBOOK.html</a> — Albertsons</li>
+          <li><a href="../PLAYBOOKS-Retail/CPRI-PLAYBOOK.html">CPRI-PLAYBOOK.html</a> — Capri Holdings</li>
+          <li><a href="../PLAYBOOKS-Retail/BBWI-PLAYBOOK.html">BBWI-PLAYBOOK.html</a> — Bath &amp; Body Works</li>
+          <li><a href="../PLAYBOOKS-Retail/DBI-PLAYBOOK.html">DBI-PLAYBOOK.html</a> — Designer Brands</li>
+          <li><a href="../PLAYBOOKS-Retail/FLWS-PLAYBOOK.html">FLWS-PLAYBOOK.html</a> — 1-800-Flowers.com</li>
+          <li><a href="../PLAYBOOKS-Retail/AAP-PLAYBOOK.html">AAP-PLAYBOOK.html</a> — Advance Auto Parts</li>
+          <li><a href="../PLAYBOOKS-Retail/BBBY-PLAYBOOK.html">BBBY-PLAYBOOK.html</a> — Bed Bath &amp; Beyond</li>
+          <li><a href="../PE-cheat-sheet/PE-Retail.html">PE-Retail.html</a> — the companion P/E multiple story for this same thirty-nine-stock universe</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Rankings — company research notes. Built entirely from the company playbooks in PLAYBOOKS-Retail/; figures as of each playbook's write-up date (early Sept 2026). Ranked primarily to avoid permanent capital loss, not to maximize headline upside (see §1). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

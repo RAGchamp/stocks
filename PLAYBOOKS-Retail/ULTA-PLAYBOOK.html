@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ulta Beauty — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#e8590c;
+    --nav-blue:#3a1030;
+    --nav-yellow:#ffb15c;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #7a2e00 0%, #e8590c 45%, #d81b60 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#3a1030; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#FFCB77;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">ULTA</code> · Retail / Beauty Specialty · 6 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Ulta Beauty, Inc. — Investment Playbook</h1>
+        <p class="lead mb-0">A high-return, buyback-funded beauty specialist whose comp-sales growth has decelerated every quarter for a year (+6.7% → +6.3% → +5.8% → +5.3% → +3.8%) even as diluted EPS kept growing double digits and guidance kept getting raised. That tension — slowing top-line growth against still-rising per-share earnings — sent the multiple from ~20x a year ago to ~27x by a Feb-2026 high near $683, then back down to ~16x at a $460 July-2026 low, before steadying near $564 on a Q2 FY2026 beat-and-raise.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-orange mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Discretionary → Retail → Beauty Specialty</div>
+          <div class="col-md-4"><strong>Ticker:</strong> ULTA (Nasdaq) &nbsp;·&nbsp; <strong>HQ:</strong> Bolingbrook, IL</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the Saturday closest to Jan 31 (FY2025 ended <strong>Jan 31, 2026</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-06</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$564 (early Sept 2026) &nbsp;·&nbsp; <strong>Shares out:</strong> ~42.8M (basic/diluted, per 10-Q)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$24.12B <span class="text-muted">(≈ price × ~42.8M shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended Aug 1, 2026 (Q2 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/1403568/000110465926102442/ulta-20260801x10q.htm">ulta-20260801x10q.htm</a></li>
+          <li>10-K, fiscal year ended Jan 31, 2026 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/1403568/000110465926035243/ulta-20260131x10k.htm">ulta-20260131x10k.htm</a> — segment detail from Note "Segment Reporting" (single reportable segment)</li>
+          <li>Q3 FY2025 earnings release (Dec 4, 2025): <a href="https://www.sec.gov/Archives/edgar/data/1403568/000110465925118457/ulta-20251204xex99d1.htm">8-K exhibit 99.1</a></li>
+          <li>Q4 &amp; FY2025 earnings release (Mar 12, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1403568/000110465926027061/ulta-20260312xex99d1.htm">8-K exhibit 99.1</a></li>
+          <li>Q1 FY2026 earnings release (Jun 2, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1403568/000110465926069464/ulta-20260602xex99d1.htm">8-K exhibit 99.1</a></li>
+          <li>Q2 FY2026 earnings release (Aug 27, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1403568/000110465926102438/ulta-20260827xex99d1.htm">8-K exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Ulta Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; YTD (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Ulta Beauty, Inc. (Nasdaq: ULTA) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-ulta"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-ulta",
+          "symbols": [
+            [
+              "ULTA"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(255, 177, 92, 1)",
+          "trendLineColor": "rgba(232, 89, 12, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW ULTA MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Ulta Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Ulta is <strong>the largest U.S. beauty specialty retailer</strong>, selling cosmetics, fragrance, skin care, wellness and hair care products alongside in-store <strong>salon services</strong> — the only major beauty retailer to combine all of these under one roof. As of the most recent quarter (Aug 1, 2026), the company operated <strong>1,622 stores worldwide</strong>: 1,534 Ulta Beauty stores across the U.S. (typically ~10,000 sq ft, with a smaller ~5,000-7,500 sq ft prototype now rolling out), plus 86 Space NK stores in the U.K. and 2 in Ireland (an acquired specialty beauty banner), plus a small international footprint via a Mexico joint venture (9 stores) and 2 Middle East stores. Each full-service U.S. store carries roughly <strong>950 sq ft dedicated to a full-service salon</strong>.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— Assortment &amp; brand mix</span></div>
+      <div class="step-body">
+        <p class="mb-0">Ulta carries <strong>~30,000 products from ~600 brands</strong> spanning mass, prestige and luxury price points — a "one-stop shop" positioning that differentiates it from pure-prestige (Sephora) or pure-mass (drugstore) rivals. Its <strong>top ten brand partners accounted for ~51% of fiscal 2025 net sales</strong>, meaning the business still carries real brand-concentration exposure even with a long tail of ~590 other brands, and depends on staying the preferred distribution partner for those top vendors.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Ultamate Rewards loyalty program</span></div>
+      <div class="step-body">
+        <p class="mb-0">The Ultamate Rewards loyalty program had <strong>more than 46 million members</strong> as of fiscal year-end 2025, with <strong>~95% of total company sales coming from members</strong> — an extraordinarily high attach rate that gives Ulta a rich first-party data set on beauty purchase behavior and underwrites its targeted marketing and merchandising decisions.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-2"><strong>Capital allocation.</strong> Ulta pays <strong>no dividend</strong>; capital return runs entirely through share repurchases — roughly <strong>$900M-$1.0B bought back annually</strong> over the last three fiscal years (FY2023: $995.7M, FY2024: $1,003.3M, FY2025: $901.4M), which has cut diluted share count from ~49.6M (FY2023) to ~45.0M (FY2025), a ~9% reduction in under two years. That buyback pace has consistently run at or above free cash flow, so EPS growth has outrun net-income growth — a mechanical, not purely operational, source of the EPS beats discussed in Section 7.</p>
+        <p class="mb-0"><strong>Strategic initiatives</strong> (per management's "Ulta Beauty Unleashed" framing in FY2026 releases): continued newness/assortment refresh, in-store and digital experience investment, marketing reach, and the smaller-format store prototype — all aimed at re-accelerating comp growth as it decelerates off very strong prior-year comparisons.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Income — $ thousands except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (1/31/26)</th><th class="num">FY2024 (2/1/25)</th><th class="num">FY2023 (2/3/24)</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">12,392,820</td><td class="num">11,295,654</td><td class="num">11,207,303</td></tr>
+              <tr><td>Cost of sales</td><td class="num">7,547,596</td><td class="num">6,908,401</td><td class="num">6,826,203</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>4,845,224</strong></td><td class="num"><strong>4,387,253</strong></td><td class="num"><strong>4,381,100</strong></td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">3,296,411</td><td class="num">2,808,592</td><td class="num">2,694,561</td></tr>
+              <tr><td>Pre-opening expenses</td><td class="num">15,821</td><td class="num">13,689</td><td class="num">8,510</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>1,532,992</strong></td><td class="num"><strong>1,564,972</strong></td><td class="num"><strong>1,678,029</strong></td></tr>
+              <tr><td>Interest expense (income), net</td><td class="num">1,787</td><td class="num">(15,094)</td><td class="num">(17,622)</td></tr>
+              <tr><td><strong>Income before taxes</strong></td><td class="num"><strong>1,531,205</strong></td><td class="num"><strong>1,580,066</strong></td><td class="num"><strong>1,695,651</strong></td></tr>
+              <tr><td>Income tax expense</td><td class="num">373,869</td><td class="num">378,948</td><td class="num">404,646</td></tr>
+              <tr><td>Equity net loss of affiliate</td><td class="num">3,857</td><td class="num">—</td><td class="num">—</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>1,153,479</strong></td><td class="num"><strong>1,201,118</strong></td><td class="num"><strong>1,291,005</strong></td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$25.64</strong></td><td class="num">$25.34</td><td class="num">$26.03</td></tr>
+              <tr><td>Diluted weighted-avg shares (thousands)</td><td class="num">44,991</td><td class="num">47,404</td><td class="num">49,596</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td class="num">39.1%</td><td class="num">38.8%</td><td class="num">39.1%</td></tr>
+              <tr><td>SG&amp;A % of sales</td><td class="num">26.6%</td><td class="num">24.9%</td><td class="num">24.0%</td></tr>
+              <tr><td>Operating margin</td><td class="num">12.4%</td><td class="num">13.9%</td><td class="num">15.0%</td></tr>
+              <tr><td>Net margin</td><td class="num">9.3%</td><td class="num">10.6%</td><td class="num">11.5%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">24.4%</td><td class="num">24.0%</td><td class="num">23.9%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Net income actually fell in FY2025</strong> ($1,153.5M vs $1,201.1M FY2024, and $1,291.0M FY2023) despite net sales rising every year — gross margin has been essentially flat (~39%) across all three years, so the entire margin story is <strong>SG&amp;A deleverage</strong>: SG&amp;A as a % of sales climbed from 24.0% (FY2023) to 24.9% (FY2024) to 26.6% (FY2025), pulling operating margin down from 15.0% to 12.4% over the same span. <strong>Diluted EPS still grew every year</strong> ($26.03 → $25.34 → $25.64) purely because buybacks shrank the diluted share count from 49.6M to 45.0M — a mechanical EPS tailwind masking a real, multi-year decline in the underlying earnings-per-store/per-sales-dollar trend.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> this is a business generating durable, if not accelerating, absolute profit ($1.15-$1.29B net income across the three years shown) with flat gross margin, in a category where private-label penetration and markdown risk are relatively low. The variable to watch is whether SG&amp;A growth (marketing reach, store investment, wage costs) stabilizes relative to comp growth — Section 4's quarterly data below show tentative signs operating margin has stopped deteriorating in FY2026.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K)</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-2">Ulta reports <strong>a single reportable (and single operating) segment</strong>, combining retail stores, salon services and e-commerce into one reporting unit. The <strong>President and CEO serves as the CODM</strong> and evaluates performance based on <strong>consolidated net income</strong> — monitoring budget-to-actual and forecast-to-actual variances monthly and benchmarking against competitors, rather than managing discrete P&amp;Ls by store format, geography or product line.</p>
+        <p class="mb-0">Per the template's guidance for single-segment retailers: <strong>no further segment-level or product-category revenue disaggregation is disclosed</strong> in the 10-K's segment note. Net sales by category (cosmetics vs. skincare vs. haircare vs. fragrance vs. services) is not broken out in the filing sections reviewed for this playbook — flagged here rather than estimated.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Segment-note supplemental detail, FY2025 ($ thousands)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Advertising expense, net</td><td class="num">490,980</td><td class="num">431,455</td><td class="num">422,779</td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">300,772</td><td class="num">267,042</td><td class="num">243,840</td></tr>
+              <tr><td>Associate (labor) expense</td><td class="num">1,714,677</td><td class="num">—</td><td class="num">—</td></tr>
+              <tr><td>Other segment expenses</td><td class="num">1,090,754</td><td class="num">—</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> advertising spend grew faster than sales (+13.8% FY2025 vs. +9.7% sales growth) — consistent with management's "bold marketing efforts" framing in the Q3 FY2025 release and a direct contributor to the SG&amp;A deleverage flagged in Section 2. Associate expense (labor) is now separately disclosed as the single largest cost bucket inside SG&amp;A, a detail worth tracking for wage-inflation sensitivity in future filings.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; YTD (10-Q, period ended Aug 1, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 (13 weeks) — $ thousands except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026 (8/1/26)</th><th class="num">Q2 FY2025 (8/2/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">3,035,676</td><td class="num">2,788,469</td><td class="num">+8.9%</td></tr>
+              <tr><td>Cost of sales</td><td class="num">1,848,724</td><td class="num">1,696,773</td><td class="num">+9.0%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>1,186,952</strong></td><td class="num"><strong>1,091,696</strong></td><td class="num">+8.7%</td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">802,784</td><td class="num">741,737</td><td class="num">+8.2%</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>379,641</strong></td><td class="num"><strong>344,854</strong></td><td class="num">+10.1%</td></tr>
+              <tr><td>Interest expense (income), net</td><td class="num">3,684</td><td class="num">(1,413)</td><td class="num">—</td></tr>
+              <tr><td><strong>Income before taxes</strong></td><td class="num"><strong>375,957</strong></td><td class="num"><strong>346,267</strong></td><td class="num">+8.6%</td></tr>
+              <tr><td>Income tax expense</td><td class="num">91,878</td><td class="num">84,795</td><td class="num">+8.3%</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>282,006</strong></td><td class="num"><strong>260,875</strong></td><td class="num">+8.1%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$6.55</strong></td><td class="num">$5.78</td><td class="num">+13.3%</td></tr>
+              <tr><td>Diluted weighted-avg shares (thousands)</td><td class="num">43,062</td><td class="num">45,112</td><td class="num">−3.6%</td></tr>
+              <tr><td>Operating margin</td><td class="num">12.51%</td><td class="num">12.37%</td><td class="num">+14bps</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">YTD — 26 weeks ended Aug 1, 2026</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">YTD FY2026</th><th class="num">YTD FY2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">6,199,533</td><td class="num">5,636,836</td><td class="num">+9.9%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>2,454,572</strong></td><td class="num"><strong>2,205,915</strong></td><td class="num">+11.3%</td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">1,617,483</td><td class="num">1,452,350</td><td class="num">+11.4%</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>827,897</strong></td><td class="num"><strong>746,631</strong></td><td class="num">+10.9%</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>622,475</strong></td><td class="num"><strong>565,927</strong></td><td class="num">+10.0%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$14.31</strong></td><td class="num">$12.49</td><td class="num">+14.6%</td></tr>
+              <tr><td>Operating margin</td><td class="num">13.35%</td><td class="num">13.25%</td><td class="num">+10bps</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Operating margin has stabilized, not just decelerated, in FY2026:</strong> both the Q2-only and YTD operating-margin lines above are modestly <em>higher</em> year-over-year — the first up-tick after two straight years of SG&amp;A-driven margin compression (Section 2). That's an early, real signal the deleverage trend flagged as a bear point may be leveling off, even as comp growth itself keeps decelerating (Section 6/7).</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through Aug 1, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − YTD-FY2025 + YTD-FY2026</span></div>
+<pre><code>Net sales .............. ~$12.96B
+Operating income ....... ~$1.61B   (op margin ~12.5%)
+Net income .............. ~$1.21B
+Diluted EPS (TTM) ....... ~$27.46   ($25.64 − $12.49 + $14.31)</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ thousands</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Aug 1, 2026<br><span class="fw-normal small">Q2 FY2026</span></th><th class="num">Jan 31, 2026<br><span class="fw-normal small">FY2025 year-end</span></th><th class="num">Δ vs FY-end</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$158.5M</td><td class="num">$424.2M</td><td class="num">−$265.8M</td></tr>
+                  <tr><td>Merchandise inventory</td><td class="num">$2,406.7M</td><td class="num">$2,181.1M</td><td class="num">+$225.6M</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$3,068.5M</td><td class="num">$3,144.1M</td><td class="num">−$75.6M</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$6,964.0M</strong></td><td class="num"><strong>$6,999.3M</strong></td><td class="num">−$35.3M</td></tr>
+                  <tr><td>Accounts payable</td><td class="num">$646.2M</td><td class="num">$685.9M</td><td class="num">−$39.7M</td></tr>
+                  <tr><td><strong>Total liabilities</strong></td><td class="num"><strong>$4,320.2M</strong></td><td class="num"><strong>$4,195.8M</strong></td><td class="num">+$124.4M</td></tr>
+                  <tr><td><strong>Total stockholders' equity</strong></td><td class="num"><strong>$2,643.7M</strong></td><td class="num"><strong>$2,803.5M</strong></td><td class="num">−$159.7M</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="small text-muted">Inventory grew faster (+10.3% vs. Jan 31, 2026) than YTD net sales growth (+9.9%) — a modest, not yet alarming, divergence worth tracking for markdown risk into the holiday quarter.</p>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$1,502.8M</td><td class="num">$1,338.6M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$434.8M</td><td class="num">$374.5M</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>$1,068.0M</strong></td><td class="num"><strong>$964.1M</strong></td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$901.4M</td><td class="num">$1,003.3M</td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$0</td><td class="num">$0</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>No debt, no dividend:</strong> Ulta funds growth and buybacks entirely from operating cash flow and its own balance sheet — a clean capital structure with no funded long-term debt disclosed in the sections reviewed for this playbook.</li>
+              <li><strong>Buybacks accelerated sharply in H1 FY2026</strong> ($793.2M, already most of a full prior year's pace) — well above H1 FCF ($242.1M = $381.6M OCF − $139.5M capex), which is why cash fell $265.8M in six months.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Equity has shrunk two periods running</strong> ($2,803.5M at FY2025-end → $2,643.7M at Q2 FY2026) — a direct consequence of buybacks running ahead of net income, not a sign of operating distress, but it does mean returns-on-equity metrics are increasingly distorted by financial engineering rather than reinvested earnings.</li>
+          <li><strong>FCF conversion has softened:</strong> FY2025 FCF of $1,068.0M was roughly flat with net income ($1,153.5M) despite higher capex, and buybacks ($901.4M FY2025, already $793.2M in H1 FY2026 alone) are consuming nearly all of it — leaving little cash cushion if comp growth decelerates further.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Quarter reported</th><th class="num">Comparable sales</th><th class="num">Diluted EPS</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Q2 FY2025 (Aug 2025)</td><td class="num text-success">+6.7%</td><td class="num">$5.78</td><td>Peak comp of this window</td></tr>
+              <tr><td>Q3 FY2025 (Dec 2025)</td><td class="num text-success">+6.3%</td><td class="num">$5.14 (flat y/y)</td><td>Guidance raised sharply</td></tr>
+              <tr><td>Q4 FY2025 (Mar 2026)</td><td class="num text-success">+5.8%</td><td class="num">$8.01</td><td>FY2025 comp +5.4%; strong initial FY2026 guide</td></tr>
+              <tr><td>Q1 FY2026 (Jun 2026)</td><td class="num text-success">+5.3%</td><td class="num">$7.74</td><td>Ticket +3.7%, transactions +1.6%</td></tr>
+              <tr><td>Q2 FY2026 (Aug 2026)</td><td class="num text-warning">+3.8%</td><td class="num"><strong>$6.55</strong></td><td><strong>Fourth straight deceleration; guidance still raised</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scale</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Total stores worldwide (Aug 1, 2026)</td><td class="num">1,622</td></tr>
+              <tr><td>— of which U.S. Ulta Beauty stores</td><td class="num">1,534</td></tr>
+              <tr><td>— of which Space NK (U.K. + Ireland)</td><td class="num">88</td></tr>
+              <tr><td>Ultamate Rewards members (FY2025-end)</td><td class="num">46M+</td></tr>
+              <tr><td>% of sales from Rewards members</td><td class="num">~95%</td></tr>
+              <tr><td>Brands carried / products carried</td><td class="num">~600 / ~30,000</td></tr>
+              <tr><td>Top-10 brand-partner concentration (FY2025 sales)</td><td class="num">~51%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> comp growth has decelerated in every one of the last four reported quarters (+6.7% → +6.3% → +5.8% → +5.3% → +3.8%), a trend consistent with prestige-beauty demand normalizing off an unusually strong post-pandemic run and intensifying category competition (Amazon's expanded beauty push, Sephora's continued rollout inside Kohl's stores, e.l.f./mass-brand share gains). Management has not cited a specific macro or promotional headwind in its most recent releases — the deceleration reads as category maturation and competitive share pressure rather than a demand collapse, especially since Q1 FY2026's growth was still ticket-driven (+3.7% ticket vs. +1.6% traffic), a real-price/mix signal rather than pure promotional volume.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (~Sept 2025, stock ~$514 / ~20x trailing EPS)</span></div>
+      <div class="step-body">
+        <p class="mb-0">A year ago the stock traded near $514, roughly 20x FY2024's $25.34 diluted EPS — a multiple still reflecting lingering caution after Ulta's prior guidance resets, even as the business kept posting strong comps (Q2 FY2025 comp was +6.7%, one of the best prints in this whole window).</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: the re-rating (Sept 2025 → Feb 2026, $514 → $683, ~20x → ~27x)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2025 (Dec 4, 2025):</strong> comp +6.3%, and full-year EPS guidance raised sharply, from $23.85-24.30 to <strong>$25.20-25.50</strong> — a beat-and-raise that reset the market's confidence in the growth story heading into holiday.</li>
+          <li>The stock continued climbing into the holiday selling season and toward the Q4/FY2025 print, reaching a cycle high near <strong>$683</strong> by February 2026 — implying roughly <strong>27x</strong> the FY2025 guided/actual EPS run-rate (vs. ~20x a year earlier), a full re-rating on top of genuine earnings growth.</li>
+          <li><strong>Q4 &amp; FY2025 results (Mar 12, 2026),</strong> reported just after that high: comp +5.8% (Q4), +5.4% (full year), diluted EPS $25.64, and a strong initial FY2026 guide (EPS $28.05-28.55, +9.4-11.4% growth) — confirmation the fundamentals were still solid even as the comp trend had begun to decelerate off its Q2/Q3 FY2025 highs.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: the de-rating (Feb 2026 → Jul 2026, $683 → $460, ~27x → ~16x)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q1 FY2026 (Jun 2, 2026):</strong> comp decelerated further to +5.3% (from +5.8% Q4), even though EPS ($7.74) beat and full-year guidance was nudged up again to $28.36-28.80. A "still growing, but growing more slowly" print, delivered into a stock priced for continued acceleration.</li>
+          <li>With four straight quarters of comp deceleration on the record by mid-2026 and the multiple having expanded to a growth-stock-like ~27x at the February peak, the stock gave back the entire re-rating: by <strong>July 2026 it fell to $460</strong>, roughly <strong>16x</strong> the FY2026 guided EPS midpoint — back below where it traded a year earlier despite meaningfully higher absolute earnings, i.e., a pure multiple compression driven by decelerating growth, not an earnings miss.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.4 <span class="step-title">— Stabilization (Jul 2026 → Sept 2026, $460 → $564)</span></div>
+      <div class="step-body">
+        <p class="mb-0"><strong>Q2 FY2026 (Aug 27, 2026):</strong> comp decelerated again, to +3.8% — the fourth consecutive slowdown — but diluted EPS still grew +13.3% to $6.55, operating margin ticked up rather than down for the first time in this window (Section 4), and management raised full-year guidance yet again to EPS $28.70-29.00. That combination — slower growth but confirmed margin stabilization and another raise — was enough to arrest the slide and lift the stock back to <strong>~$564</strong>, about 20x TTM EPS and ~19.6x the FY2026 guided midpoint.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> the stock has round-tripped from ~20x to ~27x back to ~16x and now sits near ~20x again — almost exactly where the multiple started a year ago, on meaningfully higher EPS. The live debate is whether comp deceleration (+6.7% → +3.8% over four quarters) is stabilizing near a new, lower-but-sustainable growth rate — which the Q2 FY2026 operating-margin uptick and guidance raise would support — or whether it continues toward flat/negative, in which case the buyback-fueled EPS growth engine (Section 1/5) runs out of room once net income itself stops growing.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of ~$564)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>~$564</td></tr>
+              <tr><td>TTM P/E (TTM EPS ~$27.46)</td><td>~20.5×</td></tr>
+              <tr><td>Forward P/E (FY2026 guided EPS $28.70-29.00, midpoint $28.85)</td><td>~19.6×</td></tr>
+              <tr><td>Price 12 months ago (~Sept 2025)</td><td>~$514 (~20.3× FY2024 EPS)</td></tr>
+              <tr><td>Feb-2026 high</td><td>~$683 (~27× FY2025 EPS run-rate)</td></tr>
+              <tr><td>Jul-2026 low</td><td>~$460 (~16× FY2026 guided EPS)</td></tr>
+              <tr><td>Trailing-year P/E range observed</td><td>~16× to ~27×</td></tr>
+              <tr><td>Dividend yield</td><td>0% (no dividend paid)</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>n/a — not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the given anchor of <strong>~$24.12B market cap at $564</strong> (implied ~42.8M shares — matching the 42,757K shares outstanding reported as of Aug 24, 2026 almost exactly), <strong>market cap ($B) ≈ share price ($) × 0.0428</strong>. The multiplier holds only while buybacks are paused; Ulta has been repurchasing aggressively (Section 5), so it will bend down further over time.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$360</td><td class="num">~$15.4B</td><td>Bear-case low</td></tr>
+              <tr><td class="num">$400</td><td class="num">~$17.1B</td><td>Bear-case high</td></tr>
+              <tr><td class="num">$460</td><td class="num">~$19.7B</td><td>Jul-2026 low / soft support</td></tr>
+              <tr><td class="num">$480</td><td class="num">~$20.5B</td><td>Low-base</td></tr>
+              <tr><td class="num">$564</td><td class="num">~$24.12B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$567</td><td class="num">~$24.3B</td><td>Base-case</td></tr>
+              <tr><td class="num">$683</td><td class="num">~$29.2B</td><td>Feb-2026 high</td></tr>
+              <tr><td class="num">$737</td><td class="num">~$31.5B</td><td>Bull-case</td></tr>
+              <tr><td class="num">$962</td><td class="num">~$41.1B</td><td>Blue-sky low</td></tr>
+              <tr><td class="num">$999</td><td class="num">~$42.7B</td><td>Blue-sky high</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-red mb-3">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ FY2026 EPS guidance ($28.70-$29.00) is real, filed guidance. Every EPS figure beyond FY2026 below is this playbook's own estimate, not company-disclosed guidance — treat as illustrative, not sourced.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $564</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — comp growth stalls/turns negative on continued share loss to Sephora-at-Kohl's/Amazon, SG&amp;A deleverage resumes</td><td>FY2027E EPS ~$25.50-$26.50 (earnings decline)</td><td class="num">14-15×</td><td class="num"><strong>$360–$400</strong></td><td class="num">−29% to −36%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — comp decelerates further toward ~1-2%, EPS grows only low-single-digits off the FY2026 guide</td><td>FY2027E EPS ~$30.00</td><td class="num">16×</td><td class="num"><strong>$480</strong></td><td class="num">−15%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — FY2026 guidance ($28.70-29.00) is met; FY2027 comp holds near 3-4%, margin stabilization (Section 4) continues</td><td>FY2027E EPS ~$31.50</td><td class="num">18×</td><td class="num"><strong>$567</strong></td><td class="num">+1%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — comp reaccelerates toward mid-single digits on assortment newness/format refresh ("Ulta Beauty Unleashed"), operating margin expands</td><td>FY2027E EPS ~$33.50</td><td class="num">22×</td><td class="num"><strong>$737</strong></td><td class="num">+31%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — market re-rates back toward the Feb-2026 growth multiple on full reacceleration plus continued buyback compounding</td><td>FY2028E EPS ~$37.00</td><td class="num">26-27×</td><td class="num"><strong>$962–$999</strong></td><td class="num">+71% to +77%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $564 ≈ 15-36%</strong> (to the bear/low-base zone $360-$480; the stock has already tested a similar low near $460, ~−18% from here, once this year).</li>
+          <li><strong>Upside potential from $564 ≈ 31-77% over 1-2 years</strong> if comp growth stabilizes and margin keeps improving (Bull), or if the market fully re-rates the stock back toward its Feb-2026 growth multiple (Blue sky) — with no dividend, all of this return comes from price appreciation plus continued per-share earnings compounding via buybacks.</li>
+          <li><strong>Skew:</strong> roughly symmetric near-term given the stock has already round-tripped through both the 27x peak and 16x trough multiples once in the last 12 months — but favorable over 2+ years <em>if</em> the Q2 FY2026 operating-margin uptick (Section 4) proves durable rather than a one-quarter blip, since that would decouple EPS growth from pure buyback mechanics. The stock is not cheap on an absolute basis (~20x trailing, no yield) even after round-tripping down from its peak.</li>
+          <li><strong>Better entry:</strong> risk/reward improves near <strong>$460-$480</strong> (~16-17x guided EPS) — right around the July-2026 low, which already represents the low end of this stock's own trailing-year multiple range.</li>
+          <li><strong>Trim / avoid zone:</strong> above <strong>$680-$700</strong> (~24-25x forward guided EPS) without comp growth actually reaccelerating — that level re-prices in the same growth-stock premium that just got fully unwound once already.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Every quarter in this window still posted <em>positive</em> comp growth (+3.8% to +6.7%) — no outright demand collapse</td><td>Comp growth has decelerated for four consecutive quarters, from +6.7% to +3.8% — the trend line, not any single quarter, is the real signal</td></tr>
+              <tr><td>Q2 FY2026 operating margin ticked up y/y for the first time in this window — a possible end to two years of SG&amp;A deleverage</td><td>Gross margin has been flat ~39% for three straight years — no evidence of a structural margin-expansion lever beyond cost control</td></tr>
+              <tr><td>Diluted EPS has grown every single period shown, including through the worst of the deceleration</td><td>Net income actually fell FY2025 vs FY2024 vs FY2023 — EPS growth is increasingly a buyback artifact, not organic earnings growth</td></tr>
+              <tr><td>~46M-member loyalty program driving ~95% of sales — a genuinely sticky, high-visibility customer base and a real data moat</td><td>Top-10 brand partners are ~51% of sales — real vendor concentration risk if a major brand shifts distribution (e.g., toward Amazon or direct)</td></tr>
+              <tr><td>No debt, strong FCF generation, buybacks cut share count ~9% in under two years</td><td>Buybacks are running above free cash flow (H1 FY2026: $793M repurchased vs $242M FCF) — a capital-return pace that isn't obviously sustainable if FCF doesn't recover</td></tr>
+              <tr><td>Management has raised full-year guidance in every release shown over the last 12 months — a clean beat-and-raise track record</td><td>Guidance raises have been small each time even as comp keeps missing the prior quarter's pace — a sign estimates may still be too high if deceleration continues</td></tr>
+              <tr><td>Stock already round-tripped its entire 2026 re-rating — the growth-stock premium risk has already been repriced once</td><td>Intensifying competition (Sephora-at-Kohl's rollout, Amazon beauty push, mass-brand share gains) is a structural, not cyclical, headwind to the comp trend</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 comp (report expected ~early December 2026)</strong> — the single most important number: does deceleration continue below +3.8%, or does it stabilize as the Q2 margin data hinted?</li>
+          <li><strong>Holiday-quarter (Q4 FY2026) results (~March 2027)</strong> — the largest profit quarter of the year; also the market's next full-year guidance reset for FY2027.</li>
+          <li><strong>Operating margin trajectory</strong> — needs to keep improving, not just stabilize, to decouple EPS growth from pure buyback mechanics.</li>
+          <li><strong>Buyback pace vs. free cash flow</strong> — H1 FY2026 repurchases already exceeded H1 FCF by ~3.3×; a pullback in buyback pace would remove a key EPS tailwind.</li>
+          <li><strong>Inventory growth vs. sales growth</strong> — currently a modest divergence (+10.3% vs +9.9% YTD); a widening gap into holiday would signal markdown risk.</li>
+          <li><strong>Ticket vs. traffic mix</strong> — Q1 FY2026 growth was ticket-driven (+3.7% ticket vs +1.6% traffic); a shift to traffic-led growth would be a healthier demand signal.</li>
+          <li><strong>Competitive response</strong> — further Sephora-at-Kohl's store rollout or Amazon beauty-category expansion are the structural threats management itself has not yet directly addressed in its releases.</li>
+          <li><strong>Top-10 brand-partner concentration (~51% of sales)</strong> — any shift in distribution strategy by a major vendor would be a disproportionate swing factor.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1403568/000110465926102442/ulta-20260801x10q.htm">10-Q Q2 FY2026</a> — period ended Aug 1, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1403568/000110465926035243/ulta-20260131x10k.htm">10-K FY2025</a> — period ended Jan 31, 2026 (segment detail: "Segment reporting" note)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1403568/000110465925118457/ulta-20251204xex99d1.htm">Q3 FY2025 earnings release</a> (Dec 4, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1403568/000110465926027061/ulta-20260312xex99d1.htm">Q4 &amp; FY2025 earnings release</a> (Mar 12, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1403568/000110465926069464/ulta-20260602xex99d1.htm">Q1 FY2026 earnings release</a> (Jun 2, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1403568/000110465926102438/ulta-20260827xex99d1.htm">Q2 FY2026 earnings release</a> (Aug 27, 2026)</li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001403568&type=10-K">SEC EDGAR — all Ulta Beauty filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Ulta Beauty, Inc. SEC filings and earnings releases; fiscal year ends the Saturday closest to Jan 31 (FY2025 ended Jan 31, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walmart — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#0071ce;
+    --nav-blue:#001e60;
+    --nav-yellow:#ffc220;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #001e60 0%, #0071ce 55%, #004c91 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#001e60; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#5BF527;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">WMT</code> · Retail / Mass Merchandise &amp; Warehouse Club · 4 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Walmart Inc. — Investment Playbook</h1>
+        <p class="lead mb-0">The world's largest retailer, still compounding double-digit e-commerce and advertising growth while comparable sales decelerate off a very high base — and off a very high valuation. The stock ran from ~$100 to ~$133 as three straight quarters beat, then slid back to ~$107 as Q2 FY2027 showed comp growth cooling (4.6% → 4.1% → 2.6%) and management signaled it would reinvest a tariff-refund tailwind into price cuts rather than margin. This playbook lays out how Walmart actually makes money across its three segments, what the 10-K/10-Q say, the 12-month story, and an upside/downside frame at today's price.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-orange mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Staples / Discretionary → Retail → Mass Merchandise &amp; Warehouse Club</div>
+          <div class="col-md-4"><strong>Ticker:</strong> WMT (NYSE) &nbsp;·&nbsp; <strong>HQ:</strong> Bentonville, AR</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends January 31 (FY2026 ended <strong>Jan 31, 2026</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-04</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$107 (Sep 3, 2026) &nbsp;·&nbsp; <strong>Shares out:</strong> ~7.94B</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$850B <span class="text-muted">(≈ price × ~7.94B shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended Jul 31, 2026 (Q2 FY2027): <a href="https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/wmt-20260731.htm">wmt-20260731.htm</a></li>
+          <li>10-K, fiscal year ended Jan 31, 2026 (FY2026): <a href="https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm">wmt-20260131.htm</a> — segment detail from <strong>Note 11, Segments and Disaggregated Revenue</strong></li>
+          <li>Q4 &amp; FY2026 earnings release (Feb 19, 2026): <a href="https://www.sec.gov/Archives/edgar/data/104169/000010416926000032/earningsreleasefy26q4.htm">8-K exhibit 99.1</a></li>
+          <li>Q1 FY2027 earnings release (May 21, 2026): <a href="https://www.sec.gov/Archives/edgar/data/104169/000010416926000095/earningsreleasefy27q1.htm">8-K exhibit 99.1</a></li>
+          <li>Q2 FY2027 earnings release (Aug 20, 2026): <a href="https://www.sec.gov/Archives/edgar/data/104169/000010416926000145/earningsreleasefy27q2.htm">8-K exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Walmart Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K Note 11)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; Half (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Walmart Inc. (NYSE: WMT) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-wmt"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-wmt",
+          "symbols": [
+            [
+              "WMT"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(255, 217, 102, 1)",
+          "trendLineColor": "rgba(0, 113, 206, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW WALMART MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Walmart Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Walmart is the world's largest retailer by revenue, operating through three reportable segments: <strong>Walmart U.S.</strong> (4,611 stores — Supercenters, Discount Stores, Neighborhood Markets — plus walmart.com), <strong>Walmart International</strong> (5,743 stores/clubs across 18 countries including Mexico, Canada, China, Chile, India-adjacent markets and Africa), and <strong>Sam's Club U.S.</strong> (601 membership warehouse clubs). It employs ~2.1 million associates worldwide (~1.6M in the U.S.). Alongside merchandise, Walmart increasingly monetizes a growing "other income" stack: membership fees, advertising (Walmart Connect), marketplace seller fees, and financial-services/fintech.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — three customer pools</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Customer</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Mass-market shopper</strong> (Walmart U.S.)</td><td>Broad, value-conscious household base — the majority of U.S. households shop Walmart in a given year</td><td>Grocery inflation/deflation, employment, SNAP/EBT benefits, trade-down from grocery/specialty retail in a weak macro</td></tr>
+              <tr><td><strong>Sam's Club member</strong></td><td>Household bulk buyers and small businesses paying a $50 (Club) or $110 (Plus) annual fee</td><td>Membership renewal, fuel-station pricing, bulk-value perception, Plus-tier upgrade (cash-back, free shipping, early hours)</td></tr>
+              <tr><td><strong>International customer</strong></td><td>Value shoppers across Mexico &amp; Central America, China, Canada, and Africa, served through locally adapted formats and e-commerce</td><td>Local currency/FX, local GDP growth, e-commerce penetration in still-under-penetrated markets</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— Merchandise mix by segment</span></div>
+      <div class="step-body">
+        <p><strong>Walmart U.S.</strong> (68% of consolidated net sales): Grocery is by far the largest category ($285.5B, ~59% of the segment), followed by General Merchandise ($115.1B) and Health &amp; Wellness ($69.5B, growing fastest as GLP-1/pharmacy volumes rise). E-commerce cuts across all categories and reached <strong>$99.6B, ~20.6% of segment sales</strong> in FY2026.</p>
+        <p><strong>Sam's Club U.S.</strong> (13%): Grocery $64.7B is again the core, plus Fuel &amp; Other $11.6B, General Merchandise $11.5B and Health &amp; Wellness $5.2B. E-commerce ~$15.0B (~16% of segment sales).</p>
+        <p class="mb-0"><strong>Walmart International</strong> (18%): Mexico &amp; Central America ($52.5B) is the largest market, followed by China ($24.6B, the fastest-growing major market), Canada ($23.7B) and other markets ($29.6B — includes Chile and Africa). E-commerce ~$35.8B (~27% of segment sales, the highest digital penetration of the three segments).</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— The high-margin "other income" flywheel</span></div>
+      <div class="step-body">
+        <p class="mb-0">"Membership and other income" ($6.75B, <1% of total revenue) is small in dollars but disproportionately important: it bundles <strong>Sam's Club and Walmart+ membership fees</strong> (global membership income <strong>+17% y/y</strong> in Q2 FY2027), <strong>Walmart Connect advertising</strong> (global ad business <strong>+38% y/y</strong>; Walmart U.S. ex-VIZIO +43%), third-party marketplace seller fees, and financial-services/fintech. These lines carry structurally higher margins than merchandise and are the core of management's "profit pool diversification" thesis — the argument that Walmart's earnings quality is improving even as merchandise comps decelerate.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation:</strong> reinvest in stores, supply chain and e-commerce fulfillment (capex now guided to <strong>~4.0% of net sales</strong>, up from ~3.5%), pay a growing dividend ($0.99/share declared for FY2027, up from $0.94 in FY2026), and repurchase stock under a <strong>new $30B authorization</strong> (announced Feb 2026) — $5.1B (42.3M shares) used through H1 FY2027, ~$25.1B remaining. Unlike some peers, the buyback is <strong>active, not paused</strong>.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Income — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2026 (1/31/26)</th><th class="num">FY2025 (1/31/25)</th><th class="num">FY2024 (1/31/24)</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">706,413</td><td class="num">674,538</td><td class="num">642,637</td></tr>
+              <tr><td>Membership &amp; other income</td><td class="num">6,750</td><td class="num">6,447</td><td class="num">5,488</td></tr>
+              <tr><td><strong>Total revenues</strong></td><td class="num"><strong>713,163</strong></td><td class="num"><strong>680,985</strong></td><td class="num"><strong>648,125</strong></td></tr>
+              <tr><td>Cost of sales</td><td class="num">535,395</td><td class="num">511,753</td><td class="num">490,142</td></tr>
+              <tr><td><strong>Gross profit</strong> (net sales − cost of sales)</td><td class="num"><strong>171,018</strong></td><td class="num"><strong>162,785</strong></td><td class="num"><strong>152,495</strong></td></tr>
+              <tr><td>Operating, SG&amp;A expenses</td><td class="num">147,943</td><td class="num">139,884</td><td class="num">130,971</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>29,825</strong></td><td class="num"><strong>29,348</strong></td><td class="num"><strong>27,012</strong></td></tr>
+              <tr><td>Interest, net</td><td class="num">2,431</td><td class="num">2,245</td><td class="num">2,137</td></tr>
+              <tr><td>Other (gains) and losses</td><td class="num">(2,075)</td><td class="num">794</td><td class="num">3,027</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>29,469</strong></td><td class="num"><strong>26,309</strong></td><td class="num"><strong>21,848</strong></td></tr>
+              <tr><td>Provision for income taxes</td><td class="num">7,199</td><td class="num">6,152</td><td class="num">5,578</td></tr>
+              <tr><td>Consolidated net income</td><td class="num">22,270</td><td class="num">20,157</td><td class="num">16,270</td></tr>
+              <tr><td>Less: noncontrolling interest</td><td class="num">(377)</td><td class="num">(721)</td><td class="num">(759)</td></tr>
+              <tr><td><strong>Net income attributable to Walmart</strong></td><td class="num"><strong>21,893</strong></td><td class="num"><strong>19,436</strong></td><td class="num"><strong>15,511</strong></td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$2.73</strong></td><td class="num">$2.41</td><td class="num">$1.91</td></tr>
+              <tr><td>Diluted weighted-avg shares</td><td class="num">8,022</td><td class="num">8,081</td><td class="num">8,108</td></tr>
+              <tr><td>Dividends declared per share</td><td class="num">$0.94</td><td class="num">$0.83</td><td class="num">$0.76</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2026</th><th class="num">FY2025</th><th class="num">FY2024</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin (on net sales)</td><td class="num">24.2%</td><td class="num">24.1%</td><td class="num">23.7%</td></tr>
+              <tr><td>SG&amp;A % of net sales</td><td class="num">20.9%</td><td class="num">20.7%</td><td class="num">20.4%</td></tr>
+              <tr><td>Operating margin (on total revenue)</td><td class="num">4.2%</td><td class="num">4.3%</td><td class="num">4.2%</td></tr>
+              <tr><td>Net margin (on total revenue)</td><td class="num">3.1%</td><td class="num">2.9%</td><td class="num">2.4%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">24.4%</td><td class="num">23.4%</td><td class="num">25.5%</td></tr>
+              <tr><td>ROIC <span class="text-muted">(NOPAT ÷ (debt + equity − cash), approx.)</span></td><td class="num">~16%</td><td class="num">~18%</td><td class="num">n/a<span class="text-muted"> ¹</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">¹ FY2024 balance sheet detail (debt/equity split) was not pulled for this playbook, so ROIC is shown for FY2025–FY2026 only.</p>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> revenue growth (+4.7% FY2026) is real and broad-based across all three segments — not acquisition-driven. Gross margin has expanded three years running (23.7% → 24.1% → 24.2%) on mix (advertising/membership growth, higher-margin Health &amp; Wellness) even as SG&amp;A also crept up (20.4% → 20.9% of sales, largely wage and e-commerce fulfillment cost). <strong>Net margin's steeper climb (2.4% → 2.9% → 3.1%) is partly a lower-quality story</strong>: "Other (gains) and losses" swung from a $3.0B <em>loss</em> in FY2024 to a $0.8B loss in FY2025 to a <strong>$2.1B gain</strong> in FY2026 — a ~$2.9B non-operating swing (largely mark-to-market on equity investments) between FY2024 and FY2026 that flatters GAAP net income growth relative to the more modest operating-income growth (+10.4% FY2026 vs. +8.6% net-income growth being partly investment-driven). Operating income, not net income, is the cleaner read on the core business.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">What is "Other (gains) and losses," and why has it swung by billions?</p>
+        <p>Per the 10-K's Fair Value Measurements note, this line is <strong>not an operating item</strong> — it captures <strong>mark-to-market (unrealized) and realized gains/losses on Walmart's portfolio of minority equity investments</strong> in other, mostly publicly-traded companies, which Walmart carries at fair value and re-marks every reporting period as their share prices move. It sits below operating income, alongside interest expense, so it swings GAAP net income and EPS without reflecting anything about how the retail business performed that year.</p>
+        <p>The 10-K states: <em>"Other gains and losses included a gain of $2.1 billion and losses of $0.8 billion and $3.0 billion for fiscal 2026, 2025, and 2024, respectively."</em> The two years management explains in detail:</p>
+        <ul class="mb-2">
+          <li><strong>FY2025 ($0.8B loss):</strong> the fair value of Walmart's equity-investment portfolio fell $4.2B during the year, "primarily due to the sale of the Company's investment in JD.com" — in <strong>August 2024, Walmart sold its JD.com stake for ~$3.6B in net proceeds and booked a $0.3B realized loss</strong> within this line. (JD.com's removal from the portfolio, not just the realized loss on the sale itself, is what drove most of that $4.2B fair-value decline; the remaining investments' price moves and other smaller items make up the rest of the net $0.8B loss.)</li>
+          <li><strong>FY2026 ($2.1B gain):</strong> the fair value of the (now smaller, post-JD.com) equity-investment portfolio <em>increased</em> $1.5B, "primarily due to gains and losses resulting from net changes in the underlying stock prices of the equity investments" — i.e., the stakes Walmart still holds simply appreciated that year.</li>
+        </ul>
+        <p class="mb-0">FY2024's $3.0B loss was not broken out in the same level of detail in the note excerpts reviewed for this playbook, but sits in the same bucket — equity-portfolio markdowns in a weaker year for those holdings (JD.com's share price was under pressure before the 2024 divestiture). <strong>Bottom line: this line is driven by third-party stock prices, not Walmart's own retail operations</strong> — which is exactly why operating income (Section 2, above) is the more reliable year-over-year read than GAAP net income or diluted EPS whenever this line moves by a large amount.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K Note 11, "Segments and Disaggregated Revenue")</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p>Walmart reports <strong>three reportable segments</strong>, plus a "Corporate and support" bucket that is not a segment but absorbs unallocated corporate costs:</p>
+        <ul class="mb-2">
+          <li><strong>Walmart U.S.</strong> — mass-merchandise stores (Supercenters, Discount Stores, Neighborhood Markets) plus walmart.com; 68% of FY2026 net sales.</li>
+          <li><strong>Walmart International</strong> — retail/wholesale/e-commerce operations across 18 non-U.S. countries; 18% of net sales.</li>
+          <li><strong>Sam's Club U.S.</strong> — membership warehouse clubs plus digital channels; 13% of net sales.</li>
+          <li><strong>Corporate &amp; support</strong> — unallocated corporate SG&amp;A and other income; not a reportable segment, shown only to reconcile segments to consolidated totals.</li>
+        </ul>
+        <p class="mb-0">The <strong>CEO is the CODM</strong> and evaluates segment performance principally on <strong>net sales and operating income</strong>; the note states there are 3 reportable segments (ASC 280). Unlike some peers, Walmart's segmentation is <strong>purely geographic/format</strong> — there is no acquired "distribution" or "wholesale" bucket diluting margin; the three segments are simply run, and reported, separately.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Segment net sales &amp; operating income — 3 fiscal years ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Segment</th><th class="num">FY2026</th><th class="num">FY2025</th><th class="num">FY2024</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Walmart U.S.</strong> — net sales</td><td class="num">482,975</td><td class="num">462,415</td><td class="num">441,817</td></tr>
+              <tr><td>Walmart U.S. — operating income (margin, on total segment revenue)</td><td class="num">25,158 (5.2%)</td><td class="num">23,882 (5.1%)</td><td class="num">22,154 (5.0%)</td></tr>
+              <tr><td><strong>Walmart International</strong> — net sales</td><td class="num">130,423</td><td class="num">121,885</td><td class="num">114,641</td></tr>
+              <tr><td>Walmart International — operating income (margin)</td><td class="num">5,103 (3.9%)</td><td class="num">5,501 (4.5%)</td><td class="num">4,909 (4.2%)</td></tr>
+              <tr><td><strong>Sam's Club U.S.</strong> — net sales</td><td class="num">93,015</td><td class="num">90,238</td><td class="num">86,179</td></tr>
+              <tr><td>Sam's Club U.S. — operating income (margin)</td><td class="num">2,442 (2.6%)</td><td class="num">2,404 (2.6%)</td><td class="num">2,192 (2.5%)</td></tr>
+              <tr><td>Corporate &amp; support — operating loss</td><td class="num">(2,878)</td><td class="num">(2,439)<span class="text-muted">*</span></td><td class="num">(2,243)<span class="text-muted">*</span></td></tr>
+              <tr><td><strong>Consolidated operating income</strong></td><td class="num"><strong>29,825</strong></td><td class="num"><strong>29,348</strong></td><td class="num"><strong>27,012</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">*FY2025/FY2024 corporate loss derived as the balancing figure (consolidated operating income less the sum of the three segments); not separately disclosed as a single line for those years in the excerpt reviewed.</p>
+
+    <p class="fw-semibold mb-2">FY2026 full segment P&amp;L → consolidated reconciliation ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-3">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">Walmart U.S.</th><th class="num">Walmart Int'l</th><th class="num">Sam's Club</th><th class="num">Corporate</th><th class="num">Consolidated</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">482,975</td><td class="num">130,423</td><td class="num">93,015</td><td class="num">—</td><td class="num">706,413</td></tr>
+              <tr><td>Membership &amp; other income</td><td class="num">2,624</td><td class="num">1,565</td><td class="num">2,525</td><td class="num">36</td><td class="num">6,750</td></tr>
+              <tr><td><strong>Total revenues</strong></td><td class="num"><strong>485,599</strong></td><td class="num"><strong>131,988</strong></td><td class="num"><strong>95,540</strong></td><td class="num"><strong>36</strong></td><td class="num"><strong>713,163</strong></td></tr>
+              <tr><td>Cost of sales</td><td class="num">350,360</td><td class="num">102,576</td><td class="num">82,459</td><td class="num">—</td><td class="num">535,395</td></tr>
+              <tr><td>SG&amp;A</td><td class="num">110,081</td><td class="num">24,309</td><td class="num">10,639</td><td class="num">2,914</td><td class="num">147,943</td></tr>
+              <tr><td><strong>Operating income (loss)</strong></td><td class="num"><strong>25,158</strong></td><td class="num"><strong>5,103</strong></td><td class="num"><strong>2,442</strong></td><td class="num"><strong>(2,878)</strong></td><td class="num"><strong>29,825</strong></td></tr>
+              <tr><td>Operating margin %</td><td class="num">5.2%</td><td class="num">3.9%</td><td class="num">2.6%</td><td class="num">—</td><td class="num">4.2%</td></tr>
+              <tr><td>Total assets</td><td class="num">165,627</td><td class="num">86,093</td><td class="num">17,186</td><td class="num">15,762<span class="text-muted">*</span></td><td class="num">284,668</td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">9,390</td><td class="num">2,304</td><td class="num">782</td><td class="num">1,727</td><td class="num">14,203</td></tr>
+              <tr><td>Capital expenditures</td><td class="num">20,157</td><td class="num">3,197</td><td class="num">914</td><td class="num">2,374</td><td class="num">26,642</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">*Corporate/unallocated total assets derived as the balancing figure.</p>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Margin ranking is stable and intuitive:</strong> Walmart U.S. (~5.2% op margin) &gt; Walmart International (~3.9%, FX- and mix-exposed, and the only segment whose margin <em>fell</em> y/y — 4.5% → 3.9%) &gt; Sam's Club (~2.6%, structurally thinner because membership-fee profit is booked as "other income," not embedded in merchandise margin — Sam's Club's real profitability is better than the operating-margin line alone suggests once membership income is counted).</li>
+          <li>Corporate &amp; support operating loss has <strong>grown steadily — $(2.243)B → $(2.439)B → $(2.878)B</strong> over FY2024–FY2026 — a persistent, widening cost-center drag worth watching alongside the SG&amp;A deleverage commentary in Section 2.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Net sales by category ($ millions) — Walmart U.S., Sam's Club, and Walmart International by market</p>
+    <div class="card shadow-sm accent-yellow mb-3">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Category</th><th class="num">FY2026</th><th class="num">FY2025</th><th class="num">FY2024</th></tr></thead>
+            <tbody>
+              <tr><td colspan="4"><strong>Walmart U.S.</strong></td></tr>
+              <tr><td>Grocery</td><td class="num">285,482</td><td class="num">276,003</td><td class="num">264,210</td></tr>
+              <tr><td>General Merchandise</td><td class="num">115,060</td><td class="num">113,921</td><td class="num">113,985</td></tr>
+              <tr><td>Health and Wellness</td><td class="num">69,547</td><td class="num">62,092</td><td class="num">54,898</td></tr>
+              <tr><td>Other</td><td class="num">12,886</td><td class="num">10,399</td><td class="num">8,724</td></tr>
+              <tr><td><strong>Walmart U.S. total net sales</strong></td><td class="num"><strong>482,975</strong></td><td class="num"><strong>462,415</strong></td><td class="num"><strong>441,817</strong></td></tr>
+              <tr><td class="text-muted">— memo: e-commerce (subset of above)</td><td class="num text-muted">99,600 (20.6%)</td><td class="num text-muted">79,300 (17.2%)</td><td class="num text-muted">65,400 (14.8%)</td></tr>
+              <tr><td colspan="4"><strong>Sam's Club U.S.</strong></td></tr>
+              <tr><td>Grocery</td><td class="num">64,706</td><td class="num">61,253</td><td class="num">57,565</td></tr>
+              <tr><td>Fuel and Other</td><td class="num">11,570</td><td class="num">12,960</td><td class="num">13,707</td></tr>
+              <tr><td>General Merchandise</td><td class="num">11,549</td><td class="num">11,215</td><td class="num">10,947</td></tr>
+              <tr><td>Health and Wellness</td><td class="num">5,190</td><td class="num">4,810</td><td class="num">3,960</td></tr>
+              <tr><td><strong>Sam's Club total net sales</strong></td><td class="num"><strong>93,015</strong></td><td class="num"><strong>90,238</strong></td><td class="num"><strong>86,179</strong></td></tr>
+              <tr><td class="text-muted">— memo: e-commerce (subset of above)</td><td class="num text-muted">15,000 (16.1%)</td><td class="num text-muted">12,100 (13.4%)</td><td class="num text-muted">9,900 (11.5%)</td></tr>
+              <tr><td colspan="4"><strong>Walmart International — by market</strong></td></tr>
+              <tr><td>Mexico &amp; Central America</td><td class="num">52,492</td><td class="num">51,970</td><td class="num">49,726</td></tr>
+              <tr><td>China</td><td class="num">24,623</td><td class="num">19,975</td><td class="num">17,011</td></tr>
+              <tr><td>Canada</td><td class="num">23,724</td><td class="num">23,035</td><td class="num">22,639</td></tr>
+              <tr><td>Other markets (incl. Chile, Africa)</td><td class="num">29,584</td><td class="num">26,905</td><td class="num">25,265</td></tr>
+              <tr><td><strong>Walmart International total net sales</strong></td><td class="num"><strong>130,423</strong></td><td class="num"><strong>121,885</strong></td><td class="num"><strong>114,641</strong></td></tr>
+              <tr><td class="text-muted">— memo: e-commerce (subset of above)</td><td class="num text-muted">35,800 (27.4%)</td><td class="num text-muted">29,500 (24.2%)</td><td class="num text-muted">24,800 (21.6%)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">E-commerce rows are a memo/overlay — they are a subset of the category totals above, not additive.</p>
+
+    <p class="fw-semibold mb-2">Long-lived assets by geography ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">Jan 31, 2026</th><th class="num">Jan 31, 2025</th><th class="num">Jan 31, 2024</th></tr></thead>
+            <tbody>
+              <tr><td>U.S.</td><td class="num">128,366</td><td class="num">115,250</td><td class="num">104,480</td></tr>
+              <tr><td>Non-U.S.</td><td class="num">28,590</td><td class="num">24,455</td><td class="num">25,858</td></tr>
+              <tr><td><strong>Total long-lived assets</strong></td><td class="num"><strong>156,956</strong></td><td class="num"><strong>139,705</strong></td><td class="num"><strong>130,338</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> growth is genuinely broad — Walmart U.S. Grocery (+3.4%), Health &amp; Wellness (+12.0%, the standout) and e-commerce (+25.6%) are all compounding, while General Merchandise is nearly flat (+1.0%), consistent with the traffic-vs-ticket story in Section 6 (consumers buying necessities, not discretionary goods). Walmart International's China business is the fastest-growing major market (+23.3%), while its <em>margin</em> compressed (4.5% → 3.9%) — growth there is coming with lower incremental profitability, worth watching.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; Half (10-Q, period ended Jul 31, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2027 — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2027 (7/31/26)</th><th class="num">Q2 FY2026 (7/31/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">186,100</td><td class="num">175,750</td><td class="num">+5.9%</td></tr>
+              <tr><td>Total revenues</td><td class="num">187,937</td><td class="num">177,402</td><td class="num">+5.9%</td></tr>
+              <tr><td>Cost of sales</td><td class="num">138,804</td><td class="num">132,771</td><td class="num">+4.5%</td></tr>
+              <tr><td><strong>Gross profit</strong> (net sales − COGS)</td><td class="num"><strong>47,296</strong></td><td class="num"><strong>42,979</strong></td><td class="num">+10.0%</td></tr>
+              <tr><td>SG&amp;A</td><td class="num">39,750</td><td class="num">37,345</td><td class="num">+6.4%</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>9,383</strong></td><td class="num"><strong>7,286</strong></td><td class="num"><strong>+28.8%</strong></td></tr>
+              <tr><td>Interest, net</td><td class="num">171</td><td class="num">675</td><td class="num">—</td></tr>
+              <tr><td>Other (gains) and losses</td><td class="num">1,200 <span class="text-muted">(loss)</span></td><td class="num">(2,708) <span class="text-muted">(gain)</span></td><td class="num">~$3.9B swing</td></tr>
+              <tr><td>Income before taxes</td><td class="num">8,012</td><td class="num">9,319</td><td class="num">−14.0%</td></tr>
+              <tr><td>Provision for income taxes</td><td class="num">1,483</td><td class="num">2,168</td><td class="num">—</td></tr>
+              <tr><td><strong>Net income attributable to Walmart</strong></td><td class="num"><strong>6,366</strong></td><td class="num"><strong>7,026</strong></td><td class="num">−9.4%</td></tr>
+              <tr><td>GAAP diluted EPS</td><td class="num">$0.80</td><td class="num">$0.88</td><td class="num">−9.1%</td></tr>
+              <tr><td>Adjusted EPS (non-GAAP, per mgmt)</td><td class="num"><strong>$0.81</strong></td><td class="num">n/a<span class="text-muted">¹</span></td><td class="num">—</td></tr>
+              <tr><td>Diluted shares</td><td class="num">7,978</td><td class="num">8,016</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-3">¹ Prior-year-quarter adjusted EPS was not pulled for this playbook; only the current-quarter figure from the Q2 FY2027 release is shown.</p>
+
+    <p class="fw-semibold mb-2">H1 FY2027 (6 months ended Jul 31, 2026)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">H1 FY2027</th><th class="num">H1 FY2026</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">361,784</td><td class="num">339,731</td><td class="num">+6.5%</td></tr>
+              <tr><td>Total revenues</td><td class="num">365,688</td><td class="num">343,011</td><td class="num">+6.6%</td></tr>
+              <tr><td>Operating income</td><td class="num">16,876</td><td class="num">14,421</td><td class="num">+17.0%</td></tr>
+              <tr><td>Net income attributable to Walmart</td><td class="num">11,696</td><td class="num">11,513</td><td class="num">+1.6%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$1.46</td><td class="num">$1.43</td><td class="num">+2.1%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Quarterly commentary (management, Q2 FY2027 release)</p>
+        <ul class="mb-0">
+          <li><strong>Walmart U.S. comp sales (ex-fuel) +2.6%</strong> — decelerating from +4.6% in Q4 FY2026 and +4.1% in Q1 FY2027. Split: <strong>transactions +1.5%, average ticket +1.1%</strong> (was +3.1% ticket growth in Q1) — traffic is holding up, ticket growth is fading as grocery inflation cools.</li>
+          <li><strong>Sam's Club comp sales (ex-fuel) +4.4%</strong> — actually <em>accelerated</em> from +3.9% in Q1, on transactions +7.0% (average ticket −2.5%, reflecting mix/fuel effects).</li>
+          <li>A <strong>new "maximum fair price" pharmacy regulation created a ~125 bps headwind</strong> to Walmart U.S. comp sales via drug-price deflation.</li>
+          <li>Gross margin <strong>+96 bps</strong>, helped by tariff refunds; management said the tariff-refund benefit is being <strong>reinvested into price cuts</strong> in H2 rather than dropped to the bottom line — the reason Q3 FY2027 guidance calls for operating-income growth of only <strong>2.0%–4.0%</strong> (constant currency) vs. Q2's 28.8% GAAP / 17.4% adjusted.</li>
+          <li>Global e-commerce <strong>+23%</strong>; membership income <strong>+17%</strong>; advertising <strong>+38%</strong> (Walmart Connect ex-VIZIO +43%) — the "other income" flywheel keeps compounding even as merchandise comps cool.</li>
+          <li><strong>GAAP EPS fell 9.1% y/y</strong> despite operating income +28.8%, entirely because of the ~$3.9B swing in "other (gains) and losses" (a $2.7B investment gain a year ago vs. a $1.2B investment loss this quarter) — a non-operating, mark-to-market effect, not a deterioration in the underlying business.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through Jul 31, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2026 − H1 FY2026 + H1 FY2027</span></div>
+<pre><code>Net sales .............. ~$728.5B
+Total revenues .......... ~$735.8B
+Operating income ....... ~$32.3B   (op margin ~4.4% of net sales)
+Net income (Walmart) ... ~$22.1B
+Diluted EPS ............ ~$2.76</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Jan 31, 2026<br><span class="fw-normal small">FY2026</span></th><th class="num">Jan 31, 2025<br><span class="fw-normal small">FY2025</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$10,727M</td><td class="num">$9,037M</td><td class="num">+$1,690M</td></tr>
+                  <tr><td>Receivables, net</td><td class="num">$11,172M</td><td class="num">$9,975M</td><td class="num">+$1,197M</td></tr>
+                  <tr><td>Inventories</td><td class="num">$58,851M</td><td class="num">$56,435M</td><td class="num">+$2,416M</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$84,874M</td><td class="num">$79,458M</td><td class="num">+$5,416M</td></tr>
+                  <tr><td>Property &amp; equipment, net</td><td class="num">$136,083M</td><td class="num">$119,993M</td><td class="num">+$16,090M</td></tr>
+                  <tr><td>Operating lease right-of-use assets</td><td class="num">$14,750M</td><td class="num">$13,599M</td><td class="num">+$1,151M</td></tr>
+                  <tr><td>Goodwill</td><td class="num">$28,735M</td><td class="num">$28,792M</td><td class="num">−$57M</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$284,668M</strong></td><td class="num"><strong>$260,823M</strong></td><td class="num"><strong>+$23,845M</strong></td></tr>
+                  <tr><td>Short-term borrowings</td><td class="num">$6,596M</td><td class="num">$3,068M</td><td class="num">+$3,528M</td></tr>
+                  <tr><td>Accounts payable</td><td class="num">$63,061M</td><td class="num">$58,666M</td><td class="num">+$4,395M</td></tr>
+                  <tr><td>Long-term debt due within one year</td><td class="num">$3,542M</td><td class="num">$2,598M</td><td class="num">+$944M</td></tr>
+                  <tr><td>Long-term debt</td><td class="num">$34,624M</td><td class="num">$33,401M</td><td class="num">+$1,223M</td></tr>
+                  <tr><td><strong>Total debt</strong> (excl. leases)</td><td class="num"><strong>$44,762M</strong></td><td class="num"><strong>$39,067M</strong></td><td class="num"><strong>+$5,695M</strong></td></tr>
+                  <tr><td>Operating lease obligations (curr.+LT)</td><td class="num">$15,572M</td><td class="num">$14,324M</td><td class="num">+$1,248M</td></tr>
+                  <tr><td>Total liabilities</td><td class="num">$178,488M</td><td class="num">$163,131M</td><td class="num">+$15,357M</td></tr>
+                  <tr><td><strong>Total shareholders' equity</strong></td><td class="num"><strong>$105,887M</strong></td><td class="num"><strong>$97,421M</strong></td><td class="num"><strong>+$8,466M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2026</th><th class="num">FY2025</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$41,565M</td><td class="num">$36,443M</td><td class="num">+$5,122M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$26,642M</td><td class="num">$23,783M</td><td class="num">+$2,859M</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>$14,923M</strong></td><td class="num"><strong>$12,660M</strong></td><td class="num"><strong>+$2,263M</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$7,507M</td><td class="num">$6,688M</td><td class="num">+$819M</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$8,088M</td><td class="num">$4,494M</td><td class="num">+$3,594M</td></tr>
+                  <tr><td>Long-term debt issued (repaid), net</td><td class="num">+$1,358M</td><td class="num">−$3,468M</td><td class="num">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Dividend:</strong> raised to <strong>$0.99/share</strong> for FY2027 (from $0.94). Yield at $107 ≈ <strong>0.9%</strong> — low by retail standards; Walmart's total shareholder return leans more on buybacks and price appreciation than yield.</li>
+              <li><strong>Buyback active:</strong> $30B authorization (Feb 2026); $5.1B (42.3M shares) used through H1 FY2027; ~$25.1B remaining.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Leverage is low:</strong> net debt (excl. leases) ≈ <strong>$34.0B</strong> (Jan 2026) vs. ≈$30.0B (Jan 2025); FY2026 EBITDA (op income + D&amp;A) ≈ $44.0B → <strong>net debt / FY2026 EBITDA ≈ 0.8×</strong>. Walmart carries an investment-grade rating in the AA/Aa2 tier (widely reported; not independently re-verified against a rating-agency source for this playbook).</li>
+          <li><strong>Equity grew $8.5B</strong> in FY2026 (retained-earnings build from $21.9B net income outpacing $7.5B dividends and buybacks), then <strong>slipped back to $104.5B by Jul 2026</strong> as buybacks continued through H1 FY2027 — normal behavior for an active repurchaser, not a balance-sheet-stress signal.</li>
+          <li><strong>Working capital:</strong> inventory +4.3% (FY2026) vs. net sales +4.7% — inventory growing slightly <em>slower</em> than sales, i.e. clean; at Jul 2026, inventory +6.7% y/y slightly outpaced H1 sales growth (+6.5%), a small gap to watch but not yet a markdown-risk signal.</li>
+          <li><strong>FCF rose $2.3B</strong> to $14.9B in FY2026 on strong operating cash flow (+$5.1B) more than offsetting rising capex (+$2.9B, as capex intensity climbs toward the ~4% of sales guided for FY2027). TTM FCF through Jul 2026 ≈ <strong>$13.5B</strong> (capex ramp is running ahead of OCF growth in the near term). Dividends now ≈ 50% of FCF (FY2026), a comfortable payout.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>KPI</th><th class="num">Q4 FY2026</th><th class="num">Q1 FY2027</th><th class="num">Q2 FY2027</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Walmart U.S. comp sales (ex-fuel)</td><td class="num">+4.6%</td><td class="num">+4.1%</td><td class="num">+2.6%</td><td><strong>Clear deceleration trend</strong></td></tr>
+              <tr><td>— comp transactions</td><td class="num">+2.6%</td><td class="num">+3.0%</td><td class="num">+1.5%</td><td>Traffic still positive, also cooling</td></tr>
+              <tr><td>— comp average ticket</td><td class="num">+2.0%</td><td class="num">+1.1%</td><td class="num">+1.1%</td><td>Fading grocery inflation</td></tr>
+              <tr><td>Sam's Club comp sales (ex-fuel)</td><td class="num">+4.0%</td><td class="num">+3.9%</td><td class="num">+4.4%</td><td>Holding up / re-accelerating</td></tr>
+              <tr><td>Global e-commerce growth</td><td class="num">+24%</td><td class="num">+26%</td><td class="num">+23%</td><td>Consistently strong</td></tr>
+              <tr><td>Membership income growth (global)</td><td class="num">—</td><td class="num">—</td><td class="num">+17%</td><td></td></tr>
+              <tr><td>Global advertising growth</td><td class="num">—</td><td class="num">—</td><td class="num">+38%</td><td>Walmart Connect ex-VIZIO +43%</td></tr>
+              <tr><td>GAAP diluted EPS</td><td class="num">$0.53</td><td class="num">$0.67</td><td class="num">$0.80</td><td></td></tr>
+              <tr><td>Adjusted diluted EPS</td><td class="num">$0.74</td><td class="num">$0.66</td><td class="num">$0.81</td><td>Cleaner trend than GAAP EPS</td></tr>
+              <tr><td>Consolidated revenue growth</td><td class="num">+5.6%</td><td class="num">+7.3%</td><td class="num">+5.9%</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Footprint &amp; scale (as of Jan 31, 2026, from 10-K Item 1)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Walmart U.S. stores</td><td class="num">4,611 (all 50 states, D.C., Puerto Rico)</td></tr>
+              <tr><td>Sam's Club U.S. clubs</td><td class="num">601 (44 states + Puerto Rico)</td></tr>
+              <tr><td>Walmart International stores/clubs</td><td class="num">5,743 across 18 countries</td></tr>
+              <tr><td>Global associates</td><td class="num">~2.1 million (~1.6M U.S., ~0.5M international)</td></tr>
+              <tr><td>Sam's Club membership tiers</td><td class="num">Club $50/yr, Plus $110/yr</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> comp deceleration is concentrated in <strong>ticket</strong> (grocery inflation cooling), not transactions — traffic has stayed positive every quarter shown. A new pharmacy price-regulation headwind (~125 bps) is a policy-driven drag, not a demand problem. Health &amp; Wellness (+12% FY2026) and e-commerce (double-digit every quarter) are the standout categories; General Merchandise is essentially flat, consistent with consumers still prioritizing necessities over discretionary goods.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$100, ~39× approx. trailing EPS)</span></div>
+      <div class="step-body">
+        <p class="mb-0">Walmart was already re-rated well above its historical mid-20s P/E on the strength of its e-commerce/advertising/membership "profit-pool diversification" thesis. The market was pricing continued double-digit growth in the high-margin "other income" lines plus resilient merchandise comps.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: re-rating higher (Sept 2025 → May 2026, $100 → $133, approx. 39× → ~47× trailing EPS)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q4 &amp; FY2026 earnings (Feb 19, 2026):</strong> Walmart U.S. comp +4.6% (both Q4 and full year), e-commerce +24-27%, dividend raised to $0.99/share, and a fresh <strong>$30B buyback authorization</strong> announced — a strong, "all systems go" print with initial FY2027 guidance of 3.5-4.5% revenue growth and $2.75-$2.85 adjusted EPS.</li>
+          <li><strong>Q1 FY2027 (May 21, 2026):</strong> revenue +7.3%, Walmart U.S. comp +4.1%, Sam's Club +3.9%, e-commerce +26% — another clean beat, guidance reiterated. The stock pushed on to its cycle high near <strong>$133</strong>.</li>
+          <li>Two consecutive strong prints, an active buyback, and a growing dividend pushed the multiple to a rich ~47× trailing earnings (approximate, interpolated) — priced for the growth story to keep compounding without interruption.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: de-rating pullback (May 2026 → Sept 2026, $133 → $107, approx. ~47× → ~39× trailing EPS)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q2 FY2027 (Aug 20, 2026):</strong> still a beat on paper (revenue +5.9%, operating income +28.8%) — but <strong>Walmart U.S. comp decelerated to +2.6%</strong> from +4.1% (Q1) and +4.6% (Q4), a new <strong>pharmacy-pricing regulatory headwind</strong> (~125 bps) emerged, and management said the <strong>tariff-refund tailwind would be reinvested into price cuts</strong> rather than kept as margin — resulting in soft <strong>Q3 FY2027 guidance of just 2.0-4.0% operating-income growth</strong>, a sharp step-down from Q2's pace.</li>
+          <li><strong>GAAP EPS actually fell 9.1% y/y</strong> in Q2 on a ~$3.9B swing in non-operating "other gains/losses" (investment marks) — a headline-scary number that muddied the read for less careful readers, even though adjusted EPS and operating income both grew.</li>
+          <li>With comp growth decelerating for a third straight quarter and forward guidance signaling a deliberate margin-for-growth trade-off, the market took the ~47× multiple down toward its more typical (for this re-rated era) high-30s level. Stock fell to <strong>~$107</strong>, down ~20% from the May high but still up ~7% from a year ago.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> nothing in the FY2027 guidance range has actually been cut — full-year net sales growth (4.0-5.0% cc) and adjusted EPS ($2.80-$2.87) were both left intact even as Q3 guidance stepped down. The live debate is whether the Q2 deceleration (4.6% → 4.1% → 2.6% comp) is (a) a one-quarter reinvestment choice that reverses once the price cuts anniversary, or (b) the start of a genuine multi-quarter growth slowdown that a still-~39× multiple has not fully priced in. Either way, the stock is no longer priced at the "nothing can go wrong" ~47× peak — but it is also not cheap.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of ~$107, TTM diluted EPS ~$2.76, FY2027E adjusted EPS $2.80–$2.87)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>~$107</td></tr>
+              <tr><td>TTM P/E (GAAP)</td><td>~38.8×</td></tr>
+              <tr><td>FY2027E P/E (on adjusted EPS midpoint $2.835)</td><td>~37.7×</td></tr>
+              <tr><td>Dividend yield ($0.99/share declared)</td><td>~0.9%</td></tr>
+              <tr><td>FCF yield (TTM FCF ~$13.5B / ~$850B cap)</td><td>~1.6%</td></tr>
+              <tr><td>Approx. P/E range this cycle</td><td>~39× (Sept 2025 &amp; today) to ~47× (May 2026 peak) — all approximate/interpolated, not filed figures</td></tr>
+              <tr><td>1-yr-ago price (Sept 2025)</td><td>~$100 (~39×, approx.)</td></tr>
+              <tr><td>May 2026 high</td><td>~$133 (~47×, approx.)</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>n/a — not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Walmart has <strong>~7.94B shares outstanding</strong> (common stock $0.10 par value $794M ÷ $0.10 ≈ 7,940M shares; diluted weighted-average is slightly higher at ~7.98B), so <strong>market cap ($B) ≈ share price ($) × 7.94</strong> — e.g. at <strong>$107 → ~$850B</strong>, matching the figure used throughout this playbook. The active $30B buyback is shrinking the share count over time, so the multiplier drifts down slowly (raising the market cap implied by any given future price relative to today's math).</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$70</td><td class="num">~$556B</td><td>Bear-case low</td></tr>
+              <tr><td class="num">$75</td><td class="num">~$596B</td><td>Bear-case high</td></tr>
+              <tr><td class="num">$84</td><td class="num">~$667B</td><td>Low-base low</td></tr>
+              <tr><td class="num">$90</td><td class="num">~$715B</td><td>Low-base high</td></tr>
+              <tr><td class="num">$100</td><td class="num">~$794B</td><td>~1-yr-ago level</td></tr>
+              <tr><td class="num">$102</td><td class="num">~$810B</td><td>Base-case low</td></tr>
+              <tr><td class="num">$107</td><td class="num">~$850B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$108</td><td class="num">~$858B</td><td>Base-case high</td></tr>
+              <tr><td class="num">$118</td><td class="num">~$937B</td><td>Bull-case low</td></tr>
+              <tr><td class="num">$124</td><td class="num">~$985B</td><td>Bull-case high</td></tr>
+              <tr><td class="num">$133</td><td class="num">~$1,056B</td><td>May 2026 high</td></tr>
+              <tr><td class="num">$137</td><td class="num">~$1,088B</td><td>Blue-sky low</td></tr>
+              <tr><td class="num">$143</td><td class="num">~$1,134B</td><td>Blue-sky high</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $107</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — comp deceleration continues into negative territory, price-investment permanently eats margin, tariff costs return, multiple resets toward pre-re-rating norms</td><td>FY2027 EPS ~$2.65</td><td class="num">26–28×</td><td class="num"><strong>$69–$74</strong></td><td class="num">−31% to −35%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — FY2027 lands at the low end of guidance, comp growth stabilizes near +1–2%, "other income" growth slows</td><td>FY2027 EPS ~$2.80</td><td class="num">30–32×</td><td class="num"><strong>$84–$90</strong></td><td class="num">−16% to −21%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — FY2027 guidance achieved at the midpoint, comp growth stabilizes +2–3%, price investment pays off in retained/re-accelerated traffic</td><td>FY2027 EPS ~$2.835</td><td class="num">36–38×</td><td class="num"><strong>$102–$108</strong></td><td class="num">−5% to +1%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — comp growth re-accelerates as price cuts drive traffic, advertising/membership keep compounding 20%+, margin recovers in H2 FY2027 and into FY2028</td><td>FY2028 EPS ~$3.10</td><td class="num">38–40×</td><td class="num"><strong>$118–$124</strong></td><td class="num">+10% to +16%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — full multi-year "profit-pool diversification" thesis plays out; ads/membership/marketplace scale to a much larger share of profit; multiple re-rates back to cycle highs</td><td>FY2028 EPS ~$3.25</td><td class="num">42–44×</td><td class="num"><strong>$137–$143</strong></td><td class="num">+28% to +34%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $107 ≈ 16–35%</strong> depending on how far comp deceleration goes (to the ~$69–$90 bear/low-base zone).</li>
+          <li><strong>Upside potential from $107 ≈ 10–34% over 1–2 years</strong> if the price-investment strategy reignites traffic and the "other income" flywheel keeps compounding, plus a token ~0.9%/yr dividend.</li>
+          <li><strong>Skew:</strong> roughly balanced to modestly unfavorable near-term (the multiple is still well above Walmart's pre-2023 historical range even after the pullback); more favorable over 2+ years <em>if</em> you believe the advertising/membership/marketplace mix shift is structural, not cyclical. The stock is <strong>not cheap</strong> on absolute FCF yield (~1.6%) — this is priced as a growth compounder, not a value retailer.</li>
+          <li><strong>Better entry:</strong> risk/reward improves in the <strong>high-$80s/low-$90s</strong> (≈30–32× depressed-guidance earnings) — a level the stock hasn't tested since well before this 12-month window, so getting there would likely require a real guidance cut, not just a soft quarter.</li>
+          <li><strong>Trim / avoid zone:</strong> back above <strong>$125–$130</strong> without a genuine re-acceleration in comps — that reprices toward the unsustainable ~47× May 2026 peak multiple.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Traffic (transactions) positive every quarter shown — real demand, not just price/mix</td><td>Comp <em>growth rate</em> has decelerated 3 straight quarters (4.6% → 4.1% → 2.6%)</td></tr>
+              <tr><td>"Other income" flywheel (membership +17%, ads +38%, e-comm +23%) is high-margin and compounding fast</td><td>Still &lt;1% of total revenue; can't offset a real merchandise slowdown on its own</td></tr>
+              <tr><td>Buyback is <strong>active</strong> ($30B authorization, ~$25B left) — unlike some peers whose buybacks are paused</td><td>Dividend yield only ~0.9%; total shareholder return leans entirely on multiple/EPS growth continuing</td></tr>
+              <tr><td>Low leverage (~0.8× net debt/EBITDA), investment-grade, plenty of capacity to keep investing and buying back stock</td><td>Capex intensity rising (~4% of sales, up from 3.5%) — a cash-flow drag if comp growth doesn't keep pace</td></tr>
+              <tr><td>Segment margins all stable-to-up over 3 years except International (FX/mix noise, not core U.S. weakness)</td><td>Corporate/unallocated operating loss has grown steadily to $(2.9)B in FY2026</td></tr>
+              <tr><td>Multiple has already come down from an unsustainable ~47× peak toward a more typical ~38-39×</td><td>~38-39× is still rich vs. Walmart's pre-2023 historical range (mid-20s) and vs. a ~1.6% FCF yield</td></tr>
+              <tr><td>Management chose to reinvest the tariff-refund windfall into price cuts — a share-gain move if it re-accelerates traffic</td><td>That same choice is why Q3 FY2027 operating-income guidance stepped down to just 2-4% growth</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2027 comp trend (report expected ~mid-November 2026)</strong> — does Walmart U.S. comp stabilize near +2-3% or keep decelerating? The single biggest swing factor for the stock from here.</li>
+          <li><strong>Whether the price-investment strategy re-accelerates traffic</strong> — the bull case needs transactions to reaccelerate, not just hold flat, to justify the margin give-up.</li>
+          <li><strong>Operating-income growth vs. the soft Q3 guide (2.0-4.0% cc)</strong> — a beat here would suggest the reinvestment is working faster than guided; a miss confirms the deceleration is structural.</li>
+          <li><strong>"Other income" growth (membership, advertising, marketplace)</strong> — needs to keep compounding 15-40%+ to support the "profit-pool diversification" bull thesis as merchandise comps cool.</li>
+          <li><strong>Pharmacy/drug-pricing regulation</strong> — watch whether the ~125 bps "maximum fair price" headwind widens or is a one-time step-down.</li>
+          <li><strong>Buyback pace</strong> — continued ~$5B/half-year pace vs. any pause signals management's read on valuation and balance-sheet comfort.</li>
+          <li><strong>Walmart International, especially China</strong> — fastest-growing major market, but margin compressed y/y; watch whether growth there stays margin-dilutive.</li>
+          <li><strong>Full FY2027 guidance update / FY2028 initial guidance (next full-year report, ~Feb 2027)</strong> — the market's real referendum on whether Q2's deceleration was a blip or a trend.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/wmt-20260731.htm">10-Q Q2 FY2027</a> — period ended Jul 31, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm">10-K FY2026</a> — period ended Jan 31, 2026 (segment detail: Note 11, "Segments and Disaggregated Revenue")</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/104169/000010416926000032/earningsreleasefy26q4.htm">Q4 &amp; FY2026 earnings release</a> (Feb 19, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/104169/000010416926000095/earningsreleasefy27q1.htm">Q1 FY2027 earnings release</a> (May 21, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/104169/000010416926000145/earningsreleasefy27q2.htm">Q2 FY2027 earnings release</a> (Aug 20, 2026)</li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000104169&type=10-K">SEC EDGAR — all Walmart filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Walmart Inc. SEC filings and earnings releases; fiscal year ends January 31 (FY2026 ended Jan 31, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

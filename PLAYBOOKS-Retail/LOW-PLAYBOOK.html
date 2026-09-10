@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lowe's Companies — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-lowe:#004a9f;
+    --nav-blue:#04264d;
+    --nav-yellow:#ffd60a;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #06214f 0%, #004a9f 55%, #1266d6 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-lowe{ border-left:5px solid var(--biz-lowe); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-lowe);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-lowe); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#04264d; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#5BF527;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">LOW</code> · Retail / Home Improvement · 3 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Lowe's Companies — Investment Playbook</h1>
+        <p class="lead mb-0">The #2 US home-improvement retailer, and the one more exposed to the DIY consumer that isn't spending. Comparable sales have barely turned positive (+0.2% in Q2 FY2026), EPS has fallen two years running, and management just narrowed FY2026 guidance to the low end on "persistent DIY macro pressures." The $8.8B Foundation Building Materials acquisition added a Pro-distribution leg — and a full turn of leverage. The stock ran from ~$260 (Sep 2025) to ~$285 (Feb 2026) and has since fallen to ~$201, ~17× earnings — a ~5-turn discount to Home Depot.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-lowe mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Discretionary → Retail → Home Improvement / Building Products Distribution</div>
+          <div class="col-md-4"><strong>Ticker:</strong> LOW (NYSE) &nbsp;·&nbsp; <strong>SEC CIK:</strong> 0000060667 &nbsp;·&nbsp; <strong>HQ:</strong> Mooresville, NC</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the Friday nearest Jan 31 (FY2025 ended <strong>Jan 30, 2026</strong>, 52 weeks)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-03</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$201 &nbsp;·&nbsp; <strong>Shares out:</strong> ~0.562B</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$113B <span class="text-muted">(≈ price × 0.562B shares; at $201 → ~$113B)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended Jul 31, 2026 (Q2 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/60667/000006066726000117/low-20260731.htm">low-20260731.htm</a></li>
+          <li>10-K, fiscal year ended Jan 30, 2026 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/60667/000006066726000029/low-20260130.htm">low-20260130.htm</a></li>
+          <li>Q4 &amp; FY2025 earnings release (Feb 25, 2026): <a href="https://www.sec.gov/Archives/edgar/data/60667/000006066726000020/exhibit991-01302026.htm">8-K exhibit 99.1</a></li>
+          <li>Q1 FY2026 earnings release (May 20, 2026) &amp; Q2 FY2026 earnings release (Aug 19, 2026): <a href="https://corporate.lowes.com/investors/news-events/financial-press-releases">corporate.lowes.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and analyst targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Lowe's Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K Note 17)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; Half (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Lowe's Companies, Inc. (NYSE: LOW) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-low"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-low",
+          "symbols": [
+            [
+              "LOW"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(255, 217, 102, 1)",
+          "trendLineColor": "rgba(0, 0, 255, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW LOWE'S MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Lowe's Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Lowe's is the <strong>#2 US home-improvement retailer</strong> (behind Home Depot). It sells home décor, hardlines and building products, plus installation and repair services and tool rental, through <strong>1,759 large-format stores</strong> across the US (~196M sq ft of selling space; average store ~112,000 sq ft plus a ~32,000 sq ft garden center; ~37,000 SKUs) and online. Since 2025 it also operates <strong>~540 specialty-distribution branch locations</strong> (US + Canada) from the FBM / ADG acquisitions.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — two customer pools</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Customer</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Consumer / DIY &amp; DIFM</strong> — roughly two-thirds of sales, a higher DIY mix than Home Depot</td><td>Homeowners doing their own projects, or buying the product and paying a Pro to install (flooring, cabinets, countertops, appliances, HVAC, windows)</td><td>Home-price sentiment, real disposable income, consumer confidence, weather, small-project willingness — <strong>the weakest cohort right now</strong></td></tr>
+              <tr><td><strong>Pro</strong> — renovators, remodelers, general contractors, property managers, and now larger commercial Pros via FBM</td><td>Buys job-lot quantities; needs credit, delivery, jobsite fulfillment</td><td>Residential remodel activity, housing turnover, new construction, commercial construction — <strong>the part that is working</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— "Total Home" strategy &amp; the 2025 Pro-distribution push</span></div>
+      <div class="step-body">
+        <p>Lowe's "Total Home" strategy has five pillars: <strong>drive Pro penetration, accelerate online sales, expand home services, build a loyalty ecosystem, and increase space productivity.</strong> In 2025 it made two acquisitions to widen its Pro reach into specialty distribution — mirroring Home Depot's SRS / GMS build-out:</p>
+        <ul class="mb-2">
+          <li><strong>Artisan Design Group (ADG)</strong> — closed June 2, 2025, <strong>~$1.3B</strong> ($0.7B intangibles, $0.4B goodwill). Design and installation services for flooring, cabinets and countertops, primarily to homebuilders (interior finishes).</li>
+          <li><strong>Foundation Building Materials (FBM)</strong> — closed Oct 9, 2025, <strong>~$8.8B</strong> ($5.0B intangibles, $3.3B goodwill). Distribution, delivery and installation of building materials (ceilings &amp; wall systems, commercial doors &amp; hardware) to larger residential and commercial Pros; adds Canadian operations.</li>
+        </ul>
+        <p class="mb-0">Together these form the reportable "Other" segment. They are <strong>lower-margin distribution / services businesses</strong> and, in their first partial year, ran at an operating loss (see §3).</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Merchandising &amp; revenue mix</span></div>
+      <div class="step-body">
+        <p><strong>Three retail product categories:</strong> Home Décor (appliances, flooring, kitchens &amp; bath, paint, décor), Building Products (lumber, building materials, millwork, electrical, rough plumbing), Hardlines (tools, hardware, seasonal &amp; outdoor living, lawn &amp; garden).</p>
+        <p class="mb-0"><strong>Revenue by type (FY2025):</strong> Products $82,352M · Services $2,542M (up 31% y/y on the home-services / ADG push) · Other $1,392M (extended protection plans, tool rental, etc.).</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation (stated priority):</strong> (1) reinvest in the business, (2) pay and grow the dividend, (3) return excess cash via buyback. Dividend is <strong>$1.20/quarter (~$4.80/yr)</strong>, a 50+-year payer. <strong>Buybacks were slashed to ~$0.2B in FY2025</strong> (from ~$4.1B in FY2024) to fund FBM / ADG and hold leverage; a ~$10.5B authorization sits largely unused.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Earnings — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (1/30/26)</th><th class="num">FY2024 (1/31/25)</th><th class="num">FY2023 (2/2/24)</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">86,286</td><td class="num">83,674</td><td class="num">86,377</td></tr>
+              <tr><td>Cost of sales</td><td class="num">57,401</td><td class="num">55,797</td><td class="num">57,533</td></tr>
+              <tr><td><strong>Gross margin</strong></td><td class="num"><strong>28,885</strong></td><td class="num"><strong>27,877</strong></td><td class="num"><strong>28,844</strong></td></tr>
+              <tr><td>Selling, general &amp; administrative</td><td class="num">16,791</td><td class="num">15,682</td><td class="num">15,570</td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">1,941</td><td class="num">1,729</td><td class="num">1,717</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>10,153</strong></td><td class="num"><strong>10,466</strong></td><td class="num"><strong>11,557</strong></td></tr>
+              <tr><td>Interest &ndash; net</td><td class="num">1,406</td><td class="num">1,313</td><td class="num">1,382</td></tr>
+              <tr><td><strong>Pre-tax earnings</strong></td><td class="num"><strong>8,747</strong></td><td class="num"><strong>9,153</strong></td><td class="num"><strong>10,175</strong></td></tr>
+              <tr><td>Income tax provision</td><td class="num">2,093</td><td class="num">2,196</td><td class="num">2,449</td></tr>
+              <tr><td><strong>Net earnings</strong></td><td class="num"><strong>6,654</strong></td><td class="num"><strong>6,957</strong></td><td class="num"><strong>7,726</strong></td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$11.85</strong></td><td class="num">$12.23</td><td class="num">$13.20</td></tr>
+              <tr><td>Diluted weighted-avg shares (approx.)</td><td class="num">~562</td><td class="num">~569</td><td class="num">~585</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td class="num">33.5%</td><td class="num">33.3%</td><td class="num">33.4%</td></tr>
+              <tr><td>SG&amp;A % of sales</td><td class="num">19.5%</td><td class="num">18.7%</td><td class="num">18.0%</td></tr>
+              <tr><td>Operating margin</td><td class="num">11.8%</td><td class="num">12.5%</td><td class="num">13.4%</td></tr>
+              <tr><td>Net margin</td><td class="num">7.7%</td><td class="num">8.3%</td><td class="num">8.9%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">23.9%</td><td class="num">24.0%</td><td class="num">24.1%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> FY2025 net sales rose 3.1% — but that is <strong>entirely the FBM / ADG acquisitions</strong> ($2,208M "Other" segment). The core Retail segment was roughly flat ($84,078M vs $83,674M), and <strong>comparable sales were only +0.2%</strong> — made up of a +3.0% average ticket offsetting a −2.8% drop in customer transactions, i.e. price, not units. Operating margin fell ~75 bps to 11.8% because SG&amp;A grew 7.1% (wage investment, the acquired-business cost base, ~$149M of Q4 deal expenses) and D&amp;A jumped 12.3% (acquisition intangible amortization). Diluted EPS has now fallen two years running ($13.20 → $12.23 → $11.85), and FY2026 guidance implies a third down year. Note FY2023 was a 53-week year.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K Note 17)</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p>Lowe's reports <strong>one reportable segment</strong>:</p>
+        <ul class="mb-2">
+          <li><strong>Retail Home Improvement</strong> — the store + online retail operations selling home décor, hardlines and building products throughout the US, plus installation services and equipment rental.</li>
+          <li><strong>"Other"</strong> — the <strong>FBM + ADG</strong> businesses acquired in 2025, comprising three operating segments (<strong>Ceilings &amp; Wall Systems, Commercial Doors &amp; Hardware, Interior Finishes</strong>). None meets the ASC 280 thresholds to be a reportable segment, so they are combined into "Other."</li>
+        </ul>
+        <p class="mb-0">The CODM (CEO) reviews <strong>operating income and significant segment expenses</strong>; segment assets are not reviewed separately from the consolidated balance sheet.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Retail Home Improvement segment — P&amp;L ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">84,078</td><td class="num">83,674</td><td class="num">86,377</td></tr>
+              <tr><td>Cost of sales</td><td class="num">55,615</td><td class="num">55,797</td><td class="num">57,533</td></tr>
+              <tr><td><strong>Gross margin</strong></td><td class="num"><strong>28,463</strong></td><td class="num"><strong>27,877</strong></td><td class="num"><strong>28,844</strong></td></tr>
+              <tr><td>&mdash; Employee compensation</td><td class="num">11,147</td><td class="num">10,830</td><td class="num">10,801</td></tr>
+              <tr><td>&mdash; Occupancy &amp; facility costs</td><td class="num">1,932</td><td class="num">1,897</td><td class="num">1,836</td></tr>
+              <tr><td>&mdash; Advertising</td><td class="num">973</td><td class="num">921</td><td class="num">831</td></tr>
+              <tr><td>&mdash; Other segment expenses</td><td class="num">2,380</td><td class="num">2,034</td><td class="num">2,102</td></tr>
+              <tr><td>SG&amp;A (total)</td><td class="num">16,432</td><td class="num">15,682</td><td class="num">15,570</td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">1,808</td><td class="num">1,729</td><td class="num">1,717</td></tr>
+              <tr><td><strong>Segment operating income</strong></td><td class="num"><strong>10,223</strong></td><td class="num"><strong>10,466</strong></td><td class="num"><strong>11,557</strong></td></tr>
+              <tr><td>Segment operating margin</td><td class="num">12.2%</td><td class="num">12.5%</td><td class="num">13.4%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Retail vs. Other → Consolidated, FY2025 ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-3">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">Retail Home Improvement</th><th class="num">Other (FBM / ADG)</th><th class="num">Consolidated</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">84,078</td><td class="num">2,208</td><td class="num">86,286</td></tr>
+              <tr><td>Operating income</td><td class="num">10,223</td><td class="num">(70)</td><td class="num">10,153</td></tr>
+              <tr><td>Interest &ndash; net</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">1,406</td></tr>
+              <tr><td><strong>Pre-tax earnings</strong></td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num"><strong>8,747</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">FY2024 and FY2023 consolidated results = the Retail Home Improvement segment (no "Other"), so there is no prior-year segment reconciliation.</p>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>The acquired "Other" segment is a drag today:</strong> $2,208M of net sales in its first partial year (ADG from June 2, FBM from Oct 9) produced an <strong>operating loss of $(70)M</strong> — carrying ~$359M of SG&amp;A and ~$133M of D&amp;A (acquisition intangible amortization). The Retail segment runs at ~12.2%. The bet is that FBM / ADG turn profitable and accretive as they scale and integrate.</li>
+          <li>Services revenue jumped <strong>+31% to $2,542M</strong> (from $1,934M) — the home-services / ADG installation push showing up.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Net sales by product category ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Category</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Home Décor <span class="text-muted">(appliances, flooring, kitchens &amp; bath, paint, décor)</span></td><td class="num">31,527</td><td class="num">31,307</td><td class="num">32,535</td></tr>
+              <tr><td>Building Products <span class="text-muted">(lumber, building materials, millwork, electrical, rough plumbing)</span></td><td class="num">26,533</td><td class="num">26,338</td><td class="num">26,901</td></tr>
+              <tr><td>Hardlines <span class="text-muted">(tools, hardware, seasonal &amp; outdoor living, lawn &amp; garden)</span></td><td class="num">24,185</td><td class="num">24,329</td><td class="num">25,021</td></tr>
+              <tr><td>Other (retail)</td><td class="num">1,833</td><td class="num">1,700</td><td class="num">1,920</td></tr>
+              <tr><td><strong>Retail Home Improvement net sales</strong></td><td class="num"><strong>84,078</strong></td><td class="num"><strong>83,674</strong></td><td class="num"><strong>86,377</strong></td></tr>
+              <tr><td>"Other" segment net sales <span class="text-muted">(FBM / ADG)</span></td><td class="num">2,208</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+              <tr><td><strong>Total net sales</strong></td><td class="num"><strong>86,286</strong></td><td class="num"><strong>83,674</strong></td><td class="num"><strong>86,377</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-6">
+        <p class="fw-semibold mb-2">Net sales by type ($ millions)</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>&nbsp;</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+                <tbody>
+                  <tr><td>Products</td><td class="num">82,352</td><td class="num">80,538</td><td class="num">83,002</td></tr>
+                  <tr><td>Services</td><td class="num">2,542</td><td class="num">1,934</td><td class="num">2,097</td></tr>
+                  <tr><td>Other</td><td class="num">1,392</td><td class="num">1,202</td><td class="num">1,278</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <p class="fw-semibold mb-2">Net sales by geography ($ millions)</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>&nbsp;</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+                <tbody>
+                  <tr><td>United States</td><td class="num">86,225</td><td class="num">83,674</td><td class="num">86,377</td></tr>
+                  <tr><td>Canada <span class="text-muted">(new — FBM)</span></td><td class="num">61</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> all three retail categories are essentially flat y/y (Home Décor +0.7%, Building Products +0.7%, Hardlines −0.6%) — the demand recovery hasn't arrived, and Home Décor (the most discretionary / big-ticket basket) is the one that fell hardest in FY2024 off the 53-week FY2023. Reported "growth" and the new Canadian revenue are 100% acquired. Watch whether the "Other" segment's operating loss narrows in FY2026.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; Half (10-Q, period ended Jul 31, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 — 13 weeks — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026 (7/31/26)</th><th class="num">Q2 FY2025 (8/1/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">25,956</td><td class="num">23,959</td><td class="num">+8.3%</td></tr>
+              <tr><td>Cost of sales</td><td class="num">17,379</td><td class="num">15,858</td><td class="num">+9.6%</td></tr>
+              <tr><td><strong>Gross margin</strong></td><td class="num"><strong>8,577</strong></td><td class="num"><strong>8,101</strong></td><td class="num">+5.9%</td></tr>
+              <tr><td>SG&amp;A</td><td class="num">4,456</td><td class="num">4,175</td><td class="num">+6.7%</td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">572</td><td class="num">457</td><td class="num">+25.2%</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>3,549</strong></td><td class="num"><strong>3,469</strong></td><td class="num">+2.3%</td></tr>
+              <tr><td>Interest &ndash; net</td><td class="num">374</td><td class="num">313</td><td class="num">+19.5%</td></tr>
+              <tr><td><strong>Pre-tax earnings</strong></td><td class="num"><strong>3,175</strong></td><td class="num"><strong>3,156</strong></td><td class="num">+0.6%</td></tr>
+              <tr><td>Income tax provision</td><td class="num">776</td><td class="num">758</td><td class="num">+2.4%</td></tr>
+              <tr><td><strong>Net earnings</strong></td><td class="num"><strong>2,399</strong></td><td class="num"><strong>2,398</strong></td><td class="num">+0.0%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$4.27</strong></td><td class="num">$4.27</td><td class="num">flat</td></tr>
+              <tr><td>Diluted shares</td><td class="num">560</td><td class="num">560</td><td class="num">&mdash;</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">H1 FY2026 — 26 weeks</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">H1 FY2026</th><th class="num">H1 FY2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">49,034</td><td class="num">44,888</td><td class="num">+9.2%</td></tr>
+              <tr><td>Gross margin</td><td class="num">16,120</td><td class="num">15,088</td><td class="num">+6.8%</td></tr>
+              <tr><td>SG&amp;A</td><td class="num">8,879</td><td class="num">8,222</td><td class="num">+8.0%</td></tr>
+              <tr><td>Operating income</td><td class="num">6,103</td><td class="num">5,964</td><td class="num">+2.3%</td></tr>
+              <tr><td>Net earnings</td><td class="num">4,027</td><td class="num">4,038</td><td class="num">−0.3%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$7.17</td><td class="num">$7.19</td><td class="num">−0.3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Quarterly commentary (management)</p>
+        <ul class="mb-0">
+          <li><strong>Comparable sales +0.2%</strong> in Q2 (Q1 was +0.6%) — Pro, home services and online (<strong>+15.7%</strong>) all grew, "partially offset by persistent DIY macro pressures." Growth remains ticket-led, not transaction-led.</li>
+          <li>Net sales +8.3% but that is FBM / ADG: the <strong>"Other" segment contributed $1,941M</strong> in Q2 (first full quarter).</li>
+          <li>~<strong>$80M of IEEPA tariff refunds</strong> recognized in Q2 (Supreme Court struck down the IEEPA tariffs Feb 20, 2026) — treat as a <strong>non-recurring</strong> margin tailwind. Q2 adjusted EPS was $4.40 vs $4.27 reported.</li>
+          <li>SG&amp;A +6.7%, D&amp;A +25% (acquisition amortization) → operating margin compressed to 13.7% from 14.5%.</li>
+          <li><strong>Guidance narrowed to the low end (Aug 2026):</strong> comparable sales now ~flat (from flat to +2%), total sales ~$92.0B (from $92.0–94.0B), diluted EPS ~$11.75 (from $11.75–12.25), on softer discretionary DIY.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through Jul 31, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − H1 FY2025 + H1 FY2026</span></div>
+<pre><code>Net sales .............. ~$90.4B
+Operating income ....... ~$10.3B   (op margin ~11.4%)
+Net earnings ........... ~$6.6B
+Diluted EPS ............ ~$11.83</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Jan 30, 2026<br><span class="fw-normal small">FY2025</span></th><th class="num">Jan 31, 2025<br><span class="fw-normal small">FY2024</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$982M</td><td class="num">$1,761M</td><td class="num">−$779M</td></tr>
+                  <tr><td>Short-term investments</td><td class="num">$370M</td><td class="num">$372M</td><td class="num">−$2M</td></tr>
+                  <tr><td>Receivables, net</td><td class="num">$1,090M</td><td class="num">$94M</td><td class="num">+$996M</td></tr>
+                  <tr><td>Merchandise inventory, net</td><td class="num">$17,300M</td><td class="num">$17,409M</td><td class="num">−$109M</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$20,955M</td><td class="num">$20,358M</td><td class="num">+$597M</td></tr>
+                  <tr><td>Property, less accum. depreciation</td><td class="num">$18,362M</td><td class="num">$17,649M</td><td class="num">+$713M</td></tr>
+                  <tr><td>Operating lease right-of-use assets</td><td class="num">$4,303M</td><td class="num">$3,738M</td><td class="num">+$565M</td></tr>
+                  <tr><td>Goodwill</td><td class="num">$3,945M</td><td class="num">$311M</td><td class="num">+$3,634M</td></tr>
+                  <tr><td>Intangible assets, net</td><td class="num">$5,908M</td><td class="num">$277M</td><td class="num">+$5,631M</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$54,144M</strong></td><td class="num"><strong>$43,102M</strong></td><td class="num"><strong>+$11,042M</strong></td></tr>
+                  <tr><td>Current maturities of long-term debt</td><td class="num">$2,431M</td><td class="num">$2,586M</td><td class="num">−$155M</td></tr>
+                  <tr><td>Accounts payable</td><td class="num">$9,762M</td><td class="num">$9,290M</td><td class="num">+$472M</td></tr>
+                  <tr><td>Total current liabilities</td><td class="num">$19,463M</td><td class="num">$18,757M</td><td class="num">+$706M</td></tr>
+                  <tr><td>Long-term debt, excl. current</td><td class="num">$37,490M</td><td class="num">$32,901M</td><td class="num">+$4,589M</td></tr>
+                  <tr><td><strong>Total debt (incl. current)</strong></td><td class="num"><strong>~$39,921M</strong></td><td class="num"><strong>~$35,487M</strong></td><td class="num"><strong>+$4,434M</strong></td></tr>
+                  <tr><td>Operating lease liabilities (curr. + non-curr.)</td><td class="num">$4,756M</td><td class="num">$4,191M</td><td class="num">+$565M</td></tr>
+                  <tr><td>Total liabilities</td><td class="num">$64,061M</td><td class="num">$57,333M</td><td class="num">+$6,728M</td></tr>
+                  <tr><td><strong>Total shareholders' equity (deficit)</strong></td><td class="num"><strong>$(9,917)M</strong></td><td class="num"><strong>$(14,231)M</strong></td><td class="num"><strong>+$4,314M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$9,864M</td><td class="num">$9,625M</td><td class="num">+$239M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$2,213M</td><td class="num">$1,927M</td><td class="num">+$286M</td></tr>
+                  <tr><td>Free cash flow (OCF − capex)</td><td class="num">~$7,651M</td><td class="num">~$7,698M</td><td class="num">−$47M</td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$2,636M</td><td class="num">$2,566M</td><td class="num">+$70M</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$211M</td><td class="num">$4,053M</td><td class="num">−$3,842M</td></tr>
+                  <tr><td>Acquisitions, net</td><td class="num">$10,088M</td><td class="num">$0M</td><td class="num">+$10,088M</td></tr>
+                  <tr><td>Debt issued, net of repayment</td><td class="num">+$4,387M</td><td class="num">−$545M</td><td class="num">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Dividend:</strong> $1.20/quarter (~$4.80/yr); ~2.4% yield at $201; payout ≈ 40% of EPS, ≈ 34% of FCF. 50+ consecutive years of increases.</li>
+              <li><strong>Buyback</strong> is the swing factor and it has been throttled to ~$0.2B (from ~$4.1B) to protect the balance sheet through FBM integration. ~$10.5B authorization remains — resumption is a meaningful EPS lever at ~17× earnings.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Structural shareholders' deficit</strong> of $(9.9)B (was $(14.2)B) — a decade-plus of buybacks well in excess of retained earnings. Not a solvency issue given ~$7.6B FCF, but <strong>ROE / ROIC are not meaningful</strong> — use FCF yield. The deficit <em>shrank</em> $4.3B y/y because buybacks were cut to almost nothing while earnings kept accruing and stock was issued for ADG.</li>
+          <li><strong>Net debt ≈ $38.6B</strong> (was ~$33.4B); <strong>net debt / TTM EBITDA ≈ 3.0×</strong> and rising — the FBM deal added ~$4.4B of debt plus ~$8.9B of goodwill + intangibles. Investment grade (BBB+ / A−), but leverage is now the thing to watch.</li>
+          <li>Receivables jumped ~$1.0B — FBM's Pro trade-credit / B2B book.</li>
+          <li>FCF was roughly flat y/y (~$7.7B), but ~$10.1B went to acquisitions (debt-funded); dividends alone now consume ~34% of FCF.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>KPI</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Q2 FY2026</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>Comparable sales (total)</td><td class="num">+0.2%</td><td class="num">−3.1%</td><td class="num">+0.2%</td><td>Barely positive; Q1 FY2026 was +0.6%</td></tr>
+              <tr><td>Comp average ticket</td><td class="num">+3.0%</td><td class="num">~flat</td><td class="num">&mdash;</td><td>Growth is price / mix</td></tr>
+              <tr><td>Comp customer transactions</td><td class="num">−2.8%</td><td class="num">~−3%</td><td class="num">&mdash;</td><td><strong>Still negative — no unit demand</strong></td></tr>
+              <tr><td>Customer transactions (M)</td><td class="num">780</td><td class="num">801</td><td class="num">&mdash;</td><td>−2.6% y/y</td></tr>
+              <tr><td>Average ticket</td><td class="num">$106.13</td><td class="num">$102.93</td><td class="num">&mdash;</td><td>+3.1% y/y</td></tr>
+              <tr><td>Online sales growth</td><td class="num">~+8%</td><td class="num">—</td><td class="num">+15.7%</td><td>Growing ~2× total; Q1 FY2026 +15.5%</td></tr>
+              <tr><td>Store count</td><td class="num">1,759</td><td class="num">~1,748</td><td class="num">~1,760</td><td>~196M sq ft selling space</td></tr>
+              <tr><td>FBM / ADG branch locations</td><td class="num">~540</td><td class="num">&mdash;</td><td class="num">~540</td><td>US + Canada</td></tr>
+              <tr><td>Pro vs. DIY comparable sales</td><td class="num" colspan="3" style="text-align:center;">Pro positive · DIY negative</td><td>The whole story — see below</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> Lowe's is structurally <strong>~two-thirds DIY consumer</strong> (Home Depot is closer to 50/50), so it is more exposed to the discretionary-DIY pullback. US existing-home sales sit near multi-decade lows on ~6.5–7% mortgage rates; low housing turnover means fewer move-driven projects, and high prices plus rates keep big-ticket remodels deferred. Management's own framing: <strong>"persistent DIY macro pressures."</strong> Pro, online and home services are the parts working — hence the FBM / ADG push into Pro distribution.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$260)</span></div>
+      <div class="step-body">
+        <p class="mb-0">LOW was priced for a 2026 housing / DIY recovery plus optionality from the Pro strategy — ADG had just closed (June 2025) and the $8.8B FBM deal had just been announced (Aug 2025). Multiple ~21–22× forward earnings.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— The rally into February (Oct 2025 → Feb 2026, $260 → $285)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2025 (Nov 2025)</strong> showed comps turning less-negative; <strong>FBM closed Oct 9, 2025</strong>, and the "Total Home" Pro-distribution story gained credibility. Broad market strength helped. Stock climbed toward <strong>~$285</strong>.</li>
+          <li><strong>Q4 FY2025 (Feb 25, 2026):</strong> comps <strong>+1.3%</strong> (best in 2+ years, holiday-aided) — but EPS <em>fell</em> to $1.78 from $1.99 ($149M of FBM / ADG deal costs), and <strong>FY2026 guidance was soft</strong>: EPS $11.75–12.25 (roughly flat), operating margin guided <em>down</em> to 11.2–11.4%. The stock topped out.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— The decline (Feb 2026 → Sept 2026, $285 → $201, −29%)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q1 FY2026 (May 20, 2026):</strong> comps +0.6%, EPS $2.90, guidance reaffirmed — fine but unspectacular.</li>
+          <li><strong>Q2 FY2026 (Aug 19, 2026):</strong> comps only <strong>+0.2%</strong>, EPS flat at $4.27, and management <strong>narrowed FY2026 guidance to the low end / below</strong> — comps now ~flat (from flat-to-+2%), sales ~$92B, EPS ~$11.75 — explicitly blaming <strong>"persistent DIY macro pressures."</strong></li>
+          <li>Layered on top: rising net leverage from the $8.8B FBM deal, D&amp;A drag from acquisition amortization, an "Other" segment running at a loss, and a dormant buyback. The multiple compressed from ~24× toward <strong>~17×</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> LOW now trades at ~17× TTM EPS / ~6.6% FCF yield — a <strong>~5-turn discount to Home Depot</strong> (~22×). The bull case: cheapest it's been in years, Pro / FBM optionality, and an eventual DIY normalization when rates fall. The bear case: Lowe's <em>core</em> customer is the DIY consumer and it isn't coming back soon; FBM was expensive and near-term dilutive; leverage is up; EPS has fallen two years running with a third coming. The live debate is whether the discount to HD is a value opportunity or simply deserved given the worse demand mix and integration risk.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of ~$201, TTM EPS ~$11.83, FY2026E EPS ~$11.75 GAAP / ~$12.25 adjusted)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>~$201</td></tr>
+              <tr><td>TTM P/E</td><td>~17.0×</td></tr>
+              <tr><td>FY2026E P/E (GAAP ~$11.75)</td><td>~17.1×</td></tr>
+              <tr><td>FY2026E P/E (adjusted ~$12.25)</td><td>~16.4×</td></tr>
+              <tr><td>Dividend yield (fwd $4.80)</td><td>~2.4%</td></tr>
+              <tr><td>FCF yield (TTM FCF ~$7.5B / $113B cap)</td><td>~6.6%</td></tr>
+              <tr><td>EV / EBIT (EV ≈ cap + ~$38.6B net debt + ~$4.8B leases; TTM EBIT ~$10.3B)</td><td>~15×</td></tr>
+              <tr><td>10-yr forward P/E range</td><td>~14× (2018 / 2022 lows) to ~22× (2021 peak); ~18–20× "normal"</td></tr>
+              <tr><td>1-yr-ago price (Sept 2025)</td><td>~$260 (~21×)</td></tr>
+              <tr><td>Feb 2026 high</td><td>~$285 (~24×)</td></tr>
+              <tr><td>52-week range</td><td>~$201 – ~$287</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>~$259 ($202–$300)</td></tr>
+              <tr><td>Home Depot for comparison</td><td>~22× TTM EPS · ~4% FCF yield</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Lowe's has <strong>~0.562B diluted shares</strong> outstanding, so <strong>market cap ($B) ≈ share price ($) × 0.562</strong> — e.g. at <strong>$201 → ~$113B</strong>. Buybacks are throttled, so the multiplier is roughly stable near 0.56; a resumed buyback would shrink the share count and raise the market cap implied by any given price.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$170</td><td class="num">~$96B</td><td>Bear-case low</td></tr>
+              <tr><td class="num">$185</td><td class="num">~$104B</td><td>Bear-case high</td></tr>
+              <tr><td class="num">$201</td><td class="num">~$113B</td><td>Price at write-up / near 52-wk low</td></tr>
+              <tr><td class="num">$215</td><td class="num">~$121B</td><td>Low-base</td></tr>
+              <tr><td class="num">$240</td><td class="num">~$135B</td><td>Base-case</td></tr>
+              <tr><td class="num">$265</td><td class="num">~$149B</td><td>~1-yr-ago level</td></tr>
+              <tr><td class="num">$290</td><td class="num">~$163B</td><td>Bull-case / prior high</td></tr>
+              <tr><td class="num">$330</td><td class="num">~$185B</td><td>Blue-sky</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $201</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — DIY stays frozen, comps go negative again, FBM integration drags, margin keeps leaking, tariff tailwind reverses</td><td>FY2027 EPS ~$11.00</td><td class="num">15–16×</td><td class="num"><strong>$165–$176</strong></td><td class="num">−12% to −18%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — 2026-style grind persists; comps ~flat, EPS ~$11.75–12.00</td><td>FY2027 EPS ~$11.90</td><td class="num">16–17×</td><td class="num"><strong>$190–$202</strong></td><td class="num">−5% to flat</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — modest recovery; comps +2–3%, SG&amp;A stabilizes, "Other" segment turns profitable, EPS resumes growth</td><td>FY2027 EPS ~$12.75</td><td class="num">18–19×</td><td class="num"><strong>$230–$242</strong></td><td class="num">+14% to +20%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — 2027 rate relief revives DIY + housing turnover; comps +4–6%, operating leverage, buyback restarts</td><td>FY2027 EPS ~$13.75, FY2028 power ~$15</td><td class="num">19–21×</td><td class="num"><strong>$260–$290</strong></td><td class="num">+29% to +44%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — sharp housing rebound + full FBM / ADG synergy + margin recovery toward 12.5%+</td><td>FY2028 EPS ~$16–17</td><td class="num">20–21×</td><td class="num"><strong>$320–$355</strong></td><td class="num">+59% to +77%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $201 ≈ 12–18%</strong> to the bear zone (~$165–$176); but ~$200 is itself near a multi-year support and the 52-week low, so the nearer soft floor is ≈ −3–5%.</li>
+          <li><strong>Upside potential from $201 ≈ 15–45% over 1–2 years</strong> if the DIY consumer normalizes as rates fall, plus ~2.4%/yr dividend.</li>
+          <li><strong>Skew:</strong> favorable. At ~17× / ~6.6% FCF yield, a lot of bad news is already priced — two down-EPS years, DIY weakness, FBM dilution, higher leverage. This is the cheaper, higher-beta way to play a home-improvement recovery.</li>
+          <li><strong>vs. Home Depot:</strong> LOW trades ~5 P/E turns cheaper (~17× vs ~22×) with a higher FCF yield (~6.6% vs ~4%) for a similar comp trajectory but a <em>worse</em> customer mix (more DIY) and more integration risk. Believe in a DIY recovery → LOW has more multiple upside. Believe Pro is the only game → HD is the safer horse.</li>
+          <li><strong>Better entry:</strong> already near it. Below <strong>~$185</strong> (~15–16× trough EPS, ~2.6% yield) the risk / reward is strongly skewed up.</li>
+          <li><strong>Trim / avoid zone:</strong> back above <strong>~$270–$285</strong> without an actual comp / EPS re-acceleration — that re-rates to ~22–24× on hope.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Cheapest multiple in years (~17× / ~6.6% FCF yield); ~5 turns below Home Depot</td><td>Lowe's <strong>core customer IS the DIY consumer</strong> (~2/3 of sales) — the weakest cohort, and management keeps cutting guidance for it</td></tr>
+              <tr><td>Pro, online and home services all growing; FBM / ADG add a ~$14B+ Pro-distribution TAM</td><td>FY2026 guidance narrowed to the low end after just two quarters</td></tr>
+              <tr><td>Comps turned positive in Q4 / Q1 and held +0.2% in Q2 despite a brutal DIY backdrop</td><td>FBM cost $8.8B (≈ a full turn of leverage) and the "Other" segment is running at an operating loss</td></tr>
+              <tr><td>Housing turnover at a multi-decade low = pent-up DIY demand + a rate-cut call option</td><td>Net debt / EBITDA ~3.0× and rising; buyback throttled to ~$0.2B</td></tr>
+              <tr><td>~$7.5B FCF, ~2.4% yield, 50+ years of dividend growth; ~$10.5B buyback ready to restart</td><td>Two straight years of falling EPS ($13.20 → $12.23 → $11.85); FY2026 down again</td></tr>
+              <tr><td>Structural equity deficit shrinking; multiple already de-rated from ~24× to ~17×</td><td>Growth is all ticket (+3.0%) vs transactions (−2.8%) — no real unit demand; tariff refunds (~$80M Q2) flattered margin and are non-recurring</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Quarterly comps</strong> — need <strong>transactions</strong> to turn positive; a DIY inflection is the whole thesis. Next prints: Q3 FY2026 ~Nov 2026, Q4 ~Feb 2027.</li>
+          <li><strong>Mortgage rates / existing-home sales / housing turnover</strong> — the core driver of DIY and move-related demand.</li>
+          <li><strong>FBM / ADG ("Other" segment)</strong> — path to profitability, synergy realization, and how much more intangible amortization flows through.</li>
+          <li><strong>Operating margin</strong> vs the FY2026 guide of ~11.2–11.4% (adjusted 11.6–11.8%). Stabilization = thesis working.</li>
+          <li><strong>Buyback resumption</strong> — signals leverage is under control (target back toward ~2.5×); a large EPS lever at a ~17× multiple.</li>
+          <li><strong>Net leverage / credit rating</strong> — watch the net-debt / EBITDA trend after the FBM deal.</li>
+          <li><strong>Tariff / IEEPA developments</strong> — refunds vs renewed cost pressure.</li>
+          <li><strong>FY2027 guidance (Feb 2027)</strong> — the market's real referendum on whether DIY is recovering.</li>
+          <li><strong>The HD / LOW valuation gap</strong> — does the ~5-turn P/E discount close?</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/60667/000006066726000117/low-20260731.htm">10-Q Q2 FY2026</a> — quarter ended Jul 31, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/60667/000006066726000029/low-20260130.htm">10-K FY2025</a> — fiscal year ended Jan 30, 2026 (segment info in Note 17)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/60667/000006066726000020/exhibit991-01302026.htm">Q4 &amp; FY2025 earnings release</a> (Feb 25, 2026)</li>
+          <li><a href="https://corporate.lowes.com/newsroom/press-releases/lowes-reports-first-quarter-2026-sales-and-earnings-results-05-20-26">Q1 FY2026 earnings release</a> (May 20, 2026)</li>
+          <li><a href="https://corporate.lowes.com/newsroom/press-releases/lowes-reports-second-quarter-2026-sales-and-earnings-results-08-19-26">Q2 FY2026 earnings release</a> (Aug 19, 2026)</li>
+          <li><a href="https://corporate.lowes.com/investors">Lowe's Investor Relations</a></li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000060667&type=10-K">SEC EDGAR — all Lowe's filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Lowe's SEC filings and earnings releases; fiscal year ends the Friday nearest Jan 31 (FY2025 ended Jan 30, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

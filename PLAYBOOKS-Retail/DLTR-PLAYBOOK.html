@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dollar Tree — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --nav-blue:#0a3d1f;
+    --nav-yellow:#ffe14d;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #0a3d1f 0%, #1a8f4c 55%, #2fae63 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-green);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-green); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + green / light-green stripes */
+  main table.table thead th{ background:#ffe89e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#dcf0e3 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#f1f9f4 !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffe89e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#0a3d1f; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#5BF527;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">DLTR</code> · Retail / Dollar Store · 6 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Dollar Tree, Inc. — Investment Playbook</h1>
+        <p class="lead mb-0">A single-banner value retailer one year removed from the Family Dollar divestiture (closed July 5, 2025), now generating clean double-digit adjusted-EPS growth from continuing operations — but whose stock has round-tripped from $100 to $85 to $140 to $86 and back to $131 in twelve months, whipsawed less by its own operating results (comp sales have stayed positive for 20 straight years) than by swinging tariff-cost and tariff-refund headlines running through its P&amp;L.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-green mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Discretionary → Retail → Dollar / Variety Store</div>
+          <div class="col-md-4"><strong>Ticker:</strong> DLTR (Nasdaq) &nbsp;·&nbsp; <strong>HQ:</strong> Chesapeake, VA</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the Saturday closest to Jan 31 (FY2025 ended <strong>Jan 31, 2026</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-06</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$131 (early Sep 2026) &nbsp;·&nbsp; <strong>Shares out:</strong> ~188M (implied by mkt cap; 190.9M Q2 FY2026 diluted weighted-avg, declining on buybacks)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$24.66B <span class="text-muted">(≈ price × ~188M shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended Aug 1, 2026 (Q2 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/935703/000093570326000109/dltr-20260801.htm">dltr-20260801.htm</a></li>
+          <li>10-K, fiscal year ended Jan 31, 2026 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/935703/000093570326000025/dltr-20260131.htm">dltr-20260131.htm</a> — segment/revenue detail from <strong>Note 13/15, "Segments and Disaggregated Revenue"</strong>; divestiture detail from the <strong>"Discontinued Operations"</strong> note</li>
+          <li>Q2 FY2025 earnings release (Sep 3, 2025): <a href="https://www.sec.gov/Archives/edgar/data/935703/000093570325000060/ex991q2-25earningspressrel.htm">8-K exhibit 99.1</a></li>
+          <li>Q3 FY2025 earnings release (Dec 3, 2025): <a href="https://www.sec.gov/Archives/edgar/data/935703/000093570325000104/ex991q3-25earningspressrel.htm">8-K exhibit 99.1</a></li>
+          <li>Q4 &amp; FY2025 earnings release (Mar 16, 2026): <a href="https://www.sec.gov/Archives/edgar/data/935703/000093570326000024/ex991q4-25earningspressrel.htm">8-K exhibit 99.1</a></li>
+          <li>Q1 FY2026 earnings release (May 28, 2026): <a href="https://www.sec.gov/Archives/edgar/data/935703/000093570326000064/ex991q1-26earningspressrel.htm">8-K exhibit 99.1</a></li>
+          <li>Q2 FY2026 earnings release (Aug 27, 2026): <a href="https://www.sec.gov/Archives/edgar/data/935703/000093570326000108/ex991q2-26earningspressrel.htm">8-K exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Dollar Tree Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; Half (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Dollar Tree, Inc. (Nasdaq: DLTR) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-dltr"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-dltr",
+          "symbols": [
+            [
+              "DLTR"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(255, 217, 102, 1)",
+          "trendLineColor": "rgba(26, 143, 76, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW DOLLAR TREE MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Dollar Tree Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Following the July 5, 2025 sale of Family Dollar, Dollar Tree is now a <strong>single-banner value retailer</strong>: ~9,000 stores across 48 U.S. states and D.C. plus ~275 stores across seven Canadian provinces, operating small-box formats that "predominantly range from 8,000-10,000 selling square feet." The company sells consumable, variety and seasonal merchandise at everyday low, mostly fixed price points, with roughly 40% of items on automatic replenishment. The Family Dollar business — a lower-margin, more discount-oriented banner that had weighed on consolidated results for years — is now reported entirely as discontinued operations in every period shown in current filings.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue by merchandise category (FY2025, Dollar Tree segment)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Category</th><th class="num">FY2025 $M</th><th class="num">% of sales</th><th class="num">FY2024 %</th><th class="num">FY2023 %</th></tr></thead>
+            <tbody>
+              <tr><td>Consumable (food, health &amp; beauty, household)</td><td class="num">9,425.9</td><td class="num">48.6%</td><td class="num">48.8%</td><td class="num">47.2%</td></tr>
+              <tr><td>Variety (party, gifts, stationery, toys, housewares)</td><td class="num">8,860.5</td><td class="num">45.7%</td><td class="num">45.2%</td><td class="num">46.4%</td></tr>
+              <tr><td>Seasonal</td><td class="num">1,109.3</td><td class="num">5.7%</td><td class="num">6.0%</td><td class="num">6.4%</td></tr>
+              <tr><td><strong>Total net sales</strong></td><td class="num"><strong>19,395.7</strong></td><td class="num"><strong>100.0%</strong></td><td class="num">100.0%</td><td class="num">100.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— The Family Dollar divestiture: deal terms</span></div>
+      <div class="step-body">
+        <p class="mb-0">Dollar Tree sold Family Dollar to <strong>1959 Holdings, LLC</strong>, closing <strong>July 5, 2025</strong>. Total cash generated approximated <strong>$793 million</strong> — roughly $680M of net proceeds (including net-working-capital and net-indebtedness settlement) plus ~$113M monetized primarily through a reduction of net working capital. Family Dollar's results are reclassified as discontinued operations for <em>all</em> periods presented, which is why FY2024 and FY2023 GAAP net income look deeply negative ($(3,030.1)M and $(998.4)M) — those losses are almost entirely Family Dollar goodwill/asset impairments and operating losses, not the continuing Dollar Tree business, which earned $1,042.5M and $1,265.8M from continuing operations in those same years.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Capital allocation, post-divestiture</span></div>
+      <div class="step-body">
+        <p class="mb-0">Dollar Tree pays <strong>no dividend</strong>; the entire capital-return program is share repurchases. The company bought back <strong>~$1.6 billion</strong> of stock in FY2025 and a further <strong>$1,208.9 million</strong> in the first half of FY2026 alone ($605M / 5.6M shares in Q2 FY2026 specifically), funded by strong continuing-operations free cash flow plus $500M of new long-term debt issued in H1 FY2026. As of the Q2 FY2026 release, <strong>~$2.5 billion</strong> remained under the buyback authorization.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Income Statements — $ millions except per-share (Family Dollar reclassified to discontinued operations in all periods)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (1/31/26)</th><th class="num">FY2024 (2/1/25)</th><th class="num">FY2023 (2/3/24)</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">19,395.7</td><td class="num">17,565.8</td><td class="num">16,770.3</td></tr>
+              <tr><td>Other revenue</td><td class="num">16.1</td><td class="num">12.7</td><td class="num">10.8</td></tr>
+              <tr><td><strong>Total revenue</strong></td><td class="num"><strong>19,411.8</strong></td><td class="num"><strong>17,578.5</strong></td><td class="num"><strong>16,781.1</strong></td></tr>
+              <tr><td>Cost of sales</td><td class="num">12,345.0</td><td class="num">11,284.1</td><td class="num">10,761.4</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>7,066.8</strong></td><td class="num"><strong>6,294.4</strong></td><td class="num"><strong>6,019.7</strong></td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">5,468.6</td><td class="num">4,832.4</td><td class="num">4,245.2</td></tr>
+              <tr><td>Transition services agreement income (from Family Dollar buyer)</td><td class="num">(54.9)</td><td class="num">0.0</td><td class="num">0.0</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>1,653.1</strong></td><td class="num"><strong>1,462.0</strong></td><td class="num"><strong>1,774.5</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">85.5</td><td class="num">107.5</td><td class="num">112.5</td></tr>
+              <tr><td>Other (income) expense, net</td><td class="num">(61.9)</td><td class="num">(29.1)</td><td class="num">0.1</td></tr>
+              <tr><td><strong>Pre-tax income</strong></td><td class="num"><strong>1,629.5</strong></td><td class="num"><strong>1,383.6</strong></td><td class="num"><strong>1,661.9</strong></td></tr>
+              <tr><td>Income tax provision</td><td class="num">404.2</td><td class="num">341.1</td><td class="num">396.1</td></tr>
+              <tr><td><strong>Income from continuing operations</strong></td><td class="num"><strong>1,225.3</strong></td><td class="num"><strong>1,042.5</strong></td><td class="num"><strong>1,265.8</strong></td></tr>
+              <tr><td>Discontinued operations (Family Dollar), net of tax</td><td class="num">57.2</td><td class="num">(4,072.6)</td><td class="num">(2,264.2)</td></tr>
+              <tr><td><strong>Net income (loss)</strong></td><td class="num"><strong>1,282.5</strong></td><td class="num"><strong>(3,030.1)</strong></td><td class="num"><strong>(998.4)</strong></td></tr>
+              <tr><td>Diluted EPS — continuing operations</td><td class="num"><strong>$5.94</strong></td><td class="num">$4.83</td><td class="num">$5.76</td></tr>
+              <tr><td>Diluted EPS — total</td><td class="num">$6.22</td><td class="num">$(14.03)</td><td class="num">$(4.54)</td></tr>
+              <tr><td>Diluted weighted-avg shares</td><td class="num">206.3M</td><td class="num">215.9M</td><td class="num">219.9M</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins (on continuing operations)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td class="num">36.4%</td><td class="num">35.8%</td><td class="num">35.9%</td></tr>
+              <tr><td>SG&amp;A % of sales</td><td class="num">28.2%</td><td class="num">27.5%</td><td class="num">25.3%</td></tr>
+              <tr><td>Operating margin</td><td class="num">8.5%</td><td class="num">8.3%</td><td class="num">10.6%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">24.8%</td><td class="num">24.7%</td><td class="num">23.8%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> stripped of Family Dollar, Dollar Tree's continuing business is genuinely healthy — net sales +10.4% (organic, driven by comps, not acquisitions), gross margin expanded modestly (35.8% → 36.4%) despite tariff cost pressure that management flagged in nearly every quarterly release, and continuing-operations diluted EPS grew from $4.83 to $5.94 (+23%). Operating margin (8.5%) is still below the 10.6% posted in FY2023, reflecting elevated SG&amp;A (new-store growth, wage inflation) not yet fully offset by leverage. The huge negative headline net-income swings in FY2023-FY2024 are exclusively a Family Dollar accounting story (impairments ahead of the sale), not a signal about the ongoing business.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K, "Segments and Disaggregated Revenue")</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Post-divestiture, Dollar Tree reports <strong>two segments</strong>: the <strong>Dollar Tree segment</strong> (essentially the whole operating business — stores, merchandising, supply chain) and a small <strong>"Corporate, Support and Other"</strong> bucket that captures shared corporate overhead and reconciling items between segment and consolidated results. Unlike the retail template's typical acquired-distribution "Other" bucket, this one is not a business line — it's overhead allocation, which is why segment-level and consolidated gross profit differ only slightly ($7,050.7M segment vs. $7,066.8M consolidated, FY2025).</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Dollar Tree segment P&amp;L ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">19,395.7</td><td class="num">17,565.8</td><td class="num">16,770.3</td></tr>
+              <tr><td>Cost of sales</td><td class="num">12,345.0</td><td class="num">11,284.1</td><td class="num">10,761.4</td></tr>
+              <tr><td><strong>Segment gross profit</strong></td><td class="num"><strong>7,050.7</strong></td><td class="num"><strong>6,281.7</strong></td><td class="num"><strong>6,008.9</strong></td></tr>
+              <tr><td>SG&amp;A</td><td class="num">5,468.6</td><td class="num">4,832.4</td><td class="num">4,245.2</td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">648.1</td><td class="num">526.9</td><td class="num">400.5</td></tr>
+              <tr><td><strong>Segment operating income</strong></td><td class="num"><strong>1,653.1</strong></td><td class="num"><strong>1,462.0</strong></td><td class="num"><strong>1,774.5</strong></td></tr>
+              <tr><td>Capital expenditures</td><td class="num">~1,134.0</td><td class="num">~1,300.5</td><td class="num">~1,193.8</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> because Family Dollar is fully divested and the "Other" bucket here is only corporate overhead rather than an acquired lower-margin business, Dollar Tree's segment table is effectively a cleaner read of the whole company than most multi-segment retailers — there is no blended-margin dilution puzzle to solve. The real margin question (Section 2) is SG&amp;A leverage and tariff-cost pass-through, not segment mix.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; Half (10-Q, period ended Aug 1, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 (13 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026 (8/1/26)</th><th class="num">Q2 FY2025 (8/2/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">4,886.5</td><td class="num">4,566.8</td><td class="num">+7.0%</td></tr>
+              <tr><td>Cost of sales</td><td class="num">2,792.2</td><td class="num">2,996.7</td><td class="num">−6.8%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>2,094.3</strong></td><td class="num"><strong>1,570.1</strong></td><td class="num">+33.4%</td></tr>
+              <tr><td>SG&amp;A</td><td class="num">1,426.6</td><td class="num">1,350.7</td><td class="num">+5.6%</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>690.1</strong></td><td class="num"><strong>231.0</strong></td><td class="num">+198.7%</td></tr>
+              <tr><td>Interest expense, net</td><td class="num">17.8</td><td class="num">22.8</td><td class="num">—</td></tr>
+              <tr><td>Income tax provision</td><td class="num">171.9</td><td class="num">53.1</td><td class="num">—</td></tr>
+              <tr><td><strong>Income from continuing operations</strong></td><td class="num"><strong>514.5</strong></td><td class="num"><strong>155.5</strong></td><td class="num">+230.9%</td></tr>
+              <tr><td>Discontinued operations, net of tax</td><td class="num">0.0</td><td class="num">32.9</td><td class="num">—</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>514.5</strong></td><td class="num"><strong>188.4</strong></td><td class="num">+173.1%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$2.70</td><td class="num">$0.91</td><td class="num">—</td></tr>
+              <tr><td>Diluted shares (millions)</td><td class="num">190.9</td><td class="num">207.8</td><td class="num">−8.1%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Comparable sales trend — the demand story has stayed steady all year</p>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Quarter</th><th class="num">Comp sales</th><th class="num">Traffic</th><th class="num">Ticket</th></tr></thead>
+            <tbody>
+              <tr><td>Q2 FY2025 (Aug 2025)</td><td class="num text-success">+6.5%</td><td class="num text-success">+3.0%</td><td class="num text-success">+3.4%</td></tr>
+              <tr><td>Q3 FY2025 (Nov 2025)</td><td class="num text-success">+4.2%</td><td class="num text-danger">−0.3%</td><td class="num text-success">+4.5%</td></tr>
+              <tr><td>Q4 FY2025 (Jan 2026)</td><td class="num text-success">+5.0%</td><td class="num">n/a</td><td class="num">n/a</td></tr>
+              <tr><td>Q1 FY2026 (May 2026)</td><td class="num text-success">+3.5%</td><td class="num text-danger">−1.0%</td><td class="num text-success">+4.5%</td></tr>
+              <tr><td>Q2 FY2026 (Aug 2026)</td><td class="num text-success">+3.7%</td><td class="num text-success">+0.4%</td><td class="num text-success">+3.3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mb-0 mt-2">Every one of the last five quarters posted a positive comp — management called FY2025 the <strong>"20th consecutive year of positive same-store sales."</strong> The composition, though, is ticket-heavy: traffic has been flat-to-negative in three of the last five quarters, meaning most of the growth is average-basket/mix (and likely some price pass-through of tariff costs), not more shopper visits — a lower-quality growth mix than a traffic-led comp.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Tariffs — the swing factor in every quarter's result and guidance</p>
+        <p class="mb-0">Tariffs have driven the last four quarters' guidance revisions in both directions: Q2 FY2025 benefited from favorable tariff <em>timing</em> (management flagged this reverses); Q3 FY2025 and Q1 FY2026 both cited "higher tariff costs" pressuring gross margin; and <strong>Q2 FY2026 booked $383 million of IEEPA tariff refunds</strong>, the single largest driver of the quarter's EPS beat ($2.70 vs. an original $1.00-$1.15 guide) and of the FY2026 guidance raise to $7.70-$8.05 (which itself embeds ~$0.60/share of tariff-refund benefit). The Q3 FY2026 outlook explicitly guides for ~$0.50/share of "tariff reinvestment impact" — i.e., managment expects to give some of this back. Treat the tariff line as non-recurring/reversing, not a repeatable margin tailwind.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through Aug 1, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − H1 FY2025 + H1 FY2026 (continuing operations)</span></div>
+<pre><code>Net sales .............. ~$20.05B
+Operating income ....... ~$2.20B   (op margin ~11.0%, tariff-refund-boosted)
+Income from continuing ops ~$1.62B
+Diluted EPS (continuing operations, TTM) ... ~$7.86</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Aug 1, 2026<br><span class="fw-normal small">Q2 FY2026</span></th><th class="num">Jan 31, 2026<br><span class="fw-normal small">FY2025</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$1,058.1M</td><td class="num">$717.8M</td><td class="num">+$340.3M</td></tr>
+                  <tr><td>Merchandise inventories</td><td class="num">$2,452.2M</td><td class="num">$2,495.4M</td><td class="num">−$43.2M</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$3,744.6M</td><td class="num">$3,446.2M</td><td class="num">+$298.4M</td></tr>
+                  <tr><td>Property &amp; equipment, net</td><td class="num">$5,100.9M</td><td class="num">$4,959.6M</td><td class="num">+$141.3M</td></tr>
+                  <tr><td>Goodwill</td><td class="num">$422.1M</td><td class="num">$423.2M</td><td class="num">−$1.1M</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$14,029.6M</strong></td><td class="num"><strong>$13,466.2M</strong></td><td class="num"><strong>+$563.4M</strong></td></tr>
+                  <tr><td>Accounts payable</td><td class="num">$1,626.5M</td><td class="num">$1,530.7M</td><td class="num">+$95.8M</td></tr>
+                  <tr><td>Long-term debt, net</td><td class="num">$2,933.5M</td><td class="num">$2,431.7M</td><td class="num">+$501.8M</td></tr>
+                  <tr><td><strong>Total stockholders' equity</strong></td><td class="num"><strong>$3,425.3M</strong></td><td class="num"><strong>$3,754.9M</strong></td><td class="num"><strong>−$329.6M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="small text-muted">Equity is declining even as earnings grow — buybacks are shrinking the equity base faster than retained earnings rebuild it, a mechanical byproduct of the aggressive repurchase program, not a sign of financial distress.</p>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow (26 weeks)</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">H1 FY2026</th><th class="num">H1 FY2025</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$1,565.5M</td><td class="num">$639.2M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$(498.8)M</td><td class="num">$(493.9)M</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>$1,066.7M</strong></td><td class="num"><strong>$145.3M</strong></td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$(1,208.9)M</td><td class="num">$(924.2)M</td></tr>
+                  <tr><td>Long-term debt issued</td><td class="num">$500.0M</td><td class="num">$0.0M</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Dividend:</strong> none — Dollar Tree has never paid one; buybacks are the entire capital-return channel.</li>
+              <li><strong>Buyback:</strong> $1,208.9M spent in H1 FY2026 alone (on top of ~$1.6B in FY2025); <strong>~$2.5B</strong> remained authorized as of the Q2 FY2026 release.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Leverage is modest and rising slightly:</strong> long-term debt grew to $2,933.5M (Aug 2026) from $2,431.7M (Jan 2026) after a $500M debt issuance; net debt ≈ <strong>$1,875M</strong> against FY2025 EBITDA (op income + D&amp;A) of ≈$2,301M → <strong>net debt/EBITDA ≈ 0.8×</strong>, still comfortably low.</li>
+          <li><strong>Free cash flow swung sharply better</strong> ($1,066.7M vs. $145.3M in H1) mainly because H1 FY2025 operating cash flow was depressed by Family Dollar separation/transaction costs that have now rolled off — not purely an organic improvement.</li>
+          <li><strong>The buyback is aggressive relative to FCF</strong> in dollar terms ($1,208.9M spent vs. $1,066.7M FCF generated in H1 FY2026), funded partly by the new debt issuance and cash on hand rather than FCF alone.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Store count (US)</td><td class="num">~9,000</td><td>48 states + D.C., as of Jan 31, 2026</td></tr>
+              <tr><td>Store count (Canada)</td><td class="num">~275</td><td>Seven provinces</td></tr>
+              <tr><td>Typical store size</td><td class="num">8,000-10,000 sq ft</td><td>Small-box format</td></tr>
+              <tr><td>Items on automatic replenishment</td><td class="num">~40%</td><td>As of FY2025 year-end</td></tr>
+              <tr><td>FY2025 comparable store sales growth</td><td class="num text-success">+5.3%</td><td>20th consecutive year of positive comps</td></tr>
+              <tr><td>FY2025 net sales growth</td><td class="num text-success">+10.4%</td><td>Organic — no acquisitions in continuing ops</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> Dollar Tree's comp trend has been remarkably consistent and positive through a full year of tariff-policy noise, consistent with the classic "trade-down" dynamic value/dollar retailers see when consumers are cautious. But the composition — ticket up, traffic flat-to-negative in three of the last five quarters — suggests some of that "growth" is price increases (including tariff pass-through) and mix shift rather than more shoppers walking in. Management's own commentary (record Halloween season, holiday readiness) points to event/seasonal categories as a source of strength.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$100) — first quarter as a pure-play, post-divestiture</span></div>
+      <div class="step-body">
+        <p class="mb-0">The Family Dollar sale had just closed (July 5, 2025), and the Q2 FY2025 release (Sep 3, 2025) showed a strong standalone quarter: comp +6.5% (traffic +3.0%, ticket +3.4%), adjusted EPS $0.77, and full-year guidance raised to $5.32-$5.72. At ~$100, the market was pricing roughly ~18× that raised guidance midpoint — a reasonable multiple for a newly-simplified, single-banner retailer still proving out its standalone earnings power, with part of the quarter's EPS beat itself flagged as a one-time favorable tariff-timing benefit expected to reverse.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: de-rate then re-rate (Sept 2025 → Jan 2026, $100 → $85 → $140)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Oct 2025 low (~$85):</strong> no earnings event fell in this window; the flagged tariff-timing reversal (guided at the Q2 release itself) combined with broader consumer-discretionary/tariff-policy anxiety through the fall compressed the multiple to ~15× the still-standing FY2025 guidance — a de-rating on sentiment rather than a fundamental miss.</li>
+          <li><strong>Q3 FY2025 (Dec 3, 2025):</strong> comp +4.2% (ticket +4.5% more than offset a small −0.3% traffic decline), guidance raised again to $5.60-$5.80 adjusted EPS, and management touted "an all-time record Halloween season" heading into the holiday quarter — even as it explicitly flagged "higher tariff costs" pressuring margin.</li>
+          <li><strong>Jan 2026 high (~$140):</strong> running into the holiday season on that raised guidance and record-Halloween commentary, the stock re-rated hard to ~25× the FY2025 guidance midpoint — a large multiple expansion (not an equivalent jump in the earnings numbers themselves), signaling the market had grown confident in the post-divestiture story ahead of actual Q4/holiday results being reported.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: tariff-shock round trip (Jan 2026 → Aug 2026, $140 → $86 → $131)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q4 &amp; FY2025 (Mar 16, 2026):</strong> results were actually solid on their own terms — Q4 comp +5.0%, full-year comp +5.3% ("20th consecutive year of positive same-store sales"), continuing-ops diluted EPS $5.94 GAAP for the year. FY2026 initial guidance ($6.50-$6.90 adjusted EPS, 3-4% comp) implied high-single-digit EPS growth. This is <em>not</em> a quarter that obviously justifies a subsequent 39% drawdown — the May 2026 low is better explained by a broader macro/tariff-policy shock hitting import-dependent retailers across the board that spring than by anything specific to Dollar Tree's own numbers.</li>
+          <li><strong>May 2026 low (~$86):</strong> by the time Q1 FY2026 was reported (May 28, 2026) — comp +3.5%, adjusted EPS $1.74 (+38% y/y), guidance raised to $6.70-$7.10 — the stock had already been pushed down to ~13× that freshly-raised guidance, a sharp de-rating from January's ~25× despite genuinely improving fundamentals. The Q1 release itself flagged "higher tariff costs" again reducing gross-margin benefit.</li>
+          <li><strong>Q2 FY2026 (Aug 27, 2026) — the recovery driver:</strong> a blowout quarter, GAAP/adjusted diluted EPS of $2.70 against an original $1.00-$1.15 guide, powered substantially by <strong>$383 million of IEEPA tariff refunds</strong>. FY2026 guidance was raised sharply to $7.70-$8.05 adjusted EPS, and the buyback authorization showed ~$2.5B remaining. The stock recovered from the ~$86 trough to ~$131 — still only ~16-17× the newly raised guidance, well below January's peak multiple.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> Dollar Tree's underlying continuing-operations business has not had a genuinely bad quarter in this entire twelve-month window — comps have stayed positive throughout, and adjusted EPS has grown every single quarter y/y. The stock's round trip has instead been a multiple story, swinging from ~15× to ~25× and back to ~13-17× largely on tariff-cost/tariff-refund headlines and macro sentiment about consumer discretionary spending. The live debate now is whether the Q2 FY2026 EPS beat represents a sustainable new run-rate or is mostly a one-time $383M refund that management's own Q3 outlook (guiding ~$0.50/share of "tariff reinvestment impact") suggests will partially reverse.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of ~$131)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>~$131</td></tr>
+              <tr><td>TTM P/E (continuing ops, TTM EPS ~$7.86)</td><td>~16.7×</td></tr>
+              <tr><td>FY2026E P/E (guided adjusted EPS $7.70-$8.05, midpoint $7.875)</td><td>~16.6×</td></tr>
+              <tr><td>Dividend yield</td><td>none — no dividend</td></tr>
+              <tr><td>Observed forward-P/E range over the last 12 months</td><td>~12.8× (May 2026 low, on then-current guidance) to ~24.6× (Jan 2026 high, on then-current guidance)</td></tr>
+              <tr><td>1-yr-ago price (Sept 2025)</td><td>~$100 (~18× then-current guidance)</td></tr>
+              <tr><td>52-week range (per the given 1-year story)</td><td>~$85 / ~$140</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>n/a — not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted">Note: unlike the 10-year forward P/E ranges used elsewhere in this playbook series, Dollar Tree's own trading history as a pure-play (post-Family-Dollar) is only about 14 months old at the time of writing, so the range above is the actual observed range over that short history rather than a 10-year range — it is directly computed from the guidance in effect at each of the price points in Section 7, not estimated.</p>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the user-provided anchor of <strong>~$24.66B market cap at $131</strong> (implying ~188M shares, consistent with the 190.9M Q2 FY2026 diluted weighted-average continuing to shrink on buybacks), <strong>market cap ($B) ≈ share price ($) × 0.188</strong>.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$84</td><td class="num">~$15.8B</td><td>Bear-case</td></tr>
+              <tr><td class="num">$86</td><td class="num">~$16.2B</td><td>May 2026 low</td></tr>
+              <tr><td class="num">$111</td><td class="num">~$20.9B</td><td>Low-base</td></tr>
+              <tr><td class="num">$131</td><td class="num">~$24.66B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$142</td><td class="num">~$26.7B</td><td>Base-case</td></tr>
+              <tr><td class="num">$140</td><td class="num">~$26.3B</td><td>Jan 2026 high</td></tr>
+              <tr><td class="num">$181</td><td class="num">~$34.0B</td><td>Bull-case</td></tr>
+              <tr><td class="num">$231</td><td class="num">~$43.4B</td><td>Blue-sky low</td></tr>
+              <tr><td class="num">$252</td><td class="num">~$47.4B</td><td>Blue-sky high</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $131</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — tariff-refund tailwind fully reverses, traffic stays negative, comps decelerate toward flat</td><td>FY2027E EPS ~$7.00</td><td class="num">12×</td><td class="num"><strong>$84</strong></td><td class="num">−36%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — Q3's guided ~$0.50 tariff give-back plays out, EPS roughly flat with FY2026</td><td>FY2027E EPS ~$7.90</td><td class="num">14×</td><td class="num"><strong>$111</strong></td><td class="num">−15%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — comps hold in the 3-5% range, tariff noise fades to a wash, buyback keeps shrinking share count</td><td>FY2027E EPS ~$8.60</td><td class="num">16.5×</td><td class="num"><strong>$142</strong></td><td class="num">+8%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — traffic turns positive again, margin holds the FY2026 gains, buyback accelerates on continued strong FCF</td><td>FY2027E EPS ~$9.50</td><td class="num">19×</td><td class="num"><strong>$181</strong></td><td class="num">+38%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — multi-year compounding off the simplified single-banner base, market re-rates back toward the ~22-25× seen at the Jan 2026 peak</td><td>FY2028E EPS ~$10.50</td><td class="num">22-24×</td><td class="num"><strong>$231-$252</strong></td><td class="num">+76% to +92%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $131 ≈ 15-36%</strong> if the Q2 FY2026 tariff-refund tailwind reverses as management's own Q3 outlook already signals, and traffic doesn't stabilize.</li>
+          <li><strong>Upside potential from $131 ≈ 38-92% over 1-2 years</strong> if comps hold up on real traffic (not just ticket/tariff pass-through) and the market re-rates back toward the multiple it briefly awarded in January 2026 — with no dividend, all of the return case rests on EPS growth plus the ongoing buyback shrinking the share count.</li>
+          <li><strong>Skew:</strong> roughly <strong>balanced to modestly favorable</strong> — this past year shows the stock is capable of trading anywhere from ~13× to ~25× the same underlying guidance trajectory purely on tariff-headline sentiment, so the realized outcome depends more on multiple than on the (fairly stable) earnings path itself.</li>
+          <li><strong>Better entry:</strong> risk/reward improves near <strong>$85-$95</strong> (~11-12× trough-guidance EPS) — around the May 2026 low, where the market was pricing close to zero credit for the improving continuing-operations story.</li>
+          <li><strong>Trim / avoid zone:</strong> above <strong>$155-$170</strong> (~20×+ forward EPS) without traffic (not just ticket) turning convincingly positive — that level re-prices in the same optimism that preceded the January-to-May round trip.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>20 consecutive years of positive comps — the single-banner business hasn't had a down quarter through this entire window</td><td>Comp growth is increasingly ticket-led, not traffic-led — three of the last five quarters saw negative traffic</td></tr>
+              <tr><td>Continuing-ops diluted EPS grew every single quarter y/y over the past year</td><td>A large share of the recent EPS beat ($383M in Q2 FY2026) is a one-time tariff refund management itself says will partly reverse (~$0.50/share Q3 "reinvestment")</td></tr>
+              <tr><td>Clean balance sheet post-divestiture — net debt/EBITDA only ~0.8× even after a $500M debt raise</td><td>No dividend — the entire return case depends on EPS growth and buyback execution, with no yield cushion</td></tr>
+              <tr><td>Aggressive, well-funded buyback (~$2.5B still authorized) mechanically boosts EPS as shares shrink</td><td>Equity base is shrinking (buybacks outpacing retained-earnings growth) — a lever that works in both directions</td></tr>
+              <tr><td>Simplified, single-banner story post-Family-Dollar — no more blended-margin drag from a structurally weaker second banner</td><td>The stock has already shown it can swing from ~13× to ~25× the same earnings trajectory on tariff-headline sentiment alone — multiple risk cuts both ways</td></tr>
+              <tr><td>Management raised full-year guidance in four of the last five quarterly releases</td><td>Tariff policy remains an exogenous, unpredictable variable driving results and guidance in every recent quarter</td></tr>
+              <tr><td>"Record Halloween season" and consistent holiday commentary suggest event/seasonal categories are working</td><td>At $131 (~16.6× FY2026E), the stock is not obviously cheap — it sits mid-range of its own 12-month multiple band, not at the trough</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 results (expected ~early December 2026)</strong> — does the guided ~$0.50/share "tariff reinvestment impact" show up as expected, and does comp growth start showing positive traffic again, not just ticket?</li>
+          <li><strong>Holiday-quarter (Q4 FY2026) performance</strong> — the profit quarter for general/variety retail; last year's "record Halloween" commentary raises the bar for comparison.</li>
+          <li><strong>Tariff policy developments</strong> — any further IEEPA refunds, new tariff actions, or clarity on sourcing-cost pass-through directly moves both margin and the stock, as it has in every quarter this year.</li>
+          <li><strong>Traffic trend</strong> — needs to turn sustainably positive to confirm the comp story is real demand, not just price/mix.</li>
+          <li><strong>Buyback pace vs. free cash flow</strong> — watch whether repurchases stay funded by FCF or increasingly rely on debt as the authorization is used down.</li>
+          <li><strong>SG&amp;A leverage</strong> — operating margin (8.5% FY2025) remains below the pre-divestiture FY2023 level (10.6%); closing that gap would be a real earnings-quality signal.</li>
+          <li><strong>FY2027 initial guidance (~March 2027)</strong> — the market's next full referendum on whether the post-Family-Dollar earnings trajectory is durable.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/935703/000093570326000109/dltr-20260801.htm">10-Q Q2 FY2026</a> — period ended Aug 1, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/935703/000093570326000025/dltr-20260131.htm">10-K FY2025</a> — period ended Jan 31, 2026 (segment/revenue detail: "Segments and Disaggregated Revenue" note; divestiture detail: "Discontinued Operations" note)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/935703/000093570325000060/ex991q2-25earningspressrel.htm">Q2 FY2025 earnings release</a> (Sep 3, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/935703/000093570325000104/ex991q3-25earningspressrel.htm">Q3 FY2025 earnings release</a> (Dec 3, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/935703/000093570326000024/ex991q4-25earningspressrel.htm">Q4 &amp; FY2025 earnings release</a> (Mar 16, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/935703/000093570326000064/ex991q1-26earningspressrel.htm">Q1 FY2026 earnings release</a> (May 28, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/935703/000093570326000108/ex991q2-26earningspressrel.htm">Q2 FY2026 earnings release</a> (Aug 27, 2026)</li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000935703&type=10-K">SEC EDGAR — all Dollar Tree filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Dollar Tree, Inc. SEC filings and earnings releases; fiscal year ends the Saturday closest to Jan 31 (FY2025 ended Jan 31, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

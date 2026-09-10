@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DICK'S Sporting Goods — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#046A38;
+    --nav-blue:#0b3d24;
+    --nav-yellow:#ffffff;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #0b3d24 0%, #046A38 55%, #064e29 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#0b3d24; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#5BF527;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">DKS</code> · Retail / Sporting Goods Specialty · 4 Sep 2026</span>
+        <h1 class="display-6 fw-bold">DICK'S Sporting Goods, Inc. — Investment Playbook</h1>
+        <p class="lead mb-0">A best-in-class specialty retailer whose ~$2.5B, mostly-stock-funded acquisition of Foot Locker (closed Sept 8, 2025) has gone from "working" to "not working" in the space of one quarter. The core DICK'S business has posted <em>strong, uninterrupted</em> comp growth (+5.0% to +6.0%) through this entire window — the volatility is 100% a Foot Locker story. Foot Locker's comp swung from +0.6% and a return to profit in Q1 FY2026 to −3.6% and a $32M loss in Q2 FY2026, triggering a steep guidance cut and sending the stock from a $236 June 2026 high to ~$140 by early September — a 41% drawdown in under three months.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-orange mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Discretionary → Retail → Sporting Goods / Athletic Specialty</div>
+          <div class="col-md-4"><strong>Ticker:</strong> DKS (NYSE) &nbsp;·&nbsp; <strong>HQ:</strong> Coraopolis, PA</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the Saturday closest to Jan 31 (FY2025 ended <strong>Jan 31, 2026</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-04</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$140 (Sep 3, 2026) &nbsp;·&nbsp; <strong>Shares out:</strong> ~89M (basic, per 10-Q)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$12.45B <span class="text-muted">(≈ price × ~89M shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended Aug 1, 2026 (Q2 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/1089063/000108906326000036/dks-20260801.htm">dks-20260801.htm</a></li>
+          <li>10-K, fiscal year ended Jan 31, 2026 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/1089063/000108906326000007/dks-20260131.htm">dks-20260131.htm</a> — segment detail from <strong>Note 17, "Segment Reporting"</strong>; deal terms from the "Acquisition of Foot Locker" note</li>
+          <li>Q3 FY2025 earnings release (Nov 25, 2025): <a href="https://www.sec.gov/Archives/edgar/data/1089063/000108906325000112/dks-20251101xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q4 &amp; FY2025 earnings release (Mar 12, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1089063/000108906326000005/dks-20260131xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q1 FY2026 earnings release (May 27, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1089063/000108906326000021/dks-2026502xex991earningsr.htm">8-K exhibit 99.1</a></li>
+          <li>Q2 FY2026 earnings release (Aug 25, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1089063/000108906326000033/dks-2026801xex991earningsr.htm">8-K exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How DICK'S Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K Note 17)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; Half (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">DICK'S Sporting Goods, Inc. (NYSE: DKS) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-dks"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-dks",
+          "symbols": [
+            [
+              "DKS"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(255, 217, 102, 1)",
+          "trendLineColor": "rgba(4, 106, 56, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW DICK'S MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How DICK'S Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">DICK'S is now two businesses under one roof. The legacy <strong>DICK'S Business</strong> sells sporting goods, footwear, apparel and equipment through DICK'S Sporting Goods big-box stores plus experiential formats — 35 <strong>House of Sport</strong> locations, 42 <strong>Field House</strong> stores, and 33 <strong>Golf Galaxy Performance Centers</strong> — alongside Golf Galaxy, Public Lands, and Going Going Gone! banners. The newly-consolidated <strong>Foot Locker Business</strong> (acquired Sept 8, 2025) adds Foot Locker, Kids Foot Locker, Champs Sports, WSS and atmos banners across North America, Europe, Asia and Australia — a global, sneaker/athletic-culture-focused retailer. Combined, the company employs ~31,600 full-time and ~73,600 part-time associates, of whom ~45,400 joined via the Foot Locker acquisition.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— The Foot Locker acquisition: deal terms</span></div>
+      <div class="step-body">
+        <p class="mb-0">Total consideration <strong>~$2.51 billion</strong>, at an equivalent <strong>$24/share</strong> for Foot Locker holders, via a <strong>0.1168 DKS-share exchange ratio</strong> — predominantly <strong>stock-funded</strong> (~$2.14B in DKS stock, ~$223M cash for outstanding shares, plus smaller items for equity awards and DKS's pre-existing 4.3M-share stake in Foot Locker). Being mostly stock, the deal added roughly <strong>9-10 million new diluted shares</strong> — a real per-share dilution headwind independent of how the integration performs operationally.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Loyalty &amp; owned brands</span></div>
+      <div class="step-body">
+        <p class="mb-0"><strong>ScoreCard Rewards</strong> loyalty program has ~30 million members, accounting for <strong>over 75% of total DICK'S Business sales</strong> — an unusually high loyalty-program penetration for the sector — with ~8 million members in the higher-tier ScoreCard Gold. DICK'S also carries a growing portfolio of owned/exclusive brands (e.g., CALIA, VRST, DSG) that support margin alongside national athletic brands (Nike, adidas, HOKA, etc.).</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <p class="mb-0"><strong>Integration costs:</strong> management guides total pre-tax merger/integration/asset-optimization charges of <strong>$500-750 million</strong> — inventory clearance, store closures, and severance/lease-termination costs from folding Foot Locker in. As of the Q2 FY2026 release, cumulative charges were tracking toward the <strong>top of that range</strong>.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Income — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (1/31/26)</th><th class="num">FY2024 (2/1/25)</th><th class="num">FY2023 (2/3/24)</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">17,215.1</td><td class="num">13,442.8</td><td class="num">12,984.4</td></tr>
+              <tr><td>Cost of goods sold (incl. occupancy &amp; distribution)</td><td class="num">11,547.9</td><td class="num">8,617.2</td><td class="num">8,450.7</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>5,667.3</strong></td><td class="num"><strong>4,825.7</strong></td><td class="num"><strong>4,533.7</strong></td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">4,338.2</td><td class="num">3,294.3</td><td class="num">3,183.5</td></tr>
+              <tr><td>Merger and integration costs</td><td class="num">164.2</td><td class="num">0.0</td><td class="num">0.0</td></tr>
+              <tr><td>Pre-opening expenses</td><td class="num">69.0</td><td class="num">57.5</td><td class="num">67.8</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>1,095.9</strong></td><td class="num"><strong>1,473.9</strong></td><td class="num"><strong>1,282.4</strong></td></tr>
+              <tr><td>Interest expense</td><td class="num">64.3</td><td class="num">53.0</td><td class="num">58.0</td></tr>
+              <tr><td>Other income</td><td class="num">(110.3)</td><td class="num">(98.1)</td><td class="num">(93.8)</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>1,142.0</strong></td><td class="num"><strong>1,519.0</strong></td><td class="num"><strong>1,318.2</strong></td></tr>
+              <tr><td>Provision for income taxes</td><td class="num">292.7</td><td class="num">353.7</td><td class="num">271.6</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>849.2</strong></td><td class="num"><strong>1,165.3</strong></td><td class="num"><strong>1,046.5</strong></td></tr>
+              <tr><td>GAAP diluted EPS</td><td class="num"><strong>$9.97</strong></td><td class="num">$14.05</td><td class="num">$12.18</td></tr>
+              <tr><td>Adjusted diluted EPS (per mgmt)</td><td class="num"><strong>$13.20</strong></td><td class="num">$14.05</td><td class="num">n/a</td></tr>
+              <tr><td>— of which: DICK'S-only adjusted EPS (per mgmt)</td><td class="num">$14.58</td><td class="num">n/a</td><td class="num">n/a</td></tr>
+              <tr><td>Diluted weighted-avg shares</td><td class="num">85.1M</td><td class="num">82.9M</td><td class="num">85.9M</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td class="num">32.9%</td><td class="num">35.9%</td><td class="num">34.9%</td></tr>
+              <tr><td>SG&amp;A % of sales</td><td class="num">25.2%</td><td class="num">24.5%</td><td class="num">24.5%</td></tr>
+              <tr><td>Operating margin</td><td class="num">6.4%</td><td class="num">11.0%</td><td class="num">9.9%</td></tr>
+              <tr><td>Net margin</td><td class="num">4.9%</td><td class="num">8.7%</td><td class="num">8.1%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">25.6%</td><td class="num">23.3%</td><td class="num">20.6%</td></tr>
+              <tr><td>ROIC <span class="text-muted">(NOPAT ÷ (debt+equity−cash), approx.)</span></td><td class="num">~13.4%</td><td class="num">~37.8%</td><td class="num">n/a<span class="text-muted">¹</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">¹ FY2023 balance-sheet detail was not pulled for this playbook, so ROIC is shown for FY2024-FY2025 only.</p>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>The ROIC collapse is the single clearest number in this playbook:</strong> standalone DICK'S earned an extraordinary <strong>~38% return on invested capital in FY2024</strong> (pre-deal). One year — and one acquisition — later, blended ROIC is <strong>~13%</strong>. That is not primarily a DICK'S-business problem (Section 6/7 show the core business accelerating, not decelerating); it is the near-term cost of folding in a much lower-return, currently loss-making Foot Locker business plus $164M of one-time merger/integration costs. Whether that capital-efficiency gap closes — or persists — is the central question for this stock.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> net sales jumped +28.1% FY2025, but that's ~$3.1B of <em>acquired</em> Foot Locker revenue, not organic growth. Gross margin compressed sharply (35.9% → 32.9%, −297 bps) because Foot Locker's promotional, lower-margin footwear/apparel model plus integration-related inventory charges dilute the blended rate; operating margin fell even more (11.0% → 6.4%, −460 bps) once SG&amp;A deleverage, the new $164.2M merger/integration cost line, and higher pre-opening expense are added. GAAP diluted EPS fell from $14.05 to $9.97; management's own adjusted EPS of $13.20 strips out one-time items, and — most tellingly — <strong>DICK'S-only adjusted EPS actually rose to $14.58</strong>, meaning the legacy business grew earnings per (pre-deal) share even as the consolidated, post-deal number fell. Foot Locker and deal-related dilution are the entire story here, not a DICK'S slowdown.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K Note 17, "Segment Reporting")</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p>DICK'S has been <strong>a single-segment company its entire public history — until the Foot Locker acquisition</strong>. It now reports <strong>two reportable segments: DICK'S and Foot Locker</strong> (the latter combining Foot Locker's North America and International operations into one segment). The <strong>Executive Chairman and the President &amp; CEO together serve as the CODM</strong>, and the company measures performance using <strong>"segment profit"</strong> — defined as income before income taxes, interest expense, unallocated corporate and other expense, and other income — rather than net income, specifically because net income is now distorted by acquisition accounting and financing effects.</p>
+        <p class="mb-0"><strong>Geography:</strong> DICK'S operates entirely in the U.S. Foot Locker generated <strong>$2,075.7M in the U.S.</strong> and <strong>$1,030.5M internationally</strong> (primarily Italy, France, Canada, Australia) in FY2025 — DICK'S first material international exposure.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">FY2025 segment P&amp;L → consolidated reconciliation ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">DICK'S</th><th class="num">Foot Locker</th><th class="num">Consolidated</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">14,108.9</td><td class="num">3,106.2</td><td class="num">17,215.1</td></tr>
+              <tr><td><strong>Segment profit (loss)</strong></td><td class="num"><strong>1,568.4</strong></td><td class="num"><strong>(52.2)</strong></td><td class="num"><strong>1,516.2</strong></td></tr>
+              <tr><td>Segment margin</td><td class="num">11.1%</td><td class="num">−1.7%</td><td class="num">8.8%</td></tr>
+              <tr><td>Corporate and other expense</td><td class="num">—</td><td class="num">—</td><td class="num">420.3</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num">—</td><td class="num">—</td><td class="num"><strong>1,095.9</strong></td></tr>
+              <tr><td>Interest expense</td><td class="num">—</td><td class="num">—</td><td class="num">64.3</td></tr>
+              <tr><td>Other income</td><td class="num">—</td><td class="num">—</td><td class="num">(110.3)</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num">—</td><td class="num">—</td><td class="num"><strong>1,142.0</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>DICK'S segment margin of ~11.1% dwarfs Foot Locker's −1.7% loss margin</strong> — the acquired business isn't just diluting the blended rate, it is actively a segment-level loss-maker at the consolidated level, before even counting the $420.3M of "corporate and other" costs (which itself grew substantially post-deal — this bucket includes shared corporate overhead as well as swings from tariff refunds and deferred-compensation-plan mark-to-market, per Section 4).</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> this is the cleanest possible confirmation that DICK'S-the-business and Foot-Locker-the-business are performing completely differently. DICK'S is a genuinely excellent, high-margin (11%+) specialty retailer. Foot Locker, in its first partial fiscal year under DICK'S ownership, lost money at the segment level. Every subsequent section of this playbook (comps, guidance, the stock's round trip) is really the story of whether Foot Locker can be turned into a contributor — because DICK'S alone has not been the problem at any point in the last 12 months.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; Half (10-Q, period ended Aug 1, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 (13 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026 (8/1/26)</th><th class="num">Q2 FY2025 (8/2/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">5,586.8</td><td class="num">3,646.6</td><td class="num">+53.2%</td></tr>
+              <tr><td>Cost of goods sold</td><td class="num">3,643.5</td><td class="num">2,295.3</td><td class="num">+58.7%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>1,943.3</strong></td><td class="num"><strong>1,351.3</strong></td><td class="num">+43.8%</td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">1,447.4</td><td class="num">878.7</td><td class="num">+64.7%</td></tr>
+              <tr><td>Merger and integration costs</td><td class="num">31.6</td><td class="num">8.0</td><td class="num">—</td></tr>
+              <tr><td>Pre-opening expenses</td><td class="num">23.5</td><td class="num">12.3</td><td class="num">—</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>440.8</strong></td><td class="num"><strong>452.2</strong></td><td class="num"><strong>−2.5%</strong></td></tr>
+              <tr><td>Income before taxes</td><td class="num">438.4</td><td class="num">509.8</td><td class="num">−14.0%</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>315.5</strong></td><td class="num"><strong>381.4</strong></td><td class="num">−17.3%</td></tr>
+              <tr><td>GAAP diluted EPS</td><td class="num">$3.50</td><td class="num">$4.71</td><td class="num">−25.7%</td></tr>
+              <tr><td>Adjusted diluted EPS</td><td class="num">$3.53</td><td class="num">$4.38</td><td class="num">−19.4%</td></tr>
+              <tr><td>Gross margin</td><td class="num">34.8%</td><td class="num">37.1%</td><td class="num">−228bps</td></tr>
+              <tr><td>Diluted shares (millions)</td><td class="num">90.1</td><td class="num">81.0</td><td class="num">+11.2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Segment detail — the whole story is Foot Locker</p>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">DICK'S Q2 FY26</th><th class="num">Foot Locker Q2 FY26</th><th class="num">Foot Locker Q1 FY26</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">$3,849.9M</td><td class="num">$1,736.9M</td><td class="num">$1,790M</td></tr>
+              <tr><td>Comparable sales</td><td class="num">+4.9%</td><td class="num">−3.6%</td><td class="num">+0.6%</td></tr>
+              <tr><td><strong>Segment profit (loss)</strong></td><td class="num"><strong>$485.2M</strong></td><td class="num"><strong>$(31.9)M</strong></td><td class="num">$17.5M</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mb-0 mt-2">Foot Locker went from <strong>+0.6% comp and a $17.5M profit in Q1 FY2026</strong> — genuine proof-of-concept for the "Fast Break" remodel initiative — to <strong>−3.6% comp and a $31.9M loss in Q2</strong>, one quarter later. The company closed 110 Foot Locker stores in the quarter (67 flagged as unproductive assets) and incurred $125.8M of pre-tax integration charges, with the cumulative total still guided toward the top of the $500-750M range.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Tariff refunds — a real but non-recurring Q2 tailwind</p>
+        <p class="mb-0">DICK'S received <strong>$59.0 million in IEEPA tariff refunds</strong> in Q2 FY2026 (plus $2.1M of associated interest), of which <strong>$38.1 million related to prior-year costs</strong> — i.e., a genuine one-time catch-up, not a repeatable quarterly benefit. This also explains an unusual swing in the segment note's "Corporate and other expense" reconciling line, which flipped to a <strong>$59.6 million net benefit for H1 FY2026</strong> (vs. a $12.6M net expense in Q2 alone, meaning Q1 alone carried an even larger ~$72M net credit — the segment note attributes this bucket generally to items including tariff refunds and deferred-compensation-plan mark-to-market gains, though the exact Q1-only breakdown wasn't separately disclosed in the excerpts reviewed for this playbook).</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through Aug 1, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − H1 FY2025 + H1 FY2026</span></div>
+<pre><code>Net sales .............. ~$21.1B
+Operating income ....... ~$1.17B   (op margin ~5.5%)
+Net income .............. ~$0.84B
+Diluted EPS (approx., on latest ~90.1M diluted shares) ... ~$9.31</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Jan 31, 2026<br><span class="fw-normal small">FY2025</span></th><th class="num">Feb 1, 2025<br><span class="fw-normal small">FY2024</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$1,353.2M</td><td class="num">$1,689.9M</td><td class="num">−$336.7M</td></tr>
+                  <tr><td>Inventory</td><td class="num">$4,907.8M</td><td class="num">$3,349.8M</td><td class="num">+$1,558.0M<span class="text-muted">*</span></td></tr>
+                  <tr><td>Total current assets</td><td class="num">$7,104.8M</td><td class="num">$5,417.7M</td><td class="num">+$1,687.1M</td></tr>
+                  <tr><td>Property &amp; equipment, net</td><td class="num">$3,512.8M</td><td class="num">$2,069.9M</td><td class="num">+$1,442.9M</td></tr>
+                  <tr><td>Intangible assets, net</td><td class="num">$768.6M</td><td class="num">$58.6M</td><td class="num">+$710.0M</td></tr>
+                  <tr><td>Goodwill</td><td class="num">$864.0M</td><td class="num">$245.9M</td><td class="num">+$618.2M</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$17,411.5M</strong></td><td class="num"><strong>$10,458.7M</strong></td><td class="num"><strong>+$6,952.8M</strong></td></tr>
+                  <tr><td>Accounts payable</td><td class="num">$1,987.0M</td><td class="num">$1,497.7M</td><td class="num">+$489.2M</td></tr>
+                  <tr><td>Long-term debt &amp; financing leases</td><td class="num">$1,905.3M</td><td class="num">$1,484.2M</td><td class="num">+$421.1M</td></tr>
+                  <tr><td><strong>Total stockholders' equity</strong></td><td class="num"><strong>$5,540.1M</strong></td><td class="num"><strong>$3,198.3M</strong></td><td class="num"><strong>+$2,341.9M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="small text-muted">*Inventory growth is dominated by consolidating Foot Locker's balance sheet, not organic DICK'S build — not directly comparable to same-store sales growth.</p>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$1,537.3M</td><td class="num">$1,311.8M</td><td class="num">+$225.5M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$1,137.2M</td><td class="num">$802.6M</td><td class="num">+$334.6M</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>$400.2M</strong></td><td class="num"><strong>$509.3M</strong></td><td class="num"><strong>−$109.1M</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$413.9M</td><td class="num">$361.7M</td><td class="num">+$52.1M</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$347.1M</td><td class="num">$263.0M</td><td class="num">+$84.1M</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Dividend:</strong> raised ~3% to <strong>$5.00/share annualized</strong> ($1.25/quarter). Yield at $140 ≈ <strong>3.6%</strong> — a real cushion, boosted mechanically by the stock's decline.</li>
+              <li><strong>Buyback:</strong> continued through the turmoil — $347M FY2025, $141M in H1 FY2026 alone.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Leverage remains very low despite the deal:</strong> DICK'S was in a <em>net cash</em> position pre-acquisition (debt $1,484.2M vs. cash $1,689.9M, FY2024). Post-deal it's a modest net debt position — ≈<strong>$552M</strong> (FY2025) — because the Foot Locker deal was funded overwhelmingly with stock, not debt. FY2025 EBITDA (op income + D&amp;A) ≈ $1.58B → <strong>net debt / EBITDA ≈ 0.3×</strong>, an exceptionally clean balance sheet that gives management real room to keep absorbing Foot Locker losses without financial stress.</li>
+          <li><strong>At Aug 2026,</strong> net debt widened to ≈$1.0B as H1 capex (+41% y/y to $743M) and a seasonal inventory build outpaced operating cash flow — worth watching, but still low in absolute terms.</li>
+          <li><strong>FY2025 free cash flow fell to $400M</strong> (from $509M) as capex ramped (new House of Sport / Field House builds plus Foot Locker integration capex) faster than operating cash flow grew. Dividends ($414M) now exceed FCF — a payout ratio above 100% of FCF for the first time, worth monitoring if Foot Locker losses don't stabilize.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Quarter</th><th class="num">DICK'S comp</th><th class="num">Foot Locker comp (proforma)</th><th class="num">Consolidated comp (proforma)</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Q2 FY2025 (Aug 2025)</td><td class="num text-success">+5.0%</td><td class="num">n/a — pre-deal</td><td class="num">n/a</td><td>Deal closed Sept 8, 2025</td></tr>
+              <tr><td>Q3 FY2025 (Nov 2025)</td><td class="num text-success"><strong>+5.7%</strong></td><td class="num">included in +1.7% consol.</td><td class="num">+1.7%</td><td>"Clean out the garage" — early FL rationalization</td></tr>
+              <tr><td>FY2025 full year</td><td class="num text-success">+4.5%</td><td class="num text-danger">−3.3%</td><td class="num">—</td><td>FL weak all year on a full-year basis</td></tr>
+              <tr><td>Q1 FY2026 (May 2026)</td><td class="num text-success"><strong>+6.0%</strong></td><td class="num text-success">+0.6%</td><td class="num">+4.1%</td><td><strong>FL turns positive, returns to profit</strong></td></tr>
+              <tr><td>Q2 FY2026 (Aug 2026)</td><td class="num text-success">+4.9%</td><td class="num text-danger"><strong>−3.6%</strong></td><td class="num">+2.1%</td><td><strong>FL reverses sharply, back to loss</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scale</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>House of Sport locations</td><td class="num">35 (FY2025 year-end)</td></tr>
+              <tr><td>Field House stores</td><td class="num">42 (FY2025 year-end)</td></tr>
+              <tr><td>Golf Galaxy Performance Centers</td><td class="num">33 opened to date</td></tr>
+              <tr><td>ScoreCard Rewards members</td><td class="num">~30 million (~75%+ of DICK'S sales)</td></tr>
+              <tr><td>ScoreCard Gold (top tier) members</td><td class="num">~8 million</td></tr>
+              <tr><td>Total associates (incl. Foot Locker)</td><td class="num">~31,600 FT + ~73,600 PT</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> DICK'S core comp trend (+5.0% → +5.7% → +4.5% FY → +6.0% → +4.9%) has been remarkably strong and stable through this entire window — traffic to a well-executed, experiential specialty format is clearly working regardless of macro noise. Foot Locker's comp is the volatile variable, and management explicitly cited a <strong>"challenging athletic footwear and apparel marketplace"</strong> and <strong>fewer-than-expected marquee product launches</strong> (i.e., a weaker sneaker-release calendar) as the Q2 driver — a category-specific, not DICK'S-specific, headwind.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$221) — the Foot Locker deal closes</span></div>
+      <div class="step-body">
+        <p class="mb-0">The Foot Locker acquisition closed <strong>September 8, 2025</strong>, right around this price point. DICK'S core business had just posted a strong Q2 FY2025 (comp +5.0%, adjusted EPS $4.38, guidance raised) — the market was pricing a healthy standalone retailer taking on a large, mostly-stock-funded bet on turning around a struggling sneaker chain.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: cautious optimism builds (Sept 2025 → Jun 2026, $221 → $236)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2025 (Nov 25, 2025):</strong> DICK'S standalone comp +5.7% — still excellent — while consolidated pro forma comp was only +1.7% as Foot Locker integration pain showed ("clean out the garage" store/inventory rationalization, $500-750M total charge guide introduced). DICK'S-only guidance raised anyway (comp 3.5-4.0%, EPS $14.25-14.55).</li>
+          <li><strong>Q4 &amp; FY2025 (Mar 12, 2026):</strong> full-year DICK'S comp +4.5%, but full-year Foot Locker pro forma comp −3.3% — a weak first full year. Consolidated GAAP EPS fell to $9.97 (from $14.05) and adjusted EPS to $13.20, though DICK'S-only adjusted EPS actually <em>rose</em> to $14.58. FY2026 initial guidance assumed a Foot Locker turnaround: comp +1.0% to +3.0%, consolidated adjusted EPS $13.50-$14.50.</li>
+          <li><strong>Q1 FY2026 (May 27, 2026): the proof point.</strong> Foot Locker swung to <strong>+0.6% comp and a genuine $17.5M profit</strong> — the "Fast Break" remodel format (expanded to ~100 stores, "double-digit comps" at remodeled locations) appeared to be working. DICK'S comp accelerated to +6.0%. Guidance was <strong>raised</strong> again. The stock rode this proof-of-concept to its cycle high near <strong>$236</strong> in June.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: the reversal (Jun 2026 → Sept 2026, $236 → $140)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q2 FY2026 (Aug 25, 2026):</strong> Foot Locker comp reversed hard to <strong>−3.6%</strong> and the segment swung back to a <strong>$31.9M loss</strong> — the Q1 "proof of concept" did not hold. Management cited a weak athletic footwear/apparel marketplace and a lighter product-launch calendar. 110 Foot Locker stores were closed in the quarter alone.</li>
+          <li><strong>Guidance was cut sharply</strong>: Foot Locker full-year comp guidance moved from +1.5%/+3.0% to <strong>−2.0%/0.0%</strong>; Foot Locker's full-year segment result moved from an implied profit to a guided <strong>$40-80M loss</strong>; consolidated adjusted EPS guidance was cut from $13.50-14.50 to <strong>$11.00-$12.00</strong> — an 18-24% cut at the midpoint.</li>
+          <li>DICK'S standalone comp remained strong (+4.9%) throughout — the market's reaction was entirely a re-assessment of Foot Locker's turnability. The stock fell from $236 to <strong>~$140</strong>, a 41% drawdown, in under three months.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> the market has now seen Foot Locker post one good quarter and one bad quarter under DICK'S ownership — not enough data to confidently call the turnaround dead, but enough to strip out most of the optimism priced in at the June peak. The live debate is whether Q1's positive comp/profit was the real signal (temporarily reversed by a soft product-launch calendar Foot Locker doesn't control) or whether Q2's reversal is the more representative run-rate for a structurally challenged mall-based sneaker chain. DICK'S itself, meanwhile, has not missed a beat in five straight quarters.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of ~$140)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>~$140</td></tr>
+              <tr><td>TTM P/E (approx., TTM EPS ~$9.31)</td><td>~15.0×</td></tr>
+              <tr><td>FY2026E P/E (guided adjusted EPS $11.00-$12.00, midpoint $11.50)</td><td>~12.2×</td></tr>
+              <tr><td>Dividend yield ($5.00/share annualized)</td><td>~3.6%</td></tr>
+              <tr><td>FY2024 (pre-deal) ROIC, for reference</td><td>~38%</td></tr>
+              <tr><td>FY2025 (post-deal, blended) ROIC</td><td>~13%</td></tr>
+              <tr><td>1-yr-ago price (Sept 2025, deal close)</td><td>~$221</td></tr>
+              <tr><td>Jun 2026 high</td><td>~$236</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>n/a — not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the user-provided anchor of <strong>~$12.45B market cap at $140</strong> (implied ~89M shares — matching the ~88.8M basic weighted-average shares reported in the 10-Q almost exactly), <strong>market cap ($B) ≈ share price ($) × 0.089</strong>.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$77</td><td class="num">~$6.8B</td><td>Bear-case low</td></tr>
+              <tr><td class="num">$85</td><td class="num">~$7.6B</td><td>Bear-case high</td></tr>
+              <tr><td class="num">$113</td><td class="num">~$10.0B</td><td>Low-base</td></tr>
+              <tr><td class="num">$140</td><td class="num">~$12.45B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$141</td><td class="num">~$12.5B</td><td>Base-case</td></tr>
+              <tr><td class="num">$189</td><td class="num">~$16.8B</td><td>Bull-case</td></tr>
+              <tr><td class="num">$221</td><td class="num">~$19.6B</td><td>~1-yr-ago (Sept 2025) level</td></tr>
+              <tr><td class="num">$236</td><td class="num">~$21.0B</td><td>Jun 2026 high</td></tr>
+              <tr><td class="num">$256</td><td class="num">~$22.8B</td><td>Blue-sky low</td></tr>
+              <tr><td class="num">$272</td><td class="num">~$24.2B</td><td>Blue-sky high</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $140</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — Foot Locker losses widen further (marketplace stays weak, more store closures/impairments), DICK'S decelerates on macro softness</td><td>FY2027E EPS ~$8.50</td><td class="num">9-10×</td><td class="num"><strong>$77–$85</strong></td><td class="num">−39% to −45%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — Foot Locker stays a persistent, modest drag near the current guided loss range; DICK'S growth moderates slightly</td><td>FY2027E EPS ~$10.25</td><td class="num">11×</td><td class="num"><strong>$113</strong></td><td class="num">−19%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — FY2026 guidance is met; Foot Locker losses stabilize near guided levels; DICK'S continues +3-5% comps</td><td>FY2027E EPS ~$11.75</td><td class="num">12×</td><td class="num"><strong>$141</strong></td><td class="num">+1%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — Foot Locker returns to sustainable breakeven-to-profit (Q1 FY2026 proves durable once product-launch calendar normalizes); DICK'S keeps compounding</td><td>FY2027E EPS ~$13.50</td><td class="num">14×</td><td class="num"><strong>$189</strong></td><td class="num">+35%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — full deal thesis plays out: Foot Locker becomes a genuine profit contributor, integration charges roll off, combined earnings power re-rates toward DICK'S's own pre-deal premium multiple</td><td>FY2028E EPS ~$16.00</td><td class="num">16-17×</td><td class="num"><strong>$256–$272</strong></td><td class="num">+83% to +94%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $140 ≈ 19-45%</strong> if Foot Locker's Q2 reversal proves to be the durable trend rather than a one-quarter blip.</li>
+          <li><strong>Upside potential from $140 ≈ 35-94% over 1-2 years</strong> if Foot Locker stabilizes or the Q1 FY2026 proof-of-concept (positive comp, real profit) turns out to be repeatable — plus a ~3.6%/yr dividend that's unusually generous for this stock's own history, mechanically boosted by the price decline.</li>
+          <li><strong>Skew:</strong> the <strong>~12× forward multiple on guided EPS is already a distressed, "prove it" valuation</strong> for a company whose core (DICK'S) segment still earns an ~11% margin and, standalone, a ~38% ROIC. If Foot Locker merely stops losing money — not even becomes a real contributor — the current price likely already more than compensates for that risk.</li>
+          <li><strong>Better entry:</strong> hard to call — this stock has already fallen to a level (~12× forward guided EPS) that prices in continued Foot Locker trouble. A further leg down would likely require a formal write-down/impairment of Foot Locker goodwill or intangibles (currently ~$1.6B combined on the balance sheet), not just another soft quarter.</li>
+          <li><strong>Trim / avoid zone:</strong> back above <strong>$220-$236</strong> without Foot Locker showing at least two consecutive quarters of positive comp and profit — that level re-prices in a "turnaround confirmed" premium off only one good quarter of evidence, which is exactly what just got punished.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>DICK'S core business: 5 straight quarters of +4.5% to +6.0% comp — no sign of deceleration</td><td>Foot Locker comp just reversed from +0.6% to −3.6% in a single quarter — high volatility, low predictability</td></tr>
+              <tr><td>Foot Locker briefly proved profitable (Q1 FY2026, $17.5M) — a real existence proof the format can work</td><td>That same quarter's profit didn't survive one more quarter — Q2 loss was $(31.9)M</td></tr>
+              <tr><td>Deal funded almost entirely with stock — net debt/EBITDA only ~0.3×, ample room to keep absorbing losses</td><td>Nearly 10M dilutive shares issued regardless of how the integration performs — a permanent EPS headwind</td></tr>
+              <tr><td>~12× forward P/E on guided EPS — already a "prove it" valuation, limited further de-rating risk if Foot Locker just stabilizes</td><td>Integration charges tracking toward the top of the $500-750M range — costs have not been over-estimated, if anything the opposite</td></tr>
+              <tr><td>~3.6% dividend yield, maintained and still growing through the turmoil</td><td>Dividends now exceed free cash flow (FY2025) — a payout ratio that isn't sustainable if FCF doesn't recover</td></tr>
+              <tr><td>DICK'S-only ROIC (~38% FY2024) shows what the core business is capable of on its own</td><td>Blended ROIC has collapsed to ~13% — real capital-efficiency destruction, however temporary</td></tr>
+              <tr><td>ScoreCard loyalty penetration (75%+ of DICK'S sales) shows a genuinely sticky core customer base</td><td>Management itself cites a "challenging athletic footwear and apparel marketplace" — a category headwind, not just execution</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 Foot Locker comp (report expected ~late November 2026)</strong> — the single most important number in this entire playbook: does it confirm Q2's reversal or show stabilization back toward Q1's positive print?</li>
+          <li><strong>Holiday-quarter (Q4 FY2026) product-launch calendar</strong> — management explicitly blamed a weak sneaker-release calendar for Q2; a stronger holiday launch slate would be a real, verifiable tailwind.</li>
+          <li><strong>Fast Break remodel economics at scale</strong> — did the ~100-store, "double-digit comp" pilot from Q1 actually hold up, or was it cherry-picked/early-innings noise?</li>
+          <li><strong>Cumulative integration charges vs. the $500-750M guide</strong> — confirmation the top of the range is truly the ceiling (not a moving target) would reduce a real source of uncertainty.</li>
+          <li><strong>DICK'S standalone comp</strong> — needs to keep running +4-6% to keep funding the Foot Locker experiment without straining capital allocation.</li>
+          <li><strong>Free cash flow vs. dividend</strong> — watch whether FCF recovers enough to comfortably re-cover the $5.00/share payout.</li>
+          <li><strong>Any Foot Locker goodwill/intangible impairment</strong> — a formal write-down would be a clean (if painful) signal the market's bear case has been validated by management itself.</li>
+          <li><strong>FY2027 initial guidance (~March 2027)</strong> — the market's next real referendum on whether the combined company's earnings power is stabilizing.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1089063/000108906326000036/dks-20260801.htm">10-Q Q2 FY2026</a> — period ended Aug 1, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1089063/000108906326000007/dks-20260131.htm">10-K FY2025</a> — period ended Jan 31, 2026 (segment detail: Note 17, "Segment Reporting"; deal terms: "Acquisition of Foot Locker" note)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1089063/000108906325000105/dks-20250802xex991earnings.htm">Q2 FY2025 earnings release</a> (Aug 28, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1089063/000108906325000112/dks-20251101xex991earnings.htm">Q3 FY2025 earnings release</a> (Nov 25, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1089063/000108906326000005/dks-20260131xex991earnings.htm">Q4 &amp; FY2025 earnings release</a> (Mar 12, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1089063/000108906326000021/dks-2026502xex991earningsr.htm">Q1 FY2026 earnings release</a> (May 27, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1089063/000108906326000033/dks-2026801xex991earningsr.htm">Q2 FY2026 earnings release</a> (Aug 25, 2026)</li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001089063&type=10-K">SEC EDGAR — all DICK'S filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from DICK'S Sporting Goods, Inc. SEC filings and earnings releases; fiscal year ends the Saturday closest to Jan 31 (FY2025 ended Jan 31, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

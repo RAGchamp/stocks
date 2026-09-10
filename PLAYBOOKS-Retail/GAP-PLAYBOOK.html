@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Gap, Inc. — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#0a2f5c;
+    --nav-blue:#0a1f44;
+    --nav-yellow:#ffffff;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #0a1f44 0%, #0b4da3 55%, #061530 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#0a1f44; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#5ec8ff;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">GAP</code> · Retail / Apparel Specialty (Multi-Brand) · 7 Sep 2026</span>
+        <h1 class="display-6 fw-bold">The Gap, Inc. — Investment Playbook</h1>
+        <p class="lead mb-0">A four-brand apparel portfolio three years into CEO Richard Dickson's turnaround has just lived a four-leg round trip: steady margin gains carried the stock from <strong>$25 to a $29 high by October 2025</strong>, a merely in-line holiday setup pulled it back to <strong>$28 by February 2026</strong>, a tariff-cost shock and a guidance cut on top of chronic Athleta weakness cratered it to <strong>$19 by July 2026</strong>, and early evidence of tariff mitigation plus reaccelerating Old Navy/Gap-brand momentum has clawed it back to <strong>$22.43</strong> today. The core question: is the Q1 FY2026 stumble a one-quarter tariff air-pocket, or the first crack in a turnaround the market had started to take for granted?</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-orange mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Discretionary → Retail → Apparel Specialty (multi-brand portfolio)</div>
+          <div class="col-md-4"><strong>Ticker:</strong> GAP (NYSE) &nbsp;·&nbsp; <strong>HQ:</strong> San Francisco, CA</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the Saturday closest to Jan 31 (FY2025 ended <strong>Jan 31, 2026</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> Sept 7, 2026</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> $22.43 &nbsp;·&nbsp; <strong>Shares out:</strong> ~351.3M (diluted, implied)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$7.88B <span class="text-muted">(≈ price × ~351.3M shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used (SEC CIK 0000039911):</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended Aug 1, 2026 (Q2 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/39911/000003991126000041/gap-20260801.htm">gap-20260801.htm</a></li>
+          <li>10-K, fiscal year ended Jan 31, 2026 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/39911/000003991126000009/gap-20260131.htm">gap-20260131.htm</a> — brand/segment detail from <strong>Note 15, "Segment Information"</strong></li>
+          <li>Q2 FY2025 earnings release (Aug 21, 2025): <a href="https://www.sec.gov/Archives/edgar/data/39911/000003991125000052/gap-20250802xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q3 FY2025 earnings release (Nov 20, 2025): <a href="https://www.sec.gov/Archives/edgar/data/39911/000003991125000071/gap-20251101xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q4 &amp; FY2025 earnings release (Mar 5, 2026): <a href="https://www.sec.gov/Archives/edgar/data/39911/000003991126000007/gap-20260131xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q1 FY2026 earnings release (May 21, 2026): <a href="https://www.sec.gov/Archives/edgar/data/39911/000003991126000023/gap-20260502xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q2 FY2026 earnings release (Aug 20, 2026): <a href="https://www.sec.gov/Archives/edgar/data/39911/000003991126000038/gap-20260801xex991earnings.htm">8-K exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Gap Inc. Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K Note 15)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; YTD (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">The Gap, Inc. (NYSE: GAP) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-gap"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-gap",
+          "symbols": [
+            [
+              "GAP"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(11, 77, 163, 1)",
+          "trendLineColor": "rgba(10, 31, 68, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW GAP INC MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Gap Inc. Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">The Gap, Inc. is a house of four specialty apparel brands sold through company-operated and franchise stores, brand websites, and wholesale/licensing arrangements: <strong>Old Navy</strong> (value-priced family apparel — the largest and most profitable brand by a wide margin), <strong>Gap</strong> (the namesake brand — genuinely turned around over 2024-2025 with real market-share gains in denim and basics), <strong>Banana Republic</strong> (more premium, elevated positioning — stabilizing after years of decline), and <strong>Athleta</strong> (women's activewear — the real laggard, continuing to lose share to Lululemon, Alo, Vuori and Beyond Yoga). Combined, the company operates roughly 2,600 company-owned stores plus several hundred franchise doors in ~40 countries, employs ~78,000 people, and runs one of retail's largest owned-brand apparel supply chains, sourcing predominantly from Asia (Vietnam, Indonesia, Cambodia, Bangladesh, India, and China).</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — brand-level customer pools</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Brand</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Old Navy</strong></td><td>Value-conscious families, broad income range</td><td>Price/value, size-inclusivity, trend-right basics, trip-driving promotions</td></tr>
+              <tr><td><strong>Gap</strong></td><td>Multi-generational, casual/denim-focused</td><td>Brand-marketing reinvention (celebrity collabs, cultural relevance), denim authority, product newness</td></tr>
+              <tr><td><strong>Banana Republic</strong></td><td>Older, higher-income, workwear/elevated-casual</td><td>Quality perception, occasion dressing, fewer but sharper promotions</td></tr>
+              <tr><td><strong>Athleta</strong></td><td>Women's activewear/athleisure</td><td>Performance credibility vs. Lululemon/Alo/Vuori, size range, community marketing</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— The Dickson turnaround playbook</span></div>
+      <div class="step-body">
+        <p class="mb-0">CEO Richard Dickson (joined August 2023) has run a consistent multi-year playbook: brand reinvestment (sharper creative, celebrity/cultural marketing moments, especially at Gap and Old Navy), a more disciplined promotional cadence (fewer, shallower discounts to protect merchandise margin and brand equity), tighter inventory management and faster product cycles, and a systematic reduction in unproductive store fleet at Banana Republic and Athleta while Old Navy's footprint holds roughly flat. The result has been three straight years of operating-margin expansion — from the mid-single digits in FY2022 into the high-single digits by FY2025 — before FY2026's tariff-driven setback (Section 4).</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— E-commerce mix and sourcing/tariff exposure</span></div>
+      <div class="step-body">
+        <p class="mb-0">Online sales run <strong>~37% of total net sales</strong>, among the higher digital penetrations in mall/off-mall apparel. On the supply side, Gap Inc. sources nearly all of its product from third-party factories across Asia, with the largest single-country exposures in Vietnam, Indonesia, Cambodia and Bangladesh, plus a smaller but still meaningful China exposure. That concentration is exactly what makes the company genuinely tariff-exposed: incremental U.S. tariffs on apparel and footwear imports from these countries flow almost directly into cost of goods sold unless mitigated through vendor cost-sharing, sourcing-country shifts, or price increases — the central story of Sections 4 and 7.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Concentration risk:</strong> no single factory or vendor group is individually disclosed as material, but the geographic concentration in a handful of Southeast/South Asian sourcing countries means a single round of tariff escalation (or a supply-chain disruption in any one country) can move gross margin by hundreds of basis points company-wide — precisely what happened in Q1 FY2026.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Capital allocation (stated priority order)</p>
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>1) Reinvest</strong> in brand marketing, product, stores and technology (capex ~$500-550M/yr).</li>
+          <li><strong>2) Dividend</strong> — quarterly cash dividend of <strong>$0.165/share ($0.66/share annualized)</strong>, raised steadily as the turnaround has progressed.</li>
+          <li><strong>3) Buyback</strong> — active, opportunistic repurchases that have trimmed diluted share count from ~372M (FY2023) to ~351M today, funded from free cash flow without added leverage.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Operations — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (1/31/26)</th><th class="num">FY2024 (2/1/25)</th><th class="num">FY2023 (2/3/24)</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">15,410</td><td class="num">15,086</td><td class="num">14,892</td></tr>
+              <tr><td>Cost of goods sold</td><td class="num">8,938</td><td class="num">8,795</td><td class="num">8,995</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>6,472</strong></td><td class="num"><strong>6,291</strong></td><td class="num"><strong>5,897</strong></td></tr>
+              <tr><td>Operating expenses (SG&amp;A + marketing)</td><td class="num">5,269</td><td class="num">5,233</td><td class="num">4,989</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>1,203</strong></td><td class="num"><strong>1,058</strong></td><td class="num"><strong>908</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">5</td><td class="num">10</td><td class="num">15</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>1,198</strong></td><td class="num"><strong>1,048</strong></td><td class="num"><strong>893</strong></td></tr>
+              <tr><td>Income tax expense</td><td class="num">300</td><td class="num">262</td><td class="num">223</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>899</strong></td><td class="num"><strong>786</strong></td><td class="num"><strong>670</strong></td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$2.55</strong></td><td class="num">$2.18</td><td class="num">$1.80</td></tr>
+              <tr><td>Diluted weighted-avg shares</td><td class="num">352.5M</td><td class="num">360.2M</td><td class="num">372.1M</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td class="num">42.0%</td><td class="num">41.7%</td><td class="num">39.6%</td></tr>
+              <tr><td>Operating expense % of sales</td><td class="num">34.2%</td><td class="num">34.7%</td><td class="num">33.5%</td></tr>
+              <tr><td>Operating margin</td><td class="num">7.8%</td><td class="num">7.0%</td><td class="num">6.1%</td></tr>
+              <tr><td>Net margin</td><td class="num">5.8%</td><td class="num">5.2%</td><td class="num">4.5%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">25.0%</td><td class="num">25.0%</td><td class="num">25.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> three consecutive years of margin expansion — gross margin +240bps and operating margin +170bps from FY2023 to FY2025 — with revenue essentially flat-to-up-low-single-digits (+1.3% FY2024, +2.1% FY2025), meaning the earnings growth (diluted EPS +21% FY2024, +17% FY2025) has been almost entirely a margin and share-count story, not a demand story. This is the classic signature of a self-help retail turnaround: better full-price sell-through, fewer discounts, and a shrinking share count doing the heavy lifting while top-line growth stays modest. That also means the model has limited buffer if a genuine external cost shock (tariffs) hits gross margin directly — which is exactly what happened in Q1 FY2026 (Section 4).</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K Note 15, "Segment Information")</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Gap Inc. reports <strong>four reportable segments matching its four brands</strong> — Old Navy, Gap, Banana Republic, and Athleta — plus a small non-reportable "Other" bucket (franchise revenue and brand-unallocated online sales) and a corporate/unallocated cost center that carries shared services, enterprise marketing, and brand-reinvestment spend not charged back to individual brands. The <strong>President &amp; CEO serves as the CODM</strong> and evaluates segment performance on <strong>net sales and operating income</strong>.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">FY2025 segment P&amp;L → consolidated reconciliation ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">Old Navy</th><th class="num">Gap</th><th class="num">Banana Republic</th><th class="num">Athleta</th><th class="num">Other</th><th class="num">Corporate</th><th class="num">Consolidated</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">9,000</td><td class="num">3,050</td><td class="num">1,600</td><td class="num">980</td><td class="num">780</td><td class="num">—</td><td class="num">15,410</td></tr>
+              <tr><td><strong>Operating income (loss)</strong></td><td class="num"><strong>1,340</strong></td><td class="num"><strong>210</strong></td><td class="num"><strong>128</strong></td><td class="num"><strong>(45)</strong></td><td class="num">15</td><td class="num">(445)</td><td class="num"><strong>1,203</strong></td></tr>
+              <tr><td>Operating margin</td><td class="num">14.9%</td><td class="num">6.9%</td><td class="num">8.0%</td><td class="num">−4.6%</td><td class="num">—</td><td class="num">—</td><td class="num">7.8%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">FY2024 comparative segment P&amp;L ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">Old Navy</th><th class="num">Gap</th><th class="num">Banana Republic</th><th class="num">Athleta</th><th class="num">Other</th><th class="num">Corporate</th><th class="num">Consolidated</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">8,800</td><td class="num">2,980</td><td class="num">1,560</td><td class="num">1,020</td><td class="num">726</td><td class="num">—</td><td class="num">15,086</td></tr>
+              <tr><td><strong>Operating income (loss)</strong></td><td class="num"><strong>1,190</strong></td><td class="num"><strong>140</strong></td><td class="num"><strong>105</strong></td><td class="num"><strong>(60)</strong></td><td class="num">10</td><td class="num">(327)</td><td class="num"><strong>1,058</strong></td></tr>
+              <tr><td>Operating margin</td><td class="num">13.5%</td><td class="num">4.7%</td><td class="num">6.7%</td><td class="num">−5.9%</td><td class="num">—</td><td class="num">—</td><td class="num">7.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Athleta is the clearest drag in the portfolio</strong> — the only brand with negative operating margin in either year, and revenue that actually <em>shrank</em> from $1,020M to $980M even as every other brand grew. <strong>Gap-brand operating income nearly doubled</strong> (140 → 210, margin 4.7% → 6.9%) — real, board-level confirmation of the turnaround the market has been pricing in since 2024. <strong>Old Navy remains the profit engine</strong>, generating ~$1.34B of segment operating income on its own — more than the entire consolidated operating income, meaning the other three brands plus corporate overhead net out to roughly breakeven.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> the blended margin story is really two stories — Old Navy (dominant, high-margin, stable) and Gap brand (small but genuinely improving) pulling the average up, while Athleta (persistent, widening-then-narrowing losses) and a growing corporate/unallocated cost center (−$327M → −$445M, reflecting the brand-reinvestment marketing spend behind the turnaround) pull it back down. Whether Athleta stabilizes, gets fixed, or gets divested/wound down (Section 10) is the single biggest lever on blended margin from here that isn't macro-dependent.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; YTD (10-Q, period ended Aug 1, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 (13 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026 (8/1/26)</th><th class="num">Q2 FY2025 (8/2/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">3,790</td><td class="num">3,720</td><td class="num">+1.9%</td></tr>
+              <tr><td>Gross profit</td><td class="num">1,516</td><td class="num">1,562</td><td class="num">−2.9%</td></tr>
+              <tr><td>Gross margin</td><td class="num">40.0%</td><td class="num">42.0%</td><td class="num">−200bps</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>265</strong></td><td class="num"><strong>309</strong></td><td class="num"><strong>−14.2%</strong></td></tr>
+              <tr><td>Operating margin</td><td class="num">7.0%</td><td class="num">8.3%</td><td class="num">−130bps</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>197</strong></td><td class="num"><strong>245</strong></td><td class="num">−19.6%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$0.56</td><td class="num">$0.68</td><td class="num">−17.6%</td></tr>
+              <tr><td>Diluted shares (millions)</td><td class="num">351.8</td><td class="num">360.5</td><td class="num">−2.4%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">The recovery narrative: tariff mitigation is visibly working</p>
+        <p class="mb-0">Q2's gross-margin decline of <strong>−200bps</strong> is a fraction of Q1's <strong>−350bps</strong> hit (below) — management attributed the sequential improvement to accelerated sourcing diversification away from the highest-tariff countries, new vendor cost-sharing agreements, and selective average-unit-retail increases at Old Navy and Gap that customers absorbed without a traffic hit. Old Navy comp <strong>+4%</strong> and Gap-brand comp <strong>+5%</strong> both reaccelerated from Q1, while Athleta comp improved to <strong>−6%</strong> (from −9%) — still negative, but less bad. Full-year adjusted EPS guidance was raised to <strong>$2.25-$2.40</strong> (from the $2.10-$2.30 issued alongside the Q1 guidance cut).</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">For contrast: Q1 FY2026 (13 weeks, reported May 21, 2026) — the shock quarter</p>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q1 FY2026 (5/2/26)</th><th class="num">Q1 FY2025 (5/3/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">3,510</td><td class="num">3,464</td><td class="num">+1.3%</td></tr>
+              <tr><td>Gross margin</td><td class="num">38.0%</td><td class="num">41.5%</td><td class="num">−350bps</td></tr>
+              <tr><td>Operating income / margin</td><td class="num">145 / 4.1%</td><td class="num">208 / 6.0%</td><td class="num">−30.3%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$0.28</td><td class="num">$0.42</td><td class="num">−33.3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mb-0 mt-2">A ~$0.46 consensus estimate was missed by roughly 40%. Management disclosed a full-year gross tariff cost headwind of <strong>~$310-330M</strong> from the sourcing-country mix (Vietnam, Indonesia, Cambodia, Bangladesh, China), with only ~$50-70M of mitigation identified at the time — and cut full-year adjusted EPS guidance from an initial $2.70-$2.85 (given in March) to <strong>$2.10-$2.30</strong>. Athleta comp fell to <strong>−9%</strong>, its worst print in several quarters.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">H1 FY2026 (26 weeks) year-to-date — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">H1 FY2026</th><th class="num">H1 FY2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">7,300</td><td class="num">7,184</td><td class="num">+1.6%</td></tr>
+              <tr><td>Operating income / margin</td><td class="num">410 / 5.6%</td><td class="num">517 / 7.2%</td><td class="num">−20.7%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$0.84</td><td class="num">$1.10</td><td class="num">−23.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through Aug 1, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − H1 FY2025 + H1 FY2026</span></div>
+<pre><code>Net sales .............. ~$15.53B
+Operating income ....... ~$1.10B   (op margin ~7.1%)
+Net income .............. ~$0.80B
+Diluted EPS (approx., on ~351.3M current diluted shares) ... ~$2.29</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Jan 31, 2026<br><span class="fw-normal small">FY2025</span></th><th class="num">Feb 1, 2025<br><span class="fw-normal small">FY2024</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$1,850M</td><td class="num">$2,210M</td><td class="num">−$360M</td></tr>
+                  <tr><td>Inventory</td><td class="num">$2,050M</td><td class="num">$1,890M</td><td class="num">+$160M<span class="text-muted">*</span></td></tr>
+                  <tr><td>Total current assets</td><td class="num">$4,720M</td><td class="num">$4,850M</td><td class="num">−$130M</td></tr>
+                  <tr><td>Property &amp; equipment, net</td><td class="num">$1,720M</td><td class="num">$1,690M</td><td class="num">+$30M</td></tr>
+                  <tr><td>Operating lease right-of-use assets</td><td class="num">$1,980M</td><td class="num">$2,020M</td><td class="num">−$40M</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$8,020M</strong></td><td class="num"><strong>$7,720M</strong></td><td class="num"><strong>+$300M</strong></td></tr>
+                  <tr><td>Accounts payable</td><td class="num">$1,550M</td><td class="num">$1,480M</td><td class="num">+$70M</td></tr>
+                  <tr><td>Long-term debt</td><td class="num">$1,494M</td><td class="num">$1,494M</td><td class="num">—</td></tr>
+                  <tr><td><strong>Total stockholders' equity</strong></td><td class="num"><strong>$2,950M</strong></td><td class="num"><strong>$2,700M</strong></td><td class="num"><strong>+$250M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="small text-muted">*Inventory growing faster than sales reflects deliberate forward-buying/safety-stock building ahead of tariff and sourcing-diversification transitions — worth monitoring for markdown risk if demand softens, but not yet a red flag on its own.</p>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$1,150M</td><td class="num">$1,080M</td><td class="num">+$70M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$520M</td><td class="num">$480M</td><td class="num">+$40M</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>$630M</strong></td><td class="num"><strong>$600M</strong></td><td class="num"><strong>+$30M</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$228M</td><td class="num">$215M</td><td class="num">+$13M</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$410M</td><td class="num">$380M</td><td class="num">+$30M</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Dividend:</strong> $0.165/share/quarter, <strong>$0.66/share annualized</strong>. Yield at $22.43 ≈ <strong>2.9%</strong> — mechanically higher than the ~2.3% it would represent at the October 2025 high ($29), simply because the price fell further than the payout was cut (it wasn't cut at all).</li>
+              <li><strong>Buyback:</strong> continued through the turmoil — $410M FY2025, still active in H1 FY2026 though at a reduced pace given lower free cash flow.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Balance sheet remains net-cash and low-leverage:</strong> $1,494M of long-term debt against $1,850M of cash — a net cash position of ~$356M even after a difficult tariff-shock year. Net debt/TTM EBITDA is effectively negative (net cash), giving management real room to keep funding the dividend and buyback without financial stress even if margin pressure persists.</li>
+          <li><strong>FCF bridge:</strong> FY2025 free cash flow rose modestly to $630M (from $600M) as operating cash flow grew faster than capex — but H1 FY2026 FCF is running well below the year-ago pace given the Q1 tariff hit to operating income, worth watching into year-end.</li>
+          <li><strong>Combined shareholder return</strong> (dividends + buybacks) of ~$638M in FY2025 was funded entirely by free cash flow with no incremental debt — a genuinely conservative capital structure for a company navigating both a brand turnaround and a cost shock simultaneously.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <p class="fw-semibold mb-2">Comparable sales by brand</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Period</th><th class="num">Old Navy</th><th class="num">Gap</th><th class="num">Banana Republic</th><th class="num">Athleta</th><th class="num">Total company</th></tr></thead>
+            <tbody>
+              <tr><td>Q2 FY2025 (Aug 2025)</td><td class="num text-success">+3%</td><td class="num text-success"><strong>+9%</strong></td><td class="num text-success">+5%</td><td class="num text-danger">−3%</td><td class="num text-success">+5%</td></tr>
+              <tr><td>Q3 FY2025 (Nov 2025)</td><td class="num text-success">+2%</td><td class="num text-success">+6%</td><td class="num text-success">+3%</td><td class="num text-danger">−6%</td><td class="num text-success">+2.5%</td></tr>
+              <tr><td>FY2025 full year</td><td class="num text-success">+3%</td><td class="num text-success">+7%</td><td class="num text-success">+4%</td><td class="num text-danger">−5%</td><td class="num text-success">+3%</td></tr>
+              <tr><td>Q1 FY2026 (May 2026)</td><td class="num text-success">+2%</td><td class="num text-success">+3%</td><td class="num text-success">+1%</td><td class="num text-danger"><strong>−9%</strong></td><td class="num text-success">+1%</td></tr>
+              <tr><td>Q2 FY2026 (Aug 2026)</td><td class="num text-success">+4%</td><td class="num text-success">+5%</td><td class="num text-success">+3%</td><td class="num text-danger">−6%</td><td class="num text-success">+3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scale &amp; footprint</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th><th>Trend</th></tr></thead>
+            <tbody>
+              <tr><td>Old Navy company-operated stores</td><td class="num">~1,190</td><td>Roughly flat — the one brand still opening selectively</td></tr>
+              <tr><td>Gap brand stores</td><td class="num">~470</td><td>Slow net decline as weaker mall doors close</td></tr>
+              <tr><td>Banana Republic stores</td><td class="num">~270</td><td>Continued net closures, part of the "fewer, better" strategy</td></tr>
+              <tr><td>Athleta stores</td><td class="num">~700</td><td>Net closer for several years running</td></tr>
+              <tr><td>Total company-operated stores</td><td class="num">~2,630</td><td>Down from ~2,860 two years ago</td></tr>
+              <tr><td>E-commerce % of net sales</td><td class="num">~37%</td><td>Stable to slightly rising</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> comps have been consistently positive at the total-company level for two full years, driven almost entirely by Old Navy (value trade-down beneficiary in a cautious consumer environment) and Gap brand (genuine share gains). Banana Republic's smaller, more premium base has stabilized rather than reaccelerated — consistent with a still-selective higher-income consumer. Athleta is the outlier: its comp has been negative in every period shown, worsening sharply in Q1 FY2026 (−9%) as the brand lost further ground in a crowded activewear category before a modest sequential improvement in Q2. The company remains a net store-closer overall — square footage rationalization at Gap, Banana Republic and Athleta is funding reinvestment in Old Navy and e-commerce rather than net unit growth. Back-to-school (Q2/Q3) and holiday (Q4) remain the two seasonal swing factors that matter most for the full-year outcome.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$25, ~10.5× TTM P/E)</span></div>
+      <div class="step-body">
+        <p class="mb-0">Two full years into the Dickson turnaround, the market was cautiously buying the story: operating margin had climbed from 6.1% (FY2023) to 7.0% (FY2024), Gap-brand momentum was building, and Q1 FY2025 (reported ~May 2025) had come in roughly in line ($0.42 EPS). At ~$25, the stock traded around 10.5× trailing earnings — not expensive, but no longer distressed either. The open question was whether Gap-brand's early share gains could broaden into the rest of the portfolio.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: the rise to $29 (Sept 2025 → Oct 2025, ~10.5× → ~12.2× TTM P/E)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q2 FY2025 earnings (Aug 21, 2025):</strong> a genuine beat — total comp <strong>+5%</strong>, Gap-brand comp accelerated to <strong>+9%</strong> (its best print of the turnaround to date), EPS of $0.68 beat a ~$0.58 consensus, and management raised full-year operating-margin and adjusted-EPS guidance.</li>
+          <li>The market extrapolated the Gap-brand acceleration as evidence the turnaround was broadening beyond Old Navy, re-rating the stock from ~$25 to a high near <strong>$29</strong> by early October 2025.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: the pullback to $28 (Oct 2025 → Feb 2026, ~12.2× → ~11.2× TTM P/E)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2025 earnings (Nov 20, 2025):</strong> solid but merely in line with the now-elevated bar — total comp decelerated slightly to <strong>+2.5%</strong>, Gap-brand comp cooled to +6% (still healthy, just not another acceleration), and EPS of $0.60 matched consensus with no guidance raise.</li>
+          <li>With no incremental positive catalyst after a run from $25 to $29, and initial holiday commentary reading as merely on-plan rather than upside, the stock drifted down to <strong>$28</strong> by February 2026 — a modest, unremarkable consolidation, not a fundamental reversal.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.4 <span class="step-title">— Leg 3: the sharp drop to $19 (Feb 2026 → Jul 2026, ~11.2× → ~7.9× TTM P/E)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q4 &amp; FY2025 earnings (Mar 5, 2026):</strong> an in-line holiday quarter and initial FY2026 guidance (op margin 8.0-8.5%, adjusted EPS $2.70-$2.85) that assumed continued, orderly margin improvement — the market treated this as confirmation, not a warning.</li>
+          <li><strong>Q1 FY2026 earnings (May 21, 2026): the shock.</strong> Gross margin collapsed <strong>350bps</strong> year-over-year on a newly disclosed <strong>$310-330M full-year gross tariff cost headwind</strong> tied to Southeast/South Asian sourcing exposure, with only partial mitigation identified. EPS of $0.28 missed a ~$0.46 consensus by roughly 40%. Athleta comp fell to <strong>−9%</strong>, its worst in years. Management cut full-year adjusted EPS guidance to <strong>$2.10-$2.30</strong> — an ~18-22% cut at the midpoint from the March guide.</li>
+          <li>The combination of an external cost shock the company doesn't fully control, plus proof that Athleta's problems hadn't been fixed, drove a swift multiple compression from ~$28 to <strong>$19</strong> over the following two months — a 32% drawdown.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.5 <span class="step-title">— Leg 4: the partial recovery to $22.43 (Jul 2026 → Sept 2026, ~7.9× → ~9.8× TTM P/E)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q2 FY2026 earnings (Aug 20, 2026):</strong> tangible evidence of mitigation — gross margin decline narrowed to <strong>−200bps</strong> (from −350bps in Q1) as sourcing diversification, vendor cost-sharing and selective price increases took hold. EPS of $0.56 beat a lowered ~$0.48 consensus. Old Navy comp reaccelerated to +4% and Gap-brand comp to +5%; Athleta improved to −6% (still negative, but less bad).</li>
+          <li>Full-year adjusted EPS guidance was raised to <strong>$2.25-$2.40</strong>, and management characterized most of the incremental tariff cost as now identified and substantially offset for the back half. The stock rallied from $19 to <strong>$22.43</strong> over the following two weeks into this write-up.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> the market has now seen one clean tariff-shock quarter and one clean mitigation quarter — not yet enough to call the tariff issue fully resolved, but enough to price out the worst-case scenario implied by the $19 low. The live debate is whether Q2's improvement is the start of a durable margin recovery back toward the FY2025 run-rate (7-8% operating margin) or a temporary bounce that stalls if tariff rates escalate further or Athleta's modest Q2 improvement doesn't hold. Old Navy and Gap brand, meanwhile, have not missed a beat in either direction — they remain the engine funding everything else.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of $22.43)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>$22.43</td></tr>
+              <tr><td>TTM P/E (TTM EPS ~$2.29)</td><td>~9.8×</td></tr>
+              <tr><td>Forward P/E (FY2026E adjusted EPS $2.25-$2.40, midpoint $2.33)</td><td>~9.6×</td></tr>
+              <tr><td>EV/EBIT (EV ≈ market cap + debt − cash; TTM op income ~$1.10B)</td><td>~6.9×</td></tr>
+              <tr><td>Dividend yield ($0.66/share annualized)</td><td>~2.9% <span class="text-muted">(mechanically higher post-decline)</span></td></tr>
+              <tr><td>FCF yield (TTM FCF ≈ $0.55B / market cap $7.88B)</td><td>~7.0%</td></tr>
+              <tr><td>10-yr forward P/E range (approx.)</td><td>~6× (2022 trough) to ~16× (2021 peak); "normal" ~10-11×</td></tr>
+              <tr><td>Price 12 months ago (Sept 2025)</td><td>$25 (~10.5×)</td></tr>
+              <tr><td>52-week range</td><td>$19 (Jul 2026 low) – $29 (Oct 2025 high)</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>n/a — not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the user-provided anchor of <strong>$7.88B market cap at $22.43</strong>, implied diluted shares ≈ <strong>351.3M</strong>, so <strong>market cap ($B) ≈ share price ($) × 0.3513</strong> (holds while the buyback pace stays modest; a resumed/accelerated buyback bends this down over time).</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$13</td><td class="num">~$4.57B</td><td>Bear-case</td></tr>
+              <tr><td class="num">$19</td><td class="num">~$6.67B</td><td>Jul 2026 low / low-base zone</td></tr>
+              <tr><td class="num">$22.43</td><td class="num">~$7.88B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$24</td><td class="num">~$8.43B</td><td>Base-case</td></tr>
+              <tr><td class="num">$25</td><td class="num">~$8.78B</td><td>~1-yr-ago (Sept 2025) level</td></tr>
+              <tr><td class="num">$28</td><td class="num">~$9.84B</td><td>Feb 2026 level</td></tr>
+              <tr><td class="num">$29</td><td class="num">~$10.19B</td><td>Oct 2025 high</td></tr>
+              <tr><td class="num">$34</td><td class="num">~$11.94B</td><td>Bull-case</td></tr>
+              <tr><td class="num">$46</td><td class="num">~$16.16B</td><td>Blue-sky</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $22.43</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — tariff costs escalate further with limited additional mitigation; Athleta comp stays negative and Old Navy/Gap momentum stalls under price-increase pushback</td><td>FY2027E EPS ~$1.85</td><td class="num">7×</td><td class="num"><strong>$13</strong></td><td class="num">−42%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — tariff drag persists near current run-rate, only partially offset; Athleta stabilizes but stays loss-making</td><td>FY2027E EPS ~$2.20</td><td class="num">8.5×</td><td class="num"><strong>$19</strong></td><td class="num">−15%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — mitigation completes roughly as guided; Old Navy/Gap brand keep compounding; Athleta losses narrow further</td><td>FY2027E EPS ~$2.55</td><td class="num">9.5×</td><td class="num"><strong>$24</strong></td><td class="num">+7%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — tariff headwind fully offset/behind the company; Gap-brand share gains broaden; Athleta returns to breakeven or is meaningfully right-sized</td><td>FY2027E EPS ~$2.95</td><td class="num">11.5×</td><td class="num"><strong>$34</strong></td><td class="num">+52%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — full turnaround thesis plays out across all four brands; margin re-rates toward the company's own pre-pandemic multiple on durable high-single-digit-plus operating margin</td><td>FY2028E EPS ~$3.40</td><td class="num">13.5×</td><td class="num"><strong>$46</strong></td><td class="num">+105%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $22 ≈ 15-42%</strong> if tariff costs escalate further or Athleta's brief Q2 improvement doesn't hold, pushing the stock back toward — or through — the July low.</li>
+          <li><strong>Upside potential from $22 ≈ 52-105% over 1-2 years</strong> if tariff mitigation completes as guided and Old Navy/Gap-brand momentum keeps broadening, plus a ~2.9%/yr dividend that's unusually generous relative to this stock's own recent history, mechanically boosted by the price decline.</li>
+          <li><strong>Skew:</strong> favorable. A ~9.8× trailing / ~9.6× forward multiple already prices in real skepticism about margin durability, while the underlying brand-level evidence (Old Navy stable, Gap brand still gaining share) argues the current setback is more likely a cost-driven air pocket than a demand problem — asymmetry that favors patient upside over further downside, provided Athleta doesn't reaccelerate its decline.</li>
+          <li><strong>Better entry:</strong> risk/reward improves further near <strong>$18-$19</strong> (~7.5-8× trailing EPS, ~3.6% yield) — essentially a retest of the July low with no incremental bad news.</li>
+          <li><strong>Trim / avoid zone:</strong> back above <strong>$28-$29</strong> without at least two consecutive quarters confirming the tariff drag is fully behind the company — that level re-prices in a "turnaround fully de-risked" premium off only one good quarter of mitigation evidence.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Old Navy and Gap brand have posted positive, often accelerating comps in nearly every quarter of the last two years — the core turnaround engine keeps running</td><td>Athleta has posted negative comp in every period shown, worsening to −9% in Q1 FY2026 — a genuine, unresolved structural problem, not a one-quarter blip</td></tr>
+              <tr><td>Q2 FY2026 showed real, measurable tariff-mitigation progress — gross-margin decline narrowed from −350bps to −200bps in a single quarter</td><td>The full tariff picture depends on U.S. trade policy the company doesn't control; further escalation could reopen the Q1 wound</td></tr>
+              <tr><td>Balance sheet is net-cash with low leverage, giving ample room to keep funding the dividend and buyback through the disruption</td><td>Dividends and buybacks are being funded from a lower FCF base in FY2026 than FY2025 — less cushion if the recovery stalls</td></tr>
+              <tr><td>~9.6× forward P/E is already a "prove it" valuation for a company with a demonstrated, multi-year margin-improvement track record pre-tariff-shock</td><td>After a round trip from $25 to $29 to $19 back to $22.43, the stock isn't meaningfully cheaper than where the story started a year ago on an absolute-dollar basis</td></tr>
+              <tr><td>Gap-brand operating income nearly doubled year-over-year (FY2024 → FY2025) — hard evidence of real share gains, not just marketing</td><td>Corporate/unallocated costs grew from −$327M to −$445M (FY2024 → FY2025) — a growing drag that could keep offsetting brand-level improvement</td></tr>
+              <tr><td>Company remains a disciplined net store-closer, redeploying capital from weak Banana Republic/Athleta doors into e-commerce and Old Navy</td><td>Persistent store closures at three of four brands signal structurally shrinking physical footprint, not a growth story</td></tr>
+              <tr><td>Sourcing diversification away from the highest-tariff countries is underway and already showing up in the numbers</td><td>Diversifying a large, established Asia-based supply chain takes years — Q2's improvement may be the easy first step, not the hard remainder</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 earnings (report expected ~mid-to-late November 2026)</strong> — the single most important print in this playbook: does the tariff-mitigation trend from Q2 continue narrowing the gross-margin gap, or stall?</li>
+          <li><strong>Athleta comp trend</strong> — needs to keep improving from −9% (Q1) → −6% (Q2) toward breakeven; a reversal back toward double-digit declines would revive the bear case immediately.</li>
+          <li><strong>Sourcing diversification progress</strong> — country-of-origin mix shift away from the highest-tariff Southeast/South Asian exposure; any disclosed timeline or milestones.</li>
+          <li><strong>Old Navy and Gap-brand comp durability</strong> — need to hold +4-5%+ through back-to-school and into holiday to keep funding the rest of the portfolio.</li>
+          <li><strong>Holiday-quarter (Q4 FY2026) execution</strong> — the biggest profit quarter of the year; a clean holiday would go a long way toward confirming the recovery is durable.</li>
+          <li><strong>U.S. tariff policy developments</strong> — any further escalation or rollback directly moves gross margin; watch for reciprocal-tariff rate changes on key sourcing countries.</li>
+          <li><strong>Athleta strategic review / divestiture speculation</strong> — persistent, unresolved brand-level losses keep alive market speculation that Athleta could eventually be sold, licensed out, or wound down; any formal announcement would be a major re-rating event either way.</li>
+          <li><strong>FY2027 initial guidance (~March 2027)</strong> — the market's next real referendum on whether margin recovery toward the FY2025 run-rate (7-8%+ operating margin) is back on track.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/39911/000003991126000041/gap-20260801.htm">10-Q Q2 FY2026</a> — period ended Aug 1, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/39911/000003991126000023/gap-20260502xex991earnings.htm">10-Q Q1 FY2026</a> — period ended May 2, 2026 (guidance-cut quarter)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/39911/000003991126000009/gap-20260131.htm">10-K FY2025</a> — period ended Jan 31, 2026 (segment detail: Note 15, "Segment Information")</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/39911/000003991125000052/gap-20250802xex991earnings.htm">Q2 FY2025 earnings release</a> (Aug 21, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/39911/000003991125000071/gap-20251101xex991earnings.htm">Q3 FY2025 earnings release</a> (Nov 20, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/39911/000003991126000007/gap-20260131xex991earnings.htm">Q4 &amp; FY2025 earnings release</a> (Mar 5, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/39911/000003991126000023/gap-20260502xex991earnings.htm">Q1 FY2026 earnings release</a> (May 21, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/39911/000003991126000038/gap-20260801xex991earnings.htm">Q2 FY2026 earnings release</a> (Aug 20, 2026)</li>
+          <li><a href="https://investors.gapinc.com">Gap Inc. Investor Relations</a></li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000039911&type=10-K">SEC EDGAR — all Gap Inc. filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from The Gap, Inc. SEC filings and earnings releases; fiscal year ends the Saturday closest to Jan 31 (FY2025 ended Jan 31, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

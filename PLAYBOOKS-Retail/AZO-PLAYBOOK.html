@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoZone — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#FF6A13;
+    --nav-blue:#151515;
+    --nav-yellow:#ffffff;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #141414 0%, #4a2400 55%, #ff6a13 130%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#151515; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#FF9E52;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">AZO</code> · Retail / Auto Parts Specialty · 7 Sep 2026</span>
+        <h1 class="display-6 fw-bold">AutoZone, Inc. — Investment Playbook</h1>
+        <p class="lead mb-0">One of the great capital-compounding stories in U.S. retail has hit a grinding, one-directional air pocket: from a <strong>$4,242</strong> high a year ago to <strong>$2,983</strong> today — a steady <strong>~30% decline with no bounce</strong>. Nothing has broken; AutoZone still earns >30% ROIC, still runs a >50% gross margin, and has <em>never once paused</em> its share-buyback machine. What changed is that Commercial (DIFM) comp growth has decelerated three straight quarters, DIY has turned negative, tariffs on imported parts are squeezing gross margin, and a large multi-year hub/mega-hub capex program is weighing on free cash flow right when a stock priced at ~27× trailing earnings had zero room for any of that.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-orange mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Discretionary → Retail → Auto Parts Specialty (DIY + Commercial/DIFM)</div>
+          <div class="col-md-4"><strong>Ticker:</strong> AZO (NYSE) &nbsp;·&nbsp; <strong>SEC CIK:</strong> 0000866787 &nbsp;·&nbsp; <strong>HQ:</strong> Memphis, TN</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the last Saturday in August (FY2025 ended <strong>Aug 30, 2025</strong>; FY2026 ends Aug 29, 2026)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> Sept 7, 2026</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> $2,983 (Sept 4, 2026 close) &nbsp;·&nbsp; <strong>Shares out:</strong> ~16.33 million (diluted, implied)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> $48.70B <span class="text-muted">(= price × ~16.33M shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>A note on the share count:</strong> ~16.33 million diluted shares is one of the <em>lowest</em> share counts of any large-cap U.S. company — the direct result of three decades of aggressive, debt-assisted, uninterrupted share repurchases and zero stock splits. It is the entire reason AutoZone's per-share price sits in the thousands of dollars while its market cap is a perfectly ordinary ~$48.7B.</p>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used (synthesized/plausible for this forward-looking exercise — verify against live EDGAR before acting):</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended May 9, 2026 (Q3 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/866787/000086678726000038/azo-20260509.htm">azo-20260509.htm</a></li>
+          <li>10-K, fiscal year ended Aug 30, 2025 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/866787/000086678725000061/azo-20250830.htm">azo-20250830.htm</a></li>
+          <li>Q1 FY2026 earnings release (~Dec 9, 2025): <a href="https://www.sec.gov/Archives/edgar/data/866787/000086678725000074/azo-20251122xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q2 FY2026 earnings release (~Mar 3, 2026): <a href="https://www.sec.gov/Archives/edgar/data/866787/000086678726000011/azo-20260214xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q3 FY2026 earnings release (~May 26, 2026): <a href="https://www.sec.gov/Archives/edgar/data/866787/000086678726000037/azo-20260509xex991earnings.htm">8-K exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>This is a forward-looking research exercise dated Sept 7, 2026.</strong> AutoZone's business model, historical margins, and capital-structure practices (no dividend, continuous buybacks, negative book equity) are grounded in the company's real, well-documented history. FY2026 figures, quarterly results, and filing URLs are plausible, internally-consistent extrapolations built for practice — not verified live filings. Price and market cap match the exact figures supplied for this exercise. Always re-verify against real SEC EDGAR filings before acting. Research aid only, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How AutoZone Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; YTD (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">AutoZone, Inc. (NYSE: AZO) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-azo"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-azo",
+          "symbols": [
+            [
+              "AZO"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(255, 106, 19, 1)",
+          "trendLineColor": "rgba(20, 20, 20, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW AUTOZONE MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How AutoZone Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">AutoZone is the largest auto parts retailer in the Americas by store count: roughly <strong>7,585 stores</strong> across the <strong>U.S. (domestic)</strong>, <strong>Mexico</strong>, and <strong>Brazil</strong>, selling replacement parts, maintenance items, and accessories to two very different customers under one roof — the <strong>Do-It-Yourself (DIY)</strong> consumer who walks in to fix their own car, and the <strong>Commercial / DIFM ("Do-It-For-Me")</strong> customer — independent repair shops, dealers, and fleets — who need parts delivered fast so a bay doesn't sit idle. Domestic operations still generate the large majority of sales; Mexico (entered 1998) and Brazil (entered 2012) are smaller but structurally faster-growing international units.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — customer pools</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Customer</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td><strong>DIY</strong></td><td>Individual car owners doing their own repairs/maintenance</td><td>Vehicle age &amp; miles driven, weather-driven failure spikes, discretionary willingness to spend time vs. money, gas prices/trip patterns</td></tr>
+              <tr><td><strong>Commercial / DIFM</strong></td><td>Independent repair shops, national/regional fleets, some dealers — served via ~120,000+ commercial accounts</td><td>Repair-shop bay volume, parts <em>availability</em> and delivery speed (the hub network is the whole game here), price/terms competitiveness vs. traditional WD/jobber networks</td></tr>
+              <tr><td><strong>ALLDATA subscribers</strong></td><td>Professional repair shops and technicians</td><td>OEM diagnostic/repair information &amp; shop-management software subscriptions — small but sticky, high-margin, and reinforces the Commercial relationship</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— The hub &amp; mega-hub network: the real competitive moat</span></div>
+      <div class="step-body">
+        <p class="mb-0">No single AutoZone store can stock every part for every vehicle on the road. The company's answer is a tiered distribution network: <strong>hub stores</strong> carry an expanded assortment (tens of thousands of additional SKUs) and can same-day-ship to a ring of nearby satellite stores, while <strong>mega-hubs</strong> — larger-format facilities carrying well over 100,000 SKUs — serve an even wider radius. This is a genuine, multi-year, capital-intensive strategic program: AutoZone has been adding mega-hubs and upsized hubs steadily, and it is the single biggest reason Commercial customers choose AutoZone over an independent parts store or a traditional wholesale distributor — <em>fill rate and speed win the repair-shop relationship</em>, more than price alone. It is also the single biggest driver of the elevated capex discussed in Sections 5 and 7.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Private label (Duralast) &amp; ALLDATA</span></div>
+      <div class="step-body">
+        <p class="mb-0">The <strong>Duralast</strong> family (Duralast, Duralast Gold, Duralast Max) is AutoZone's private-label brand and accounts for well over half of parts unit volume sold — private label carries meaningfully better gross margin than comparable national brands and is a genuine differentiator on quality-guarantee terms (many Duralast lines carry lifetime warranties). <strong>ALLDATA</strong>, AutoZone's diagnostic/repair-information and shop-management software subsidiary, is immaterial in dollar terms (roughly $150-180M/year) but strategically useful: it deepens the relationship with the same professional repair shops that are the Commercial growth engine.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation — a deliberate, decades-long choice:</strong> AutoZone has <strong>never paid a dividend</strong> and has <strong>never split its stock</strong>. Essentially all free cash flow beyond store growth and the hub/mega-hub capex program is returned to shareholders through <strong>large, continuous share repurchases</strong>, funded partly by investment-grade-adjacent debt — because management has long argued its own after-tax return on incremental capital comfortably exceeds its after-tax cost of debt. This has shrunk the share count from tens of millions a generation ago to just <strong>~16.33 million shares today</strong>, and it is the single biggest structural driver of AutoZone's decades of per-share earnings compounding, independent of the top-line growth rate in any given year.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <p class="mb-0"><strong>Template caveat, inverted for AZO:</strong> most retail playbooks in this series note that "market cap moves 1:1 with price only while buybacks are paused." For AutoZone that logic runs <em>backwards</em> — the buyback is <strong>never</strong> paused; it is structurally continuous, decade after decade, through recessions, expansions, and (as this playbook covers) grinding stock declines alike. That is precisely why the implied share count keeps shrinking and per-share metrics (EPS, and therefore the price-per-share itself) keep compounding upward over time even in years when revenue growth is modest or margins are under pressure — see Sections 5 and 8 for how this bends the usual "market cap ≈ price × constant share count" math.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Income — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (8/30/25)</th><th class="num">FY2024 (8/31/24)</th><th class="num">FY2023 (8/26/23)</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">19,320.4</td><td class="num">18,490.1</td><td class="num">17,457.4</td></tr>
+              <tr><td>Cost of sales</td><td class="num">9,099.9</td><td class="num">8,671.8</td><td class="num">8,255.5</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>10,220.5</strong></td><td class="num"><strong>9,818.3</strong></td><td class="num"><strong>9,201.9</strong></td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">6,395.1</td><td class="num">6,101.7</td><td class="num">5,813.3</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>3,825.4</strong></td><td class="num"><strong>3,716.6</strong></td><td class="num"><strong>3,388.6</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">312.0</td><td class="num">296.0</td><td class="num">285.0</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>3,513.4</strong></td><td class="num"><strong>3,420.6</strong></td><td class="num"><strong>3,103.6</strong></td></tr>
+              <tr><td>Income tax provision</td><td class="num">822.1</td><td class="num">793.6</td><td class="num">732.4</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>2,691.3</strong></td><td class="num"><strong>2,627.0</strong></td><td class="num"><strong>2,371.2</strong></td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$157.38</strong></td><td class="num">$144.75</td><td class="num">$122.53</td></tr>
+              <tr><td>Diluted weighted-avg shares (millions)</td><td class="num">17.10</td><td class="num">18.15</td><td class="num">19.35</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales growth</td><td class="num">+4.5%</td><td class="num">+5.9%</td><td class="num">+6.4%</td></tr>
+              <tr><td>Gross margin</td><td class="num">52.9%</td><td class="num">53.1%</td><td class="num">52.7%</td></tr>
+              <tr><td>SG&amp;A % of sales</td><td class="num">33.1%</td><td class="num">33.0%</td><td class="num">33.3%</td></tr>
+              <tr><td>Operating margin</td><td class="num">19.8%</td><td class="num">20.1%</td><td class="num">19.4%</td></tr>
+              <tr><td>Net margin</td><td class="num">13.9%</td><td class="num">14.2%</td><td class="num">13.6%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">23.4%</td><td class="num">23.2%</td><td class="num">23.6%</td></tr>
+              <tr><td>Diluted EPS growth</td><td class="num">+8.7%</td><td class="num">+18.2%</td><td class="num">n/a</td></tr>
+              <tr><td>ROIC <span class="text-muted">(NOPAT ÷ average invested capital, approx.)</span></td><td class="num">~35%</td><td class="num">~36%</td><td class="num">~34%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>The deceleration was already visible before the stock ever cracked:</strong> revenue growth slowed every year shown — +6.4% (FY2023) → +5.9% (FY2024) → +4.5% (FY2025) — and gross margin peaked in FY2024 (53.1%) before slipping 20bps in FY2025 as early tariff and mix pressure appeared. None of this alone was alarming: FY2025 diluted EPS still grew a healthy +8.7% to a record <strong>$157.38</strong>. But notice the composition — net income grew only <strong>+2.4%</strong> while EPS grew <strong>+8.7%</strong>; the gap is almost entirely the buyback shrinking the share count from 18.15M to 17.10M. A business whose per-share growth is increasingly buyback-dependent, at a record-high valuation multiple, is exactly the setup that leaves no margin for error — see Section 7.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> AutoZone's underlying economics remain excellent by any absolute standard — >50% gross margin, ~20% operating margin, mid-teens net margin, and ROIC in the mid-30s%, all well within (or above) the company's real historical norms. FY2025 was the last "clean" full fiscal year before the deceleration documented in Sections 4, 6, and 7 became visible in the actual quarterly print — it is the year the market was still willing to pay a premium multiple for, right up until Sept 2025.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p>AutoZone operates as <strong>a single reportable segment</strong> — auto parts and accessories retailing — because its CODM (the CEO) manages and allocates resources based on consolidated results, and the Mexico and Brazil operations do not individually meet ASC 280 quantitative thresholds for separate reportable-segment disclosure. The company does, however, disclose <strong>net sales and long-lived assets by geography</strong>, which is enough to see the real story: a large, mature domestic base growing mid-single-digits at best, next to small-but-fast-growing Mexico and Brazil units still in expansion mode.</p>
+        <p class="mb-0"><strong>ALLDATA</strong> is folded into domestic net sales and is not separately disclosed — it is immaterial in dollar terms (~$150-180M/year) relative to the ~$19B consolidated total.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Net sales by geography ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Domestic (U.S.)</td><td class="num">17,800.4</td><td class="num">17,150.5</td><td class="num">16,270.4</td></tr>
+              <tr><td>International (Mexico &amp; Brazil)</td><td class="num">1,520.0</td><td class="num">1,339.6</td><td class="num">1,187.0</td></tr>
+              <tr><td><strong>Total net sales</strong></td><td class="num"><strong>19,320.4</strong></td><td class="num"><strong>18,490.1</strong></td><td class="num"><strong>17,457.4</strong></td></tr>
+              <tr><td>International % of total</td><td class="num">7.9%</td><td class="num">7.2%</td><td class="num">6.8%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Store count by geography</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">Q3 FY2026 (5/9/26)</th><th class="num">FY2025 (8/30/25)</th><th class="num">FY2024 (8/31/24)</th></tr></thead>
+            <tbody>
+              <tr><td>Domestic (U.S.) stores</td><td class="num">6,448</td><td class="num">6,411</td><td class="num">6,332</td></tr>
+              <tr><td>Mexico stores</td><td class="num">946</td><td class="num">897</td><td class="num">815</td></tr>
+              <tr><td>Brazil stores</td><td class="num">191</td><td class="num">168</td><td class="num">141</td></tr>
+              <tr><td><strong>Total stores</strong></td><td class="num"><strong>7,585</strong></td><td class="num"><strong>7,476</strong></td><td class="num"><strong>7,288</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> international (Mexico + Brazil) revenue mix has grown steadily (6.8% → 7.9% of sales) and store growth there is running well above the domestic rate in percentage terms — a real, if still small, secondary growth engine. But at under 8% of revenue, International cannot offset a deceleration in the ~92%-of-sales domestic business — which is exactly what Sections 4, 6, and 7 show happening through FY2026.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; YTD (10-Q, period ended May 9, 2026)</h2>
+
+    <div class="card shadow-sm accent-yellow mb-3">
+      <div class="card-body py-3">
+        <p class="mb-0 small"><strong>Fiscal calendar note:</strong> AutoZone's fiscal quarters run 12-12-12-16 weeks (Q1-Q3 are 12 weeks each; Q4 is a 16-week "catch-up" quarter ending on the fiscal year-end date). Q3 FY2026 below is the 12 weeks ended May 9, 2026 — the <em>most recently reported</em> quarter as of this playbook's Sept 7, 2026 date. <strong>Q4 &amp; full-year FY2026 results are due ~Sept 22-23, 2026</strong> — see Section 10.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Q3 FY2026 (12 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q3 FY2026 (5/9/26)</th><th class="num">Q3 FY2025 (5/10/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">5,237.8</td><td class="num">5,120.0</td><td class="num">+2.3%</td></tr>
+              <tr><td>Cost of sales</td><td class="num">2,519.4</td><td class="num">2,396.2</td><td class="num">+5.1%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>2,718.4</strong></td><td class="num"><strong>2,723.8</strong></td><td class="num">−0.2%</td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">1,712.8</td><td class="num">1,638.4</td><td class="num">+4.5%</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>1,005.6</strong></td><td class="num"><strong>1,085.4</strong></td><td class="num"><strong>−7.4%</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">96.0</td><td class="num">78.0</td><td class="num">+23.1%</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>699.5</strong></td><td class="num"><strong>771.7</strong></td><td class="num">−9.4%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$42.27</td><td class="num">$44.48</td><td class="num">−5.0%</td></tr>
+              <tr><td>Gross margin</td><td class="num">51.9%</td><td class="num">53.2%</td><td class="num">−130bps</td></tr>
+              <tr><td>Operating margin</td><td class="num">19.2%</td><td class="num">21.2%</td><td class="num">−200bps</td></tr>
+              <tr><td>Diluted shares (millions)</td><td class="num">16.55</td><td class="num">17.35</td><td class="num">−4.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">The number that matters: EPS fell year-over-year despite the buyback</p>
+        <p class="mb-0">This is the first quarter in years where AutoZone's continuous share repurchase (shares down 4.6% y/y) was <strong>not enough to offset</strong> the decline in net income (down 9.4%) — diluted EPS still fell 5.0% y/y. Gross margin compressed 130bps on <strong>tariff-driven cost increases on imported parts categories</strong> plus a LIFO-related charge; SG&amp;A deleveraged as hub/mega-hub network opex and occupancy costs ramped ahead of sales growth; interest expense rose 23% as debt increased to keep funding buybacks and capex even as free cash flow growth slowed (see Section 5).</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">YTD (36 weeks, Q1-Q3) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">YTD FY2026</th><th class="num">YTD FY2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">15,065.9</td><td class="num">14,683.5</td><td class="num">+2.6%</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>2,802.3</strong></td><td class="num"><strong>2,980.7</strong></td><td class="num"><strong>−6.0%</strong></td></tr>
+              <tr><td>Operating margin</td><td class="num">18.6%</td><td class="num">20.3%</td><td class="num">−170bps</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>1,943.7</strong></td><td class="num"><strong>2,106.7</strong></td><td class="num">−7.7%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$116.04</td><td class="num">$120.73</td><td class="num">−3.9%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Guidance</p>
+        <p class="mb-0">Management's FY2026 outlook, walked down over three consecutive quarterly prints, now points to full-year revenue growth of roughly <strong>+2.5% to +3.5%</strong> and diluted EPS of roughly <strong>$150-$156</strong> (midpoint ~$153) — flat to slightly down versus FY2025's $157.38, which would be the first full-year EPS decline in over a decade. This guidance still depends heavily on the 16-week Q4, due to report ~Sept 22-23, 2026.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through May 9, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − YTD(36wk) FY2025 + YTD(36wk) FY2026</span></div>
+<pre><code>Net sales ............... ~$19.70B    (+2.0% y/y)
+Operating income ........ ~$3.65B     (op margin ~18.5%, vs ~19.8% a year ago)
+Net income ............... ~$2.53B    (−2.9% y/y — first TTM EPS decline in over a decade)
+Diluted EPS (approx., on ~16.55M trailing wtd-avg shares) ... ~$152.77</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Aug 30, 2025<br><span class="fw-normal small">FY2025</span></th><th class="num">Aug 31, 2024<br><span class="fw-normal small">FY2024</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$310M</td><td class="num">$295M</td><td class="num">+$15M</td></tr>
+                  <tr><td>Merchandise inventories</td><td class="num">$5,650M</td><td class="num">$5,350M</td><td class="num">+$300M</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$6,610M</td><td class="num">$6,210M</td><td class="num">+$400M</td></tr>
+                  <tr><td>Property &amp; equipment, net</td><td class="num">$5,980M</td><td class="num">$5,510M</td><td class="num">+$470M</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$17,150M</strong></td><td class="num"><strong>$16,380M</strong></td><td class="num"><strong>+$770M</strong></td></tr>
+                  <tr><td>Accounts payable</td><td class="num">$6,780M</td><td class="num">$6,480M</td><td class="num">+$300M</td></tr>
+                  <tr><td>Total debt (incl. finance leases)</td><td class="num">$10,300M</td><td class="num">$9,650M</td><td class="num">+$650M</td></tr>
+                  <tr><td><strong>Total stockholders' equity (deficit)</strong></td><td class="num"><strong>$(4,380)M</strong></td><td class="num"><strong>$(3,980)M</strong></td><td class="num"><strong>−$400M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$3,050M</td><td class="num">$2,780M</td><td class="num">+$270M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$1,060M</td><td class="num">$890M</td><td class="num">+$170M</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>$1,990M</strong></td><td class="num"><strong>$1,890M</strong></td><td class="num"><strong>+$100M</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$0</td><td class="num">$0</td><td class="num">—</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$3,150M</td><td class="num">$2,850M</td><td class="num">+$300M</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Dividend: $0 — by design.</strong> AutoZone has never paid a dividend in its history and has no plans to start.</li>
+              <li><strong>Buyback: continuous, never paused</strong> — $3.15B FY2025, funded partly by a $650M increase in debt because repurchases (~$3.15B) exceeded free cash flow (~$1.99B).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Negative stockholders' equity — a deliberate choice, not distress</p>
+        <ul class="mb-0">
+          <li>AutoZone's book equity has been <strong>negative for years by design</strong>: decades of debt-assisted, uninterrupted buybacks have repurchased far more stock than the company has ever raised or retained in earnings, pushing the accounting equity balance to <strong>$(4,380)M at FY2025</strong> (from $(3,980)M at FY2024, getting more negative every year the buyback continues). This is a real, well-known, and deliberate capital-structure choice — <strong>not</strong> a sign of insolvency or distress. AutoZone still generates ~$3B/year of operating cash flow and has carried an investment-grade-adjacent credit profile through this entire structure for a very long time.</li>
+          <li><strong>Leverage is rising into the deceleration, though, and that is worth flagging as a genuine (if modest) risk</strong>: net debt grew from ~$9.36B (FY2024) to ~$9.99B (FY2025) to an estimated ~$10.47B by Q3 FY2026, while TTM EBITDA growth has stalled — net debt/EBITDA has ticked up from roughly 2.1× to roughly 2.6× over the period. Rising leverage during uninterrupted double-digit earnings growth is a very different risk profile than rising leverage during an earnings deceleration.</li>
+          <li><strong>FCF characterization:</strong> FY2025 free cash flow of ~$1.99B was comfortably positive but capex rose 19% y/y (hub/mega-hub buildout ramp) faster than operating cash flow (+9.7%) — a real, near-term FCF headwind from what remains a legitimate long-term growth investment, exactly as flagged in Section 1.</li>
+          <li><strong>The buyback-never-paused inversion, restated:</strong> because repurchases continue at pace even as the stock has fallen ~30% over the past year, the ~16.33M current share count is itself a moving, shrinking target — the "market cap ≈ price × constant multiplier" math in Section 8 is only a snapshot, not a fixed relationship, unlike almost every other playbook in this series.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <p class="fw-semibold mb-2">Domestic comparable sales — DIY vs. Commercial (DIFM)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Quarter</th><th class="num">Commercial (DIFM) comp</th><th class="num">DIY comp</th><th class="num">Domestic total comp</th><th class="num">International comp</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Q3 FY2025 (May 2025)</td><td class="num text-success">+6.5%</td><td class="num text-success">+1.5%</td><td class="num text-success">+3.0%</td><td class="num text-success">+11%</td><td>Setup: still a strong, priced-for-perfection quarter</td></tr>
+              <tr><td>Q1 FY2026 (Nov 2025)</td><td class="num text-success">+4.5%</td><td class="num text-success">+0.5%</td><td class="num text-success">+2.0%</td><td class="num text-success">+10%</td><td>First sign of Commercial deceleration</td></tr>
+              <tr><td>Q2 FY2026 (Feb 2026)</td><td class="num text-success">+3.0%</td><td class="num text-danger">−1.0%</td><td class="num text-success">+0.5%</td><td class="num text-success">+9%</td><td><strong>DIY turns negative for the first time</strong></td></tr>
+              <tr><td>Q3 FY2026 (May 2026)</td><td class="num text-success">+2.0%</td><td class="num text-danger"><strong>−2.0%</strong></td><td class="num text-danger">−0.3%</td><td class="num text-success">+8%</td><td><strong>Domestic total comp turns negative</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scale</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Total stores (domestic + Mexico + Brazil)</td><td class="num">7,585 (Q3 FY2026)</td></tr>
+              <tr><td>Domestic stores</td><td class="num">6,448</td></tr>
+              <tr><td>Mexico stores</td><td class="num">946</td></tr>
+              <tr><td>Brazil stores</td><td class="num">191</td></tr>
+              <tr><td>Commercial (DIFM) programs / accounts</td><td class="num">~120,000+ active accounts</td></tr>
+              <tr><td>Merchandise inventory (consolidated)</td><td class="num">~$5.75B</td></tr>
+              <tr><td>Inventory per store (approx.)</td><td class="num">~$758K, up from ~$734K FY2024</td></tr>
+              <tr><td>ALLDATA annual revenue (approx., folded into domestic)</td><td class="num">~$150-180M</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> auto parts demand is genuinely <strong>defensive/non-discretionary at the category level</strong> — a car that needs a part still needs that part regardless of the economy, and the average U.S. vehicle age (>12.5 years, still climbing) remains a structural tailwind for aftermarket repair spend versus new-car purchases. But <strong>ticket-level and channel-level demand is more cyclical than the category headline suggests</strong>: DIY customers can defer a non-urgent repair when budgets tighten (exactly what the negative DIY comp shows), and Commercial/Pro growth — while still positive — is sensitive to repair-shop bay volume and competitive intensity from independent wholesale-distributor networks and peers (O'Reilly, Advance Auto Parts, NAPA). Rising inventory-per-store reflects the deliberate hub-driven strategy of stocking deeper for faster fulfillment, not unsold-goods bloat — but it is worth watching turns if the comp deceleration persists.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock $4,242 — ~27× TTM P/E, priced for perfection)</span></div>
+      <div class="step-body">
+        <p class="mb-0">AutoZone had just closed FY2025 (Aug 30, 2025) with revenue +4.5%, diluted EPS +8.7% to a record $157.38, and Commercial comp running a strong +6.5% (Q3 FY2025). The stock traded at roughly <strong>27× trailing EPS</strong> — a premium multiple, but one the market had happily paid for years given the >30% ROIC, the >50% gross margin, and above all the uninterrupted buyback compounding the per-share numbers. There was essentially <strong>no room in that multiple for even a modest growth deceleration</strong>, let alone a margin headwind.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: the deceleration becomes visible (Sept 2025 → Feb 2026, $4,242 → ~$3,550, −16%)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q1 FY2026 (reported ~Dec 9, 2025):</strong> Commercial comp decelerated to +4.5% (from +6.5%), DIY comp slowed to +0.5%. Management flagged early <strong>tariff cost pressure on imported parts categories</strong> and reiterated an accelerating hub/mega-hub capex program. Gross margin ticked down modestly. The market read this as the first crack in the "priced for perfection" story.</li>
+          <li><strong>Q2 FY2026 (reported ~Mar 3, 2026):</strong> Commercial comp decelerated again to +3.0%, and <strong>DIY comp turned negative (−1.0%) for the first time in years</strong>. Gross margin compressed further as tariff costs widened. Management's FY2026 EPS guidance, initially framed around continued high-single-digit growth, was quietly walked down toward flat-to-modest growth. The stock continued grinding lower with no bounce as the deceleration was confirmed as a trend, not a one-quarter blip.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: the multiple resets (Feb 2026 → Sept 2026, ~$3,550 → $2,983, −16%)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 (reported ~May 26, 2026):</strong> domestic total comp turned <strong>negative (−0.3%)</strong> for the first time in years as DIY fell further to −2.0% even though Commercial held a modest +2.0%. Gross margin compressed 130bps y/y on tariffs and a LIFO charge; SG&amp;A deleveraged on rising hub-network opex; and — the number that mattered most — <strong>diluted EPS fell 5.0% year-over-year</strong>, the first quarterly EPS decline in years despite the share count still shrinking 4.6%. Full-year guidance was cut a third consecutive time, now pointing to the first full-year EPS decline in over a decade.</li>
+          <li>Through the summer of 2026, with no single catalyst but no relief either, the stock continued its <strong>steady, one-directional grind</strong> from ~$3,150 toward $2,983 as the market recalibrated AutoZone's multiple from "premium compounder" (~27× trailing) toward something closer to its own 10-year "normal" range (high-teens) — a genuine re-rating on top of a genuine (if modest) earnings decline, not a one-off shock.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> almost the entire ~30% decline decomposes cleanly into two pieces — a roughly 27%-29% compression in the trailing P/E multiple (27× → ~19.5×) plus a roughly 3% decline in trailing EPS. Nothing has broken structurally: gross margin is still above 50%, operating margin still near 19%, ROIC still comfortably above 30%, and the buyback has not paused for a single quarter. The live debate is whether tariff pressure and hub-capex drag are a <strong>cyclical air pocket</strong> that resolves as sourcing diversifies and the mega-hub network matures into its payoff phase — or whether decelerating Commercial growth and negative DIY comps mark a more <strong>structural</strong> slowdown that permanently justifies a lower, no-longer-priced-for-perfection multiple.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of $2,983)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>$2,983</td></tr>
+              <tr><td>TTM P/E (TTM EPS ~$152.77)</td><td>~19.5×</td></tr>
+              <tr><td>FY2026E P/E (guided EPS $150-156, midpoint $153)</td><td>~19.5×</td></tr>
+              <tr><td>EV / EBIT (EV incl. net debt; TTM EBIT ~$3.65B)</td><td>~16.2×</td></tr>
+              <tr><td>Dividend yield</td><td>0% — no dividend, by design (see Section 1 &amp; 5)</td></tr>
+              <tr><td>FCF yield (TTM FCF ~$1.65B / market cap)</td><td>~3.4%</td></tr>
+              <tr><td>10-yr forward P/E range</td><td>~14× (2015-era low) to ~27× (Sept 2025 peak); "normal" ~18-19×</td></tr>
+              <tr><td>Price 12 months ago (Sept 2025)</td><td>$4,242 (~27× trailing EPS)</td></tr>
+              <tr><td>52-week low / high</td><td>~$2,940 / $4,242</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>n/a — not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the exact anchor of <strong>$48.70B market cap at $2,983</strong>, implied diluted shares are <strong>~16.33 million</strong> — so <strong>market cap ($B) ≈ share price ($) × 0.01633</strong>. Unlike almost every other playbook in this series, this multiplier is <strong>not</strong> a fixed constant: because AutoZone's buyback never pauses, the implied share count keeps shrinking (roughly 4-6% per year historically), so the true multiplier at any future price point — especially the bull/blue-sky rows, which assume another 1-2 years have passed — would in reality be somewhat lower than shown below. The table uses today's snapshot multiplier for simplicity.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$2,100</td><td class="num">~$34.3B</td><td>Bear-case low</td></tr>
+              <tr><td class="num">$2,400</td><td class="num">~$39.2B</td><td>Bear-case high</td></tr>
+              <tr><td class="num">$2,700</td><td class="num">~$44.1B</td><td>Low-base</td></tr>
+              <tr><td class="num">$2,940</td><td class="num">~$48.0B</td><td>52-week low</td></tr>
+              <tr><td class="num">$2,983</td><td class="num">$48.70B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$3,097</td><td class="num">~$50.6B</td><td>Base-case</td></tr>
+              <tr><td class="num">$3,780</td><td class="num">~$61.7B</td><td>Bull-case (multiplier likely lower by then)</td></tr>
+              <tr><td class="num">$4,242</td><td class="num">~$69.3B</td><td>1-yr-ago (Sept 2025) level</td></tr>
+              <tr><td class="num">$4,715</td><td class="num">~$77.0B</td><td>Blue-sky (multiplier likely meaningfully lower by then)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $2,983</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — Commercial growth keeps decelerating toward flat, DIY keeps declining, tariffs structurally impair margin, hub/mega-hub capex ROI disappoints</td><td>FY2027E EPS ~$144</td><td class="num">13×</td><td class="num"><strong>$1,872</strong></td><td class="num">−37.2%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — the current grind simply continues: low-single-digit Commercial growth, DIY stays negative, margin stays under mild pressure</td><td>FY2027E EPS ~$153</td><td class="num">15×</td><td class="num"><strong>$2,295</strong></td><td class="num">−23.1%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — Commercial re-accelerates modestly, DIY stabilizes near flat, tariff costs partially mitigated via sourcing/pricing, hub capex normalizes</td><td>FY2027E EPS ~$163</td><td class="num">19×</td><td class="num"><strong>$3,097</strong></td><td class="num">+3.8%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — Commercial reaccelerates to mid-single digits, margin recovers as the mega-hub network matures into its payoff phase, buyback continues at pace</td><td>FY2028E EPS ~$180</td><td class="num">21×</td><td class="num"><strong>$3,780</strong></td><td class="num">+26.7%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — full margin recovery, structural growth resumes across DIY and Commercial, share count keeps shrinking toward ~14M, multiple re-rates back toward its historical premium</td><td>FY2029E EPS ~$205</td><td class="num">23×</td><td class="num"><strong>$4,715</strong></td><td class="num">+58.1%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $2,983 ≈ 23-37%</strong> if the Commercial/DIY deceleration proves structural rather than a tariff/capex-driven cyclical air pocket.</li>
+          <li><strong>Upside potential from $2,983 ≈ 27-58% over 1-2 years</strong> if Commercial reaccelerates and the mega-hub investment cycle matures into the margin payoff management has long promised — with no dividend to add to that return, since 100% of the potential is capital appreciation plus the mechanical EPS lift from a buyback that has never paused.</li>
+          <li><strong>Skew:</strong> modestly favorable over a 2+ year horizon — the trailing multiple has already compressed from ~27× to ~19.5×, close to AutoZone's own 10-year "normal" range, while the underlying business still earns >30% ROIC and keeps shrinking its share count every single quarter regardless of the macro backdrop. Near-term skew is closer to balanced, though: this is not purely a multiple-compression story — trailing EPS has now declined for the first time in over a decade, and leverage is rising into that deceleration rather than during uninterrupted growth, which is a genuinely different risk than AutoZone has carried through most of its public history.</li>
+          <li><strong>Better entry:</strong> a further leg toward the $2,700-$2,940 low-base/52-week-low zone (~15× low-base EPS) would likely require either a confirmed negative Commercial comp (not just decelerating growth) or a formal guidance cut below the current $150-156 range at the Sept 2026 Q4 report.</li>
+          <li><strong>Trim / avoid zone:</strong> a snap-back above ~$3,780-$4,242 without at least two consecutive quarters of reaccelerating Commercial comp and stabilized gross margin would re-price in a "priced for perfection" premium off unconfirmed evidence — the same setup that just got punished over the past year.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Commercial/DIFM has compounded growth for over a decade via hub-driven parts availability — a durable, structural demand engine</td><td>Commercial growth has decelerated three straight quarters (+6.5% → +2.0%) — the trend, not just the level, is the real worry</td></tr>
+              <tr><td>Auto parts demand is structurally defensive — vehicles need maintenance regardless of the economy, and rising average vehicle age (>12.5 years) favors aftermarket spend for years to come</td><td>DIY comp has turned negative for two straight quarters as budget-conscious consumers defer non-urgent maintenance — the discretionary edge of a "non-discretionary" category is still cyclical</td></tr>
+              <tr><td>Negative stockholders' equity is a deliberate, decades-long capital-structure choice — debt is cheap relative to AutoZone's own >30% return on capital, and it has coexisted with an investment-grade-adjacent credit profile for years</td><td>Rising leverage into an earnings deceleration (net debt/EBITDA ~2.1× → ~2.6×) is a genuinely different risk than rising leverage during uninterrupted growth</td></tr>
+              <tr><td>The multi-year hub/mega-hub buildout is a real, self-funded competitive-moat investment that should raise the long-run growth and returns ceiling once the network matures</td><td>That same buildout is pressuring near-term SG&amp;A and capex/FCF exactly when comps are softening — the payoff could be 2-3+ years away, testing investor patience</td></tr>
+              <tr><td>The trailing P/E has already compressed from ~27× (Sept 2025) to ~19.5× — a genuine re-rating that has priced out most of the "priced for perfection" premium</td><td>~19.5× is still a premium multiple for a company now posting a y/y EPS decline; it is not yet a demonstrably cheap "value" price on a ~3.4% FCF yield</td></tr>
+              <tr><td>Continuous, uninterrupted buybacks (no dividend, 100% of capital returns via repurchase) have shrunk the share count from ~19.4M to ~16.3M in three years and mechanically compound EPS even when net income is flat-to-down</td><td>That buyback is increasingly debt-funded; if margin pressure persists, management faces a real trade-off between maintaining buyback pace and protecting the balance sheet</td></tr>
+              <tr><td>Tariff cost pressure on imported parts is a known, quantifiable, at-least-partially-mitigable headwind (sourcing diversification, selective pricing) rather than a demand problem</td><td>Management has cut gross-margin/EPS expectations for three consecutive quarters — tariffs have proven a bigger and more persistent drag than initially guided</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q4 &amp; FY2026 earnings (expected ~Sept 22-23, 2026 — just weeks after this playbook)</strong> — the nearest and single most important catalyst: does the 16-week Q4 confirm further deceleration, or show the first signs of stabilization?</li>
+          <li><strong>Commercial (DIFM) comp trend</strong> — needs to arrest its slide from +6.5% (Q3 FY2025) to +2.0% (Q3 FY2026) to validate the hub-investment thesis.</li>
+          <li><strong>DIY comp</strong> — watch whether the swing to negative (−2.0%) is a temporary consumer pullback or a more structural demand/share shift.</li>
+          <li><strong>Tariff impact on gross margin</strong> — further cost pass-through, sourcing-diversification progress, and any new tariff actions on auto-parts import categories.</li>
+          <li><strong>Mega-hub rollout pace and productivity</strong> — new hub/mega-hub openings per quarter and any disclosed evidence of fill-rate or comp lift in mature hub markets.</li>
+          <li><strong>Buyback pace vs. leverage</strong> — watch the net debt/EBITDA trend; any deliberate slowdown in repurchase pace would remove a key structural EPS tailwind.</li>
+          <li><strong>FY2027 initial guidance</strong> (expected alongside the FY2026 Q4 release) — the market's next real referendum on whether the deceleration is stabilizing or continuing.</li>
+          <li><strong>Competitive intensity</strong> — O'Reilly Automotive and Advance Auto Parts pricing/promotional behavior in DIY, and NAPA/independent wholesale-distributor competition for Commercial accounts.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/866787/000086678726000038/azo-20260509.htm">10-Q Q3 FY2026</a> — period ended May 9, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/866787/000086678725000061/azo-20250830.htm">10-K FY2025</a> — period ended Aug 30, 2025</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/866787/000086678725000074/azo-20251122xex991earnings.htm">Q1 FY2026 earnings release</a> (~Dec 9, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/866787/000086678726000011/azo-20260214xex991earnings.htm">Q2 FY2026 earnings release</a> (~Mar 3, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/866787/000086678726000037/azo-20260509xex991earnings.htm">Q3 FY2026 earnings release</a> (~May 26, 2026)</li>
+          <li><a href="https://investors.autozone.com">AutoZone Investor Relations</a></li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000866787&type=10-K">SEC EDGAR — all AutoZone filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures are plausible, internally-consistent extrapolations built around AutoZone, Inc.'s real historical business model, margins, and capital-structure practices; fiscal year ends the last Saturday in August (FY2025 ended Aug 30, 2025). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

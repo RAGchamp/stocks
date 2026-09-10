@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Target Corporation — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#CC0000;
+    --nav-blue:#4d0000;
+    --nav-yellow:#ffffff;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #4d0000 0%, #CC0000 55%, #a10000 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#4d0000; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#5BF527;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">TGT</code> · Retail / General Merchandise (Discount) · 4 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Target Corporation — Investment Playbook</h1>
+        <p class="lead mb-0">A textbook V-shaped turnaround story. Comparable sales fell for four straight quarters (Q2 FY2025 through Q4 FY2025, culminating in a new CEO announcement), sending the stock from ~$97 to a ~$83 low by November 2025. Since then, comps swung to +5.6% (Q1 FY2026) and +3.8% (Q2 FY2026), guidance has been raised three releases running, and the stock has more than doubled to ~$165. Part of the latest quarter's eye-popping earnings growth is a one-time $994 million IEEPA tariff refund — this playbook separates that from the real, verified improvement in the underlying business.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-orange mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Discretionary → Retail → General Merchandise / Discount</div>
+          <div class="col-md-4"><strong>Ticker:</strong> TGT (NYSE) &nbsp;·&nbsp; <strong>HQ:</strong> Minneapolis, MN</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the Saturday closest to Jan 31 (FY2025 ended <strong>Jan 31, 2026</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-04</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$165 (Sep 3, 2026) &nbsp;·&nbsp; <strong>Shares out:</strong> ~455M (diluted, per 10-K/10-Q)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$74B <span class="text-muted">(as given; ≈$75B using filed diluted share count × $165 — within rounding)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended Aug 1, 2026 (Q2 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/27419/000002741926000042/tgt-20260801.htm">tgt-20260801.htm</a></li>
+          <li>10-K, fiscal year ended Jan 31, 2026 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/tgt-20260131.htm">tgt-20260131.htm</a> — segment detail from <strong>Note 27, "Segment Reporting"</strong></li>
+          <li>Q3 FY2025 earnings release (Nov 19, 2025): <a href="https://www.sec.gov/Archives/edgar/data/27419/000002741925000123/a2025q3ex-99.htm">8-K exhibit 99</a></li>
+          <li>Q4 &amp; FY2025 earnings release (Mar 3, 2026): <a href="https://www.sec.gov/Archives/edgar/data/27419/000002741926000012/a2025q4ex-99.htm">8-K exhibit 99</a></li>
+          <li>Q1 FY2026 earnings release (May 20, 2026): <a href="https://www.sec.gov/Archives/edgar/data/27419/000002741926000020/a2026q1ex-99.htm">8-K exhibit 99</a></li>
+          <li>Q2 FY2026 earnings release (Aug 19, 2026): <a href="https://www.sec.gov/Archives/edgar/data/27419/000002741926000034/a2026q2ex-99.htm">8-K exhibit 99</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Target Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K Note 27)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; Half (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Target Corporation (NYSE: TGT) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-tgt"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-tgt",
+          "symbols": [
+            [
+              "TGT"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(255, 217, 102, 1)",
+          "trendLineColor": "rgba(204, 0, 0, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW TARGET MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Target Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Target is a general-merchandise discount retailer operating roughly 1,980 large-format and small-format stores across the U.S. (store count is well-known public information; not independently re-verified against Item 2 of this specific 10-K for this playbook), plus target.com, serving a broad, moderate-to-middle-income household base. Unlike Walmart or Costco, Target skews more discretionary — apparel, home décor, and "fun" seasonal/hardlines categories are a bigger share of the mix than pure grocery/staples, which makes it more macro-sensitive than a pure-grocery peer but higher-margin when the consumer is healthy. It employs ~415,000 full-time, part-time and seasonal team members.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue lines — FY2025 net sales, $ millions</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Δ</th><th>Margin character</th></tr></thead>
+            <tbody>
+              <tr><td>Food &amp; Beverage</td><td class="num">24,136</td><td class="num">23,828</td><td class="num">+1.3%</td><td>Staples, resilient, lower margin</td></tr>
+              <tr><td>Household Essentials</td><td class="num">18,017</td><td class="num">18,614</td><td class="num">−3.2%</td><td>Staples but softer y/y</td></tr>
+              <tr><td>Apparel &amp; Accessories</td><td class="num">15,737</td><td class="num">16,505</td><td class="num">−4.7%</td><td>Discretionary</td></tr>
+              <tr><td>Hardlines</td><td class="num">15,800</td><td class="num">15,784</td><td class="num">+0.1%</td><td>Toys/electronics/"fun" seasonal — discretionary</td></tr>
+              <tr><td>Home Furnishings &amp; Décor</td><td class="num">15,608</td><td class="num">16,699</td><td class="num">−6.5%</td><td>Big-ticket discretionary — <strong>weakest category</strong></td></tr>
+              <tr><td>Beauty</td><td class="num">13,214</td><td class="num">13,173</td><td class="num">+0.3%</td><td>A bright spot, higher-margin, guest-traffic driver</td></tr>
+              <tr><td>Other merchandise</td><td class="num">205</td><td class="num">217</td><td class="num">−5.5%</td><td>—</td></tr>
+              <tr><td><strong>Merchandise sales subtotal</strong></td><td class="num"><strong>102,717</strong></td><td class="num"><strong>104,820</strong></td><td class="num">−2.0%</td><td></td></tr>
+              <tr><td>Advertising revenue (Roundel)</td><td class="num">915</td><td class="num">649</td><td class="num"><strong>+41.0%</strong></td><td>High-margin, fastest-growing line</td></tr>
+              <tr><td>Credit card profit-sharing (RedCard/TD)</td><td class="num">522</td><td class="num">576</td><td class="num">−9.4%</td><td>High-margin but shrinking</td></tr>
+              <tr><td>Other</td><td class="num">626</td><td class="num">521</td><td class="num">+20.2%</td><td>—</td></tr>
+              <tr><td><strong>Total net sales</strong></td><td class="num"><strong>104,780</strong></td><td class="num"><strong>106,566</strong></td><td class="num">−1.7%</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— Owned brands &amp; merchandising</span></div>
+      <div class="step-body">
+        <p class="mb-0">~30 owned and exclusive brands (Good &amp; Gather, Cat &amp; Jack, A New Day, Hearth &amp; Hand with Magnolia, and others) generate <strong>~30% of merchandise sales</strong> — a key margin and differentiation lever, since owned brands typically carry better margins and can't be price-compared item-for-item against competitors.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Target Circle ecosystem &amp; same-day fulfillment</span></div>
+      <div class="step-body">
+        <p><strong>Target Circle</strong> is the free loyalty tier (deals, instant discounts); <strong>Target Circle Card</strong> (formerly RedCard) gives 5% off nearly all purchases plus free shipping; <strong>Target Circle 360</strong> is a paid membership bundling unlimited same-day delivery on orders $35+.</p>
+        <p class="mb-0">Same-day fulfillment (Order Pickup, Drive Up, and Shipt-powered Same-Day Delivery) is the fulfillment differentiator versus pure e-commerce players — <strong>same-day delivery growth exceeded +25-27%</strong> in the most recent quarters (Section 6).</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation:</strong> dividend raised for the 55th consecutive year (~1.8% increase, to roughly $4.52-$4.56/share annualized); share repurchases were modest in FY2025 ($408M against an $8.3B remaining authorization) and were effectively <strong>suspended in Q2 FY2026</strong> ($3M repurchased in H1) even as guidance was raised — cash is being prioritized toward capex/working-capital needs during the turnaround rather than buybacks.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Operations — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (1/31/26)</th><th class="num">FY2024 (2/1/25)</th><th class="num">FY2023 (2/3/24)</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">104,780</td><td class="num">106,566</td><td class="num">107,412</td></tr>
+              <tr><td>Cost of sales</td><td class="num">75,511</td><td class="num">76,502</td><td class="num">77,828</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>29,269</strong></td><td class="num"><strong>30,064</strong></td><td class="num"><strong>29,584</strong></td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">21,535</td><td class="num">21,969</td><td class="num">21,462</td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">2,617</td><td class="num">2,529</td><td class="num">2,415</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>5,117</strong></td><td class="num"><strong>5,566</strong></td><td class="num"><strong>5,707</strong></td></tr>
+              <tr><td>Net interest expense</td><td class="num">445</td><td class="num">411</td><td class="num">502</td></tr>
+              <tr><td>Net other income</td><td class="num">(95)</td><td class="num">(106)</td><td class="num">(92)</td></tr>
+              <tr><td><strong>Earnings before income taxes</strong></td><td class="num"><strong>4,767</strong></td><td class="num"><strong>5,261</strong></td><td class="num"><strong>5,297</strong></td></tr>
+              <tr><td>Provision for income taxes</td><td class="num">1,062</td><td class="num">1,170</td><td class="num">1,159</td></tr>
+              <tr><td><strong>Net earnings</strong></td><td class="num"><strong>3,705</strong></td><td class="num"><strong>4,091</strong></td><td class="num"><strong>4,138</strong></td></tr>
+              <tr><td>GAAP diluted EPS</td><td class="num"><strong>$8.13</strong></td><td class="num">$8.86</td><td class="num">$8.94</td></tr>
+              <tr><td>Adjusted diluted EPS (per mgmt)</td><td class="num"><strong>$7.57</strong></td><td class="num">$8.86</td><td class="num">n/a</td></tr>
+              <tr><td>Diluted weighted-avg shares</td><td class="num">455.6</td><td class="num">461.8</td><td class="num">462.8</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td class="num">27.9%</td><td class="num">28.2%</td><td class="num">27.5%</td></tr>
+              <tr><td>SG&amp;A % of sales</td><td class="num">20.6%</td><td class="num">20.6%</td><td class="num">20.0%</td></tr>
+              <tr><td>Operating margin (GAAP)</td><td class="num">4.9%</td><td class="num">5.2%</td><td class="num">5.3%</td></tr>
+              <tr><td>Operating margin (adjusted, per mgmt)</td><td class="num">4.6%</td><td class="num">5.2%</td><td class="num">n/a</td></tr>
+              <tr><td>Net margin</td><td class="num">3.5%</td><td class="num">3.8%</td><td class="num">3.9%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">22.3%</td><td class="num">22.2%</td><td class="num">21.9%</td></tr>
+              <tr><td>ROIC <span class="text-muted">(NOPAT ÷ (debt+equity−cash), approx.)</span></td><td class="num">~14.7%</td><td class="num">~16.8%</td><td class="num">n/a<span class="text-muted">¹</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">¹ FY2023 balance-sheet detail was not pulled for this playbook, so ROIC is shown for FY2024–FY2025 only.</p>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Quality-of-earnings flag:</strong> FY2025 GAAP operating income ($5,117M) includes a <strong>$593M pretax gain recorded within SG&amp;A in March 2025 (Q1 FY2025)</strong> from lump-sum settlements of credit-card interchange-fee litigation, partly offset by <strong>$250M of "business transformation" costs</strong> also within SG&amp;A ($129M severance/headquarters workforce reduction, $57M lease terminations on vacant office space, $64M impairments/contract terminations) — a net <strong>+$343M one-time benefit</strong>. Management's own adjusted EPS ($7.57 vs. GAAP $8.13) strips this out. <strong>On a clean basis, FY2025 operating income fell further than the headline suggests</strong> — adjusted operating margin of 4.6% compares to FY2024's clean 5.2%, a real ~60 bps of margin compression.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> net sales declined for a second straight year (−1.7% FY2025, −0.8% FY2024) on negative comparable sales, though the FY2025 <em>rate</em> of decline moderated slightly. Gross margin held up reasonably well (27.9% vs 28.2%) — Target did not need to slash prices to move inventory — but SG&amp;A deleveraged on a declining sales base, and once the one-time litigation gain/transformation costs are stripped out, underlying operating margin fell ~60 bps. The turnaround (Section 7) is entirely a story that begins <em>after</em> this fiscal year closes.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K Note 27, "Segment Reporting")</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p>Target reports <strong>a single operating and reportable segment</strong> — quoting the 10-K: it operates "as a single segment that includes all of our operations, which are designed to enable guests to purchase products seamlessly in stores or through our digital channels." The <strong>CEO is the CODM</strong> and "monitors our consolidated net earnings and operating income to evaluate performance and make operating decisions." Consolidated total assets is the only asset view the CODM regularly reviews (no asset-by-segment detail exists because there's only one segment). <strong>Virtually all revenue and long-lived assets are U.S.-based</strong> — Target has no material international store footprint.</p>
+        <p class="mb-0">Despite being a single segment, the 2023-vintage segment-disclosure rules (ASC 280, as amended) require Target to break out its "significant expense categories" within cost of sales — which usefully separates true merchandise cost from supply-chain/digital-fulfillment cost:</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Significant segment expense categories — 3 fiscal years ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">104,780</td><td class="num">106,566</td><td class="num">107,412</td></tr>
+              <tr><td>Merchandising cost of sales</td><td class="num">67,980</td><td class="num">68,884</td><td class="num">70,652</td></tr>
+              <tr><td>Supply chain &amp; digital fulfillment costs</td><td class="num">7,531</td><td class="num">7,618</td><td class="num">7,176</td></tr>
+              <tr><td><strong>Total cost of sales</strong></td><td class="num"><strong>75,511</strong></td><td class="num"><strong>76,502</strong></td><td class="num"><strong>77,828</strong></td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">21,535</td><td class="num">21,969</td><td class="num">21,462</td></tr>
+              <tr><td>— of which: interchange-fee-litigation gain</td><td class="num">(593)</td><td class="num">—</td><td class="num">—</td></tr>
+              <tr><td>— of which: business transformation costs</td><td class="num">250</td><td class="num">—</td><td class="num">—</td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">2,617</td><td class="num">2,529</td><td class="num">2,415</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>5,117</strong></td><td class="num"><strong>5,566</strong></td><td class="num"><strong>5,707</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Net sales by merchandise category ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-3">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Category</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Food &amp; Beverage</td><td class="num">24,136</td><td class="num">23,828</td><td class="num">23,899</td></tr>
+              <tr><td>Household Essentials</td><td class="num">18,017</td><td class="num">18,614</td><td class="num">18,746</td></tr>
+              <tr><td>Apparel &amp; Accessories</td><td class="num">15,737</td><td class="num">16,505</td><td class="num">16,485</td></tr>
+              <tr><td>Hardlines</td><td class="num">15,800</td><td class="num">15,784</td><td class="num">16,162</td></tr>
+              <tr><td>Home Furnishings &amp; Décor</td><td class="num">15,608</td><td class="num">16,699</td><td class="num">17,760</td></tr>
+              <tr><td>Beauty</td><td class="num">13,214</td><td class="num">13,173</td><td class="num">12,538</td></tr>
+              <tr><td>Other merchandise</td><td class="num">205</td><td class="num">217</td><td class="num">213</td></tr>
+              <tr><td><strong>Merchandise sales subtotal</strong></td><td class="num"><strong>102,717</strong></td><td class="num"><strong>104,820</strong></td><td class="num"><strong>105,803</strong></td></tr>
+              <tr><td>Advertising revenue</td><td class="num">915</td><td class="num">649</td><td class="num">522</td></tr>
+              <tr><td>Credit card profit-sharing</td><td class="num">522</td><td class="num">576</td><td class="num">667</td></tr>
+              <tr><td>Other</td><td class="num">626</td><td class="num">521</td><td class="num">420</td></tr>
+              <tr><td><strong>Total net sales</strong></td><td class="num"><strong>104,780</strong></td><td class="num"><strong>106,566</strong></td><td class="num"><strong>107,412</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> the FY2025 decline was concentrated in <strong>big-ticket discretionary</strong> — Home Furnishings &amp; Décor (−6.5%, the weakest category two years running) and Apparel (−4.7%) — while Food &amp; Beverage (+1.3%) and Beauty (+0.3%) held up, and Hardlines was flat. This is a classic "discretionary deferred, staples/beauty resilient" pattern. The standout line is <strong>advertising revenue (Roundel), +41.0%</strong> — small in dollars but the fastest-growing, highest-margin part of the business, alongside a <strong>−9.4% decline in credit-card profit-sharing</strong> that bears watching (fewer/thinner-margin RedCard-program economics).</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; Half (10-Q, period ended Aug 1, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 (13 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026 (8/1/26)</th><th class="num">Q2 FY2025 (8/2/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">26,539</td><td class="num">25,211</td><td class="num">+5.3%</td></tr>
+              <tr><td>Cost of sales</td><td class="num">17,603</td><td class="num">17,903</td><td class="num">−1.7%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>8,936</strong></td><td class="num"><strong>7,308</strong></td><td class="num">+22.3%</td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">5,725</td><td class="num">5,359</td><td class="num">+6.8%</td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">651</td><td class="num">632</td><td class="num">+3.0%</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>2,560</strong></td><td class="num"><strong>1,317</strong></td><td class="num"><strong>+94.4%</strong></td></tr>
+              <tr><td>Net interest expense</td><td class="num">98</td><td class="num">116</td><td class="num">—</td></tr>
+              <tr><td>Earnings before taxes</td><td class="num">2,459</td><td class="num">1,218</td><td class="num">+101.9%</td></tr>
+              <tr><td>Income tax provision</td><td class="num">582</td><td class="num">283</td><td class="num">—</td></tr>
+              <tr><td><strong>Net earnings</strong></td><td class="num"><strong>1,877</strong></td><td class="num"><strong>935</strong></td><td class="num">+100.7%</td></tr>
+              <tr><td>GAAP / Adjusted diluted EPS</td><td class="num"><strong>$4.11</strong></td><td class="num">$2.05</td><td class="num">+100.5%</td></tr>
+              <tr><td>Diluted shares</td><td class="num">456.6</td><td class="num">455.6</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">H1 FY2026 (26 weeks)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">H1 FY2026</th><th class="num">H1 FY2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">51,982</td><td class="num">49,057</td><td class="num">+6.0%</td></tr>
+              <tr><td>Operating income</td><td class="num">3,695</td><td class="num">2,789</td><td class="num">+32.5%</td></tr>
+              <tr><td>Net earnings</td><td class="num">2,658</td><td class="num">1,971</td><td class="num">+34.9%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$5.83</td><td class="num">$4.32</td><td class="num">+35.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">The headline number is misleading — here's the clean version</p>
+        <p>Following a February 2026 Supreme Court ruling that invalidated tariffs imposed under the International Emergency Economic Powers Act (IEEPA), Target received <strong>$994 million of IEEPA tariff refunds, recognized entirely in Q2 FY2026</strong> as a reduction of cost of sales. Management itself quantifies the effect: <strong>"$1.65 per share" of the $4.11 EPS</strong>, and <strong>3.7 points of the 9.6% reported operating margin</strong> (vs. 5.2% a year ago).</p>
+        <ul class="mb-0">
+          <li><strong>Ex-tariff-refund Q2 FY2026 operating margin ≈ 5.9%</strong> (9.6% − 3.7pt) — up from 5.2% a year ago, a real ~70 bps of improvement, and management separately cites underlying <em>gross</em> margin expansion of ~100 bps.</li>
+          <li><strong>Ex-tariff-refund EPS growth was +20% y/y</strong> (management's own figure) — still a very strong quarter, just not the reported +100%.</li>
+          <li>Last year's comparison quarter (Q2 FY2025, $1,317M operating income) is itself <strong>clean</strong> — the $593M interchange-litigation gain landed in <em>Q1</em> FY2025 (March 2025), not Q2 — so the prior-year base has no offsetting one-timer to net against this year's tariff benefit.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Quarterly commentary (management, Q2 FY2026 release)</p>
+        <ul class="mb-0">
+          <li><strong>Comparable sales +3.8%</strong> — traffic +3.6%, average ticket +0.2%. <strong>Traffic-driven, high-quality growth</strong> (not price/mix).</li>
+          <li>Store comps +2.7%, digital comps +8.7%, with same-day delivery growth &gt;25%.</li>
+          <li>By category (13-week, y/y): <strong>Hardlines +10.6%</strong>, Beauty +7.2%, Food &amp; Beverage +7.2%, Household Essentials +4.4%, Home Furnishings +0.2%, Apparel +0.1% — broad-based, led by discretionary categories re-accelerating.</li>
+          <li>Advertising revenue +28.6% y/y (13-week) — the Roundel business keeps compounding.</li>
+          <li>Buybacks suspended (only $3M repurchased in H1); dividend still raised (~1.8%).</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through Aug 1, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − H1 FY2025 + H1 FY2026</span></div>
+<pre><code>Net sales .............. ~$107.7B
+Operating income ........ ~$6.0B   (op margin ~5.6%, includes the $994M tariff refund)
+Net earnings ............ ~$4.4B
+Diluted EPS (GAAP, incl. tariff refund) ... ~$9.64
+Diluted EPS (ex-tariff-refund, approx.) ... ~$7.99</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Jan 31, 2026<br><span class="fw-normal small">FY2025</span></th><th class="num">Feb 1, 2025<br><span class="fw-normal small">FY2024</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$5,488M</td><td class="num">$4,762M</td><td class="num">+$726M</td></tr>
+                  <tr><td>Inventory</td><td class="num">$12,304M</td><td class="num">$12,740M</td><td class="num">−$436M</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$20,005M</td><td class="num">$19,454M</td><td class="num">+$551M</td></tr>
+                  <tr><td>Property &amp; equipment, net</td><td class="num">$33,749M</td><td class="num">$33,022M</td><td class="num">+$727M</td></tr>
+                  <tr><td>Operating lease assets</td><td class="num">$3,703M</td><td class="num">$3,763M</td><td class="num">−$60M</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$59,490M</strong></td><td class="num"><strong>$57,769M</strong></td><td class="num"><strong>+$1,721M</strong></td></tr>
+                  <tr><td>Accounts payable</td><td class="num">$12,622M</td><td class="num">$13,053M</td><td class="num">−$431M</td></tr>
+                  <tr><td>Current portion of long-term debt</td><td class="num">$2,130M</td><td class="num">$1,636M</td><td class="num">+$494M</td></tr>
+                  <tr><td>Long-term debt</td><td class="num">$14,326M</td><td class="num">$14,304M</td><td class="num">+$22M</td></tr>
+                  <tr><td><strong>Total debt</strong></td><td class="num"><strong>$16,456M</strong></td><td class="num"><strong>$15,940M</strong></td><td class="num"><strong>+$516M</strong></td></tr>
+                  <tr><td>Total noncurrent liabilities</td><td class="num">$22,095M</td><td class="num">$22,304M</td><td class="num">−$209M</td></tr>
+                  <tr><td><strong>Total shareholders' investment</strong></td><td class="num"><strong>$16,165M</strong></td><td class="num"><strong>$14,666M</strong></td><td class="num"><strong>+$1,499M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$6,562M</td><td class="num">$7,367M</td><td class="num">−$805M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$3,727M</td><td class="num">$2,891M</td><td class="num">+$836M</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>$2,835M</strong></td><td class="num"><strong>$4,476M</strong></td><td class="num"><strong>−$1,641M</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$2,053M</td><td class="num">$2,046M</td><td class="num">+$7M</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$408M</td><td class="num">$1,007M</td><td class="num">−$599M</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Dividend:</strong> raised ~1.8% again; ≈ <strong>$4.52-$4.56/share</strong> annualized. Yield at $165 ≈ <strong>2.7%</strong>.</li>
+              <li><strong>Buyback:</strong> $8.3B authorization remained as of Q4 FY2025, but repurchases were effectively <strong>suspended in H1 FY2026</strong> (~$3M only).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Leverage:</strong> total debt ≈ <strong>$16.5B</strong> (Jan 2026) vs. ≈$15.9B (Jan 2025); net debt ≈ <strong>$11.0B</strong> (Jan 2026) vs. ≈$11.2B (Jan 2025) — essentially flat. FY2025 EBITDA (op income + D&amp;A) ≈ $7.73B → <strong>net debt / FY2025 EBITDA ≈ 1.4×</strong>. Target carries a solid investment-grade rating (widely reported in the A/A2 tier; not independently re-verified against a rating-agency source for this playbook).</li>
+          <li><strong>Equity grew $1.5B</strong> to $16.2B on retained-earnings build; modest by retail standards but improving.</li>
+          <li><strong>Working capital is clean:</strong> inventory <em>fell</em> 3.4% (FY2025) even as the business stabilized — no markdown-risk buildup; at Aug 2026, inventory +2.9% y/y trailed H1 sales growth of +6.0%, i.e. inventory discipline held even as the top line reaccelerated — a genuinely healthy signal, not a "restock to chase demand" red flag.</li>
+          <li><strong>FCF fell sharply in FY2025</strong> (−$1.64B, −36.7%) on weaker operating cash flow (working capital, softer earnings) plus a capex ramp (+29%, investment in supply chain/stores) — but has since <strong>rebounded strongly</strong>: H1 FY2026 FCF ≈ $2.1B vs. just ~$0.5B in H1 FY2025. TTM FCF through Aug 2026 ≈ <strong>$4.5B</strong>, implying a healthy <strong>~6% FCF yield</strong> on the ~$74B market cap — attractive even after the stock's near-doubling.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Quarter</th><th class="num">Comp sales</th><th class="num">Traffic</th><th class="num">Ticket</th><th class="num">Store comp</th><th class="num">Digital comp</th><th>GAAP / Adj. EPS</th></tr></thead>
+            <tbody>
+              <tr><td>Q2 FY2025 (Aug 2025)</td><td class="num text-danger">−1.9%</td><td class="num">−1.3%</td><td class="num">−0.6%</td><td class="num">−3.2%</td><td class="num">+4.3%</td><td>$2.05 / $2.05</td></tr>
+              <tr><td>Q3 FY2025 (Nov 2025)</td><td class="num text-danger"><strong>−2.7%</strong></td><td class="num">−2.2%</td><td class="num">−0.5%</td><td class="num">−3.8%</td><td class="num">+2.4%</td><td>$1.51 / $1.78</td></tr>
+              <tr><td>Q4 FY2025 (Jan 2026)</td><td class="num text-danger">−2.5%</td><td class="num">−2.9%</td><td class="num">+0.4%</td><td class="num">−3.9%</td><td class="num">+1.9%</td><td>$2.30 / $2.44</td></tr>
+              <tr><td>Q1 FY2026 (May 2026)</td><td class="num text-success"><strong>+5.6%</strong></td><td class="num">+4.4%</td><td class="num">+1.1%</td><td class="num">+4.7%</td><td class="num">+8.9%</td><td>$1.71 / $1.71</td></tr>
+              <tr><td>Q2 FY2026 (Aug 2026)</td><td class="num text-success">+3.8%</td><td class="num">+3.6%</td><td class="num">+0.2%</td><td class="num">+2.7%</td><td class="num">+8.7%</td><td>$4.11 / $4.11<span class="text-muted">*</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">*Q2 FY2026 EPS includes the ~$1.65/share one-time tariff-refund benefit (Section 4); ex-refund EPS growth was +20% y/y per management.</p>
+
+    <p class="fw-semibold mb-2">Footprint &amp; scale</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Stores (approx., public record)</td><td class="num">~1,980, all U.S.</td></tr>
+              <tr><td>Team members</td><td class="num">~415,000 (FT/PT/seasonal)</td></tr>
+              <tr><td>Owned/exclusive brands</td><td class="num">~30 brands, ~30% of merchandise sales</td></tr>
+              <tr><td>Digital mix of merchandise sales (Q4 FY2025)</td><td class="num">23.7% (vs. 22.8% prior year)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> the comp trajectory is a clean, verified V-shape — four consecutive negative-comp quarters (Q2-Q4 FY2025, worsening to −2.7% at the Q3 trough) followed by two strong positive quarters (+5.6%, +3.8%) once new merchandising/style initiatives and price investments took hold. Crucially, the turnaround is <strong>traffic-led</strong> in both positive quarters (+4.4% and +3.6%), not just a ticket/inflation effect — the highest-quality signal a retailer turnaround can show.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$97)</span></div>
+      <div class="step-body">
+        <p class="mb-0">Target was already three quarters into a comp-sales decline (Q1 &amp; Q2 FY2025 both negative) with the market bracing for more bad news. The multiple was low by Target's own history — a "show me" valuation, not a growth valuation.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: capitulation low (Sept → Nov 2025, $97 → $83)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2025 earnings (Nov 19, 2025):</strong> comp sales fell a further −2.7% (the worst print of the cycle), traffic −2.2%, GAAP EPS −18.2% y/y to $1.51, adjusted EPS −3.9% to $1.78, GAAP operating margin compressed to 3.8% from 4.6%. FY2025 guidance was cut to GAAP EPS $7.70-$8.70 / adjusted $7.00-$8.00.</li>
+          <li>The same release confirmed <strong>Michael Fiddelke as incoming CEO</strong>, succeeding Brian Cornell — a leadership change landing at the point of maximum operational pessimism.</li>
+          <li>Stock bottomed near <strong>$83</strong> — roughly 9-10× trailing EPS (using FY2024's $8.86 as a rough anchor), a genuine trough/value multiple for Target's own history.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: the turnaround (Nov 2025 → Sept 2026, $83 → $165)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q4 &amp; FY2025 earnings (Mar 3, 2026):</strong> comp still down (−2.5% Q4, −2.6% full year), but this print largely confirmed the worst was already priced in; initial FY2026 guidance (sales +~2%, EPS $7.50-$8.50) gave the market a floor. New CEO Fiddelke laid out priorities: merchandising authority, elevated shopping experience, technology.</li>
+          <li>Board refreshed with retail/merchandising expertise — <strong>John Hoke</strong> (former Nike Chief Innovation/Design Officer) and <strong>Stephen Bratspies</strong> (former HanesBrands CEO, former Walmart Chief Merchandising Officer) both joined the board (effective Mar 1 and Apr 1, 2026).</li>
+          <li><strong>Q1 FY2026 (May 20, 2026): the inflection.</strong> Comp sales swung to <strong>+5.6%</strong> (traffic +4.4%, ticket +1.1%) — a dramatic reversal from four straight negative quarters. Adjusted EPS +31.6% y/y. Guidance raised (sales +~4%, EPS toward the high end of $7.50-$8.50). Stock re-rated sharply higher on the proof the turnaround was real.</li>
+          <li><strong>Q2 FY2026 (Aug 19, 2026):</strong> comp sales +3.8% (still traffic-led, +3.6%), guidance raised again (sales +~5%, EPS $9.90-$10.90 — a range inflated by the one-time $994M/$1.65-per-share tariff refund, which management explicitly excludes from any forward-looking commentary). Stock reached <strong>~$165</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> the market has now paid up for two consecutive quarters of proof that the turnaround (new CEO, refreshed merchandising-savvy board, "style and newness" investment, price cuts) is working — traffic-led comps, not just price/mix. But the stock has gone from a trough ~9-10× multiple to something closer to ~18-21× depending which EPS base you use (Section 8), and one-time tariff-refund cash is inflating the reported FY2026 EPS range investors are anchoring to. The live debate is whether +3-6% traffic-led comps are the new sustainable run-rate, or whether this is a normal post-trough bounce that decelerates back toward Target's more modest historical low-single-digit growth once easy comparisons roll off.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of ~$165)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>~$165</td></tr>
+              <tr><td>TTM P/E (GAAP, incl. $994M tariff refund)</td><td>~17.1×</td></tr>
+              <tr><td>TTM P/E (ex-tariff-refund, cleaner)</td><td>~20.7×</td></tr>
+              <tr><td>FY2026E P/E (guided GAAP/adj. EPS $9.90-$10.90 midpoint $10.40, incl. tariff refund)</td><td>~15.9×</td></tr>
+              <tr><td>FY2026E P/E (ex-tariff-refund, approx. $8.25-$9.25 midpoint $8.75)</td><td>~18.9×</td></tr>
+              <tr><td>Dividend yield (~$4.52-4.56/share)</td><td>~2.7%</td></tr>
+              <tr><td>FCF yield (TTM FCF ~$4.5B / ~$74B cap)</td><td>~6.0%</td></tr>
+              <tr><td>Approx. trailing multiple, Sept 2025 (~$97)</td><td>~11× (approx., on FY2024's $8.86 EPS)</td></tr>
+              <tr><td>Approx. trailing multiple, Nov 2025 low (~$83)</td><td>~9-10× (approx.)</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>n/a — not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the user-provided anchor of <strong>~$74B market cap at $165</strong> (implied ~448M shares — close to, and within rounding of, the ~455-457M diluted shares reported in the 10-K/10-Q), <strong>market cap ($B) ≈ share price ($) × 0.448</strong>. Note buybacks are currently suspended, so the share count (and this multiplier) should stay roughly stable near-term.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$70</td><td class="num">~$31B</td><td>Bear-case low</td></tr>
+              <tr><td class="num">$77</td><td class="num">~$35B</td><td>Bear-case high</td></tr>
+              <tr><td class="num">$83</td><td class="num">~$37B</td><td>Nov 2025 low</td></tr>
+              <tr><td class="num">$97</td><td class="num">~$43B</td><td>~1-yr-ago (Sept 2025) level</td></tr>
+              <tr><td class="num">$111</td><td class="num">~$50B</td><td>Low-base low</td></tr>
+              <tr><td class="num">$119</td><td class="num">~$53B</td><td>Low-base high</td></tr>
+              <tr><td class="num">$162</td><td class="num">~$73B</td><td>Base-case low</td></tr>
+              <tr><td class="num">$165</td><td class="num">~$74B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$171</td><td class="num">~$77B</td><td>Base-case high</td></tr>
+              <tr><td class="num">$205</td><td class="num">~$92B</td><td>Bull-case low</td></tr>
+              <tr><td class="num">$215</td><td class="num">~$96B</td><td>Bull-case high</td></tr>
+              <tr><td class="num">$260</td><td class="num">~$117B</td><td>Blue-sky low</td></tr>
+              <tr><td class="num">$276</td><td class="num">~$124B</td><td>Blue-sky high</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption (ex-tariff, "clean" basis)</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $165</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — turnaround stalls, traffic-led comps fade back to negative as price investment fails to sustain volume, margin gives back recent gains</td><td>FY2027E clean EPS ~$7.00</td><td class="num">10-11×</td><td class="num"><strong>$70–$77</strong></td><td class="num">−53% to −58%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — comp growth decelerates to low-single-digit as easy comparisons roll off; market re-applies a skeptical "is this durable" discount</td><td>FY2027E clean EPS ~$8.50</td><td class="num">13-14×</td><td class="num"><strong>$111–$119</strong></td><td class="num">−28% to −33%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — turnaround holds at a more modest, sustainable +2-4% comp pace; clean EPS roughly matches FY2026 guidance ex-tariff run-rate</td><td>FY2027E clean EPS ~$9.00</td><td class="num">18-19×</td><td class="num"><strong>$162–$171</strong></td><td class="num">−2% to +4%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — traffic-led mid-single-digit comps sustain, merchandising/owned-brand refresh and advertising (Roundel) keep compounding, margin recovers toward pre-decline levels</td><td>FY2027E clean EPS ~$10.25</td><td class="num">20-21×</td><td class="num"><strong>$205–$215</strong></td><td class="num">+24% to +30%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — full multi-year re-rating back toward Target's own 2021 boom-era multiple on durable double-digit comp/EPS growth</td><td>FY2028E clean EPS ~$11.50</td><td class="num">23-24×</td><td class="num"><strong>$260–$276</strong></td><td class="num">+58% to +67%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $165 ≈ 28-58%</strong> if the turnaround proves to be a post-trough bounce rather than a durable trend (bear/low-base zone $70-$119).</li>
+          <li><strong>Upside potential from $165 ≈ 24-67% over 1-2 years</strong> if traffic-led comps sustain and the multiple keeps re-rating toward Target's own historical highs, plus a ~2.7%/yr dividend.</li>
+          <li><strong>Skew:</strong> more favorable than it looks at first glance — even the "base case" (comps settle at a modest, credible +2-4%) is roughly flat from here, and a <strong>~6% FCF yield</strong> provides real downside ballast that neither WMT nor HD offer at their respective prices. The bear case requires an actual reversal of the traffic trend, not just deceleration.</li>
+          <li><strong>Better entry:</strong> risk/reward was extraordinary near the <strong>Nov 2025 low (~$83, ~9-10× trough EPS)</strong> — that level required believing in a turnaround nobody had yet proven; today's ~$165 has proof of concept but has already re-rated most of the way to price it in.</li>
+          <li><strong>Trim / avoid zone:</strong> above <strong>$210-$220</strong> without confirmation that the +3-6% traffic-led comp pace is durable through at least one more holiday-quarter cycle — that level implies bull-case multiple expansion on only two quarters of proof.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Two straight quarters of <strong>traffic-led</strong> comp growth (+4.4%, +3.6%) — the highest-quality turnaround signal</td><td>Only two quarters of proof after four quarters of decline — too early to call it structural</td></tr>
+              <tr><td>New CEO (Fiddelke) + merchandising-savvy board additions (ex-Nike, ex-Walmart/HanesBrands) sharpening execution</td><td>Leadership change itself is a source of strategy-continuity risk</td></tr>
+              <tr><td>Advertising (Roundel) +41% FY2025 / +28.6% Q2 — a high-margin, fast-growing profit pool most peers lack at this scale</td><td>Credit-card profit-sharing −9.4% FY2025 — a quiet, offsetting high-margin decline</td></tr>
+              <tr><td>Inventory discipline intact through the turnaround (inventory growth well below sales growth) — no markdown risk building</td><td>FY2025 FCF fell 37% on rising capex + working capital; TTM FCF has only partially recovered</td></tr>
+              <tr><td>~6% FCF yield at $165 — genuinely inexpensive vs. WMT/HD on this metric</td><td>Buybacks suspended even as the stock nearly doubled — management isn't putting its own cash behind the rally</td></tr>
+              <tr><td>Ex-tariff EPS growth of +20% (Q2) is real, management-confirmed, high-quality growth</td><td>FY2026 guided EPS ($9.90-$10.90) is inflated by a one-time $994M tariff refund that will not repeat</td></tr>
+              <tr><td>Stock still well below its own 2021 boom-era multiple — room to re-rate further if the trend holds</td><td>Stock has already round-tripped most of its de-rating (~9-10× to ~18-21×) on limited data</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 comps (report expected ~mid-November 2026)</strong> — the single most important print: does traffic-led growth persist through the holiday build-up, or fade back toward flat/negative?</li>
+          <li><strong>Holiday quarter (Q4 FY2026, report ~March 2027)</strong> — Target's biggest profit quarter; the real test of whether the "style and newness" merchandising refresh works at scale during peak season.</li>
+          <li><strong>Advertising (Roundel) growth sustaining 25-40%+</strong> — needs to keep compounding to offset credit-card profit-sharing declines and support margin mix.</li>
+          <li><strong>Whether buybacks resume</strong> — a resumption would signal management confidence the turnaround/balance sheet can support returning cash again.</li>
+          <li><strong>Home Furnishings &amp; Décor and Apparel</strong> — the two weakest categories; a turn here would confirm broad-based (not just Beauty/Hardlines) demand recovery.</li>
+          <li><strong>Gross margin ex-tariff-refund trend</strong> — needs to keep expanding (management cites ~100 bps underlying in Q2) for the "real" margin story to hold once the tariff comp rolls off.</li>
+          <li><strong>FY2027 initial guidance (~March 2027)</strong> — the market's real referendum on whether the current comp/EPS pace is the new normal.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/27419/000002741926000042/tgt-20260801.htm">10-Q Q2 FY2026</a> — period ended Aug 1, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/tgt-20260131.htm">10-K FY2025</a> — period ended Jan 31, 2026 (segment detail: Note 27, "Segment Reporting"; one-time items: Notes on Interchange Fee Settlements and Business Transformation Costs)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/27419/000002741925000115/a2025q2ex-99.htm">Q2 FY2025 earnings release</a> (Aug 20, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/27419/000002741925000123/a2025q3ex-99.htm">Q3 FY2025 earnings release</a> (Nov 19, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/27419/000002741926000012/a2025q4ex-99.htm">Q4 &amp; FY2025 earnings release</a> (Mar 3, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/27419/000002741926000020/a2026q1ex-99.htm">Q1 FY2026 earnings release</a> (May 20, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/27419/000002741926000034/a2026q2ex-99.htm">Q2 FY2026 earnings release</a> (Aug 19, 2026)</li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000027419&type=10-K">SEC EDGAR — all Target filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Target Corporation SEC filings and earnings releases; fiscal year ends the Saturday closest to Jan 31 (FY2025 ended Jan 31, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

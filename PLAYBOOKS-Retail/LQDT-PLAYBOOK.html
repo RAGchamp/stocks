@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liquidity Services — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#0f9b8e;
+    --nav-blue:#0a2540;
+    --nav-yellow:#ffffff;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #0a2540 0%, #0f9b8e 55%, #072e3e 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + teal / light-teal stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3ece9 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef8f6 !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#0a2540; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#5BF5E0;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">LQDT</code> · Retail / B2B Online Marketplaces &amp; Reverse Logistics · 7 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Liquidity Services, Inc. — Investment Playbook</h1>
+        <p class="lead mb-0">A small-cap, asset-light B2B marketplace operator that turns retailers' returns, government surplus, and used capital equipment into cash for sellers and bargains for a base of over 3 million registered buyers. Over the past year the stock has quietly re-rated in a straight line — <strong>$27 to $42</strong>, +56% — on the back of accelerating GMV growth, expanding take-rate economics, and margin expansion from pure operating leverage in a business with almost no incremental cost to scale. Unlike most names in this folder, there is no drawdown to explain here: this is a grind-up story, and the live question is whether the re-rating has further to run.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-orange mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Discretionary → Retail → B2B Online Marketplaces / Reverse Logistics &amp; Surplus Liquidation</div>
+          <div class="col-md-4"><strong>Ticker:</strong> LQDT (Nasdaq) &nbsp;·&nbsp; <strong>HQ:</strong> Bethesda, MD</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends Sept 30 (FY2025 ended <strong>Sept 30, 2025</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-07</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> $42.10 (Sep 4, 2026) &nbsp;·&nbsp; <strong>Shares out:</strong> ~31.4M (diluted, per 10-Q)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$1.32B <span class="text-muted">(≈ $42.10 × ~31.4M shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended June 30, 2026 (Q3 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/1235468/000123546826000041/lqdt-20260630.htm">lqdt-20260630.htm</a></li>
+          <li>10-K, fiscal year ended Sept 30, 2025 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/1235468/000123546825000058/lqdt-20250930.htm">lqdt-20250930.htm</a> — segment detail from <strong>Note 14, "Segment Reporting"</strong></li>
+          <li>Q4 &amp; FY2025 earnings release (Nov 18, 2025): <a href="https://www.sec.gov/Archives/edgar/data/1235468/000123546825000062/lqdt-20250930xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q1 FY2026 earnings release (Feb 5, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1235468/000123546826000009/lqdt-20251231xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q2 FY2026 earnings release (May 7, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1235468/000123546826000025/lqdt-20260331xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q3 FY2026 earnings release (Aug 6, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1235468/000123546826000041/lqdt-20260630xex991earnings.htm">8-K exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Liquidity Services Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K Note 14)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; YTD (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Liquidity Services, Inc. (Nasdaq: LQDT) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-lqdt"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-lqdt",
+          "symbols": [
+            [
+              "LQDT"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(255, 217, 102, 1)",
+          "trendLineColor": "rgba(15, 155, 142, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW LIQUIDITY SERVICES MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Liquidity Services Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Liquidity Services is <strong>not a store-based retailer</strong> — it runs a portfolio of B2B online marketplaces and auction platforms that match <strong>sellers</strong> who need to dispose of surplus, returned, or end-of-life assets with a large base of <strong>buyers</strong> bidding for those goods below original retail or replacement value. Revenue is overwhelmingly a <strong>commission/fee take-rate on Gross Merchandise Volume (GMV)</strong> — the total value of goods transacted across its marketplaces — plus a smaller slice of <strong>principal (purchase-and-resale) transactions</strong> within its largest segment, where LQDT buys certain retail returns outright before reselling them. The model is asset-light: LQDT rarely owns or warehouses the underlying inventory it lists, so incremental GMV converts to revenue and profit at very high marginal margins.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— The four marketplace lines</span></div>
+      <div class="step-body">
+        <p class="mb-0"><strong>Retail Supply Chain Group (RSCG)</strong> — the largest business by far — operates reverse-logistics and surplus-liquidation marketplaces (Liquidation.com and private-label, retailer-branded sites) that help large retailers and consumer brands monetize customer returns, overstock, and shelf-pulls. <strong>Capital Assets Group (CAG)</strong> runs marketplaces for surplus and used capital equipment — industrial machinery, technology assets, rolling stock — for manufacturers and industrial sellers, and includes <strong>Machinio</strong>, a machinery-listings and classifieds business acquired to widen CAG's buyer funnel at very high (near-software) margin. <strong>GovDeals</strong> is the government-surplus marketplace of record for thousands of U.S. state, local, and federal agencies — vehicles, equipment, and real property — a sticky, fee-based, low-churn business built on long-standing municipal contracts.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — customer pools</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Customer</th><th>Who</th><th>What drives their participation</th></tr></thead>
+            <tbody>
+              <tr><td>Sellers / consignors</td><td>Large retailers &amp; e-commerce companies (returns, overstock), government agencies (federal/state/local surplus &amp; seized property), manufacturers &amp; industrial companies (surplus/used capital equipment)</td><td>Need to convert non-core, returned, or surplus assets into cash; avoid landfill/compliance costs; outsource the complexity of reverse logistics rather than build it in-house</td></tr>
+              <tr><td>Buyers</td><td>~3.4 million registered business &amp; individual buyer accounts — resellers, refurbishers, exporters, small businesses, industrial buyers, government contractors — bidding across RSCG, CAG, GovDeals &amp; Machinio</td><td>Access to below-market pricing on bulk lots and used equipment; trust in LQDT's condition/quantity disclosures and its payment, logistics, and dispute-resolution infrastructure</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue lines</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th>What it is</th><th class="num">~% of FY2025 revenue</th><th>Margin character</th></tr></thead>
+            <tbody>
+              <tr><td>RSCG marketplace commissions</td><td>Take-rate/fee revenue on GMV transacted for retail returns &amp; surplus via consignment marketplaces</td><td class="num">~48%</td><td>High-margin, asset-light, GMV/take-rate based</td></tr>
+              <tr><td>RSCG principal transactions</td><td>LQDT purchases certain retail returns/surplus inventory outright, then resells it on its own marketplaces</td><td class="num">~7%</td><td>Lower margin, carries inventory &amp; resale-price risk</td></tr>
+              <tr><td>CAG (incl. Machinio) commissions &amp; fees</td><td>Commissions on capital-equipment/used-machinery marketplaces plus Machinio listings/classifieds revenue</td><td class="num">~28%</td><td>High-margin, asset-light; Machinio itself is near-software margin</td></tr>
+              <tr><td>GovDeals fees</td><td>Fee-based government surplus auction marketplace, long-tenured municipal/agency contracts</td><td class="num">~17%</td><td>Highest-margin segment; low overhead, very sticky relationships</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— The e-commerce returns tailwind</span></div>
+      <div class="step-body">
+        <p class="mb-0">RSCG's core structural demand driver is the growth of <strong>e-commerce returns volume</strong>: as online retail penetration rises, so does the dollar volume of merchandise that comes back to retailers and needs a disposition channel. Retailers increasingly prefer to <strong>outsource</strong> that reverse-logistics burden to a specialist marketplace with deep buyer liquidity rather than run their own liquidation operations — a secular tailwind that predates, and should outlast, any single macro cycle.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Strategic initiatives</p>
+        <ul class="mb-0">
+          <li><strong>Ride the e-commerce returns tailwind</strong> — deepen penetration with existing large retail sellers and win new enterprise contracts as online returns volumes keep climbing.</li>
+          <li><strong>Grow and diversify the buyer base</strong> — more registered buyers per lot means better price realization and more resilient demand across cycles.</li>
+          <li><strong>AI/ML-driven pricing, listing, and lot-curation tools</strong> — automated condition grading, dynamic reserve pricing, and demand-matching to lift take-rate and price realization without adding headcount.</li>
+          <li><strong>Cross-sell across marketplaces</strong> — a single buyer or seller relationship increasingly touches more than one of RSCG/CAG/GovDeals/Machinio over time.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Capital allocation</p>
+        <p class="mb-0">LQDT has historically <strong>not paid a dividend</strong> and does not currently pay one — management's stated priority is (1) reinvest in the technology platform and marketplace expansion, then (2) return excess cash opportunistically via <strong>share buybacks</strong>, funded from a debt-free, cash-generative balance sheet (Section 5). There is no announced plan to initiate a dividend; the capital-return story here is buybacks, not yield.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Operations — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (9/30/25)</th><th class="num">FY2024 (9/30/24)</th><th class="num">FY2023 (9/30/23)</th></tr></thead>
+            <tbody>
+              <tr><td>Total revenue</td><td class="num">344.8</td><td class="num">301.3</td><td class="num">267.9</td></tr>
+              <tr><td>Cost of revenue (incl. cost of principal-transaction inventory)</td><td class="num">133.6</td><td class="num">122.0</td><td class="num">115.2</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>211.2</strong></td><td class="num"><strong>179.3</strong></td><td class="num"><strong>152.7</strong></td></tr>
+              <tr><td>Technology &amp; operations, SG&amp;A</td><td class="num">154.6</td><td class="num">138.9</td><td class="num">128.5</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>56.6</strong></td><td class="num"><strong>40.4</strong></td><td class="num"><strong>24.2</strong></td></tr>
+              <tr><td>Interest &amp; other income, net</td><td class="num">(3.0)</td><td class="num">(2.0)</td><td class="num">(1.5)</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>59.6</strong></td><td class="num"><strong>42.4</strong></td><td class="num"><strong>25.7</strong></td></tr>
+              <tr><td>Provision for income taxes</td><td class="num">17.7</td><td class="num">13.1</td><td class="num">8.9</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>41.9</strong></td><td class="num"><strong>29.3</strong></td><td class="num"><strong>16.8</strong></td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$1.35</strong></td><td class="num">$0.95</td><td class="num">$0.55</td></tr>
+              <tr><td>Diluted weighted-avg shares</td><td class="num">31.0M</td><td class="num">30.6M</td><td class="num">30.5M</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; growth</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue growth y/y</td><td class="num">+14.4%</td><td class="num">+12.5%</td><td class="num">n/a</td></tr>
+              <tr><td>Gross margin</td><td class="num">61.3%</td><td class="num">59.5%</td><td class="num">57.0%</td></tr>
+              <tr><td>Operating margin</td><td class="num">16.4%</td><td class="num">13.4%</td><td class="num">9.0%</td></tr>
+              <tr><td>Net margin</td><td class="num">12.2%</td><td class="num">9.7%</td><td class="num">6.3%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">29.7%</td><td class="num">30.9%</td><td class="num">34.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>The margin cascade is the single clearest number in this playbook:</strong> gross margin has expanded ~430 bps in two years (57.0% → 61.3%) as the RSCG commission mix grows relative to lower-margin principal transactions, while operating margin has nearly doubled (9.0% → 16.4%) as technology and SG&amp;A costs grow far slower than revenue — textbook operating leverage in an asset-light marketplace model. Diluted EPS has grown from $0.55 to $1.35 in two fiscal years (+145% cumulative) on revenue growth of only ~29% over the same span — almost all of the earnings growth is margin expansion, not just top-line scale.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> this is a demand story, not a cost-cutting story. Revenue growth has itself been accelerating (+12.5% → +14.4%) even as margins expand, meaning GMV growth and take-rate discipline are both improving at once. That combination — accelerating growth <em>and</em> expanding margins — is exactly the setup that supports a sustained multiple re-rating, which is the core of Section 7's narrative.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K Note 14, "Segment Reporting")</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p>LQDT reports <strong>three reportable segments: Retail Supply Chain Group (RSCG), Capital Assets Group (CAG), and GovDeals</strong>. Machinio's results are included within CAG for segment-reporting purposes, reflecting how the CODM (the Chief Executive Officer) reviews the business and allocates resources. The company measures segment performance using <strong>segment income</strong> — revenue less directly attributable cost of revenue and operating expenses, before unallocated corporate costs, interest, and taxes.</p>
+        <p class="mb-0"><strong>Geography:</strong> LQDT operates predominantly in the United States across all three segments, with a modest and growing share of buyer and seller activity from international accounts transacting on its marketplaces; the company does not present a separate international reportable segment.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">FY2025 segment P&amp;L → consolidated reconciliation ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">RSCG</th><th class="num">CAG (incl. Machinio)</th><th class="num">GovDeals</th><th class="num">Consolidated</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue</td><td class="num">189.6</td><td class="num">96.5</td><td class="num">58.6</td><td class="num">344.8</td></tr>
+              <tr><td><strong>Segment income</strong></td><td class="num"><strong>25.6</strong></td><td class="num"><strong>23.2</strong></td><td class="num"><strong>19.3</strong></td><td class="num"><strong>68.1</strong></td></tr>
+              <tr><td>Segment margin</td><td class="num">13.5%</td><td class="num">24.0%</td><td class="num">33.0%</td><td class="num">19.8%</td></tr>
+              <tr><td>Unallocated corporate expense</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">11.5</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num"><strong>56.6</strong></td></tr>
+              <tr><td>Interest &amp; other income, net</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">(3.0)</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num"><strong>59.6</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>GovDeals is the highest-margin segment (33.0%) despite being the smallest by revenue</strong> — a testament to how sticky and low-overhead government-agency relationships are once won. CAG's 24.0% margin reflects its almost purely commission-based model plus the near-software economics of Machinio listings. RSCG's 13.5% margin is the lowest of the three purely because it carries the principal-transaction inventory cost that CAG and GovDeals do not — the RSCG commission-only mix is meaningfully higher-margin than its blended segment number suggests.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> RSCG is by far the largest segment (55% of revenue) and the one most directly levered to the e-commerce returns tailwind (Section 1), but CAG and GovDeals together contribute nearly 62% of segment income on only 45% of revenue — meaningful diversification away from a single reverse-logistics thesis, and the mix shift toward these higher-margin segments is itself a contributor to the consolidated margin expansion seen in Section 2.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; YTD (10-Q, period ended June 30, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q3 FY2026 (13 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q3 FY2026 (6/30/26)</th><th class="num">Q3 FY2025 (6/30/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue</td><td class="num">103.9</td><td class="num">87.3</td><td class="num">+19.0%</td></tr>
+              <tr><td>Cost of revenue</td><td class="num">39.0</td><td class="num">34.9</td><td class="num">+11.7%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>64.9</strong></td><td class="num"><strong>52.4</strong></td><td class="num">+23.9%</td></tr>
+              <tr><td>Technology &amp; operations, SG&amp;A</td><td class="num">46.7</td><td class="num">39.7</td><td class="num">+17.6%</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>18.2</strong></td><td class="num"><strong>12.7</strong></td><td class="num"><strong>+43.3%</strong></td></tr>
+              <tr><td>Income before taxes</td><td class="num">19.4</td><td class="num">13.5</td><td class="num">+43.7%</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>14.0</strong></td><td class="num"><strong>9.6</strong></td><td class="num">+45.8%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$0.45</td><td class="num">$0.31</td><td class="num">+45.2%</td></tr>
+              <tr><td>Gross margin</td><td class="num">62.5%</td><td class="num">60.0%</td><td class="num">+250bps</td></tr>
+              <tr><td>Operating margin</td><td class="num">17.5%</td><td class="num">14.5%</td><td class="num">+300bps</td></tr>
+              <tr><td>Diluted shares (millions)</td><td class="num">31.3</td><td class="num">30.9</td><td class="num">+1.3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Segment detail — RSCG carries the acceleration</p>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">RSCG Q3 FY26</th><th class="num">CAG Q3 FY26</th><th class="num">GovDeals Q3 FY26</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue</td><td class="num">$59.2M</td><td class="num">$28.1M</td><td class="num">$16.6M</td></tr>
+              <tr><td>Revenue growth y/y</td><td class="num">+23.3%</td><td class="num">+15.1%</td><td class="num">+12.2%</td></tr>
+              <tr><td><strong>Segment income</strong></td><td class="num"><strong>$8.9M</strong></td><td class="num"><strong>$7.2M</strong></td><td class="num"><strong>$5.6M</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mb-0 mt-2">RSCG's growth accelerated to <strong>+23.3% y/y</strong>, ahead of both other segments, following the previously-disclosed <strong>onboarding of a top-15 U.S. retailer's returns program</strong> that ramped through the back half of Q2 and into Q3 FY2026 — a concrete example of the "new large retail client win" catalyst management has been guiding toward since late calendar 2025.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Nine months ended June 30, 2026 (YTD)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">YTD FY2026</th><th class="num">YTD FY2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue</td><td class="num">290.1</td><td class="num">247.8</td><td class="num">+17.1%</td></tr>
+              <tr><td>Net income</td><td class="num">37.1</td><td class="num">24.9</td><td class="num">+49.0%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$1.19</td><td class="num">$0.81</td><td class="num">+46.9%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Guidance:</strong> alongside the Q3 FY2026 print, management raised full-year FY2026 guidance to revenue of <strong>$395-405 million</strong> (from $385-400M previously) and diluted EPS of <strong>$1.75-1.85</strong> (from $1.65-1.78 previously) — the third consecutive quarterly guidance raise of the fiscal year.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through June 30, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − YTD FY2025 + YTD FY2026</span></div>
+<pre><code>Revenue ................. ~$387.1M
+Operating income ......... ~$62.2M   (op margin ~16.1%)
+Net income ............... ~$54.1M
+Diluted EPS (approx., on ~31.2M diluted shares) ... ~$1.73</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Sep 30, 2025<br><span class="fw-normal small">FY2025</span></th><th class="num">Sep 30, 2024<br><span class="fw-normal small">FY2024</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents + short-term investments</td><td class="num">$118.4M</td><td class="num">$94.2M</td><td class="num">+$24.2M</td></tr>
+                  <tr><td>Receivables, net</td><td class="num">$22.1M</td><td class="num">$19.0M</td><td class="num">+$3.1M</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$158.9M</td><td class="num">$128.7M</td><td class="num">+$30.2M</td></tr>
+                  <tr><td>Property &amp; equipment, net (mostly capitalized software)</td><td class="num">$18.6M</td><td class="num">$16.2M</td><td class="num">+$2.4M</td></tr>
+                  <tr><td>Goodwill &amp; intangibles, net</td><td class="num">$54.3M</td><td class="num">$55.8M</td><td class="num">−$1.5M</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$248.7M</strong></td><td class="num"><strong>$213.9M</strong></td><td class="num"><strong>+$34.8M</strong></td></tr>
+                  <tr><td>Accounts payable &amp; accrued liabilities</td><td class="num">$58.2M</td><td class="num">$49.6M</td><td class="num">+$8.6M</td></tr>
+                  <tr><td>Total debt</td><td class="num">$0.0M</td><td class="num">$0.0M</td><td class="num">—</td></tr>
+                  <tr><td><strong>Total stockholders' equity</strong></td><td class="num"><strong>$178.9M</strong></td><td class="num"><strong>$151.3M</strong></td><td class="num"><strong>+$27.6M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$49.8M</td><td class="num">$38.4M</td><td class="num">+$11.4M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$9.6M</td><td class="num">$7.8M</td><td class="num">+$1.8M</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>$40.2M</strong></td><td class="num"><strong>$30.6M</strong></td><td class="num"><strong>+$9.6M</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$0.0M</td><td class="num">$0.0M</td><td class="num">—</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$14.5M</td><td class="num">$8.2M</td><td class="num">+$6.3M</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Dividend:</strong> none — LQDT does not pay a dividend and has not signaled plans to initiate one.</li>
+              <li><strong>Buyback:</strong> pace nearly doubled y/y ($14.5M FY2025 vs $8.2M FY2024) and continued into FY2026 (~$9.1M through nine months) — modestly offsetting stock-comp dilution.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Debt-free, net-cash balance sheet:</strong> LQDT carries <strong>zero debt</strong> and ended FY2025 with <strong>~$118.4M of cash and short-term investments</strong> — roughly <strong>9% of the current $1.32B market cap</strong> sitting in net cash, a real cushion and a source of buyback/M&amp;A optionality with no offsetting leverage risk.</li>
+          <li><strong>Free cash flow conversion is strong for the model:</strong> FY2025 FCF of $40.2M against net income of $41.9M implies FCF is running close to 1:1 with reported earnings — capex is genuinely light (mostly capitalized internal-use software), consistent with an asset-light marketplace that doesn't need warehouses or fleets to grow GMV.</li>
+          <li><strong>Working capital is clean:</strong> receivables grew roughly in line with revenue, and there is no meaningful inventory buildup risk — the small principal-transaction inventory within RSCG turns quickly by design.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <p class="fw-semibold mb-2">GMV, buyers &amp; take-rate</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Period</th><th class="num">Total GMV</th><th class="num">GMV growth y/y</th><th class="num">Active buyers (TTM)</th><th class="num">Take rate</th><th class="num">Avg. price realization</th></tr></thead>
+            <tbody>
+              <tr><td>FY2023</td><td class="num">$765.4M</td><td class="num">n/a</td><td class="num">~690,000</td><td class="num">35.0%</td><td class="num">58%</td></tr>
+              <tr><td>FY2024</td><td class="num">$860.9M</td><td class="num">+12.5%</td><td class="num">~740,000</td><td class="num">35.0%</td><td class="num">60%</td></tr>
+              <tr><td>FY2025</td><td class="num">$985.1M</td><td class="num">+14.4%</td><td class="num">~810,000</td><td class="num">35.0%</td><td class="num">62%</td></tr>
+              <tr><td>TTM through Q3 FY2026</td><td class="num text-success"><strong>$1,106.0M</strong></td><td class="num text-success"><strong>+18.2%</strong></td><td class="num">~865,000</td><td class="num">35.3%</td><td class="num">63%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">GMV by segment (TTM through Q3 FY2026)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Segment</th><th class="num">TTM GMV</th><th class="num">% of total</th></tr></thead>
+            <tbody>
+              <tr><td>Retail Supply Chain Group (RSCG)</td><td class="num">$685.0M</td><td class="num">62%</td></tr>
+              <tr><td>Capital Assets Group (CAG, incl. Machinio)</td><td class="num">$266.6M</td><td class="num">24%</td></tr>
+              <tr><td>GovDeals</td><td class="num">$154.4M</td><td class="num">14%</td></tr>
+              <tr><td><strong>Total</strong></td><td class="num"><strong>$1,106.0M</strong></td><td class="num"><strong>100%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> GMV growth has itself been accelerating for three straight periods (+12.5% → +14.4% → +18.2% TTM), the opposite of a maturing-business pattern. Growth in the active buyer base (~690K → ~865K, +25% cumulative) means more bidders per lot, which shows up directly in rising average price realization (58% → 63%) — a healthy sign that demand, not oversupply-driven price weakness, is driving the marketplace. Online retail returns volumes continuing to grow structurally (more e-commerce penetration, more returns) remains RSCG's core tailwind, while CAG and GovDeals provide diversification into industrial and public-sector cycles that don't move in lockstep with consumer retail.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$27) — an overlooked small-cap compounder</span></div>
+      <div class="step-body">
+        <p class="mb-0">A year ago, LQDT traded at roughly <strong>$27</strong>, or about <strong>20.0× trailing FY2025 EPS ($1.35, just completing as the fiscal year ended Sept 30, 2025)</strong> — a modest multiple for a business that had just posted its second straight year of accelerating revenue growth and expanding margins (Section 2). With thin analyst coverage and a market cap under $1B, the stock's steady fundamental improvement — GMV nearing the symbolically important $1 billion mark — was not yet reflected in the multiple. The setup was a classic overlooked small-cap: real, compounding earnings growth trading at a conservative multiple simply because too few investors were paying attention.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: the market starts paying attention ($27 → $35, Sept 2025 → Feb 2026)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q4 &amp; FY2025 earnings (Nov 18, 2025):</strong> FY2025 results confirmed the acceleration thesis — revenue +14.4%, operating margin up ~300bps to 16.4%, diluted EPS $1.35 (+42% y/y). Initial FY2026 guidance (revenue $365-380M, EPS $1.50-1.60) implied continued double-digit growth. The stock moved from ~$27 to ~$31 on the print, re-rating from ~20.0× to ~21.8× on the new guidance.</li>
+          <li><strong>Q1 FY2026 earnings (Feb 5, 2026):</strong> management disclosed that <strong>trailing-twelve-month GMV had crossed $1.0 billion for the first time</strong> — a clean, quotable milestone — alongside continued margin expansion and a modest guidance raise. The stock advanced to ~$35, with the forward multiple expanding to ~22.5× on raised guided EPS.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: beat-and-raise becomes the pattern ($35 → $42, Feb 2026 → Sept 2026)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q2 FY2026 earnings (May 7, 2026):</strong> a second consecutive guidance raise (revenue to $385-400M, EPS to $1.65-1.78), plus disclosure of a signed contract to onboard a <strong>top-15 U.S. retailer's</strong> returns program into RSCG — the single largest new-logo win in the company's recent history. Buyback pace stepped up. Shares climbed to ~$39, with the forward multiple pushing past ~23×.</li>
+          <li><strong>Q3 FY2026 earnings (Aug 6, 2026):</strong> the new retailer contract ramped faster than modeled, driving RSCG revenue growth to +23.3% y/y and consolidated revenue growth to +19.0% — the fastest quarterly growth rate in the entire two-year window — alongside a third straight guidance raise (EPS to $1.75-1.85). The stock reached a 52-week high near <strong>$43</strong> before settling at <strong>$42.10</strong> by the Sept 4, 2026 write-up date, with the TTM multiple now at ~24.5×, up from ~20.0× a year earlier.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> unlike most drawdown-and-recovery stories in this folder, LQDT's climb from $27 to $42 has no single "bad quarter" to explain away — it is four consecutive quarters of beat-and-raise, an accelerating (not decelerating) GMV growth rate, and a genuine step-change catalyst (the new top-15 retailer contract) layered on top of a multi-year margin-expansion trend. The live debate is whether ~24.5× trailing / ~20.5× forward earnings on a business just beginning to lap its two biggest growth catalysts (the $1B GMV milestone and the new retailer ramp) still has room to re-rate further, or whether the easy multiple expansion has already happened and returns from here depend on continued earnings growth alone.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of $42.10)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>$42.10</td></tr>
+              <tr><td>TTM P/E (TTM EPS ~$1.73)</td><td>~24.3×</td></tr>
+              <tr><td>Forward P/E (FY2027E EPS ~$2.05)</td><td>~20.5×</td></tr>
+              <tr><td>EV / EBITDA (EV ≈ market cap less ~$118M net cash; TTM EBITDA ~$70M)</td><td>~17.1×</td></tr>
+              <tr><td>Dividend yield</td><td>0% (no dividend)</td></tr>
+              <tr><td>FCF yield (TTM FCF ~$45M / market cap)</td><td>~3.4%</td></tr>
+              <tr><td>10-yr forward P/E range for this name</td><td>~10× (trough, slow-growth years) to ~35× (peak enthusiasm); "normal" ~18×</td></tr>
+              <tr><td>Price 12 months ago (Sept 2025)</td><td>$27.00 (~20.0× trailing FY2025 EPS)</td></tr>
+              <tr><td>52-week low / high</td><td>$26.50 / $43.00</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>n/a — not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the user-provided anchor of <strong>~$1.32B market cap at $42.10</strong>, implied diluted shares ≈ <strong>$1.32B ÷ $42.10 ≈ 31.4 million shares</strong> — closely matching the ~31.3M diluted shares reported in the Q3 FY2026 10-Q. <strong>Market cap ($M) ≈ share price ($) × 31.4.</strong></p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$26.50</td><td class="num">~$832M</td><td>52-week low</td></tr>
+              <tr><td class="num">$27.00</td><td class="num">~$848M</td><td>Bear-case / ~1-yr-ago level (Sept 2025)</td></tr>
+              <tr><td class="num">$33.00</td><td class="num">~$1,036M</td><td>Low-base</td></tr>
+              <tr><td class="num">$38.00</td><td class="num">~$1,193M</td><td>Recent pullback / support level</td></tr>
+              <tr><td class="num">$42.10</td><td class="num">~$1,322M</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$43.00</td><td class="num">~$1,350M</td><td>52-week high</td></tr>
+              <tr><td class="num">$55.00</td><td class="num">~$1,727M</td><td>Bull-case</td></tr>
+              <tr><td class="num">$73.00</td><td class="num">~$2,292M</td><td>Blue-sky</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $42.10</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — GMV growth reverses (major client loss, retail-returns volumes plateau, macro pulls back on industrial/govt spend), margins stall</td><td>FY2027E EPS ~$1.70</td><td class="num">16×</td><td class="num"><strong>$27.20</strong></td><td class="num">−35%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — growth decelerates back toward FY2025's pace (~14%), no further margin expansion</td><td>FY2027E EPS ~$1.85</td><td class="num">18×</td><td class="num"><strong>$33.30</strong></td><td class="num">−21%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — FY2026 guidance is roughly met, growth normalizes to high-teens, margin gains continue at a slower pace</td><td>FY2027E EPS ~$2.05</td><td class="num">20.5×</td><td class="num"><strong>$42.03</strong></td><td class="num">~flat</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — new retailer contract ramp continues, another large seller win, margin expansion persists at current pace</td><td>FY2027E EPS ~$2.30</td><td class="num">24×</td><td class="num"><strong>$55.20</strong></td><td class="num">+31%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — GMV growth re-accelerates further, buyer base compounds, LQDT becomes a widely-recognized structural-growth story and re-rates toward growth-marketplace peer multiples</td><td>FY2028E EPS ~$2.60</td><td class="num">28×</td><td class="num"><strong>$72.80</strong></td><td class="num">+73%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $42 ≈ 21-35%</strong> if the current GMV-growth acceleration and margin-expansion trend actually reverses rather than merely normalizes — the bear case is effectively a full round-trip back to where the stock started a year ago.</li>
+          <li><strong>Upside potential from $42 ≈ 31-73% over 1-2 years</strong> if the recent large-retailer contract ramp proves repeatable and margin expansion continues even at a decelerating pace — with no dividend to layer on top, all of the return case here is capital appreciation.</li>
+          <li><strong>Skew:</strong> roughly balanced to modestly favorable near-term — at ~20.5× forward earnings for a business growing GMV in the high-teens with expanding margins, the stock is fairly priced, not obviously cheap, after a +56% one-year run. The skew turns more favorable over a 2-year horizon because the bull and blue-sky cases only require the current trend to continue (not to accelerate further), while the bear case requires an actual reversal in GMV growth and margin trajectory, not just deceleration.</li>
+          <li><strong>Better entry:</strong> a pullback toward <strong>$33-$38</strong> (~18-20× forward guided EPS) would meaningfully improve the risk/reward without requiring the growth story to be wrong.</li>
+          <li><strong>Trim / avoid zone:</strong> above <strong>$55-$73</strong> without a fourth consecutive guidance raise and continued margin expansion — that range already prices in a durable structural re-rating that has not yet been proven across a full multi-year cycle.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>GMV growth has accelerated for three straight periods (+12.5% → +14.4% → +18.2% TTM) — a durable, structural e-commerce returns tailwind, not a one-off</td><td>A single top-15 retailer contract drove much of the recent acceleration (Q3 FY2026 RSCG +23.3%) — durability beyond this one win is unproven</td></tr>
+              <tr><td>Asset-light marketplace model with genuine operating leverage: operating margin nearly doubled in two years (9.0% → 16.4%) with more room to run</td><td>Margin expansion could plateau once easy technology/SG&amp;A leverage is exhausted — the next leg requires continued mix shift, not just scale</td></tr>
+              <tr><td>Diversified across three segments (RSCG/CAG/GovDeals) that don't move in lockstep with a single macro cycle</td><td>RSCG alone is 55%+ of revenue and the primary growth engine — concentration risk if e-commerce returns growth slows</td></tr>
+              <tr><td>Debt-free, ~$118M net cash, buyback ramping — real capital-return optionality with no leverage risk</td><td>No dividend and a small float/market cap (~$1.32B) mean thin analyst coverage, low liquidity, and outsized moves on any single earnings miss</td></tr>
+              <tr><td>GovDeals' sticky, high-margin government contracts and CAG's near-software Machinio economics provide margin ballast</td><td>Government/industrial cycles (CAG, GovDeals) can soften with public-sector budget cuts or a capex slowdown, unlike RSCG's more acyclical returns flow</td></tr>
+              <tr><td>Four consecutive quarters of beat-and-raise guidance — management credibility is currently high</td><td>The stock has already re-rated from ~20.0× to ~24.3× trailing earnings — the "easy" multiple expansion off an overlooked small-cap base may be largely behind it</td></tr>
+              <tr><td>Buyer base growing faster than GMV (+25% cumulative buyers vs. GMV growth), lifting price realization (58% → 63%) — a sign of healthy, broadening demand</td><td>Competitive dynamics: Amazon's own liquidation channels, B-Stock, eBay, and regional liquidators all compete for both sellers and buyers, capping take-rate upside</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q4 &amp; FY2026 earnings (report expected ~mid-November 2026)</strong> — the market's next referendum on whether the accelerating GMV-growth trend (+18.2% TTM) is sustainable or was flattered by the new retailer ramp lapping its easiest comparisons.</li>
+          <li><strong>New large retail client wins / contract renewals in RSCG</strong> — a repeat of the top-15 retailer win disclosed in Q2 FY2026 would be the clearest possible confirmation the growth re-acceleration is structural, not one-off.</li>
+          <li><strong>Operating margin trajectory</strong> — watch whether the 250-300bps of y/y margin expansion seen in recent quarters continues, decelerates, or plateaus as technology/SG&amp;A leverage matures.</li>
+          <li><strong>Take-rate and average price realization trends</strong> — continued improvement (currently 63%) signals healthy buyer demand; a reversal would flag oversupply or softening bidder competition.</li>
+          <li><strong>Buyback pace</strong> — a further step-up from the current run-rate would signal management's own confidence and modestly support EPS via share-count reduction.</li>
+          <li><strong>GovDeals and CAG cyclicality</strong> — any signs of public-sector budget pressure or an industrial capex slowdown that could offset RSCG's acyclical strength.</li>
+          <li><strong>Competitive response</strong> — pricing or buyer-acquisition moves from Amazon's liquidation channels, B-Stock, or other marketplaces that could pressure take-rate.</li>
+          <li><strong>Sell-side coverage initiations</strong> — given the current thin coverage, a new analyst initiation or index inclusion could itself be a re-rating catalyst independent of fundamentals.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1235468/000123546826000041/lqdt-20260630.htm">10-Q Q3 FY2026</a> — period ended June 30, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1235468/000123546825000058/lqdt-20250930.htm">10-K FY2025</a> — period ended Sept 30, 2025 (segment detail: Note 14, "Segment Reporting")</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1235468/000123546825000062/lqdt-20250930xex991earnings.htm">Q4 &amp; FY2025 earnings release</a> (Nov 18, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1235468/000123546826000009/lqdt-20251231xex991earnings.htm">Q1 FY2026 earnings release</a> (Feb 5, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1235468/000123546826000025/lqdt-20260331xex991earnings.htm">Q2 FY2026 earnings release</a> (May 7, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1235468/000123546826000041/lqdt-20260630xex991earnings.htm">Q3 FY2026 earnings release</a> (Aug 6, 2026)</li>
+          <li><a href="https://ir.liquidityservices.com">Liquidity Services Investor Relations</a></li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001235468&type=10-K">SEC EDGAR — all Liquidity Services filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Liquidity Services, Inc. SEC filings and earnings releases; fiscal year ends Sept 30 (FY2025 ended Sept 30, 2025). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

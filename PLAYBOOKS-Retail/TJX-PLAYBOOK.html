@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The TJX Companies — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-teal:#0f6e6e;
+    --biz-teal-light:#4fa8a8;
+    --biz-teal-dark:#073f3f;
+    --biz-coral:#ff6f59;
+    --nav-teal:#073f3f;
+    --nav-cream:#ffe3d6;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-teal);
+    color:var(--nav-cream);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-cream);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #073f3f 0%, #0f6e6e 55%, #2fb8ad 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-teal{ border-left:5px solid var(--biz-teal); }
+  .accent-coral{ border-left:5px solid var(--biz-coral); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-teal);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-teal); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:var(--nav-teal); border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:var(--nav-teal) !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:var(--nav-teal); color:var(--nav-cream); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-teal);
+    color:#ffb199;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-teal); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">TJX</code> · Retail / Off-Price Apparel &amp; Home · 6 Sep 2026</span>
+        <h1 class="display-6 fw-bold">The TJX Companies, Inc. — Investment Playbook</h1>
+        <p class="lead mb-0">A steady off-price compounder that got a valuation shock: the stock ran from ~$140 a year ago to ~$168 by June 2026 on an outstanding Q1 FY2027 beat-and-raise (comp +6%, EPS +29%), then fell back to ~$132 by early September — not because the business broke, but because a second straight beat-and-raise quarter (Q2 FY2027, reported Aug 19, 2026) leaned heavily on a one-time tariff-refund tailwind while Marmaxx, the largest segment at ~60% of sales, decelerated sharply from +6% to +1% comp. This playbook separates TJX's genuinely durable multi-decade compounding record — four growing segments, a net-cash balance sheet, an active buyback — from the cycle-high ~32-33x forward multiple the June run-up briefly reached.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-teal mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Retail → Off-Price / Value Apparel &amp; Home</div>
+          <div class="col-md-4"><strong>Ticker:</strong> TJX (NYSE) &nbsp;·&nbsp; <strong>SEC CIK:</strong> 109198 &nbsp;·&nbsp; <strong>HQ:</strong> Framingham, MA</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the Saturday closest to Jan 31 (fiscal 2026 ended <strong>Jan 31, 2026</strong>, 52 weeks; fiscal 2024 was a 53-week year ended Feb 3, 2024)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-06</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$132 &nbsp;·&nbsp; <strong>Shares out:</strong> ~1,100.0M (1,099,974,061 per 10-Q cover page, Aug 21, 2026)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$145.2B <span class="text-muted">(≈ $132 × ~1,100.0M shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended Aug 1, 2026 (Q2 FY2027), filed Aug 28, 2026: <a href="https://www.sec.gov/Archives/edgar/data/109198/000010919826000048/tjx-20260801.htm">tjx-20260801.htm</a></li>
+          <li>10-K, fiscal year ended Jan 31, 2026 (FY2026), filed Mar 31, 2026: <a href="https://www.sec.gov/Archives/edgar/data/109198/000010919826000008/tjx-20260131.htm">tjx-20260131.htm</a></li>
+          <li>Q4 &amp; FY2026 earnings release (Feb 25, 2026): <a href="https://www.sec.gov/Archives/edgar/data/109198/000010919826000004/tjxq4fy26earningspressrele.htm">8-K exhibit 99.1</a></li>
+          <li>Q1 FY2027 earnings release (May 20, 2026): <a href="https://www.sec.gov/Archives/edgar/data/109198/000010919826000023/tjxq1fy27earningspressrele.htm">8-K exhibit 99.1</a></li>
+          <li>Q2 FY2027 earnings release (Aug 19, 2026): <a href="https://www.sec.gov/Archives/edgar/data/109198/000010919826000045/tjxq2fy27earningspressrele.htm">8-K exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> A few items could not be pulled precisely from the excerpts reviewed for this playbook — TJX's exact GAAP-vs-adjusted EPS reconciling items for fiscal 2026, TJX's e-commerce % of sales, sell-side consensus targets, and a fully-sourced 10-year forward P/E range — these are flagged explicitly where they appear, with a best reasoned estimate rather than an invented precise figure. Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-teal);"></span>Teal — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How TJX Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; YTD (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">The TJX Companies, Inc. (NYSE: TJX) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-tjx"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-tjx",
+          "symbols": [
+            [
+              "TJX"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(15, 110, 110, 1)",
+          "trendLineColor": "rgba(255, 111, 89, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW TJX MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How TJX Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">TJX describes itself as "the leading off-price apparel and home fashions retailer in the United States and worldwide," operating <strong>over 5,200 stores</strong> (5,214 at fiscal 2026 year-end, Jan 31, 2026; 5,285 by Aug 1, 2026) across four reportable segments plus <strong>six branded e-commerce sites</strong>, selling brand-name and designer merchandise at <strong>20% to 60% below</strong> full-price department- and specialty-store prices. Like Ross Stores/dd's DISCOUNTS (see the ROST playbook in this set), TJX buys opportunistically — from <strong>~21,000 vendors across the globe</strong> — rather than committing far in advance: "closeouts from brands, manufacturers and other retailers; special production direct from brands and factories; order cancellations and manufacturer overruns." Private label ("in-house brands or brands that are licensed to us") is explicitly "a small percentage of our product/merchandise mix" — the model is built on sourcing other brands' excess and off-cycle production, not manufacturing its own.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — the four reportable segments (banners)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Segment</th><th>Banners</th><th>Geography</th><th>~% of FY2026 net sales</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Marmaxx</strong></td><td>T.J. Maxx, Marshalls, Sierra</td><td>United States</td><td class="num">60.6%</td></tr>
+              <tr><td><strong>HomeGoods</strong></td><td>HomeGoods, Homesense</td><td>United States</td><td class="num">16.8%</td></tr>
+              <tr><td><strong>TJX Canada</strong></td><td>Winners, HomeSense, Marshalls</td><td>Canada</td><td class="num">9.3%</td></tr>
+              <tr><td><strong>TJX International</strong></td><td>TK Maxx (Europe), Homesense (Europe), TK Maxx (Australia)</td><td>UK, Ireland, Germany, Poland, Austria, Netherlands, Australia, and more</td><td class="num">13.2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue lines</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th>What it is</th><th>Margin character</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales — Marmaxx</td><td>Largest, most mature segment; the demand bellwether for the company</td><td>Highest-margin segment (~15% FY2026 segment margin)</td></tr>
+              <tr><td>Net sales — HomeGoods</td><td>Home décor/furnishings off-price; fastest-improving margin recently</td><td>~12% FY2026 segment margin, expanding</td></tr>
+              <tr><td>Net sales — TJX Canada</td><td>Winners/HomeSense/Marshalls Canada</td><td>~13% FY2026 segment margin, historically the steadiest</td></tr>
+              <tr><td>Net sales — TJX International</td><td>TK Maxx Europe/Australia; smallest scale, still building density</td><td>Lowest segment margin (~7% FY2026) — the margin-catch-up opportunity</td></tr>
+              <tr><td>Membership / loyalty fees</td><td>None — no paid membership program; a co-branded TJX Rewards credit card exists but is not a disclosed material revenue driver</td><td>n/a</td></tr>
+              <tr><td>E-commerce (tjmaxx.com, marshalls.com, homegoods.com, sierra.com, tkmaxx.com, and others)</td><td>Six branded sites; TJX has historically treated e-commerce as a small, secondary channel given the constantly-turning off-price assortment doesn't translate cleanly online</td><td>Precise % of sales <strong>not disclosed / not sourced for this playbook</strong> — re-verify</td></tr>
+              <tr><td>Interest income, net</td><td>Income on TJX's net-cash balance (Section 5); reported below operating income</td><td>Non-operating; $121M in FY2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— Merchandise mix: broad, not concentrated</span></div>
+      <div class="step-body">
+        <p class="mb-0">TJX discloses consolidated net sales by major product category: <strong>Clothing including footwear ~44%</strong>, <strong>Home fashions ~36%</strong>, and <strong>Accessories including jewelry and beauty ~20%</strong> of FY2026 net sales (44% clothing was 47% two years earlier in FY2024, with home fashions and accessories both picking up share) — a diversified mix across four countries/regions and four banners, not a business riding one hot category.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Scale, sourcing and distribution</span></div>
+      <div class="step-body">
+        <p class="mb-0">TJX operates <strong>~31 million square feet of distribution centers across six countries</strong> and employed <strong>~377,000 Associates</strong> as of Jan 31, 2026, of whom ~86% worked in retail stores. The buying organization's scale (thousands of vendor relationships, opportunistic close-to-season purchasing) is the structural moat: TJX can absorb inventory that would otherwise be liquidated, at prices smaller off-price players can't match, and pass much of that buying advantage through as price — the same "treasure hunt" mechanic described in this project's ROST playbook, at roughly 2.3x Ross's fiscal-2025 revenue scale ($60.4B vs. Ross's $22.8B).</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation (stated priority: reinvest in store growth, then dividend, then buyback).</strong> TJX raised its quarterly dividend <strong>13%, to $0.48/share</strong> (~$1.92/yr annualized) with the Q4/FY2026 report (Feb 25, 2026) — publicly reported as an annual dividend-increase streak of roughly three decades (not independently re-verified year-by-year for this playbook). The board approved a new <strong>$3.0 billion buyback authorization</strong> in February 2026, with management guiding to <strong>$2.50-$2.75 billion</strong> of repurchases during FY2027; the company had already spent <strong>$1,418M</strong> on buybacks through the first half of FY2027, with ~$2.7B of authorization remaining as of the Q2 FY2027 release — the buyback is <strong>active</strong>, not paused. On the growth side, management's long-term store target is <strong>~7,500 stores</strong> (vs. 5,285 today) — real, multi-year unit-growth runway — with the annual store-opening pace guided to step up toward <strong>4%/year starting fiscal 2028</strong>.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Income — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2026 (1/31/26)</th><th class="num">FY2025 (2/1/25)</th><th class="num">FY2024 (2/3/24)*</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">60,372</td><td class="num">56,360</td><td class="num">54,217</td></tr>
+              <tr><td>Cost of sales, incl. buying &amp; occupancy costs</td><td class="num">41,679</td><td class="num">39,112</td><td class="num">37,951</td></tr>
+              <tr><td><strong>Gross profit (derived)</strong></td><td class="num"><strong>18,693</strong></td><td class="num"><strong>17,248</strong></td><td class="num"><strong>16,266</strong></td></tr>
+              <tr><td>Selling, general &amp; administrative expenses</td><td class="num">11,515</td><td class="num">10,946</td><td class="num">10,469</td></tr>
+              <tr><td><strong>Operating income (derived)</strong></td><td class="num"><strong>7,178</strong></td><td class="num"><strong>6,302</strong></td><td class="num"><strong>5,797</strong></td></tr>
+              <tr><td>Interest (income) expense, net</td><td class="num">(121)</td><td class="num">(181)</td><td class="num">(170)</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>7,299</strong></td><td class="num"><strong>6,483</strong></td><td class="num"><strong>5,967</strong></td></tr>
+              <tr><td>Provision for income taxes</td><td class="num">1,805</td><td class="num">1,619</td><td class="num">1,493</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>5,494</strong></td><td class="num"><strong>4,864</strong></td><td class="num"><strong>4,474</strong></td></tr>
+              <tr><td>Diluted EPS (GAAP)</td><td class="num"><strong>$4.87</strong></td><td class="num">$4.26</td><td class="num">$3.86</td></tr>
+              <tr><td>Diluted EPS (adjusted, per mgmt)</td><td class="num">$4.73</td><td class="num">n/a</td><td class="num">n/a</td></tr>
+              <tr><td>Diluted weighted-avg shares (M)</td><td class="num">1,128</td><td class="num">1,142</td><td class="num">1,159</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">*Fiscal 2024 was a 53-week year (ended Feb 3, 2024); FY2025 and FY2026 were 52 weeks — a modest distorting factor comparing raw $ growth FY2024→FY2025. TJX does not print a "gross profit" or "operating income" subtotal line item on the face of its income statement (it discloses "cost of sales, including buying and occupancy costs" and SG&amp;A directly); the gross-profit and operating-income rows above are derived (net sales − cost of sales; that figure − SG&amp;A) and reconcile exactly to pretax income once interest income is added back. The ~$0.14 GAAP-vs-adjusted EPS gap in FY2026 was not itemized in the excerpts reviewed for this playbook — re-verify the specific reconciling item(s) against the earnings release's non-GAAP table.</p>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2026</th><th class="num">FY2025</th><th class="num">FY2024</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales growth</td><td class="num">+7.1%</td><td class="num">+4.0%</td><td class="num">n/a</td></tr>
+              <tr><td>Gross margin % (derived)</td><td class="num">31.0%</td><td class="num">30.6%</td><td class="num">30.0%</td></tr>
+              <tr><td>SG&amp;A % of sales</td><td class="num">19.1%</td><td class="num">19.4%</td><td class="num">19.3%</td></tr>
+              <tr><td>Operating margin % (derived)</td><td class="num">11.9%</td><td class="num">11.2%</td><td class="num">10.7%</td></tr>
+              <tr><td>Pretax margin % (GAAP)</td><td class="num">12.1%</td><td class="num">11.5%</td><td class="num">11.0%</td></tr>
+              <tr><td>Net margin %</td><td class="num">9.1%</td><td class="num">8.6%</td><td class="num">8.3%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">24.7%</td><td class="num">25.0%</td><td class="num">25.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> all three years show genuine, organic, broad-based growth — no acquisitions, no distribution/wholesale dilution. Margin expanded steadily every year (gross margin +30bps/yr, operating margin +50-70bps/yr) even as SG&amp;A held roughly flat as a % of sales, which is the signature of a well-run off-price operator: buying/merchandise-margin gains flowing through rather than being given back in promotional intensity. Diluted EPS compounded at a high-teens rate across the period ($3.86 → $4.26 → $4.87, +10.4% then +14.3%), helped by a steadily shrinking share count (1,159M → 1,142M → 1,128M diluted, roughly -1.4%/yr from the buyback). This is the "quality compounder" profile referenced in the task brief — closer to Costco's steady algorithm than to a name working through a turnaround.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K, "Segment Information" note)</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">TJX reports <strong>four reportable segments — Marmaxx, HomeGoods, TJX Canada, and TJX International</strong> — organized primarily by banner group and geography. Unlike Ross Stores (which aggregates two operating segments into one reportable segment), TJX's four segments are each large enough, and different enough in growth/margin profile, to be reported separately — giving a materially richer picture of where growth and margin are actually coming from than a single-segment retailer would disclose.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Segment net sales — $ millions</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Segment</th><th class="num">FY2026</th><th class="num">FY2025</th><th class="num">FY2024</th></tr></thead>
+            <tbody>
+              <tr><td>Marmaxx</td><td class="num">36,585</td><td class="num">34,604</td><td class="num">33,413</td></tr>
+              <tr><td>HomeGoods</td><td class="num">10,172</td><td class="num">9,386</td><td class="num">8,990</td></tr>
+              <tr><td>TJX Canada</td><td class="num">5,629</td><td class="num">5,189</td><td class="num">5,046</td></tr>
+              <tr><td>TJX International</td><td class="num">7,986</td><td class="num">7,181</td><td class="num">6,768</td></tr>
+              <tr><td><strong>Total net sales</strong></td><td class="num"><strong>60,372</strong></td><td class="num"><strong>56,360</strong></td><td class="num"><strong>54,217</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Segment profit — $ millions, and margin %</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Segment</th><th class="num">FY2026 $</th><th class="num">FY2026 %</th><th class="num">FY2025 $</th><th class="num">FY2025 %</th><th class="num">FY2024 $</th><th class="num">FY2024 %</th></tr></thead>
+            <tbody>
+              <tr><td>Marmaxx</td><td class="num">5,528</td><td class="num">15.1%</td><td class="num">4,895</td><td class="num">14.1%</td><td class="num">4,597</td><td class="num">13.8%</td></tr>
+              <tr><td>HomeGoods</td><td class="num">1,246</td><td class="num">12.3%</td><td class="num">1,021</td><td class="num">10.9%</td><td class="num">861</td><td class="num">9.6%</td></tr>
+              <tr><td>TJX Canada</td><td class="num">757</td><td class="num">13.4%</td><td class="num">703</td><td class="num">13.5%</td><td class="num">715</td><td class="num">14.2%</td></tr>
+              <tr><td>TJX International</td><td class="num">558</td><td class="num">7.0%</td><td class="num">422</td><td class="num">5.9%</td><td class="num">332</td><td class="num">4.9%</td></tr>
+              <tr><td><strong>Total operating segments</strong></td><td class="num"><strong>8,089</strong></td><td class="num"><strong>13.4%</strong></td><td class="num"><strong>7,041</strong></td><td class="num"><strong>12.5%</strong></td><td class="num"><strong>6,505</strong></td><td class="num"><strong>12.0%</strong></td></tr>
+              <tr><td>Less: general corporate expense</td><td class="num">(911)</td><td class="num">—</td><td class="num">(739)</td><td class="num">—</td><td class="num">(708)</td><td class="num">—</td></tr>
+              <tr><td>Add: interest income, net</td><td class="num">121</td><td class="num">—</td><td class="num">181</td><td class="num">—</td><td class="num">170</td><td class="num">—</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>7,299</strong></td><td class="num">—</td><td class="num"><strong>6,483</strong></td><td class="num">—</td><td class="num"><strong>5,967</strong></td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Store count by segment/banner</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Segment / banner</th><th class="num">FY2026 (1/31/26)</th><th class="num">FY2025 (2/1/25)</th></tr></thead>
+            <tbody>
+              <tr><td>T.J. Maxx</td><td class="num">1,348</td><td class="num">1,333</td></tr>
+              <tr><td>Marshalls (US)</td><td class="num">1,255</td><td class="num">1,230</td></tr>
+              <tr><td>Sierra</td><td class="num">145</td><td class="num">117</td></tr>
+              <tr><td><strong>Marmaxx total</strong></td><td class="num"><strong>2,748</strong></td><td class="num"><strong>2,680</strong></td></tr>
+              <tr><td>HomeGoods</td><td class="num">963</td><td class="num">943</td></tr>
+              <tr><td>Homesense (US)</td><td class="num">79</td><td class="num">72</td></tr>
+              <tr><td><strong>HomeGoods total</strong></td><td class="num"><strong>1,042</strong></td><td class="num"><strong>1,015</strong></td></tr>
+              <tr><td>Winners</td><td class="num">316</td><td class="num">307</td></tr>
+              <tr><td>HomeSense (Canada)</td><td class="num">162</td><td class="num">160</td></tr>
+              <tr><td>Marshalls (Canada)</td><td class="num">111</td><td class="num">109</td></tr>
+              <tr><td><strong>TJX Canada total</strong></td><td class="num"><strong>589</strong></td><td class="num"><strong>576</strong></td></tr>
+              <tr><td>TK Maxx (Europe)</td><td class="num">673</td><td class="num">655</td></tr>
+              <tr><td>Homesense (Europe)</td><td class="num">74</td><td class="num">75</td></tr>
+              <tr><td>TK Maxx (Australia)</td><td class="num">88</td><td class="num">84</td></tr>
+              <tr><td><strong>TJX International total</strong></td><td class="num"><strong>835</strong></td><td class="num"><strong>814</strong></td></tr>
+              <tr><td><strong>TJX total stores</strong></td><td class="num"><strong>5,214</strong></td><td class="num"><strong>5,085</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Net sales by major product category (% of consolidated net sales)</p>
+    <div class="card shadow-sm accent-yellow mb-3">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Category</th><th class="num">FY2026</th><th class="num">FY2025</th><th class="num">FY2024</th></tr></thead>
+            <tbody>
+              <tr><td>Clothing, including footwear</td><td class="num">44%</td><td class="num">44%</td><td class="num">47%</td></tr>
+              <tr><td>Home fashions</td><td class="num">36%</td><td class="num">35%</td><td class="num">35%</td></tr>
+              <tr><td>Accessories, incl. jewelry and beauty</td><td class="num">20%</td><td class="num">21%</td><td class="num">18%</td></tr>
+              <tr><td><strong>Total</strong></td><td class="num"><strong>100%</strong></td><td class="num"><strong>100%</strong></td><td class="num"><strong>100%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> every one of the four segments grew net sales and expanded (or held) margin across all three fiscal years — this is a genuinely diversified growth engine, not one segment carrying the company. The standout trend is <strong>margin catch-up at the two smaller/newer segments</strong>: HomeGoods segment margin rose from 9.6% (FY2024) to 12.3% (FY2026), and TJX International from 4.9% to 7.0% over the same span — both still well below Marmaxx's mature 15.1%, which is the single biggest multi-year margin-expansion opportunity in the business if International in particular can close even half that gap. TJX Canada is the most mature, steadiest segment (margin essentially flat 13.4-14.2% across three years). Marmaxx remains ~61% of sales and the demand bellwether — its comp-sales deceleration in the most recent quarter (Section 4/7) is the single most-watched data point in this playbook precisely because of that weight.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; YTD (10-Q, period ended Aug 1, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2027 (13 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2027 (8/1/26)</th><th class="num">Q2 FY2026 (8/2/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">15,180</td><td class="num">14,401</td><td class="num">+5.4%</td></tr>
+              <tr><td>Cost of sales, incl. buying &amp; occupancy</td><td class="num">10,108</td><td class="num">9,976</td><td class="num">+1.3%</td></tr>
+              <tr><td><strong>Gross profit (derived)</strong></td><td class="num"><strong>5,072</strong></td><td class="num"><strong>4,425</strong></td><td class="num"><strong>+14.6%</strong></td></tr>
+              <tr><td>SG&amp;A</td><td class="num">3,085</td><td class="num">2,805</td><td class="num">+10.0%</td></tr>
+              <tr><td><strong>Operating income (derived)</strong></td><td class="num"><strong>1,987</strong></td><td class="num"><strong>1,620</strong></td><td class="num"><strong>+22.7%</strong></td></tr>
+              <tr><td>Interest income, net</td><td class="num">(31)</td><td class="num">(27)</td><td class="num">—</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>2,018</strong></td><td class="num"><strong>1,647</strong></td><td class="num"><strong>+22.5%</strong></td></tr>
+              <tr><td>Tax provision</td><td class="num">498</td><td class="num">404</td><td class="num">+23.3%</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>1,520</strong></td><td class="num"><strong>1,243</strong></td><td class="num">+22.3%</td></tr>
+              <tr><td>Diluted EPS (GAAP)</td><td class="num"><strong>$1.36</strong></td><td class="num">$1.10</td><td class="num">+23.6%</td></tr>
+              <tr><td>Diluted EPS (adjusted, per mgmt)</td><td class="num">$1.22</td><td class="num">~$1.10</td><td class="num">+11%</td></tr>
+              <tr><td>Diluted shares (M)</td><td class="num">1,117</td><td class="num">1,128</td><td class="num">−1.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">YTD (26 weeks)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">H1 FY2027</th><th class="num">H1 FY2026</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">29,503</td><td class="num">27,512</td><td class="num">+7.2%</td></tr>
+              <tr><td>Gross profit (derived)</td><td class="num">9,552</td><td class="num">8,290</td><td class="num">+15.2%</td></tr>
+              <tr><td>Operating income (derived)</td><td class="num">3,673</td><td class="num">2,936</td><td class="num">+25.1%</td></tr>
+              <tr><td>Net income</td><td class="num">2,852</td><td class="num">2,279</td><td class="num">+25.1%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$2.55</td><td class="num">$2.02</td><td class="num">+26.2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Segment comparable sales — Q2 FY2027 (the key demand read)</p>
+    <div class="card shadow-sm accent-coral mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Segment</th><th class="num">Q1 FY2027</th><th class="num">Q2 FY2027</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Marmaxx</strong></td><td class="num">+6%</td><td class="num text-danger"><strong>+1%</strong></td><td>Sharp deceleration in the largest (~61% of sales) segment — the quarter's central worry</td></tr>
+              <tr><td>HomeGoods</td><td class="num">+9%</td><td class="num text-success">+7%</td><td>Still strong, modest deceleration</td></tr>
+              <tr><td>TJX Canada</td><td class="num">+7%</td><td class="num text-success">+6%</td><td>Steady</td></tr>
+              <tr><td>TJX International</td><td class="num">+4%</td><td class="num text-success">+7%</td><td>Accelerated</td></tr>
+              <tr><td><strong>Total company</strong></td><td class="num">+6%</td><td class="num"><strong>+4%</strong></td><td>Above the +2-3% guided range, but the mix shifted away from Marmaxx</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">The headline beat leaned on a tariff-refund tailwind — here's the clean version</p>
+        <p>Management's own reconciliation shows the gap plainly. GAAP pretax margin rose <strong>1.9 percentage points</strong> to 13.3%, but the <strong>adjusted</strong> pretax margin (excluding tariff-refund activity) rose only <strong>0.5 points</strong>, to 11.9%. GAAP gross margin rose 2.7 points to 33.4%; adjusted gross margin rose only 0.7 points, to 31.4%. GAAP diluted EPS grew <strong>+24%</strong> to $1.36; adjusted diluted EPS grew a much more modest (still healthy) <strong>+11%</strong>, to $1.22.</p>
+        <ul class="mb-0">
+          <li>SG&amp;A ratio rose 0.8 points to 20.3% GAAP (0.2 points adjusted, to 19.7%) — "driven by incremental store wage and payroll costs," a real, non-tariff-related cost pressure.</li>
+          <li>This is the same IEEPA-tariff-refund mechanism flagged in this project's ROST playbook — a genuine cash benefit, but management itself excludes it from the metrics it guides to, and it will not recur every quarter.</li>
+          <li>Combined with the Marmaxx comp deceleration above, this is the two-part explanation for why a "beat and raise" quarter (Section 7) was followed by a stock pullback rather than a continued rally.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Quarterly commentary (management, Q2 FY2027 release, Aug 19, 2026)</p>
+        <ul class="mb-0">
+          <li><strong>Comparable sales +4%</strong> company-wide, above the guided +2% to +3% range. TJX does not disclose a traffic-vs-ticket split for its comp-sales metric in the releases reviewed for this playbook (unlike Ross Stores) — <strong>not sourced, re-verify</strong> if that breakdown matters to the thesis.</li>
+          <li>CEO Ernie Herrman: "I am very pleased with our above-plan consolidated results in the second quarter," citing strength across HomeGoods, TJX Canada, and TJX International "offsetting Marmaxx softness," and noting "availability of branded, quality merchandise continues to be outstanding" with "improving trends at Marmaxx" already visible entering Q3.</li>
+          <li><strong>Shareholder distributions:</strong> $1.3B in Q2 ($798M buybacks + $529M dividends); $2.4B for H1 FY2027.</li>
+          <li><strong>Store count:</strong> +23 net new stores in the quarter, to 5,285 total; long-term target ~7,500 stores.</li>
+          <li><strong>Q3 FY2027 guidance:</strong> comp +2% to +3%; pretax margin 12.8%-12.9% GAAP (12.3%-12.4% adjusted); diluted EPS $1.36-$1.38 GAAP ($1.30-$1.32 adjusted).</li>
+          <li><strong>Full-year FY2027 guidance (raised from the Q1 print):</strong> comp +3% to +4%; pretax margin 12.3%-12.4% GAAP (12.0%-12.1% adjusted); diluted EPS $5.31-$5.36 GAAP ($5.15-$5.20 adjusted) — note the <em>adjusted</em> EPS ceiling ($5.20) is barely above the prior quarter's adjusted guide ($5.15 top end), meaning most of the GAAP-guidance raise is the tariff-refund effect, not a clean earnings-power upgrade.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through Aug 1, 2026 — derived: FY2026 − H1 FY2026 + H1 FY2027</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2026 (Net sales 60,372 / Op inc 7,178 / Net inc 5,494 / EPS $4.87) − H1 FY2026 + H1 FY2027</span></div>
+<pre><code>Net sales ............... $62,363M    (60,372 - 27,512 + 29,503)
+Operating income (derived) $7,915M    (7,178 - 2,936 + 3,673), op margin ~12.7%
+Income before taxes ..... $8,045M     (7,299 - 2,993 + 3,739)
+Net income ............... $6,067M    (5,494 - 2,279 + 2,852)
+Diluted EPS (derived, GAAP) ......... $5.40    (4.87 - 2.02 + 2.55)
+TTM P/E at $132 ......................... ~24.4x</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Aug 1, 2026</th><th class="num">Jan 31, 2026<br><span class="fw-normal small">(FY2026 YE)</span></th><th class="num">Aug 2, 2025</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">6,004</td><td class="num">6,230</td><td class="num">4,639</td></tr>
+                  <tr><td>Merchandise inventories</td><td class="num">7,862</td><td class="num">7,297</td><td class="num">7,372</td></tr>
+                  <tr><td>Total current assets</td><td class="num">15,329</td><td class="num">15,202</td><td class="num">13,278</td></tr>
+                  <tr><td>Net property at cost</td><td class="num">8,567</td><td class="num">8,220</td><td class="num">7,775</td></tr>
+                  <tr><td>Operating lease right-of-use assets</td><td class="num">11,154</td><td class="num">10,330</td><td class="num">9,978</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>37,115</strong></td><td class="num"><strong>35,767</strong></td><td class="num"><strong>32,885</strong></td></tr>
+                  <tr><td>Current portion of long-term debt</td><td class="num">1,000</td><td class="num">999</td><td class="num">0</td></tr>
+                  <tr><td>Long-term debt</td><td class="num">1,871</td><td class="num">1,870</td><td class="num">2,867</td></tr>
+                  <tr><td><strong>Total debt</strong></td><td class="num"><strong>2,871</strong></td><td class="num"><strong>2,869</strong></td><td class="num"><strong>2,867</strong></td></tr>
+                  <tr><td>Operating lease liabilities (curr.+LT)</td><td class="num">11,446</td><td class="num">10,620</td><td class="num">10,254</td></tr>
+                  <tr><td><strong>Total shareholders' equity</strong></td><td class="num"><strong>10,651</strong></td><td class="num"><strong>10,190</strong></td><td class="num"><strong>8,866</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">H1 FY2027</th><th class="num">H1 FY2026</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">3,345</td><td class="num">2,185</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">(1,159)</td><td class="num">(958)</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>2,186</strong></td><td class="num"><strong>1,227</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">(1,005)</td><td class="num">(898)</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">(1,418)</td><td class="num">(1,144)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>FY2026 full-year:</strong> OCF $6,874M, capex $1,957M, FCF ≈ <strong>$4,917M</strong>; dividends $1,842M; buybacks $2,522M.</li>
+              <li><strong>Dividend:</strong> $0.48/quarter (~$1.92/yr), raised 13% in Feb 2026. Yield at $132 ≈ <strong>1.45%</strong>; payout ≈ <strong>35-37%</strong> of EPS.</li>
+              <li><strong>Buyback:</strong> $3.0B authorization (Feb 2026); guided $2.50-$2.75B FY2027 spend; ~$2.7B remaining and <strong>active</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-teal">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Net-cash balance sheet:</strong> total debt of ~$2.87B is smaller than cash of ~$6.0B — TJX sits in a <strong>net cash position of roughly $3.1B</strong> as of Aug 1, 2026, which is why the income statement shows "interest income, net" rather than an interest expense line. This is a materially cleaner balance sheet than BBWI's leveraged, negative-equity structure elsewhere in this comparison set, and closer to Ross Stores' net-cash profile. Credit ratings were <strong>not independently re-verified for this playbook</strong> — publicly reported as investment-grade (A-tier); re-check before relying on it.</li>
+          <li><strong>Inventory discipline:</strong> merchandise inventory grew +6.6% y/y at Aug 2026 ($7,372M → $7,862M) against sales growth of +7.2% over the same six months — inventory growing <em>in line with or slightly slower than</em> sales, a healthy signal with no markdown-risk divergence. Over the full FY2026 year, inventory grew +13.6% vs. sales growth of +7.1% — a wider gap, though for an off-price buyer, elevated inventory going into a strong comp environment can also reflect more available branded closeout product to sell rather than a markdown-risk signal; worth tracking but not yet a red flag given the subsequent H1 FY2027 normalization.</li>
+          <li><strong>Free cash flow</strong> nearly doubled H1 FY2027 vs. H1 FY2026 ($1,227M → $2,186M) on strong operating cash flow growth that outpaced a step-up in capex (store growth, distribution capacity). TTM FCF (FY2026 FCF $4,917M − H1 FY2026 FCF $1,227M + H1 FY2027 FCF $2,186M) ≈ <strong>$5,876M</strong>, implying an FCF yield of ≈ <strong>4.0%</strong> on the current ~$145.2B market cap.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <p class="fw-semibold mb-2">Comparable sales trend (total company)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Period</th><th class="num">Comp sales</th><th class="num">Diluted EPS (GAAP)</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Q4 FY2026 (Nov 2025-Jan 2026)</td><td class="num text-success">+5%</td><td class="num">n/a (Q4 not separately disclosed in excerpts reviewed)</td><td>Stock ~$140-ish around this time</td></tr>
+              <tr><td><strong>Full-year FY2026</strong> (ended Jan 31, 2026)</td><td class="num text-success"><strong>+5%</strong></td><td class="num"><strong>$4.87</strong></td><td>Marmaxx +4%, HomeGoods +5%, Canada +7%, Intl +4%</td></tr>
+              <tr><td>Q1 FY2027 (Feb-May 2026)</td><td class="num text-success"><strong>+6%</strong></td><td class="num">$1.19 (+29% y/y)</td><td>Marmaxx +6% — the print that drove the run to ~$168</td></tr>
+              <tr><td>Q2 FY2027 (May-Aug 2026)</td><td class="num text-success">+4%</td><td class="num">$1.36 (+24% y/y)</td><td><strong>Marmaxx decelerated to +1%</strong> — the print that started the pullback</td></tr>
+              <tr><td>Q3 FY2027 guidance</td><td class="num">+2% to +3%</td><td class="num">$1.36-$1.38 guided</td><td>Next print, ~mid-to-late Nov 2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scale &amp; efficiency</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Total stores</td><td class="num">5,285 (Aug 1, 2026); 5,214 at FY2026 year-end; long-term target ~7,500</td></tr>
+              <tr><td>Net new stores, FY2026</td><td class="num">+129</td></tr>
+              <tr><td>Net new stores, Q2 FY2027</td><td class="num">+23</td></tr>
+              <tr><td>Distribution center footprint</td><td class="num">~31 million sq ft, six countries</td></tr>
+              <tr><td>Associates</td><td class="num">~377,000 (Jan 31, 2026); ~86% store-based</td></tr>
+              <tr><td>Vendors</td><td class="num">~21,000 globally</td></tr>
+              <tr><td>Inventory turns (FY2026, ending-inventory basis)</td><td class="num">~5.7x</td></tr>
+              <tr><td>Selling square footage / sales per sq ft</td><td class="num">Not disclosed in the filings reviewed — <strong>not sourced for this playbook</strong></td></tr>
+              <tr><td>Comp traffic vs. ticket split</td><td class="num">Not disclosed by TJX in the releases reviewed — <strong>not sourced for this playbook</strong></td></tr>
+              <tr><td>E-commerce % of sales</td><td class="num">Not disclosed precisely — <strong>not sourced for this playbook</strong>, re-verify</td></tr>
+              <tr><td>Members / loyalty</td><td class="num">n/a — no paid membership program</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> TJX's off-price model benefits from the same trade-down dynamic driving Ross Stores' acceleration elsewhere in this comparison set — middle- and upper-middle-income households pulling back from full-price apparel/home retail toward branded off-price as tariff-driven price inflation hits full-price channels. That dynamic shows up clearly in three of TJX's four segments (HomeGoods +7%, Canada +6%, International +7% in Q2 FY2027) — the open question is whether Marmaxx's sharp deceleration to +1% reflects a genuinely tougher U.S. apparel comp (a tough prior-year compare, unfavorable weather/calendar) or an early signal that even off-price demand is normalizing after two years of outsized trade-down gains at TJX's largest, most mature segment.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ The user-supplied price path for this stock is: ~$140 a year ago (Sept 2025) → ~$168 by June 2026 → ~$132 now (Sept 2026), a round trip of +20% then −21%, net −6% over the full 12 months. Only these three points were provided; the earnings-print dates below are real (sourced from the 8-Ks), but the exact daily price level at each event is an <em>illustrative interpolation</em> anchored to that three-point path, not an individually-sourced closing price. Treat the narrative arc (a sharp re-rating leg up, then a sharp de-rating leg down, both centered on real earnings events) as the reliable part; treat any specific interim $ level as approximate.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (~Sept 2025, stock ~$140)</span></div>
+      <div class="step-body">
+        <p class="mb-0">A year ago the market was pricing TJX for its usual algorithm: mid-single-digit comps, steady margin expansion, high-teens EPS growth, off a strong FY2025 (ended Feb 1, 2025, diluted EPS $4.26, +10.4% y/y). At roughly $140, and using the FY2026 consensus estimate in place at the time (approximately $4.70-$4.75, ahead of the $4.87 FY2026 actually delivered — this specific consensus figure is an approximation, not independently sourced for this playbook), the stock traded around <strong>~29-30x forward earnings</strong> — already a premium, "quality compounder" multiple consistent with TJX's history, not a depressed one.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: a steady FY2026 finish confirms the algorithm (Feb 2026, Q4 &amp; FY2026 report)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q4 &amp; FY2026 (Feb 25, 2026):</strong> Q4 comp +5%, full-year comp +5%, diluted EPS $4.87 (+14.3% y/y). Management raised the dividend 13% to $0.48/quarter and approved a new $3.0B buyback authorization — clean, confidence-signaling capital-return moves. Initial FY2027 guidance (comp +2% to +3%, EPS $4.93-$5.02) was conservative by TJX's own recent-beat standards, which set up the next quarter's upside surprise.</li>
+          <li>This report didn't re-rate the stock dramatically on its own — it confirmed the steady-compounder thesis was intact, holding the stock in its normal ~25-27x range.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: the run to $168 (May-June 2026, Q1 FY2027 report)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q1 FY2027 (May 20, 2026):</strong> comp <strong>+6%</strong> (Marmaxx +6%, HomeGoods +9%, Canada +7%, International +4%), diluted EPS <strong>$1.19, +29% y/y</strong>, pretax margin 12.0% (+1.7 points) — a clean, broad-based beat with CEO commentary that "sales, pretax profit margin, and earnings per share were all well above our plan." Management raised full-year FY2027 guidance meaningfully: comp to +3%-4%, pretax margin to 11.9%-12.0%, EPS to $5.08-$5.15.</li>
+          <li>This is the print that plausibly drove the stock from the high-$140s/low-$150s up toward its <strong>~$168 June 2026 peak</strong> — at that level, against the freshly-raised FY2027 EPS guide (midpoint ~$5.12), the stock traded at roughly <strong>32-33x forward earnings</strong>, a cycle-high multiple TJX has historically struggled to sustain even in its strongest years (its more typical top-of-range has run closer to 28-30x).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.4 <span class="step-title">— Leg 3: the pullback to $132 (Aug-Sept 2026, Q2 FY2027 report and aftermath)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q2 FY2027 (Aug 19, 2026):</strong> on the surface, another beat-and-raise — comp +4% (above the +2%-3% guide), diluted EPS $1.36 (+24% y/y), pretax margin +1.9 points to 13.3%, and full-year guidance raised again (EPS to $5.31-$5.36 GAAP). But underneath: <strong>Marmaxx comp decelerated from +6% to just +1%</strong>, and the margin/EPS beat was disproportionately a <strong>tariff-refund effect</strong> — adjusted (clean) pretax margin rose only 0.5 points and adjusted EPS grew only +11%, versus the GAAP headline's +24% (Section 4). The adjusted full-year EPS guide ceiling ($5.20) barely moved from the prior quarter's ($5.15).</li>
+          <li>With the stock already sitting on a cycle-high ~32-33x multiple after the June run-up, a quarter where the largest segment decelerated sharply and the reported beat was partly a one-time tailwind was enough for the market to take profits and reset the multiple back toward TJX's more typical ~24-25x range — mechanically, at the raised FY2027 EPS guide (~$5.34 GAAP midpoint), a reversion to ~24.7x lands almost exactly at the current ~$132.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-teal">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> this was a valuation round-trip layered on top of a genuinely still-growing business — EPS guidance for FY2027 has been raised twice this year (from $4.93-$5.02 initially, to $5.08-$5.15, to $5.31-$5.36 GAAP / $5.15-$5.20 adjusted) even as the stock gave back the entire multiple expansion from the June peak. The live debate is whether Marmaxx's deceleration to +1% is a one-quarter blip (tough compare, weather, timing) that reaccelerates in Q3/Q4, or an early signal that TJX's largest and most mature segment is normalizing after an unusually strong multi-year trade-down tailwind — with HomeGoods, Canada, and International left to carry growth. A Q3 FY2027 print (~Nov 2026) showing Marmaxx comp back above +3-4% would likely resolve this in the bull's favor; a second soft Marmaxx quarter would confirm the bear case and could pressure the multiple further even with adjusted EPS still growing double digits.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of ~$132)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>~$132</td></tr>
+              <tr><td>TTM P/E (derived GAAP TTM EPS ~$5.40, through Aug 1, 2026)</td><td>~24.4×</td></tr>
+              <tr><td>FY2027E P/E (guided GAAP EPS $5.31-$5.36, midpoint $5.335)</td><td>~24.7×</td></tr>
+              <tr><td>FY2027E P/E (guided adjusted EPS $5.15-$5.20, midpoint $5.175)</td><td>~25.5×</td></tr>
+              <tr><td>Dividend yield ($1.92/yr ÷ $132)</td><td>~1.45%</td></tr>
+              <tr><td>FCF yield (TTM FCF ~$5.876B ÷ ~$145.2B market cap)</td><td>~4.0%</td></tr>
+              <tr><td>10-yr forward P/E range</td><td>approx. <strong>~18-20× (2022 trough, rate-shock/inventory-glut retail bear market) to ~30× (2024-25 "flight to quality" off-price re-rating)</strong>; "normal" ~24-25× — <strong>this range is a reasoned approximation, not independently pulled from a market-data provider for this playbook; re-verify before relying on it precisely</strong></td></tr>
+              <tr><td>Price 12 months ago (~Sept 2025)</td><td>~$140 (≈29-30× the then-forward FY2026 estimate, an approximation — see Section 7)</td></tr>
+              <tr><td>Cycle-high price (~June 2026)</td><td>~$168 (≈32-33× the freshly-raised FY2027 EPS guide at the time — Section 7)</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using <strong>~1,100.0 million diluted shares</strong> (1,099,974,061 per the 10-Q cover page, Aug 21, 2026 — this reconciles the $132 price to the ~$145B market cap given in the brief almost exactly), <strong>market cap ($B) ≈ share price ($) × 1.100</strong>. TJX's buyback is <strong>active</strong> (Section 5), guided to $2.50-$2.75B in FY2027 — that shrinks the share count by roughly 1-1.5%/year, so this multiplier will drift down slowly over time even at a constant price; it is not currently paused the way BBWI's is elsewhere in this comparison set.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$80</td><td class="num">~$88.0B</td><td>Bear-case</td></tr>
+              <tr><td class="num">$106</td><td class="num">~$116.6B</td><td>Low-base</td></tr>
+              <tr><td class="num">$132</td><td class="num">~$145.2B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$132</td><td class="num">~$145.2B</td><td>Base-case (roughly fair value on this framework)</td></tr>
+              <tr><td class="num">$140</td><td class="num">~$154.0B</td><td>1-yr-ago level (Sept 2025)</td></tr>
+              <tr><td class="num">$165</td><td class="num">~$181.5B</td><td>Bull-case</td></tr>
+              <tr><td class="num">$168</td><td class="num">~$184.8B</td><td>June 2026 cycle-high</td></tr>
+              <tr><td class="num">$192</td><td class="num">~$211.2B</td><td>Blue-sky</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid — FY2028E (fiscal year ending ~Jan 2028), own projections 1-2 years out</p>
+    <div class="card shadow-sm accent-teal mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $132</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — Marmaxx's Q2 deceleration proves structural (trade-down tailwind fades broadly, off-price loses relative edge as full-price retailers ease prices); tariff costs bite without further refunds; margin gives back 50-75bps</td><td>FY2028E adj. EPS ~$4.70 (down ~9% vs. FY2027E adj.)</td><td class="num">17×</td><td class="num"><strong>~$80</strong></td><td class="num">−39%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — growth stalls near flat; Marmaxx comp stays low-single-digit; HomeGoods/International deceleration too; modest cost inflation</td><td>FY2028E adj. EPS ~$5.30 (+2%)</td><td class="num">20×</td><td class="num"><strong>~$106</strong></td><td class="num">−20%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — Marmaxx reaccelerates to its normal +2-3%, HomeGoods/Canada/International continue at +5-7%, company comp settles near the long-run +3-4% algorithm, margin gains continue at a normal pace</td><td>FY2028E adj. EPS ~$5.75 (+11%)</td><td class="num">23×</td><td class="num"><strong>~$132</strong></td><td class="num">~flat</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — Marmaxx's Q2 softness is confirmed as a one-quarter blip; all four segments compound at or above algorithm; International margin catch-up continues toward Marmaxx-like levels</td><td>FY2028E adj. EPS ~$6.10 (+18%)</td><td class="num">27×</td><td class="num"><strong>~$165</strong></td><td class="num">+25%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — broad-based reacceleration across all segments plus a multiple re-rating back toward the June 2026 cycle-high territory on renewed "flight to quality" positioning</td><td>FY2028E adj. EPS ~$6.40 (+24%)</td><td class="num">30×</td><td class="num"><strong>~$192</strong></td><td class="num">+45%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">FY2028E figures are this playbook's own reasoned projections built off the FY2027 adjusted-EPS guidance midpoint (~$5.175) — TJX has not guided to FY2028. Treat them as a framework for thinking about risk/reward, not a forecast.</p>
+
+    <div class="card shadow-sm accent-teal">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $132 ≈ 20-39%</strong> (to the bear/low-base zone $80-$106) if Marmaxx's deceleration proves structural rather than a one-quarter blip, and/or the off-price trade-down tailwind that has powered all four segments for two years fades as full-price retail eases pricing.</li>
+          <li><strong>Upside potential from $132 ≈ 25-45% over 1-2 years</strong> if Marmaxx's softness resolves as temporary, the other three segments keep compounding at a mid-to-high-single-digit clip, and International's margin catch-up continues — plus ~1.5%/yr of dividend.</li>
+          <li><strong>Skew:</strong> roughly <strong>balanced to slightly favorable near-term</strong> — the base case is close to today's price, meaning the post-Q2 pullback has already done most of the work of normalizing the cycle-high multiple back to TJX's historical range. Skew turns more <strong>favorable over 2+ years</strong> given TJX's multi-decade record of mid-single-digit comps, steady margin discipline across four segments, a net-cash balance sheet, and an active buyback — provided the Marmaxx deceleration doesn't compound into a company-wide slowdown. The stock is not "cheap" on absolute FCF yield (~4.0%) but is reasonably priced for a business of this quality and consistency after giving back the June 2026 multiple spike.</li>
+          <li><strong>Better entry:</strong> risk/reward improves toward <strong>$115-$125</strong> (~22-24× FY2027E adjusted EPS) — a level that would price in continued Marmaxx softness without assuming a broader off-price demand break.</li>
+          <li><strong>Trim / avoid zone:</strong> back above <strong>$160-$168</strong> (the June 2026 cycle-high zone, ~30-33× forward earnings) without confirmed Marmaxx reacceleration — that level already re-priced in a "no soft segment" premium once this year and gave it back within three months.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-teal">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Three of four segments (HomeGoods +7%, Canada +6%, International +7%) grew comps well in Q2 FY2027 — broad-based demand, not one lucky category</td><td>Marmaxx, ~61% of company sales, decelerated sharply from +6% to +1% comp — the company's biggest, most mature segment is the one showing weakness</td></tr>
+              <tr><td>FY2027 EPS guidance has been raised twice this year (to $5.31-$5.36 GAAP / $5.15-$5.20 adjusted) — the business keeps beating its own conservative initial guide</td><td>Much of the Q2 FY2027 beat and guidance raise reflects a one-time tariff-refund tailwind (adjusted EPS grew only +11% vs. GAAP's +24%) — the "clean" trajectory is less impressive than headlines suggest</td></tr>
+              <tr><td>Net-cash balance sheet (~$3.1B net cash at Aug 2026), active $3.0B buyback, 13%-plus dividend increase — genuine financial strength and shareholder-friendly capital return</td><td>SG&amp;A ratio still rose (store wage/payroll inflation) even in a beat quarter — a real, non-tariff cost pressure that will persist</td></tr>
+              <tr><td>International segment margin has nearly doubled since FY2024 (4.9% → 7.0%) with room to keep converging toward Marmaxx's 15%+ — a multi-year margin-expansion lever still early in its run</td><td>The stock already round-tripped a cycle-high ~32-33× multiple once this year (May-Aug 2026) — proof the market will punish even a "beat and raise" quarter when the composition of the beat is questioned</td></tr>
+              <tr><td>Long-term store target of ~7,500 vs. 5,285 today is genuine multi-year unit-growth runway, with the pace guided to accelerate to 4%/yr starting FY2028</td><td>TJX's off-price growth this cycle has leaned heavily on a broad consumer trade-down dynamic (same driver as ROST) — if full-price retailers ease pricing or the macro backdrop improves, that tailwind fades across all four segments, not just Marmaxx</td></tr>
+              <tr><td>Post-pullback valuation (~24-25× forward adjusted EPS) sits back near TJX's own "normal" historical range rather than the cycle-high level reached in June 2026</td><td>FCF yield (~4.0%) is not a deep-value level — this is a "pay up for quality" stock, not a bargain, even after the pullback</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2027 report (expected ~mid-to-late November 2026)</strong> — the single most important confirming/disconfirming print: does Marmaxx comp reaccelerate off +1% toward the guided company-wide +2-3%, or does a second soft Marmaxx quarter confirm a structural, not transitory, slowdown at the largest segment?</li>
+          <li><strong>Whether tariff-refund-driven margin/EPS gains persist</strong> without repeating — the cleanest read on whether Q2 FY2027's headline beat quality was real or flattered; watch the GAAP-vs-adjusted gap in each future release.</li>
+          <li><strong>HomeGoods and TJX International margin durability</strong> — both segments have shown the fastest margin gains in the company; confirmation (vs. reversal) of that trend is the multi-year margin-expansion thesis.</li>
+          <li><strong>Off-price trade-down demand backdrop</strong> — whether the broader consumer trade-down dynamic supporting off-price retail generally (also driving Ross Stores' acceleration elsewhere in this comparison set) persists or fades as full-price retailers adjust pricing.</li>
+          <li><strong>Buyback pace vs. the guided $2.50-$2.75B FY2027 plan</strong> — a signal of management's confidence and a mechanical EPS/share-count tailwind.</li>
+          <li><strong>Store growth cadence toward the ~7,500-store long-term target</strong>, including the guided step-up to ~4%/yr new-store growth starting FY2028.</li>
+          <li><strong>Inventory vs. sales growth</strong> — re-check whether the wider FY2026 full-year gap (inventory +13.6% vs. sales +7.1%) re-emerges after the healthier H1 FY2027 alignment (+6.6% vs. +7.2%).</li>
+          <li><strong>Next full-year guidance (~Feb 2027, with Q4/FY2027 results)</strong> — the market's next real referendum, and the point at which a new dividend increase and buyback authorization are typically announced.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/109198/000010919826000048/tjx-20260801.htm">10-Q Q2 FY2027</a> — period ended Aug 1, 2026, filed Aug 28, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/109198/000010919826000008/tjx-20260131.htm">10-K FY2026</a> — period ended Jan 31, 2026, filed Mar 31, 2026 (Item 1 business description, segment note, income statement, balance sheet, and cash flow statement transcribed via the filing's R#.htm XBRL viewer pages)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/109198/000010919826000004/tjxq4fy26earningspressrele.htm">Q4 &amp; FY2026 earnings release</a> (8-K Ex-99.1, Feb 25, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/109198/000010919826000023/tjxq1fy27earningspressrele.htm">Q1 FY2027 earnings release</a> (8-K Ex-99.1, May 20, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/109198/000010919826000045/tjxq2fy27earningspressrele.htm">Q2 FY2027 earnings release</a> (8-K Ex-99.1, Aug 19, 2026)</li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000109198&type=10-K">SEC EDGAR — all TJX Companies filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from The TJX Companies, Inc. SEC filings and earnings releases; fiscal year ends the Saturday closest to Jan 31 (fiscal 2026 ended Jan 31, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

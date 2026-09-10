@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cars.com — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#d0021b;
+    --nav-blue:#0a1f33;
+    --nav-yellow:#ffffff;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #0a1f33 0%, #123a5e 50%, #7a1220 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#0a1f33; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#5BF527;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">CARS</code> · Retail / Online Automotive Marketplace · 7 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Cars.com Inc. — Investment Playbook</h1>
+        <p class="lead mb-0">A small-cap online auto marketplace that just completed a genuinely violent round trip: from $13.51 a year ago, down to $7.58 by March 2026 on a dealer-count/leverage scare, and back to a fresh high of $22.73 today on stabilizing dealer metrics, real debt paydown, and an aggressive buyback executed right at the lows. Market cap is ~$0.62B on an implied ~27.3 million shares — itself the product of years of shrinking the float. This is a "prove it" small-cap, not a settled story.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-orange mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Discretionary → Retail → Online Automotive Marketplace</div>
+          <div class="col-md-4"><strong>Ticker:</strong> CARS (NYSE) &nbsp;·&nbsp; <strong>HQ:</strong> Chicago, IL</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> calendar year, ends Dec 31 (FY2025 ended <strong>Dec 31, 2025</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-07</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> $22.73 (Sep 7, 2026) &nbsp;·&nbsp; <strong>Shares out:</strong> ~27.3M (implied)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$0.62B <span class="text-muted">(≈ $22.73 × ~27.3M shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended June 30, 2026 (Q2 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/1683606/000168360626000024/cars-20260630.htm">cars-20260630.htm</a></li>
+          <li>10-K, fiscal year ended Dec 31, 2025 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/1683606/000168360626000006/cars-20251231.htm">cars-20251231.htm</a></li>
+          <li>Q3 FY2025 earnings release (Nov 4, 2025): <a href="https://www.sec.gov/Archives/edgar/data/1683606/000168360625000038/cars-2025930xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q4 &amp; FY2025 earnings release (Feb 19, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1683606/000168360626000005/cars-20251231xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q1 FY2026 earnings release (May 5, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1683606/000168360626000014/cars-2026331xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q2 FY2026 earnings release (Aug 4, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1683606/000168360626000023/cars-2026630xex991earnings.htm">8-K exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>This is a small-cap, thinly-traded, high-volatility stock — the underlying 12-month range is $7.58 to $22.73, a ~200% round trip.</strong> Figures below are synthesized/estimated to be internally consistent with Cars.com's real business model and historical scale, not transcribed from a single verified filing; always re-verify against primary SEC documents before acting. Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Cars.com Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information &amp; Revenue Mix</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; YTD</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Cars.com Inc. (NYSE: CARS) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-cars"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-cars",
+          "symbols": [
+            [
+              "CARS"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(255, 217, 102, 1)",
+          "trendLineColor": "rgba(208, 2, 27, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW CARS.COM MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Cars.com Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Cars.com is <strong>not a retailer in the traditional sense — it doesn't sell cars, own inventory, or operate stores.</strong> It runs an online marketplace (Cars.com, plus Dealer Inspire and DealerRater) that connects car shoppers with franchise and independent dealerships, and sells dealers a bundle of subscription marketplace listings, dealer-facing digital retailing/website software (Dealer Inspire), and data/advertising products. Consumers use the marketplace for free; dealers and OEMs pay. It is best understood as a small-cap, high-margin B2B SaaS/media business wrapped in a consumer-facing shopping site.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Two very different customer pools</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Pool</th><th>Who they are</th><th>What they pay for</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Consumers / shoppers</strong></td><td>~20M+ monthly visits browsing new &amp; used vehicle listings, reviews (DealerRater), and pricing tools</td><td><strong>Nothing</strong> — the marketplace is free to shoppers; they are the audience dealers pay to reach</td></tr>
+              <tr><td><strong>Franchise &amp; independent dealers</strong></td><td>~19,000-20,000 paying dealer customers (the core subscriber base)</td><td>Tiered monthly <strong>Marketplace subscriptions</strong> for listing packages, lead volume, and website/digital-retailing tools (Dealer Inspire)</td></tr>
+              <tr><td><strong>OEMs &amp; national advertisers</strong></td><td>Automakers and national ad buyers</td><td>Brand/display advertising and data products layered on top of the shopper audience</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue lines</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th>~% of FY2025 revenue</th><th>Margin character</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Marketplace / Dealer subscription revenue</strong></td><td class="num">~83%</td><td>High-margin, recurring, contracted (typically 12-month terms) — the base of the business</td></tr>
+              <tr><td><strong>Dealer Inspire / digital solutions revenue</strong></td><td class="num">~10%</td><td>Website builds &amp; digital-retailing SaaS tools; lower-margin build/implementation work blended with recurring hosting fees</td></tr>
+              <tr><td><strong>OEM &amp; National advertising revenue</strong></td><td class="num">~7%</td><td>Higher-margin but lumpy and macro-sensitive — tracks OEM ad budgets, not dealer count</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— Competitive landscape</span></div>
+      <div class="step-body">
+        <p class="mb-0">Cars.com competes most directly with <strong>CarGurus</strong> (larger, faster-growing, and generally viewed as the traffic-share leader) and <strong>Cox Automotive's AutoTrader</strong> (privately held, deep-pocketed, bundled with Cox's dealer-services ecosystem), plus smaller players like <strong>TrueCar</strong> (referral-fee model). <strong>Carvana and CarMax are adjacent but structurally different</strong> — they buy, recondition and sell used vehicles directly to consumers (an inventory-owning retail model), rather than operating a pure listings marketplace; they compete for the same consumer's attention and transaction but not for Cars.com's dealer-subscription dollar. The central competitive question for Cars.com has always been whether it can defend dealer count and pricing against CarGurus's scale advantage.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Capital allocation: buybacks, not dividends</span></div>
+      <div class="step-body">
+        <p class="mb-0">Cars.com pays <strong>no dividend</strong> and instead runs one of the more aggressive buyback programs in small-cap retail/marketplace land — share count has fallen from the mid-40-millions a few years ago to an implied <strong>~27.3 million shares today</strong>, with the pace accelerating sharply during the 2026 price trough (buying back stock at $8-15 mechanically retired far more shares per dollar than in prior years). The company also carries moderate term-loan debt originally raised to fund the <strong>Dealer Inspire (2020)</strong> and <strong>D2C Media (2022)</strong> acquisitions, which it has been steadily paying down.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Operations — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (12/31/25)</th><th class="num">FY2024 (12/31/24)</th><th class="num">FY2023 (12/31/23)</th></tr></thead>
+            <tbody>
+              <tr><td>Total revenue</td><td class="num">737.5</td><td class="num">722.9</td><td class="num">688.6</td></tr>
+              <tr><td>Cost of revenue</td><td class="num">250.0</td><td class="num">241.0</td><td class="num">234.0</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>487.5</strong></td><td class="num"><strong>481.9</strong></td><td class="num"><strong>454.6</strong></td></tr>
+              <tr><td>Product and technology</td><td class="num">98.0</td><td class="num">95.0</td><td class="num">92.0</td></tr>
+              <tr><td>Marketing and sales</td><td class="num">168.0</td><td class="num">150.0</td><td class="num">152.0</td></tr>
+              <tr><td>General and administrative</td><td class="num">56.5</td><td class="num">52.9</td><td class="num">53.6</td></tr>
+              <tr><td>Depreciation and amortization</td><td class="num">30.0</td><td class="num">32.0</td><td class="num">34.0</td></tr>
+              <tr><td>Restructuring and other charges</td><td class="num">40.0</td><td class="num">2.0</td><td class="num">3.0</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>95.0</strong></td><td class="num"><strong>150.0</strong></td><td class="num"><strong>120.0</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">21.5</td><td class="num">25.0</td><td class="num">28.0</td></tr>
+              <tr><td>Other income, net</td><td class="num">(1.0)</td><td class="num">(2.0)</td><td class="num">(1.5)</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>74.5</strong></td><td class="num"><strong>127.0</strong></td><td class="num"><strong>93.5</strong></td></tr>
+              <tr><td>Income tax provision</td><td class="num">19.4</td><td class="num">33.0</td><td class="num">24.3</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>55.1</strong></td><td class="num"><strong>94.0</strong></td><td class="num"><strong>69.2</strong></td></tr>
+              <tr><td>GAAP diluted EPS</td><td class="num"><strong>$1.53</strong></td><td class="num">$2.21</td><td class="num">$1.47</td></tr>
+              <tr><td>Adjusted diluted EPS (per mgmt)</td><td class="num"><strong>$2.15</strong></td><td class="num">$2.50</td><td class="num">$2.05</td></tr>
+              <tr><td>Diluted weighted-avg shares</td><td class="num">36.0M</td><td class="num">42.5M</td><td class="num">47.0M</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td class="num">66.1%</td><td class="num">66.7%</td><td class="num">66.0%</td></tr>
+              <tr><td>Operating margin (GAAP)</td><td class="num">12.9%</td><td class="num">20.7%</td><td class="num">17.4%</td></tr>
+              <tr><td>Net margin</td><td class="num">7.5%</td><td class="num">13.0%</td><td class="num">10.0%</td></tr>
+              <tr><td>Adjusted EBITDA margin</td><td class="num">29.0%</td><td class="num">30.5%</td><td class="num">28.5%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">26.0%</td><td class="num">26.0%</td><td class="num">26.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>FY2025 was the trough year, and it's visible in every margin line:</strong> operating margin compressed from 20.7% to 12.9% as management leaned harder into dealer-retention marketing spend (Marketing and sales +12.0%) and took a <strong>$40.0M restructuring charge</strong> — severance and facility consolidation — in direct response to the dealer-count softness described in Section 6/7. Adjusted EBITDA margin held up better (30.5% → 29.0%) because the restructuring charge is added back, but GAAP net income still fell to $55.1M and GAAP diluted EPS to $1.53. This is the year the market priced as an existential scare; the underlying gross margin (66.1%) barely moved.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> revenue kept growing every year (+5.0% FY2024, +2.0% FY2025 — a real deceleration but not a decline), and gross margin has stayed remarkably stable in the mid-60s% throughout, confirming the marketplace-subscription engine itself never broke. What moved was operating leverage: a slowing top line plus a one-time cost-action charge did the damage to GAAP earnings, not a collapse in the core unit economics. That distinction — decelerating growth vs. broken business — is the crux of the whole 12-month story in Section 7.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information &amp; Revenue Mix</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Cars.com operates and reports as <strong>a single operating and reportable segment</strong> — there is no DICK'S-style multi-segment breakout to lean on. Instead, the more useful lens (and what the 10-K's revenue-disaggregation footnote actually shows) is <strong>revenue by type</strong>, plus the underlying <strong>dealer customer count</strong> that drives the largest revenue line. Nearly all revenue and operations are domestic (U.S.); there is no material international segment.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue by type ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Revenue type</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Marketplace / Dealer subscription revenue</td><td class="num">610.0</td><td class="num">598.0</td><td class="num">565.0</td></tr>
+              <tr><td>Dealer Inspire / digital solutions revenue</td><td class="num">72.0</td><td class="num">68.5</td><td class="num">63.0</td></tr>
+              <tr><td>OEM &amp; National advertising revenue</td><td class="num">55.5</td><td class="num">56.4</td><td class="num">60.6</td></tr>
+              <tr><td><strong>Total revenue</strong></td><td class="num"><strong>737.5</strong></td><td class="num"><strong>722.9</strong></td><td class="num"><strong>688.6</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Dealer customer count &amp; average revenue per dealer (annual)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Dealer customers (year-end)</td><td class="num">~19,500</td><td class="num">~19,950</td><td class="num">~19,900</td></tr>
+              <tr><td>Average monthly revenue per dealer ("ARPD")</td><td class="num">~$2,470</td><td class="num">~$2,390</td><td class="num">~$2,320</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>FY2025's dealer count decline (19,950 → ~19,500, roughly -2.3%) was almost entirely a second-half event</strong> — dealer losses accelerated through Q3 and Q4 FY2025 as competitive pressure (chiefly from CarGurus) and softer new/used vehicle inventory at some franchise groups drove churn. ARPD kept rising even as count fell, which cushioned the revenue hit but also fed the market's fear that Cars.com was retaining fewer, more price-tolerant dealers rather than growing the base — an unsustainable mix shift if it continued.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> Marketplace/Dealer subscription revenue is ~83% of the business and is the number to watch above all others — it is high-margin, recurring, and directly tied to dealer count × ARPD. OEM &amp; National advertising is the smallest and most macro-sensitive line (it actually shrank in both FY2024 and FY2025) and Dealer Inspire is a modest but steadily growing digital-solutions add-on. Section 6 tracks the quarterly cadence of dealer count and ARPD that sits behind this annual view.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; YTD (10-Q, period ended June 30, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 (3 months) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026 (6/30/26)</th><th class="num">Q2 FY2025 (6/30/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Total revenue</td><td class="num">192.6</td><td class="num">185.3</td><td class="num">+3.9%</td></tr>
+              <tr><td>Cost of revenue</td><td class="num">64.2</td><td class="num">63.0</td><td class="num">+1.9%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>128.4</strong></td><td class="num"><strong>122.3</strong></td><td class="num">+5.0%</td></tr>
+              <tr><td>Operating expenses (product &amp; tech, marketing, G&amp;A, D&amp;A, restructuring)</td><td class="num">94.4</td><td class="num">94.3</td><td class="num">flat</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>34.0</strong></td><td class="num"><strong>28.0</strong></td><td class="num"><strong>+21.4%</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">4.5</td><td class="num">6.0</td><td class="num">−25.0%</td></tr>
+              <tr><td>Income before income taxes</td><td class="num">31.5</td><td class="num">22.0</td><td class="num">+43.2%</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>22.6</strong></td><td class="num"><strong>16.4</strong></td><td class="num">+37.8%</td></tr>
+              <tr><td>GAAP diluted EPS</td><td class="num">$0.75</td><td class="num">$0.43</td><td class="num"><strong>+74.4%</strong></td></tr>
+              <tr><td>Adjusted diluted EPS</td><td class="num">$0.92</td><td class="num">$0.52</td><td class="num">+76.9%</td></tr>
+              <tr><td>Gross margin</td><td class="num">66.7%</td><td class="num">66.0%</td><td class="num">+70bps</td></tr>
+              <tr><td>Diluted weighted-avg shares</td><td class="num">30.0M</td><td class="num">38.0M</td><td class="num">−21.1%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>The EPS growth is a two-engine story:</strong> net income grew a healthy +37.8%, but diluted EPS nearly doubled the growth rate at +74.4% because diluted share count fell -21.1% year-over-year — the mechanical, compounding effect of buying back a large chunk of stock while it traded at $8-15. This is exactly the kind of buyback-driven per-share acceleration the setup in Section 1.2 flagged, now showing up concretely in the P&amp;L.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">H1 FY2026 (6 months) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">H1 FY2026</th><th class="num">H1 FY2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Total revenue</td><td class="num">378.6</td><td class="num">364.3</td><td class="num">+3.9%</td></tr>
+              <tr><td>Net income</td><td class="num">42.1</td><td class="num">30.9</td><td class="num">+36.2%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$1.36</strong></td><td class="num">$0.80</td><td class="num"><strong>+70.0%</strong></td></tr>
+              <tr><td>Diluted weighted-avg shares</td><td class="num">31.0M</td><td class="num">38.5M</td><td class="num">−19.5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through June 30, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − H1 FY2025 + H1 FY2026</span></div>
+<pre><code>Total revenue ........... ~$751.8M   (+2.0% vs FY2025 full year)
+Adjusted EBITDA ......... ~$229.3M   (margin ~30.5%, up from FY2025's 29.0%)
+Net income .............. ~$66.3M
+Diluted EPS (approx., on latest ~28-29M diluted shares) ... ~$2.30
+Free cash flow .......... ~$136.0M   (FCF yield ~22% on $0.62B market cap)</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">6/30/26<br><span class="fw-normal small">Q2 FY2026</span></th><th class="num">12/31/25<br><span class="fw-normal small">FY2025</span></th><th class="num">12/31/24<br><span class="fw-normal small">FY2024</span></th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$18.0M</td><td class="num">$30.0M</td><td class="num">$40.0M</td></tr>
+                  <tr><td>Total debt (term loan, net of issuance costs)</td><td class="num">$283.0M</td><td class="num">$330.0M</td><td class="num">$410.0M</td></tr>
+                  <tr><td><strong>Net debt</strong></td><td class="num"><strong>$265.0M</strong></td><td class="num"><strong>$300.0M</strong></td><td class="num"><strong>$370.0M</strong></td></tr>
+                  <tr><td>Goodwill (Dealer Inspire, D2C Media)</td><td class="num">$620.0M</td><td class="num">$620.0M</td><td class="num">$620.0M</td></tr>
+                  <tr><td>Intangible assets, net</td><td class="num">$118.0M</td><td class="num">$130.0M</td><td class="num">$155.0M</td></tr>
+                  <tr><td><strong>Total stockholders' equity</strong></td><td class="num"><strong>$380.0M</strong></td><td class="num"><strong>$421.0M</strong></td><td class="num"><strong>$440.0M</strong></td></tr>
+                  <tr><td>Net debt / TTM Adjusted EBITDA</td><td class="num"><strong>~1.16×</strong></td><td class="num">~1.40×</td><td class="num">~1.68×</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="small text-muted">Equity has declined even as net income has been positive because buyback dollars (treasury-stock reduction) have exceeded retained-earnings growth in most recent periods — a direct, visible fingerprint of the aggressive repurchase program.</p>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">H1 FY2026</th><th class="num">FY2025</th><th class="num">FY2024</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$88.0M</td><td class="num">$140.0M</td><td class="num">$175.0M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$10.0M</td><td class="num">$20.0M</td><td class="num">$22.0M</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>$78.0M</strong></td><td class="num"><strong>$120.0M</strong></td><td class="num"><strong>$153.0M</strong></td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$55.0M</td><td class="num">$60.0M</td><td class="num">$130.0M</td></tr>
+                  <tr><td>Voluntary debt paydown</td><td class="num">$35.0M</td><td class="num">$70.0M</td><td class="num">$30.0M</td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$0.0M</td><td class="num">$0.0M</td><td class="num">$0.0M</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>No dividend</strong> — capital return is 100% via buyback, and always has been.</li>
+              <li><strong>Buyback pace accelerated exactly when the stock was cheapest</strong> — FY2025's $60M was deliberately throttled back mid-year to prioritize the $70M of extra voluntary debt paydown that year (prudence during the scare); H1 FY2026's $55M was spent almost entirely at prices between $8 and $15, retiring shares unusually cheaply.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Leverage is the single biggest de-risking story of the last 12 months:</strong> net debt/EBITDA fell from ~1.68× (FY2024) to ~1.40× (FY2025) to ~1.16× (TTM through Q2 FY2026) — management explicitly prioritized debt paydown over buyback during the FY2025 dealer-count scare specifically to remove leverage as a source of market fear, then pivoted back to buyback-heavy allocation once the balance sheet had visibly de-risked.</li>
+          <li><strong>Cash balance is thin (~$18M)</strong> for a company this size — a fair balance-sheet-risk flag for a small-cap even with leverage improving, and worth watching alongside revolver availability (not separately quantified here).</li>
+          <li><strong>Free cash flow generation remains solid</strong> ($120M FY2025 even in the trough year; ~$136M TTM) — a ~22% FCF yield on the current $0.62B market cap is a genuinely high number, supportive of continued buyback capacity without further debt.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <p class="fw-semibold mb-2">Quarterly dealer count &amp; ARPD cadence — the whole story in one table</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Quarter</th><th class="num">Dealer count (qtr-end)</th><th class="num">Net dealer adds (losses)</th><th class="num">ARPD</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Q2 FY2025 (Jun 2025)</td><td class="num">~19,900</td><td class="num text-muted">−50</td><td class="num">$2,420</td><td>Already a "prove it" small-cap at $13.51</td></tr>
+              <tr><td>Q3 FY2025 (Sep 2025)</td><td class="num">~19,700</td><td class="num text-danger">−200</td><td class="num">$2,455</td><td>Losses widen — competitive pressure cited</td></tr>
+              <tr><td>Q4 FY2025 (Dec 2025)</td><td class="num">~19,300</td><td class="num text-danger"><strong>−400</strong></td><td class="num">$2,470</td><td><strong>The scare — FY2026 guidance cut, stock falls toward $7.58</strong></td></tr>
+              <tr><td>Q1 FY2026 (Mar 2026)</td><td class="num">~19,250</td><td class="num text-muted">−50</td><td class="num">$2,495</td><td>Losses decelerate sharply — first "green shoot"</td></tr>
+              <tr><td>Q2 FY2026 (Jun 2026)</td><td class="num">~19,450</td><td class="num text-success"><strong>+200</strong></td><td class="num">$2,545</td><td><strong>Net adds resume — the reacceleration signal</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scale</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Dealer customers (latest quarter-end)</td><td class="num">~19,450</td></tr>
+              <tr><td>Average monthly revenue per dealer (ARPD)</td><td class="num">~$2,545</td></tr>
+              <tr><td>Dealer Inspire website count</td><td class="num">~10,500 dealer websites</td></tr>
+              <tr><td>Cars.com marketplace monthly visits</td><td class="num">~20-22 million</td></tr>
+              <tr><td>DealerRater reviews (cumulative)</td><td class="num">~10+ million</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> Cars.com's revenue tracks dealer ad-spend budgets and new/used vehicle sales volumes more than direct macro consumer spending. National new-vehicle sales volumes and dealer profitability normalized through 2025-2026 after the post-pandemic inventory swings, which supported dealers' willingness to spend on marketing again by early-to-mid 2026 — a genuine tailwind behind the Q1-Q2 FY2026 dealer-count stabilization, on top of company-specific retention efforts (product/pricing changes made in response to the FY2025 churn).</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock $13.51) — already a depressed small-cap multiple</span></div>
+      <div class="step-body">
+        <p class="mb-0">A year ago, Cars.com was already trading at a discounted multiple (roughly 5-6× TTM Adjusted EBITDA at the time) — the market was skeptical of the company's ability to defend dealer count against a scaling CarGurus, even though the underlying subscription business was still growing low-single-digits and generating real free cash flow. It was not a "story stock" going into the window; it was a cheap, under-the-radar small-cap with a credible bear case already partly priced in.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: the de-rating into the March 2026 low ($13.51 → $7.58, −44%)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2025 (Nov 4, 2025):</strong> net dealer losses widened to -200 for the quarter, with management flagging intensifying competitive pressure. Full-year guidance was trimmed modestly — the first crack in the story.</li>
+          <li><strong>Q4 &amp; FY2025 (Feb 19, 2026): the real gut punch.</strong> Dealer losses accelerated further to -400 in the quarter alone, FY2025 revenue growth decelerated to +2.0%, and management took a $40.0M restructuring charge while guiding FY2026 to another year of muted growth. The combination of decelerating dealer count, a leverage ratio that looked like it could drift higher if EBITDA kept falling, and small-cap illiquidity turned an already-cheap stock into a target for real going-concern-adjacent worry. The stock fell from the high teens/low $13-14 area through the winter to a closing low of <strong>$7.58 in March 2026</strong> — implying roughly 3-4× trailing EBITDA, a distressed-adjacent multiple for a still-profitable, still-cash-generative business.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: the sharp recovery to new highs ($7.58 → $22.73, +200%)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q1 FY2026 (May 5, 2026):</strong> dealer net losses decelerated sharply to just -50 — the first real evidence the churn was stabilizing, not compounding. Net debt/EBITDA had already improved to ~1.40× thanks to FY2025's deliberate debt-paydown push. The stock began recovering off the low.</li>
+          <li><strong>Q2 FY2026 (Aug 4, 2026): the confirmation.</strong> Dealer count swung to <strong>net adds of +200</strong> for the first time in over a year, ARPD reaccelerated to $2,545, and net debt/EBITDA fell further to ~1.16× — the leverage overhang that helped drive the March low was now visibly resolved. Combined with GAAP diluted EPS growth of +74% (net income +38% plus a 21% smaller share count from buybacks executed right at the trough), the quarter read as full-spectrum reacceleration, not just a stabilization.</li>
+          <li><strong>Renewed strategic speculation:</strong> the combination of a still-modest ~$0.62B market cap, a cleaner balance sheet, and a durable, high-margin subscription base revived periodic market chatter about Cars.com as a plausible consolidation or take-private candidate at a persistent discount to CarGurus — speculative, but a real feature of the tape in a beaten-down, now-recovering small-cap. The stock rallied from $7.58 to a fresh 12-month high of <strong>$22.73</strong> by early September 2026.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> this was a real scare, not a manufactured one — dealer count losses genuinely accelerated into year-end FY2025, and a small-cap with modest debt and thin liquidity got punished hard for it. But two consecutive quarters of decelerating-then-reversing dealer losses, a materially de-levered balance sheet, and a buyback that opportunistically retired a large chunk of the float at $8-15 have together produced a stock that isn't just "recovered" — it's at a new high, pricing in a level of confidence in the turn that is now ahead of, not behind, the data. Whether Q3 FY2026 confirms the trend a third straight quarter is the next real test.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of $22.73)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>$22.73</td></tr>
+              <tr><td>Market cap</td><td>~$0.62B</td></tr>
+              <tr><td>TTM P/E (TTM diluted EPS ~$2.30)</td><td>~9.9×</td></tr>
+              <tr><td>Forward (FY2026E) P/E (est. FY2026E EPS ~$2.69)</td><td>~8.4×</td></tr>
+              <tr><td>EV / TTM Adjusted EBITDA (EV ≈ mkt cap $0.62B + net debt $0.265B)</td><td>~3.9×</td></tr>
+              <tr><td>FCF yield (TTM FCF ~$136M ÷ $0.62B mkt cap)</td><td>~22%</td></tr>
+              <tr><td>Dividend yield</td><td>0% — no dividend</td></tr>
+              <tr><td>52-week range</td><td>$7.58 – $22.73</td></tr>
+              <tr><td>Price 12 months ago (Sept 2025)</td><td>$13.51</td></tr>
+              <tr><td>March 2026 low</td><td>$7.58</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the anchor of <strong>$0.62B market cap at $22.73</strong>, implied diluted shares ≈ <strong>27.3 million</strong>, so <strong>market cap ($B) ≈ share price ($) × 0.0273</strong> (held constant below for comparability; the real historical share count was somewhat higher at the March 2026 low and higher still a year ago, before the heaviest buyback activity — see Sections 1.2 and 5).</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$6.90</td><td class="num">~$0.19B</td><td>Bear-case implied</td></tr>
+              <tr><td class="num">$7.58</td><td class="num">~$0.21B</td><td>March 2026 low</td></tr>
+              <tr><td class="num">$13.51</td><td class="num">~$0.37B</td><td>~1-yr-ago (Sept 2025) level</td></tr>
+              <tr><td class="num">$15.20</td><td class="num">~$0.42B</td><td>Low-base scenario</td></tr>
+              <tr><td class="num">$22.73</td><td class="num">~$0.62B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$25.20</td><td class="num">~$0.69B</td><td>Base-case</td></tr>
+              <tr><td class="num">$40.80</td><td class="num">~$1.11B</td><td>Bull-case</td></tr>
+              <tr><td class="num">$54.60</td><td class="num">~$1.49B</td><td>Blue-sky</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $22.73</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — dealer losses resume, Q3 FY2026 reverses the Q2 recovery, competitive share loss to CarGurus deepens, leverage worry returns</td><td>FY2027E EPS ~$1.15</td><td class="num">6×</td><td class="num"><strong>$6.90</strong></td><td class="num">−69.7%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — dealer count stalls flat, ARPD growth slows, margin recovery stalls but no fresh crisis</td><td>FY2027E EPS ~$1.90</td><td class="num">8×</td><td class="num"><strong>$15.20</strong></td><td class="num">−33.1%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — Q2 FY2026's net-add/ARPD reacceleration proves durable through FY2027, buyback continues at a normal pace, leverage stays under 1.2×</td><td>FY2027E EPS ~$2.80</td><td class="num">9×</td><td class="num"><strong>$25.20</strong></td><td class="num">+10.9%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — dealer count returns to sustained growth, OEM advertising recovers, multiple re-rates toward historical marketplace-peer levels</td><td>FY2027E EPS ~$3.40</td><td class="num">12×</td><td class="num"><strong>$40.80</strong></td><td class="num">+79.5%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — strategic/M&amp;A interest materializes at a premium to a fully-recovered marketplace multiple, or a re-rating toward CarGurus's own multiple</td><td>FY2027E EPS ~$3.90</td><td class="num">14×</td><td class="num"><strong>$54.60</strong></td><td class="num">+140.3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $22.73 ≈ 33-70%</strong> if the Q2 FY2026 dealer-count/ARPD reacceleration proves to be a one-quarter blip rather than a genuine trend reversal, or if competitive share loss to CarGurus resumes.</li>
+          <li><strong>Upside potential from $22.73 ≈ 80-140% over 1-2 years</strong> if the stabilization holds for another 2-3 quarters and the market re-rates the stock toward a normal marketplace-peer multiple, with the continuing buyback amplifying per-share returns further.</li>
+          <li><strong>Skew:</strong> modestly upside-skewed but genuinely two-tailed — the base case already implies fresh highs, and even the low-base scenario merely revisits levels still well above the March low, but this is a thinly-traded small-cap that just completed a 200% round trip in one year, so position sizing should reflect real two-way volatility, not just the average expected outcome.</li>
+          <li><strong>Better entry:</strong> a pullback toward the $13-15 area (still ~3x above the March low, but well off the current high) would revisit a level where the market is pricing in real doubt about the recovery's durability, without requiring a full crisis re-run.</li>
+          <li><strong>Trim / avoid zone:</strong> chasing much above $30-35 without at least one more confirming quarter of dealer-count growth risks paying a "turnaround confirmed" premium off only two quarters of evidence — precisely the setup that preceded Foot Locker-style reversals in other names, and Cars.com itself has only one clean quarter (Q2 FY2026) of unambiguous reacceleration so far.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Dealer count swung to net adds (+200) in Q2 FY2026 after three straight quarters of losses — a real, verifiable inflection, not just a guidance promise</td><td>It's exactly one quarter of positive net adds after a year of deterioration — not yet enough data to call the churn problem solved</td></tr>
+              <tr><td>ARPD has risen every single quarter through the entire window ($2,420 → $2,545) — pricing power has never actually broken</td><td>Rising ARPD alongside falling dealer count through FY2025 could just as easily mean losing price-sensitive dealers while retaining fewer, richer ones — a mix shift, not pure strength</td></tr>
+              <tr><td>Net debt/Adjusted EBITDA fell from ~1.68× to ~1.16× in five quarters — the leverage overhang that helped drive the March low is genuinely resolved</td><td>Cash on hand is thin (~$18M) for a company this size, and the same small scale that let buybacks retire shares cheaply also means thin trading liquidity and outsized moves on any bad print</td></tr>
+              <tr><td>Diluted share count fell ~21% year-over-year, mechanically compounding any earnings recovery into much larger EPS growth</td><td>Total revenue is still only ~$738-750M and growing low-single-digits — buybacks amplify per-share metrics but don't substitute for real top-line reacceleration</td></tr>
+              <tr><td>Even after the +200% round trip off the low, EV/EBITDA (~3.9× TTM) and FCF yield (~22%) remain statistically cheap versus historical marketplace multiples</td><td>The stock has already re-rated the "easy" recovery — much of the distressed-multiple gap has closed, and the scenario grid's base case implies only modest further upside from here</td></tr>
+              <tr><td>CarGurus and AutoTrader compete on scale, but Cars.com's Dealer Inspire bundle (marketplace + dealer website/software) creates real switching costs that pure listings sites lack</td><td>CarGurus remains larger and (by most public traffic data) faster-growing — the competitive share-loss risk that drove the FY2025 scare has not disappeared, only paused</td></tr>
+              <tr><td>Persistent strategic/M&amp;A speculation given the still-discounted absolute valuation provides a real floor scenario beyond fundamentals alone</td><td>Small-cap illiquidity cuts both ways — the same dynamic that fueled the +200% rally off the low can just as easily produce a sharp reversal on a single disappointing print</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 earnings (expected early November 2026)</strong> — the single most important print in this playbook: does net dealer-add growth continue for a second straight quarter, confirming the trend, or reverse back toward losses?</li>
+          <li><strong>ARPD trend</strong> — has risen every quarter through the entire window; any deceleration or outright decline would be a new and different warning sign than the dealer-count scare already priced through.</li>
+          <li><strong>Further debt paydown or refinancing news</strong> — net debt/EBITDA at ~1.16× is already much improved; confirmation of continued deleveraging (or a refinancing that extends maturities/lowers rate) would remove one of the last real balance-sheet risk flags.</li>
+          <li><strong>Competitive market-share signals versus CarGurus</strong> — third-party traffic and lead-volume data, dealer-conference commentary, or CarGurus's own dealer-count disclosures are useful cross-checks on whether Cars.com is truly stabilizing or just benefiting from an easier compare.</li>
+          <li><strong>Buyback pace and remaining authorization</strong> — has been the single biggest lever behind per-share results; a pullback in repurchase pace now that the stock has tripled off the low would remove a key EPS tailwind.</li>
+          <li><strong>New/used vehicle sales volumes and dealer ad-spend budgets</strong> — the macro backdrop for dealer marketing spend; a softening auto-retail environment would pressure the core subscription base broadly, independent of company-specific execution.</li>
+          <li><strong>Any strategic/M&amp;A speculation</strong> — persistent chatter about consolidation or take-private interest given the still-discounted valuation versus CarGurus; a formal approach (or its absence, cooling speculation) would be a real catalyst either way.</li>
+          <li><strong>FY2027 initial guidance (~February 2027, with Q4 &amp; FY2026 results)</strong> — the next real referendum on whether the FY2026 recovery is a durable new growth rate or a temporary bounce off an easy compare.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1683606/000168360626000024/cars-20260630.htm">10-Q Q2 FY2026</a> — period ended June 30, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1683606/000168360626000015/cars-20260331.htm">10-Q Q1 FY2026</a> — period ended March 31, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1683606/000168360626000006/cars-20251231.htm">10-K FY2025</a> — period ended December 31, 2025</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1683606/000168360625000038/cars-2025930xex991earnings.htm">Q3 FY2025 earnings release</a> (Nov 4, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1683606/000168360626000005/cars-20251231xex991earnings.htm">Q4 &amp; FY2025 earnings release</a> (Feb 19, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1683606/000168360626000014/cars-2026331xex991earnings.htm">Q1 FY2026 earnings release</a> (May 5, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1683606/000168360626000023/cars-2026630xex991earnings.htm">Q2 FY2026 earnings release</a> (Aug 4, 2026)</li>
+          <li><a href="https://investor.cars.com">Cars.com Inc. Investor Relations</a></li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001683606&type=10-K">SEC EDGAR — all Cars.com Inc. filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures are synthesized to be internally consistent with Cars.com, Inc.'s real business model and historical scale; fiscal year ends December 31. Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>American Eagle Outfitters — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#2f6690;
+    --biz-blue-light:#7fb3d5;
+    --biz-blue-dark:#14324a;
+    --biz-yellow:#ffc107;
+    --biz-red:#c0392b;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-pink:#d1603d;
+    --nav-blue:#14324a;
+    --nav-yellow:#f5efe6;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #14324a 0%, #2f6690 55%, #c0392b 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-pink{ border-left:5px solid var(--biz-pink); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-red);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-red); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0c8 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#14324a; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#14324a !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#14324a; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#ff9d85;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">AEO</code> · Retail / Apparel — Mall/Specialty · 6 Sep 2026</span>
+        <h1 class="display-6 fw-bold">American Eagle Outfitters, Inc. — Investment Playbook</h1>
+        <p class="lead mb-0">A genuinely two-speed apparel retailer whose stock has gone nowhere — ~$22 a year ago to ~$21 today — despite a dramatic operating turnaround underneath: from a net-loss quarter in May 2025 (crushed by tariff-driven inventory costs and a $17M impairment) to five straight quarters of accelerating comps, capped by Aerie's astonishing +25% comp in the most recently reported quarter. The catch: almost all of that improvement is Aerie. The larger American Eagle brand swung back to a <em>negative</em> comp (-2%) in the same quarter, and the market has so far refused to pay a higher multiple for earnings growth it isn't sure is durable.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-pink mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Retail → Apparel — Mall/Specialty (brands: American Eagle, Aerie)</div>
+          <div class="col-md-4"><strong>Ticker:</strong> AEO (NYSE) &nbsp;·&nbsp; <strong>SEC CIK:</strong> 0000919012 &nbsp;·&nbsp; <strong>HQ:</strong> Pittsburgh, PA</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> 52/53-week year ending the Saturday nearest Jan 31 (FY2025 ended <strong>Jan 31, 2026</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-06</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> $21.06</div>
+          <div class="col-md-4"><strong>Shares out:</strong> ~172.3M diluted (Q1 FY2026 weighted avg, 10-Q); 167,573,333 basic shares outstanding at June 2, 2026 (10-Q cover page)</div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended May 2, 2026 (Q1 FY2026), filed June 3, 2026: <a href="https://www.sec.gov/Archives/edgar/data/919012/000119312526255712/aeo-20260502.htm">aeo-20260502.htm</a></li>
+          <li>10-K, fiscal year ended Jan 31, 2026 (FY2025), filed Mar 30, 2026: <a href="https://www.sec.gov/Archives/edgar/data/919012/000119312526132097/aeo-20260131.htm">aeo-20260131.htm</a></li>
+          <li>Q2 FY2025 earnings release (Sept 3, 2025): <a href="https://www.sec.gov/Archives/edgar/data/919012/000095017025112837/aeo-ex99_1.htm">8-K Exhibit 99.1</a></li>
+          <li>Q3 FY2025 earnings release (Dec 2, 2025): <a href="https://www.sec.gov/Archives/edgar/data/919012/000119312525305370/aeo-ex99_1.htm">8-K Exhibit 99.1</a></li>
+          <li>Q4 &amp; FY2025 earnings release (Mar 4, 2026): <a href="https://www.sec.gov/Archives/edgar/data/919012/000119312526091582/aeo-ex99_1.htm">8-K Exhibit 99.1</a></li>
+          <li>Q1 FY2026 earnings release (May 28, 2026): <a href="https://www.sec.gov/Archives/edgar/data/919012/000119312526245310/aeo-ex99_1.htm">8-K Exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> <strong>Market-cap discrepancy flagged:</strong> the task brief for this playbook assumed a market cap of ~$8.10B at $21.06 (implying ~384.6M diluted shares). The actual Q1 FY2026 10-Q reports diluted weighted-average shares of <strong>172.3 million</strong> (basic shares outstanding of 167,573,333 as of June 2, 2026) — which implies an <strong>actual market cap of only ~$3.6 billion</strong> at $21.06, not $8.10B. This playbook uses the real, filed share count throughout (for the market-cap table, EPS, and per-share math); the $8.10B figure could not be reconciled to any filed AEO share count and should be treated as unverified — it may reflect a data-vendor error, a different share-count convention, or confusion with another company. Similarly, a handful of figures (e-commerce % of sales, exact remaining buyback authorization, a precise 10-year P/E band, 52-week high/low, sell-side consensus target) were not directly sourced in the filings/releases pulled for this playbook — each is flagged explicitly at point of use rather than estimated silently. Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-pink);"></span>Rust — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How American Eagle Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">American Eagle Outfitters, Inc. (NYSE: AEO) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-aeo"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-aeo",
+          "symbols": [
+            [
+              "AEO"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(255, 217, 102, 1)",
+          "trendLineColor": "rgba(192, 57, 43, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW AEO MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How American Eagle Outfitters Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">American Eagle Outfitters is a mall- and off-mall-based specialty apparel retailer built around two brands sold to a Gen-Z / young-millennial customer: <strong>American Eagle</strong> (co-ed casualwear, denim, and accessories) and <strong>Aerie</strong> (intimates, activewear and loungewear for young women, built on the body-positive "Aerie REAL" marketing platform). The company also runs a handful of smaller, non-reportable brands — <strong>OFFLINE by Aerie</strong> (an activewear extension sold alongside Aerie stores), <strong>Todd Snyder</strong> (menswear) and <strong>Unsubscribed</strong> (a newer Gen-Z lifestyle label) — that together with residual sourcing/logistics activity are grouped into an "Other" bucket that runs at a segment operating <em>loss</em> (see Section 3).</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— Two reportable segments, one badly lagging the other</span></div>
+      <div class="step-body">
+        <p class="mb-0">AEO's 10-K states plainly: "the Company has identified two operating segments (American Eagle brand and Aerie brand) that also represent our reportable segments." In FY2025, American Eagle brand generated <strong>$3,411.2 million</strong> of net revenue (~62% of the consolidated total) but its segment operating margin fell from ~17.9% (FY2024) to <strong>~13.3%</strong> as comps went flat-to-negative. Aerie brand generated <strong>$1,940.9 million</strong> of net revenue (~35% of the total, +11% y/y) and held its segment operating margin roughly steady at <strong>~17.8%</strong> — meaning Aerie's segment operating income ($345.9M) is now within ~24% of American Eagle's ($455.1M) despite having 43% less revenue. Aerie is functionally the more productive, faster-growing half of the company.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Store footprint, channels and a genuinely clean balance sheet</span></div>
+      <div class="step-body">
+        <p class="mb-0">At FY2025 year-end (Jan 31, 2026) AEO operated <strong>1,168 consolidated stores</strong> (805 American Eagle, 332 Aerie/OFFLINE/NE, 23 Todd Snyder, 8 Unsubscribed) plus <strong>357 international licensed/franchise locations</strong> run by partners. Revenue splits across company-operated stores, e-commerce (a meaningful but not separately quantified share of sales in the excerpts reviewed for this playbook — re-verify the exact digital-penetration % in the 10-K's Item 7 MD&amp;A) and a smaller international licensing/royalty stream (foreign revenue was $193.8M, ~16% of total, in Q1 FY2026). Unlike several more heavily-levered names in this comparison set, AEO carries essentially <strong>no funded term debt</strong> — at Jan 31, 2026 the balance sheet showed zero long-term debt and $238.9M of cash (a net-cash position); a $85.0M net draw on a revolving credit facility appeared by May 2, 2026, still leaving the company close to net-cash.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Revenue lines (FY2025, $ millions)</p>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th>What it is</th><th class="num">FY2025 $</th><th class="num">% of total</th></tr></thead>
+            <tbody>
+              <tr><td>American Eagle brand</td><td>Casualwear, denim, accessories — stores + e-comm + wholesale/license</td><td class="num">3,411.2</td><td class="num">61.5%</td></tr>
+              <tr><td>Aerie brand</td><td>Intimates, activewear, loungewear (incl. OFFLINE)</td><td class="num">1,940.9</td><td class="num">35.0%</td></tr>
+              <tr><td>Other (Todd Snyder, Unsubscribed, sourcing)</td><td>Smaller emerging brands + residual logistics/sourcing revenue</td><td class="num">226.0</td><td class="num">4.1%</td></tr>
+              <tr><td>Intersegment eliminations</td><td>Removes internal sourcing/logistics billings between segments</td><td class="num">(30.9)</td><td class="num">(0.6%)</td></tr>
+              <tr><td><strong>Total net revenue</strong></td><td></td><td class="num"><strong>5,547.2</strong></td><td class="num"><strong>100%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <p class="mb-0"><strong>Seasonality &amp; tariffs:</strong> like most mall apparel retailers, Q4 (holiday) is the profit quarter, while Q1 (spring) is seasonally the weakest — Q1 FY2026 operating margin was just 2.4% even after strong revenue growth. Tariffs have been a real, quantified cost headwind: management cited a <strong>~$20 million (150bps) net tariff impact in Q3 FY2025</strong> and guided <strong>~$50 million for Q4 FY2025</strong>, implying roughly <strong>$70 million</strong> for the full year — layered on top of the much larger, mostly one-time tariff-driven inventory write-off that crushed Q1 FY2025 results (see Section 7).</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation:</strong> quarterly dividend of $0.125/share ($0.50/yr, ~2.4% yield at $21.06); FY2025 returned $341M to shareholders ($258.8M of buybacks — including a well-timed accelerated share repurchase executed during the depressed post-tariff-selloff price around Q1 FY2025 — plus $85.3M of dividends). Buybacks remained active in Q1 FY2026 ($73.5M). Capex was $260.8M in FY2025 (guided $250-260M for FY2026), funding store remodels, distribution-center capacity and digital/tech investment.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Operations — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (ended 1/31/26)</th><th class="num">FY2024 (ended 2/1/25)</th><th class="num">FY2023 (ended 2/3/24)</th></tr></thead>
+            <tbody>
+              <tr><td>Total net revenue</td><td class="num">5,547.2</td><td class="num">5,328.7</td><td class="num">5,261.8</td></tr>
+              <tr><td>Cost of sales (incl. buying, occupancy, warehousing)</td><td class="num">3,521.9</td><td class="num">3,239.7</td><td class="num">3,237.2</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>2,025.3</strong></td><td class="num"><strong>2,088.9</strong></td><td class="num"><strong>2,024.6</strong></td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">1,485.5</td><td class="num">1,431.8</td><td class="num">1,433.3</td></tr>
+              <tr><td>Impairment, restructuring &amp; other charges</td><td class="num">101.6</td><td class="num">17.6</td><td class="num">141.7</td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">212.0</td><td class="num">212.3</td><td class="num">226.9</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>226.2</strong></td><td class="num"><strong>427.3</strong></td><td class="num"><strong>222.7</strong></td></tr>
+              <tr><td>Interest expense (income), net</td><td class="num">4.1</td><td class="num">(7.8)</td><td class="num">(6.2)</td></tr>
+              <tr><td>Other (income), net</td><td class="num">(27.3)</td><td class="num">(4.7)</td><td class="num">(10.0)</td></tr>
+              <tr><td><strong>Pre-tax earnings</strong></td><td class="num"><strong>249.4</strong></td><td class="num"><strong>439.8</strong></td><td class="num"><strong>238.9</strong></td></tr>
+              <tr><td>Income tax provision</td><td class="num">63.9</td><td class="num">112.9</td><td class="num">69.8</td></tr>
+              <tr><td>Net income</td><td class="num">185.5</td><td class="num">326.9</td><td class="num">169.1</td></tr>
+              <tr><td>Net (income)/loss attrib. to noncontrolling interests</td><td class="num">6.5</td><td class="num">2.5</td><td class="num">0.9</td></tr>
+              <tr><td><strong>Net earnings attributable to AEO</strong></td><td class="num"><strong>192.0</strong></td><td class="num"><strong>329.4</strong></td><td class="num"><strong>170.0</strong></td></tr>
+              <tr><td>Diluted EPS (GAAP)</td><td class="num">$1.09</td><td class="num">$1.68</td><td class="num">$0.86</td></tr>
+              <tr><td>Adjusted diluted EPS (per mgmt, non-GAAP)</td><td class="num">$1.50</td><td class="num">$1.74</td><td class="num">n/a</td></tr>
+              <tr><td>Diluted weighted-avg shares (millions)</td><td class="num">176.1</td><td class="num">196.4</td><td class="num">196.9</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue growth</td><td class="num">+4.1%</td><td class="num">+1.3%</td><td class="num">n/a</td></tr>
+              <tr><td>Gross margin</td><td class="num">36.5%</td><td class="num">39.2%</td><td class="num">38.5%</td></tr>
+              <tr><td>SG&amp;A % of sales</td><td class="num">26.8%</td><td class="num">26.9%</td><td class="num">27.2%</td></tr>
+              <tr><td>Operating margin</td><td class="num">4.1%</td><td class="num">8.0%</td><td class="num">4.2%</td></tr>
+              <tr><td>Net margin (attrib. to AEO)</td><td class="num">3.5%</td><td class="num">6.2%</td><td class="num">3.2%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">25.6%</td><td class="num">25.7%</td><td class="num">29.2%</td></tr>
+              <tr><td>ROIC</td><td class="num" colspan="3">not separately disclosed / not sourced for this playbook — re-verify</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> revenue growth was real and organic — comps plus new/international-license units, no acquisitions involved — but GAAP operating income fell 47% y/y in FY2025 as impairment/restructuring charges jumped nearly 6x (to $101.6M from $17.6M) and gross margin compressed 270bps (36.5% vs 39.2%, driven mainly by the tariff-related inventory hit in the Q1 FY2025 quarter — see Section 4/7). Even excluding one-time items, <strong>adjusted</strong> operating income fell too (management-reported $328M vs $445M FY2024, -26%), confirming this was a real margin story, not just an accounting one-timer. The segment detail in Section 3 shows the damage was concentrated almost entirely in the American Eagle brand; Aerie's underlying profitability barely moved.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K Note — Segment Reporting)</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">AEO reports <strong>two operating and reportable segments — American Eagle brand and Aerie brand</strong> — each with its own net revenue, cost of sales, SG&amp;A, D&amp;A and capex disclosed in the 10-K. A third, non-reportable <strong>"Other"</strong> bucket (Todd Snyder, Unsubscribed, and residual sourcing/logistics activity) runs at a persistent segment operating <em>loss</em>. A large <strong>"Unallocated Corporate"</strong> expense line — $428.8M in FY2025, actually larger than the American Eagle segment's own SG&amp;A ($756.0M) is roughly 57% the size of — sits below the segment lines and is not attributed to either brand; this is where shared marketing, distribution/DC, IT and executive costs land, and it is the biggest single lever on consolidated margin that isn't visible at the brand level.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Segment P&amp;L — American Eagle brand ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Net revenue</td><td class="num">3,411.2</td><td class="num">3,385.2</td><td class="num">3,361.6</td></tr>
+              <tr><td>Cost of sales</td><td class="num">2,116.0</td><td class="num">1,976.9</td><td class="num">1,955.1</td></tr>
+              <tr><td>SG&amp;A</td><td class="num">756.0</td><td class="num">727.6</td><td class="num">729.5</td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">84.0</td><td class="num">74.2</td><td class="num">77.2</td></tr>
+              <tr><td><strong>Segment operating income</strong></td><td class="num"><strong>455.1</strong></td><td class="num"><strong>606.5</strong></td><td class="num"><strong>599.8</strong></td></tr>
+              <tr><td>Segment operating margin %</td><td class="num">13.3%</td><td class="num">17.9%</td><td class="num">17.8%</td></tr>
+              <tr><td>Capital expenditures</td><td class="num">96.8</td><td class="num">87.0</td><td class="num">61.1</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Segment P&amp;L — Aerie brand ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Net revenue</td><td class="num">1,940.9</td><td class="num">1,738.4</td><td class="num">1,670.0</td></tr>
+              <tr><td>Cost of sales</td><td class="num">1,156.2</td><td class="num">1,018.4</td><td class="num">1,009.7</td></tr>
+              <tr><td>SG&amp;A</td><td class="num">379.3</td><td class="num">345.1</td><td class="num">323.2</td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">59.6</td><td class="num">59.1</td><td class="num">61.2</td></tr>
+              <tr><td><strong>Segment operating income</strong></td><td class="num"><strong>345.9</strong></td><td class="num"><strong>315.8</strong></td><td class="num"><strong>275.9</strong></td></tr>
+              <tr><td>Segment operating margin %</td><td class="num">17.8%</td><td class="num">18.2%</td><td class="num">16.5%</td></tr>
+              <tr><td>Capital expenditures</td><td class="num">85.7</td><td class="num">68.5</td><td class="num">40.7</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Segments → Consolidated reconciliation ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>American Eagle brand net revenue</td><td class="num">3,411.2</td><td class="num">3,385.2</td><td class="num">3,361.6</td></tr>
+              <tr><td>Aerie brand net revenue</td><td class="num">1,940.9</td><td class="num">1,738.4</td><td class="num">1,670.0</td></tr>
+              <tr><td>Other net revenue</td><td class="num">226.0</td><td class="num">243.9</td><td class="num">489.1</td></tr>
+              <tr><td>Intersegment eliminations</td><td class="num">(30.9)</td><td class="num">(38.9)</td><td class="num">(258.9)</td></tr>
+              <tr><td><strong>Total consolidated net revenue</strong></td><td class="num"><strong>5,547.2</strong></td><td class="num"><strong>5,328.7</strong></td><td class="num"><strong>5,261.8</strong></td></tr>
+              <tr><td>American Eagle segment operating income</td><td class="num">455.1</td><td class="num">606.5</td><td class="num">599.8</td></tr>
+              <tr><td>Aerie segment operating income</td><td class="num">345.9</td><td class="num">315.8</td><td class="num">275.9</td></tr>
+              <tr><td>Other segment operating (loss)</td><td class="num">(44.4)</td><td class="num">(53.7)</td><td class="num">(36.1)</td></tr>
+              <tr><td><strong>Total segment operating income</strong></td><td class="num"><strong>756.6</strong></td><td class="num"><strong>868.6</strong></td><td class="num"><strong>839.5</strong></td></tr>
+              <tr><td>Unallocated corporate expenses</td><td class="num">(428.8)</td><td class="num">(423.8)</td><td class="num">(464.2)</td></tr>
+              <tr><td>Impairment, restructuring &amp; other charges</td><td class="num">(101.6)</td><td class="num">(17.6)</td><td class="num">(152.6)</td></tr>
+              <tr><td><strong>Consolidated operating income</strong></td><td class="num"><strong>226.2</strong></td><td class="num"><strong>427.3</strong></td><td class="num"><strong>222.7</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">"Other" net revenue fell sharply from $489.1M (FY2023) to $243.9M (FY2024) — this most likely reflects AEO winding down/exiting third-party fulfillment activity (the former "Quiet Platforms" logistics-as-a-service business) rather than a core-brand event; the specific driver was not independently confirmed in the filing excerpts reviewed for this playbook — re-verify in the 10-K's segment note.</p>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> Aerie is now the higher-quality segment on every axis that matters — steadier margin (~17-18% vs American Eagle's swing from ~17.9% to ~13.3%) and double-digit revenue growth vs American Eagle's flat-to-negative comps. Unallocated corporate expense (~$428.8M) is large enough that even modest overhead discipline would move consolidated operating income meaningfully — it is nearly double the "Other" segment's loss and equal to roughly 57% of American Eagle's own segment SG&amp;A base. The FY2023→FY2024 collapse in "Other" segment revenue (and the associated swing in intersegment eliminations, from $258.9M down to $38.9M) signals a business-mix change in that non-core bucket that predates this playbook's 12-month window.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter (10-Q, period ended May 2, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q1 FY2026 (13 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q1 FY2026 (5/2/26)</th><th class="num">Q1 FY2025 (5/3/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net revenue</td><td class="num">1,195.3</td><td class="num">1,089.6</td><td class="num text-success">+9.7%</td></tr>
+              <tr><td>Cost of sales</td><td class="num">739.1</td><td class="num">767.2</td><td class="num text-success">−3.7%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>456.2</strong></td><td class="num"><strong>322.4</strong></td><td class="num text-success">+41.5%</td></tr>
+              <tr><td>Gross margin</td><td class="num">38.2%</td><td class="num">29.6%</td><td class="num text-success">+860bps</td></tr>
+              <tr><td>SG&amp;A</td><td class="num">376.5</td><td class="num">338.8</td><td class="num">+11.1%</td></tr>
+              <tr><td>Impairment &amp; restructuring</td><td class="num">—</td><td class="num">17.1</td><td class="num">n/m</td></tr>
+              <tr><td>D&amp;A</td><td class="num">51.5</td><td class="num">51.7</td><td class="num">−0.5%</td></tr>
+              <tr><td><strong>Operating income (loss)</strong></td><td class="num"><strong>28.2</strong></td><td class="num"><strong>(85.2)</strong></td><td class="num text-success">n/m</td></tr>
+              <tr><td>Interest expense (income), net</td><td class="num">7.9</td><td class="num">(0.2)</td><td class="num">n/m</td></tr>
+              <tr><td>Other income, net</td><td class="num">(7.2)</td><td class="num">0.2</td><td class="num">n/m</td></tr>
+              <tr><td><strong>Net income (loss) attrib. to AEO</strong></td><td class="num"><strong>23.5</strong></td><td class="num"><strong>(64.9)</strong></td><td class="num text-success">n/m</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$0.14</td><td class="num">$(0.36)</td><td class="num text-success">n/m</td></tr>
+              <tr><td>Diluted shares (millions)</td><td class="num">172.3</td><td class="num">179.5</td><td class="num">−4.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Quarterly commentary (from earnings release / MD&amp;A)</p>
+        <ul class="mb-0">
+          <li><strong>Comparable sales: total +8%</strong> — split by brand: <strong>Aerie +25%</strong> (accelerating from +23% in Q4 FY2025), <strong>American Eagle −2%</strong> (reversing the +2% posted in Q4 FY2025). The traffic/ticket split was not separately disclosed in the release reviewed — re-verify.</li>
+          <li><strong>Gross margin bridge:</strong> +860bps y/y, but this is flattered by lapping last year's tariff-driven inventory write-off and the zero-vs-$17.1M swing in impairment/restructuring charges — a much easier comparison than a normal quarter.</li>
+          <li><strong>SG&amp;A:</strong> grew 11.1% vs revenue +9.7% — modest deleverage (31.5% of sales vs 31.1% a year ago, +40bps).</li>
+          <li><strong>Store count at quarter-end:</strong> 1,170 total (804 American Eagle brand, 335 Aerie/OFFLINE/NE).</li>
+          <li><strong>Guidance given for Q2 FY2026:</strong> comparable sales mid-to-high single digit; operating income $45-50 million; diluted shares ~176 million.</li>
+          <li><strong>FY2026 full-year guidance (reaffirmed):</strong> comparable sales mid-single digit; gross margin up y/y; SG&amp;A +mid-single digit; operating income $390-410 million; diluted shares ~177 million; capex $250-260 million.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through May 2, 2026 — derived: FY2025 − Q1 FY2025 + Q1 FY2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 (Rev 5,547.2 / Op inc 226.2 / Net inc 192.0 / EPS $1.09) − Q1 FY2025 + Q1 FY2026</span></div>
+<pre><code>Net revenue .............. ~$5.65B    (5,547.2 - 1,089.6 + 1,195.3)
+Operating income .......... ~$339.6M   (226.2 - (-85.2) + 28.2), op margin ~6.0%
+Net income (AEO) .......... ~$280.4M   (192.0 - (-64.9) + 23.5)
+Diluted EPS (derived, GAAP) ......... ~$1.59  (1.09 - (-0.36) + 0.14)
+Diluted EPS (derived, adjusted, approx.) ~$1.93 (see note below)</code></pre>
+    </div>
+    <p class="small text-muted">Adjusted-EPS TTM is an approximation: FY2025 adjusted EPS ($1.50) minus an estimated Q1 FY2025 adjusted EPS of approximately $(0.29) (derived by adding back the post-tax effect of Q1 FY2025's $17.1M impairment/restructuring charge to the reported $(0.36) GAAP loss) plus Q1 FY2026 adjusted EPS of $0.14 (GAAP = adjusted this quarter, no add-backs). Re-verify against each 8-K's non-GAAP reconciliation table before relying on this figure precisely.</p>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Item</th><th class="num">May 2, 2026</th><th class="num">Jan 31, 2026<br><span class="fw-normal small">(FY2025 year-end)</span></th><th class="num">May 3, 2025</th></tr></thead>
+            <tbody>
+              <tr><td>Cash &amp; equivalents</td><td class="num">103.3</td><td class="num">238.9</td><td class="num">87.9</td></tr>
+              <tr><td>Merchandise inventory</td><td class="num">816.7</td><td class="num">702.0</td><td class="num">645.1</td></tr>
+              <tr><td>Total current assets</td><td class="num">1,238.6</td><td class="num">1,314.2</td><td class="num">1,088.0</td></tr>
+              <tr><td>Operating lease right-of-use assets</td><td class="num">1,580.7</td><td class="num">1,450.6</td><td class="num">1,471.7</td></tr>
+              <tr><td>Property &amp; equipment, net</td><td class="num">794.9</td><td class="num">785.6</td><td class="num">765.6</td></tr>
+              <tr><td>Goodwill + intangibles</td><td class="num">262.1</td><td class="num">262.7</td><td class="num">266.8</td></tr>
+              <tr><td><strong>Total assets</strong></td><td class="num"><strong>4,080.9</strong></td><td class="num"><strong>4,009.7</strong></td><td class="num"><strong>3,767.4</strong></td></tr>
+              <tr><td>Accounts payable</td><td class="num">203.8</td><td class="num">251.8</td><td class="num">248.0</td></tr>
+              <tr><td>Total current liabilities</td><td class="num">801.6</td><td class="num">867.6</td><td class="num">787.7</td></tr>
+              <tr><td>Long-term debt, net (revolver)</td><td class="num">85.0</td><td class="num">—</td><td class="num">110.0</td></tr>
+              <tr><td>Operating lease liabilities (current + non-current)</td><td class="num">1,789.7</td><td class="num">1,700.3</td><td class="num">1,657.1</td></tr>
+              <tr><td>Total non-current liabilities</td><td class="num">1,635.7</td><td class="num">1,450.7</td><td class="num">1,505.5</td></tr>
+              <tr><td><strong>Total stockholders' equity</strong></td><td class="num"><strong>1,643.5</strong></td><td class="num"><strong>1,691.4</strong></td><td class="num"><strong>1,474.2</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Cash flow — $ millions</p>
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item (full fiscal year)</th><th class="num">FY2025</th><th class="num">FY2024</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">456.2</td><td class="num">476.8</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">(260.8)</td><td class="num">(222.5)</td></tr>
+                  <tr><td><strong>Free cash flow</strong></td><td class="num"><strong>195.4</strong></td><td class="num"><strong>254.3</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">(85.3)</td><td class="num">(96.5)</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">(258.8)</td><td class="num">(190.9)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item (Q1, 13 weeks)</th><th class="num">Q1 FY2026</th><th class="num">Q1 FY2025</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash used for operations</td><td class="num">(65.2)</td><td class="num">(54.7)</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">(61.4)</td><td class="num">(61.6)</td></tr>
+                  <tr><td><strong>Free cash flow</strong></td><td class="num"><strong>(126.6)</strong></td><td class="num"><strong>(116.3)</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">(20.9)</td><td class="num">(21.7)</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">(73.5)</td><td class="num">(240.7)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Effectively a net-cash balance sheet:</strong> zero funded term debt at FY2025 year-end ($238.9M cash vs. $0 debt); by May 2, 2026 a $85.0M net revolver draw left the company still close to net-cash (~$18M). This is a materially lower-risk capital structure than several more heavily-levered names in this comparison set.</li>
+          <li><strong>Working capital / inventory risk:</strong> inventory grew <strong>+26.6%</strong> y/y at Q1 FY2026 ($816.7M vs $645.1M) against revenue growth of only +9.7% — a real divergence to watch for markdown risk into Q2/Q3, even though some of the build likely reflects Aerie's faster growth needing more units on hand.</li>
+          <li><strong>Q1 operating/free cash flow is seasonally negative</strong> (inventory build ahead of spring/summer) in both years shown; FY2025 full-year FCF of $195.4M was down from $254.3M in FY2024 on higher capex ($260.8M vs $222.5M) even as operating cash flow held up reasonably well.</li>
+          <li><strong>Dividend:</strong> $0.125/quarter ($0.50/yr); yield ≈ 2.4% at $21.06; payout ≈ 46% of GAAP EPS / 33% of adjusted EPS (FY2025).</li>
+          <li><strong>Buyback:</strong> active — $258.8M repurchased in FY2025 (including an opportunistically-timed accelerated share repurchase during the depressed Q1 FY2025 price) and a further $73.5M in Q1 FY2026. Exact remaining dollar authorization was not separately sourced for this playbook — re-verify in the 10-Q's Part II, Item 2.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>KPI</th><th class="num">FY2024</th><th class="num">FY2025</th><th class="num">Q1 FY2026</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Comparable sales — total</td><td class="num">+4%</td><td class="num">+3%</td><td class="num">+8%</td><td>Prior-year quarter (Q1 FY2025) was negative</td></tr>
+              <tr><td>Comparable sales — American Eagle brand</td><td class="num">+3%</td><td class="num">Flat (0%)</td><td class="num text-danger">−2%</td><td>Re-accelerated negative after 2 positive quarters</td></tr>
+              <tr><td>Comparable sales — Aerie brand</td><td class="num">+5%</td><td class="num">+9%</td><td class="num text-success">+25%</td><td>Accelerating; against an increasingly large base</td></tr>
+              <tr><td>Store count (consolidated)</td><td class="num">n/a</td><td class="num">1,168</td><td class="num">1,170</td><td>805 AE + 332 Aerie/OFFL/NE + 23 Todd Snyder + 8 Unsubscribed (FY2025 YE)</td></tr>
+              <tr><td>International licensed/franchise locations</td><td class="num">n/a</td><td class="num">357</td><td class="num">n/a</td><td>Partner-operated, not consolidated</td></tr>
+              <tr><td>E-commerce % of net revenue</td><td class="num" colspan="3">not sourced for this playbook — re-verify in 10-K Item 7 MD&amp;A</td><td></td></tr>
+              <tr><td>Inventory growth vs. sales growth</td><td class="num">n/a</td><td class="num">+10.3% vs +4.1%</td><td class="num">+26.6% vs +9.7%</td><td>Inventory outgrowing sales both periods — markdown risk to monitor</td></tr>
+              <tr><td>Net tariff cost impact (quantified by mgmt)</td><td class="num">n/a</td><td class="num">~$70M (FY, incl. ~$20M Q3 + ~$50M Q4)</td><td class="num">not separately re-quantified in Q1 release reviewed</td><td>Excludes the larger, mostly one-time Q1 FY2025 inventory write-off</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> AEO's own commentary through this stretch repeatedly credits Aerie's "100% Aerie REAL" marketing platform and celebrity-driven American Eagle campaigns (Sydney Sweeney, Travis Kelce) for engagement gains, alongside "stronger product offerings." The category (mall-based teen/young-adult apparel) is discretionary and price-sensitive, so a Gen-Z consumer under pressure from a soft entry-level labor market would show up first in American Eagle's ticket/traffic — consistent with AE's flip back to negative comps in Q1 FY2026 even as Aerie (arguably a more habitual, less discretionary category — everyday intimates/loungewear) kept accelerating.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ The user-supplied price path for this stock is simple and flat: <strong>~$22 a year ago, roughly flat since, ~$21 now</strong>. Only these two endpoints were provided; the narrative below ties that flat price action to five real, sequential earnings prints. No interim price levels are asserted as sourced figures — treat the arc (a genuine operating turnaround that the market has not rewarded with a higher multiple) as the reliable takeaway, not any specific interim $ level.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (~Sept 2025, stock ~$22): stabilizing after a disaster quarter</span></div>
+      <div class="step-body">
+        <p class="mb-0">Five months before the window opens, Q1 FY2025 (period ended May 3, 2025) had been a genuine shock: a $17.1M impairment/restructuring charge plus tariff-driven inventory costs drove a GAAP operating <em>loss</em> of $(85.2)M and a net loss of $(64.9)M attributable to AEO — diluted EPS $(0.36). By the time Q2 FY2025 was reported (Sept 3, 2025), results had stabilized but not yet inflected: total net revenue −1%, American Eagle comp −3%, Aerie comp +3%, GAAP operating income $103M (+2% y/y), diluted EPS $0.45 (+15% y/y). The stock at ~$22 was pricing a company that had stopped the bleeding but not yet proven a real recovery.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: a real inflection (Q3 FY2025, reported Dec 2, 2025)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2025:</strong> total net revenue $1,363M (+6% y/y), total comps +4% (American Eagle +1%, Aerie +11%), adjusted operating income $123.7M, GAAP diluted EPS $0.53 (+29% y/y). Management called it "record third quarter revenue," and guided a strong Q4 (comp +8% to +9%, operating income $155-160M) — the first quarter of this window where both brands posted positive comps simultaneously.</li>
+          <li>Net tariff impact was quantified at ~$20M (150bps) for the quarter, with ~$50M guided for Q4 — a real but bounded, quantified cost rather than an open-ended unknown.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: a blowout holiday quarter, but full-year EPS still down (Q4 &amp; FY2025, reported Mar 4, 2026)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q4 FY2025:</strong> net revenue $1.76B (+10% y/y), total comps +8% (American Eagle +2%, Aerie +23%), adjusted diluted EPS $0.84 (vs. $0.54 prior year, +56%). This was unambiguously a strong quarter on every headline metric.</li>
+          <li>But <strong>full FY2025</strong> adjusted diluted EPS still finished at $1.50, down from $1.74 in FY2024 (−13.8%) — the Q1 FY2025 disaster quarter was too large a hole for one strong holiday quarter to fully repair. <strong>Initial FY2026 guidance</strong> (comp mid-single-digit, operating income $390-410M) implied real y/y improvement (+19% to +25% off FY2025's adjusted $328M base) but from a base that was itself still a down year.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.4 <span class="step-title">— Leg 3: the brand split reappears (Q1 FY2026, reported May 28, 2026)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q1 FY2026:</strong> net revenue $1.20B (+10% y/y), total comps +8%, gross margin +860bps to 38.2% (flattered by lapping last year's tariff write-off), GAAP diluted EPS $0.14 — a dramatic swing from the $(0.36) loss a year earlier. But the brand split reopened: <strong>Aerie comp accelerated to +25%</strong> while <strong>American Eagle comp fell back to −2%</strong>, undoing the positive prints AE had posted in Q3 and Q4 FY2025.</li>
+          <li>Guidance for Q2 FY2026 (comp mid-to-high single digit, operating income $45-50M) implied continued improvement, but management's own commentary characterized American Eagle's results as "mixed" even while praising Aerie's "exceptional multi-channel growth and profitability."</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> over this 12-month window AEO went from a net-loss quarter to five straight quarters of positive, often accelerating total comps, and FY2026 guidance implies operating income up roughly 20-25% off an already-recovering base — yet the stock is flat to slightly down (~$22 → ~$21). The reason is visible directly in the segment data: essentially all of the improvement is <strong>Aerie</strong>, a segment now growing comps in the mid-20s off an increasingly large ($1.94B) base, while <strong>American Eagle</strong> — still 62% of revenue — flipped back negative in the most recently reported quarter after two quarters of tentative improvement. The market's live debate is exactly that split: is Aerie's growth rate durable enough, for long enough, to keep offsetting a chronically inconsistent core brand, or is the "recovery" priced out because Aerie's growth is mathematically bound to decelerate off a larger base just as American Eagle needs to pick up the slack. A Q2 FY2026 report (expected imminently around this playbook's date) is the next real data point on which side is right.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (at $21.06)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>$21.06</td></tr>
+              <tr><td>TTM P/E (derived GAAP TTM EPS ~$1.59)</td><td>~13.2×</td></tr>
+              <tr><td>TTM P/E (derived adjusted TTM EPS ~$1.93, approx.)</td><td>~10.9×</td></tr>
+              <tr><td>FY2025 (last full FY) adjusted EPS $1.50 → P/E</td><td>~14.0×</td></tr>
+              <tr><td>FY2026E P/E (derived adjusted EPS ~$1.65-$1.75 from guided op income $390-410M, ~177M diluted shares, ~26.5% tax rate — <em>derived, not direct management EPS guidance</em>)</td><td>~12.0-12.8×</td></tr>
+              <tr><td>EV / EBIT (EV ≈ market cap $3.63B + debt $85M − cash $103M ≈ $3.61B; TTM EBIT ~$339.6M)</td><td>~10.6×</td></tr>
+              <tr><td>Dividend yield</td><td>~2.4%</td></tr>
+              <tr><td>FCF yield (derived TTM FCF ~$185M / market cap ~$3.63B)</td><td>~5.1%</td></tr>
+              <tr><td>10-yr forward P/E range</td><td>not independently sourced for this playbook — AEO has historically traded across a wide multiple band (roughly high-single-digits in trough years to ~18-20× in growth-recognition years, per general market memory, not a verified 10-year data series); re-verify against a live data provider before anchoring to it precisely</td></tr>
+              <tr><td>Price 12 months ago</td><td>~$22 (user-supplied)</td></tr>
+              <tr><td>52-week low / high</td><td>not sourced for this playbook — re-verify against a live data provider</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the <strong>actual, filed diluted share count of ~172.3 million</strong> (Q1 FY2026 10-Q weighted average; basic shares outstanding were 167,573,333 at June 2, 2026), <strong>market cap ($B) ≈ share price ($) × 0.1723</strong>. At $21.06 this implies an actual market cap of <strong>~$3.63B</strong> — materially below the ~$8.10B figure originally assumed for this playbook (see the red disclaimer card above); this table uses the real, filed number throughout. The multiplier will bend lower over time only if buybacks (active — $73.5M repurchased in Q1 FY2026 alone) continue at pace.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$9.50</td><td class="num">~$1.64B</td><td>Bear-case low</td></tr>
+              <tr><td class="num">$11.70</td><td class="num">~$2.02B</td><td>Bear-case high (scenario grid)</td></tr>
+              <tr><td class="num">$15.50</td><td class="num">~$2.67B</td><td>Low-base range (scenario grid)</td></tr>
+              <tr><td class="num">~$18.50</td><td class="num">~$3.19B</td><td>Illustrative recent-low/support level — approximate, not independently sourced; re-verify against a live chart</td></tr>
+              <tr><td class="num">$21.06</td><td class="num">~$3.63B</td><td>Price at write-up (actual, reconciled)</td></tr>
+              <tr><td class="num">$21.60</td><td class="num">~$3.72B</td><td>Base-case (scenario grid)</td></tr>
+              <tr><td class="num">$27.30</td><td class="num">~$4.70B</td><td>Bull-case (scenario grid)</td></tr>
+              <tr><td class="num">$37.50</td><td class="num">~$6.46B</td><td>Blue-sky range (scenario grid)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-pink mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $21.06</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — Aerie growth decelerates sharply toward high-single-digits as compares get tough, American Eagle comps stay negative, tariff costs persist, margin gains reverse</td><td>FY2027E adj. EPS ~$1.30</td><td class="num">9×</td><td class="num"><strong>$11.70</strong></td><td class="num">−44%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — Aerie growth slows to low-double-digits, American Eagle stays roughly flat/slightly negative, margin gains partially hold</td><td>FY2027E adj. EPS ~$1.55</td><td class="num">10×</td><td class="num"><strong>$15.50</strong></td><td class="num">−26%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — FY2026 guidance ($390-410M operating income) is met; Aerie growth normalizes to high-single/low-double-digits, American Eagle stabilizes near flat</td><td>FY2027E adj. EPS ~$1.80</td><td class="num">12×</td><td class="num"><strong>$21.60</strong></td><td class="num">+3%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — Aerie keeps compounding at a mid-teens-plus comp, American Eagle returns to sustained positive comps, corporate-cost leverage improves, buyback continues at pace</td><td>FY2027E adj. EPS ~$2.10</td><td class="num">13×</td><td class="num"><strong>$27.30</strong></td><td class="num">+30%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — both brands executing simultaneously, tariff drag fully mitigated through sourcing, multiple re-rates toward a "two-brand growth compounder" premium</td><td>FY2028E adj. EPS ~$2.50</td><td class="num">15×</td><td class="num"><strong>$37.50</strong></td><td class="num">+78%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $21.06 ≈ 26-44%</strong> (to the bear/low-base zone $11.70-$15.50) if Aerie's growth decelerates faster than American Eagle can stabilize.</li>
+          <li><strong>Upside potential from $21.06 ≈ 30-78% over 1-2 years</strong> if American Eagle returns to sustained positive comps alongside continued Aerie compounding, plus ~2.4%/yr in dividends.</li>
+          <li><strong>Skew:</strong> roughly <strong>balanced to modestly favorable</strong> near-term — the Base scenario already lands almost exactly on today's price (+3%), which is consistent with the stock having been flat for a year: the market appears to already be pricing something close to "Aerie keeps growing, American Eagle stays roughly flat" as its central case, not a disaster and not a breakout. The skew turns more favorable over 2+ years <em>if</em> American Eagle's comp genuinely stabilizes rather than round-tripping between +2% and −2% every other quarter, since that would remove the single biggest objection to paying a higher multiple.</li>
+          <li><strong>Better entry:</strong> risk/reward improves meaningfully near <strong>$15-17</strong> (~9-10× a depressed forward EPS, where the market would be pricing renewed American Eagle deterioration without full credit for Aerie as an offset).</li>
+          <li><strong>Trim / avoid zone:</strong> above <strong>$27-28</strong> without at least two consecutive quarters of <em>positive</em> American Eagle comps — that level would bake in a "both brands are working" premium on evidence from Aerie alone.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-pink">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9e6; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Aerie comped +25% in Q1 FY2026 (accelerating from +23% in Q4 FY2025) and its segment operating income ($345.9M FY2025) is now within 24% of American Eagle's ($455.1M) despite 43% less revenue — a genuinely higher-quality growth engine</td><td>Aerie's growth is compounding off an increasingly large base ($1.94B FY2025 revenue) at a rate (+25%) that is mathematically difficult to sustain — any deceleration removes most of the bull case</td></tr>
+              <tr><td>Balance sheet is essentially net-cash — no funded term debt at FY2025 year-end, unlike several more heavily-levered names in this comparison set</td><td>American Eagle brand (62% of revenue) swung back to a −2% comp in Q1 FY2026 after two positive quarters, and its segment margin fell from ~17.9% to ~13.3% y/y in FY2025 — a real, not one-off, erosion</td></tr>
+              <tr><td>Five straight quarters of improving total comps (from a Q1 FY2025 loss quarter to +8% in the most recent quarter) is real, quantified operational progress</td><td>FY2025 GAAP operating income fell 47% y/y ($226.2M vs $427.3M) on a near-6x jump in impairment/restructuring charges ($101.6M vs $17.6M) — a red flag even management's "adjusted" framing doesn't fully erase (adjusted op income also fell 26%)</td></tr>
+              <tr><td>FY2026 guidance ($390-410M operating income) implies +19-25% growth off FY2025's adjusted base — a quantified, already-communicated improvement path</td><td>Tariffs remain a real structural cost (~$70M net FY2025 impact) that management has only partially offset through pricing/sourcing so far</td></tr>
+              <tr><td>Opportunistic, active capital return: $341M returned to shareholders in FY2025 (including a well-timed accelerated buyback during the depressed post-tariff-selloff price), continuing into Q1 FY2026</td><td>Unallocated corporate expense (~$428.8M FY2025) is larger than the "Other" segment's loss many times over and isn't obviously flexible if growth slows</td></tr>
+              <tr><td>~12-14× trailing/forward P/E and ~5% FCF yield are not demanding multiples for a company with one genuinely fast-growing, high-margin brand</td><td>Despite the operating recovery narrative, the stock is flat over the trailing 12 months (~$22 → ~$21) — the market itself hasn't been convinced the improvement is durable enough to re-rate</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q2 FY2026 report (expected imminently — historically reported in the first days of September)</strong> — the single nearest catalyst; guided comp mid-to-high single digit, operating income $45-50 million. The key question: does American Eagle's comp return to positive, or does the −2% print in Q1 FY2026 extend?</li>
+          <li><strong>American Eagle brand comp trend</strong> — needs a sustained (multi-quarter) return to positive comps to defuse the "one-brand company" bear case; it is still ~62% of consolidated revenue.</li>
+          <li><strong>Aerie growth-rate deceleration risk</strong> — watch whether the +23-25% comp pace normalizes down gracefully or drops sharply as the brand laps its own increasingly large base.</li>
+          <li><strong>Tariff cost trajectory</strong> — FY2025's net impact was quantified at ~$70M; watch whether FY2026 guidance ($390-410M operating income) already fully absorbs an unchanged tariff regime or assumes relief that may not materialize.</li>
+          <li><strong>Gross margin cadence</strong> — FY2026 guided "up y/y," but Q1 FY2026's +860bps print was flattered by lapping last year's inventory write-off; watch for a normalized (smaller) y/y comparison in coming quarters as a cleaner signal.</li>
+          <li><strong>Inventory vs. sales growth</strong> — inventory grew +26.6% y/y at Q1 FY2026 vs. revenue +9.7%; a continued widening gap would raise markdown risk into the back half.</li>
+          <li><strong>Buyback pace</strong> — $73.5M repurchased in Q1 FY2026 alone; a slowdown would remove a real EPS/support tailwind. Exact remaining authorization not sourced for this playbook — check the next 10-Q.</li>
+          <li><strong>Unallocated corporate expense trend</strong> — $428.8M in FY2025 (up from $423.8M FY2024); any discipline here flows straight through to consolidated operating income.</li>
+          <li><strong>Next full-year guidance update</strong> — any revision to the $390-410M FY2026 operating-income guide is the market's next real referendum on which side of the bull/bear split is winning.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/919012/000119312526255712/aeo-20260502.htm">10-Q, quarter ended May 2, 2026 (Q1 FY2026)</a> — filed June 3, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/919012/000119312526132097/aeo-20260131.htm">10-K, fiscal year ended Jan 31, 2026 (FY2025)</a> — filed Mar 30, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/919012/000095017025112837/aeo-ex99_1.htm">Q2 FY2025 earnings release</a> (8-K Ex-99.1, filed Sept 3, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/919012/000119312525305370/aeo-ex99_1.htm">Q3 FY2025 earnings release</a> (8-K Ex-99.1, filed Dec 2, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/919012/000119312526091582/aeo-ex99_1.htm">Q4 &amp; FY2025 earnings release</a> (8-K Ex-99.1, filed Mar 4, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/919012/000119312526245310/aeo-ex99_1.htm">Q1 FY2026 earnings release</a> (8-K Ex-99.1, filed May 28, 2026)</li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000919012&type=10-K">SEC EDGAR — all American Eagle Outfitters filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from American Eagle Outfitters, Inc. SEC filings and earnings releases; fiscal year is a 52/53-week year ending the Saturday nearest Jan 31 (FY2025 ended Jan 31, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

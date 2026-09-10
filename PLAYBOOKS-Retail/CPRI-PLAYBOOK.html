@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capri Holdings — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-gold:#c9a24b;
+    --nav-blue:#1a1a1a;
+    --nav-yellow:#f0d9a6;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #0d0d0d 0%, #3a2f1d 55%, #c9a24b 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-pink{ border-left:5px solid var(--biz-gold); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-gold);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-gold); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#1a1a1a; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:var(--biz-gold);
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">CPRI</code> · Retail / Luxury Fashion &amp; Accessories · 6 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Capri Holdings Limited — Investment Playbook</h1>
+        <p class="lead mb-0">A two-brand luxury house (Michael Kors + Jimmy Choo) that sold Versace to Prada for $1.365B in December 2025, wiping out most of its debt — and whose stock rode that clean-up story from ~$20 to a 52-week high of ~$27-28, only to give it all back and fall to ~$13.56 by early September 2026 as Michael Kors' revenue decline re-accelerated (−7.1% in the first quarter of fiscal 2027) even while adjusted EPS kept improving off cost cuts, a tariff refund, and a shrinking share count. The core tension: management guides to ~40% adjusted-EPS growth in fiscal 2027, the balance sheet is now genuinely clean (net debt of just ~$224M), but the market is pricing continuing Michael Kors deterioration and has cut price targets even after an EPS beat.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-pink mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Retail → Luxury Fashion / Apparel &amp; Accessories</div>
+          <div class="col-md-4"><strong>Ticker:</strong> CPRI (NYSE) &nbsp;·&nbsp; <strong>HQ:</strong> London, UK (registered) / New York, NY (operating)</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> 52/53-week year ending the last Saturday of March (FY2026 ended <strong>March 28, 2026</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-06</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$13.56 &nbsp;·&nbsp; <strong>Shares out:</strong> ~113.6M diluted (implied by market cap ÷ price; 10-Q Q1 FY2027 diluted weighted-avg was 116.0M before further buybacks)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$1.54B <span class="text-muted">(≈ price × ~113.6M shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended June 27, 2026 (Q1 FY2027), filed Aug 5, 2026: <a href="https://www.sec.gov/Archives/edgar/data/1530721/000153072126000081/cpri-20260627.htm">cpri-20260627.htm</a></li>
+          <li>10-K, fiscal year ended March 28, 2026 (FY2026), filed May 27, 2026: <a href="https://www.sec.gov/Archives/edgar/data/1530721/000153072126000047/cpri-20260328.htm">cpri-20260328.htm</a></li>
+          <li>Q1 FY2027 earnings release (8-K Ex-99.1), Aug 5, 2026: <a href="https://www.sec.gov/Archives/edgar/data/1530721/000153072126000078/cpri8-k6272026exhibit991.htm">cpri8-k6272026exhibit991.htm</a></li>
+          <li>Q4 &amp; full-year FY2026 earnings release (8-K Ex-99.1), May 27, 2026: <a href="https://www.sec.gov/Archives/edgar/data/1530721/000153072126000044/cpri8-k03282026exhibit991.htm">cpri8-k03282026exhibit991.htm</a></li>
+          <li>Q3 FY2026 earnings release, Feb 3, 2026 (period ended Dec 27, 2025): Nasdaq/company IR summary of 8-K Ex-99.1</li>
+          <li>Q2 FY2026 earnings release, Nov 4, 2025 (period ended Sept 27, 2025): company IR / Businesswire summary of 8-K Ex-99.1</li>
+          <li>8-K, Versace sale to Prada closing, Dec 2, 2025: <a href="https://www.sec.gov/Archives/edgar/data/1530721/000153072125000148/cpri8-kversacesaleex991.htm">cpri8-kversacesaleex991.htm</a></li>
+          <li>SEC EDGAR (all filings): <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001530721&type=10-K">CIK 0001530721</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above (largely via SEC EDGAR XBRL viewer pages and financial-news summaries of the primary 8-K releases) and cross-checked across sources, but always re-verify against the source documents before acting.</strong> Several MD&amp;A narrative details (exact comparable-sales-by-channel figures, precise adjusted-EPS reconciliation line items, and a full 10-year historical P/E series for CPRI/Michael Kors Holdings) were not directly pulled from primary-source PDF/HTML text for this playbook and are flagged explicitly where used. Diluted share count at the $13.56/$1.54B write-up point is <em>derived</em> (market cap ÷ price) rather than pulled from a filing dated exactly Sept 6, 2026 — the most recent filed count (116.0M diluted weighted-average, Q1 FY2027 10-Q) is disclosed alongside it. Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-gold);"></span>Gold — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Capri Holdings Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Capri Holdings Limited (NYSE: CPRI) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-cpri"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-cpri",
+          "symbols": [
+            [
+              "CPRI"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(201, 162, 75, 1)",
+          "trendLineColor": "rgba(26, 26, 26, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW CPRI MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Capri Holdings Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Capri Holdings is a "global fashion luxury group" that, as of the FY2026 10-K, operates <strong>two</strong> reportable segments — <strong>Michael Kors</strong> (accessible luxury handbags, footwear, apparel, watches, jewelry, fragrance and eyewear, the latter three via licensing) and <strong>Jimmy Choo</strong> (luxury footwear, handbags and leather goods). A third brand, <strong>Versace</strong>, was sold to Prada S.p.A. for $1.365 billion net cash on <strong>December 2, 2025</strong> and is now presented as discontinued operations in every period shown in the FY2026 10-K. Capri distributes through directly-operated retail stores (673 Michael Kors + 211 Jimmy Choo stores at FY2026 year-end, falling to 662 + 209 by Q1 FY2027), company e-commerce sites, and wholesale/licensing arrangements with department stores and specialty retailers globally.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— From a failed 3-way merger to a leaner 2-brand company</span></div>
+      <div class="step-body">
+        <p class="mb-0">Capri agreed to be acquired by Tapestry, Inc. (Coach/Kate Spade/Stuart Weitzman) for $8.5B in 2023, but the FTC sued to block the deal on antitrust grounds and Tapestry and Capri <strong>mutually terminated the merger agreement in November 2024</strong> after a federal court blocked it and the outside date passed. Rather than stay a stand-alone 3-brand luxury conglomerate, Capri then <strong>agreed (April 2025) and closed (December 2, 2025) the sale of Versace to Prada</strong> — netting $1,365M in cash, a $45M net gain on sale (an $84M pre-currency gain less a $39M reclassification of accumulated foreign-currency-translation losses), against a $1,266M carrying value of net assets sold, per the 10-K's discontinued-operations note. That cash was used almost entirely to pay down debt: total debt fell from a peak of roughly $1.9B in FY2025 to just $357M at FY2026 year-end (and net debt to ~$222M), transforming a levered, distressed balance sheet into a nearly debt-free one within two fiscal quarters.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Two brands, different trajectories</span></div>
+      <div class="step-body">
+        <p class="mb-0"><strong>Michael Kors</strong> is the larger, "accessible luxury" brand (~83% of continuing-operations revenue, $2,874M in FY2026) sold across Collection, Lifestyle and outlet retail formats plus wholesale and licensing — it has been in a multi-year revenue decline (FY2024 → FY2026 revenue fell from $3,522M to $2,874M, roughly −18% over two years) as it works through the classic "accessible luxury" problem: too much wholesale/outlet exposure, brand fatigue in North America, and now added drag from EMEA softness and inventory-flow disruption. <strong>Jimmy Choo</strong> is smaller (~17% of revenue, $600M in FY2026) but has been the relative bright spot lately — Q1 FY2027 revenue grew +10.5% y/y and segment operating income more than tripled (from $4M to $13M) as the brand's footwear-led turnaround gains traction, even though Jimmy Choo ran an operating <em>loss</em> for full FY2026 (−$22M) and FY2025 (−$17M) on a fully-loaded segment basis before corporate overhead.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <p class="mb-0"><strong>Tariffs &amp; sourcing:</strong> like most global apparel/accessories companies, Capri sources predominantly from Asia and was exposed to the 2025 U.S. tariff regime. Following the U.S. Supreme Court's February 2026 decision invalidating the IEEPA tariffs, Capri recorded a $65 million receivable for previously-paid tariffs — $40M reflected as a benefit in FY2026 cost of goods sold and $25M as an inventory-cost adjustment. This is a genuine but <strong>non-recurring</strong> tailwind baked into FY2026's reported gross margin, similar in character to the tariff-refund items seen elsewhere in this playbook set.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-0">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation.</strong> With the balance sheet now clean, management has re-started buybacks: $81M repurchased in FY2026 (mostly in Q4, ~4.0M shares for $79M) and a further $50M in Q1 FY2027, against a refreshed $921M remaining authorization (as of FY2026 year-end) and $871M remaining after Q1 FY2027's spend. Management has guided to roughly $200M of FY2027 repurchases. Capri pays <strong>no dividend</strong>. Stated priority is now: 1) reinvest in the Michael Kors and Jimmy Choo turnarounds, 2) opportunistic buybacks funded by the now-strong free cash flow, with no debt paydown priority left given net debt is already only ~$224M.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K, continuing operations)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated statements of operations — $ millions except per-share (Versace reclassified to discontinued operations in all periods)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2026 (ended 3/28/26)</th><th class="num">FY2025 (ended 3/29/25)</th><th class="num">FY2024 (ended 3/30/24)</th></tr></thead>
+            <tbody>
+              <tr><td>Total revenue</td><td class="num">3,474</td><td class="num">3,621</td><td class="num">4,140</td></tr>
+              <tr><td>Cost of goods sold</td><td class="num">1,311</td><td class="num">1,370</td><td class="num">1,525</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>2,163</strong></td><td class="num"><strong>2,251</strong></td><td class="num"><strong>2,615</strong></td></tr>
+              <tr><td>SG&amp;A</td><td class="num">1,964</td><td class="num">1,998</td><td class="num">2,132</td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">121</td><td class="num">132</td><td class="num">132</td></tr>
+              <tr><td>Impairment of assets</td><td class="num">40</td><td class="num">142</td><td class="num">292</td></tr>
+              <tr><td>Restructuring &amp; other expense</td><td class="num">15</td><td class="num">5</td><td class="num">0</td></tr>
+              <tr><td><strong>Income (loss) from continuing operations</strong></td><td class="num"><strong>23</strong></td><td class="num"><strong>(26)</strong></td><td class="num"><strong>59</strong></td></tr>
+              <tr><td>Interest income, net</td><td class="num">(77)</td><td class="num">(37)</td><td class="num">6</td></tr>
+              <tr><td>Other (income) expense &amp; FX, net</td><td class="num">(7)</td><td class="num">13</td><td class="num">32</td></tr>
+              <tr><td><strong>Pre-tax income (loss)</strong></td><td class="num"><strong>107</strong></td><td class="num"><strong>(2)</strong></td><td class="num"><strong>21</strong></td></tr>
+              <tr><td>Income tax provision</td><td class="num">27</td><td class="num">524</td><td class="num">8</td></tr>
+              <tr><td><strong>Net income (loss) — continuing ops</strong></td><td class="num"><strong>80</strong></td><td class="num"><strong>(526)</strong></td><td class="num"><strong>13</strong></td></tr>
+              <tr><td>Net income (loss) — discontinued ops (Versace), net of tax</td><td class="num">58</td><td class="num">(653)</td><td class="num">(242)</td></tr>
+              <tr><td><strong>Net income (loss)</strong></td><td class="num"><strong>138</strong></td><td class="num"><strong>(1,179)</strong></td><td class="num"><strong>(229)</strong></td></tr>
+              <tr><td>Diluted EPS — continuing ops</td><td class="num">$0.65</td><td class="num">$(4.47)</td><td class="num">$0.11</td></tr>
+              <tr><td>Diluted EPS — total</td><td class="num">$1.14</td><td class="num">$(10.00)</td><td class="num">$(1.96)</td></tr>
+              <tr><td>Diluted weighted-avg shares (millions)</td><td class="num">119.8</td><td class="num">118.3</td><td class="num">118.1</td></tr>
+              <tr><td>Adjusted diluted EPS (mgmt non-GAAP, continuing ops)</td><td class="num">$1.50</td><td class="num">n/a — not separately confirmed for FY2025 in sources reviewed</td><td class="num">n/a</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2026</th><th class="num">FY2025</th><th class="num">FY2024</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue growth</td><td class="num">−4.1%</td><td class="num">−12.5%</td><td class="num">n/a</td></tr>
+              <tr><td>Gross margin</td><td class="num">62.3%</td><td class="num">62.2%</td><td class="num">63.2%</td></tr>
+              <tr><td>Operating margin (continuing ops, GAAP)</td><td class="num">0.7%</td><td class="num">(0.7)%</td><td class="num">1.4%</td></tr>
+              <tr><td>Adjusted operating margin (mgmt non-GAAP)</td><td class="num">3.4%</td><td class="num">not sourced for this playbook</td><td class="num">not sourced</td></tr>
+              <tr><td>Net margin (continuing ops)</td><td class="num">2.3%</td><td class="num">(14.5)%</td><td class="num">0.3%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">25.2%</td><td class="num">n/m (valuation-allowance-driven $524M tax charge on a near-breakeven pre-tax loss)</td><td class="num">38.1%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> the headline story is that FY2025's net loss was overwhelmingly a <strong>tax and impairment year, not a cash-operations collapse</strong> — the $524M FY2025 tax provision on a near-breakeven pre-tax loss reflects a large deferred-tax-asset valuation allowance (likely tied to the Tapestry-deal aftermath and Versace held-for-sale accounting), and $142M of FY2025 asset impairments (plus $292M in FY2024) were Michael Kors/Jimmy Choo store and intangible write-downs as those brands' outlooks were repeatedly cut. FY2026 shows genuine repair: revenue decline decelerated from −12.5% to −4.1%, impairments shrank to $40M, and the company returned to consolidated net income ($138M, aided by the $45M Versace sale gain flowing through discontinued operations and a large net interest <em>income</em> swing as debt was retired). Continuing-operations GAAP operating margin of just 0.7%, however, shows the core Michael Kors/Jimmy Choo business is still barely profitable on a GAAP basis — the $1.50 adjusted EPS relies on add-backs (impairment, restructuring, and the tariff-refund benefit) that a skeptical reader should discount.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K Note — Segment Information)</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Capri reports <strong>two reportable segments — Michael Kors and Jimmy Choo</strong> — a structural change from the prior three-brand (Versace/Jimmy Choo/Michael Kors) presentation, now that Versace has been divested and reclassified to discontinued operations in every period shown. The CODM (Chief Executive Officer) reviews segment revenue and segment operating income (before unallocated corporate expenses) to allocate resources and assess performance; assets are not reviewed by segment. Corporate overhead, together with restructuring and certain unallocated items, is reconciled separately down to the consolidated "income from continuing operations" line.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Segment revenue &amp; operating income — $ millions</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2026</th><th class="num">FY2025</th><th class="num">FY2024</th></tr></thead>
+            <tbody>
+              <tr><td>Michael Kors — revenue</td><td class="num">2,874</td><td class="num">3,016</td><td class="num">3,522</td></tr>
+              <tr><td>Michael Kors — segment operating income</td><td class="num">312</td><td class="num">341</td><td class="num">634</td></tr>
+              <tr><td>Michael Kors — operating margin</td><td class="num">10.9%</td><td class="num">11.3%</td><td class="num">18.0%</td></tr>
+              <tr><td>Jimmy Choo — revenue</td><td class="num">600</td><td class="num">605</td><td class="num">618</td></tr>
+              <tr><td>Jimmy Choo — segment operating income (loss)</td><td class="num">(22)</td><td class="num">(17)</td><td class="num">3</td></tr>
+              <tr><td>Jimmy Choo — operating margin</td><td class="num">(3.7)%</td><td class="num">(2.8)%</td><td class="num">0.5%</td></tr>
+              <tr><td><strong>Combined segment operating income</strong></td><td class="num"><strong>290</strong></td><td class="num"><strong>324</strong></td><td class="num"><strong>637</strong></td></tr>
+              <tr><td>Less: unallocated corporate expense &amp; other (incl. impairment, restructuring, D&amp;A allocation)</td><td class="num">(267)</td><td class="num">(350)</td><td class="num">(578)</td></tr>
+              <tr><td><strong>Consolidated income (loss) from continuing operations</strong></td><td class="num"><strong>23</strong></td><td class="num"><strong>(26)</strong></td><td class="num"><strong>59</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue by geography — FY2026 ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Region</th><th class="num">FY2026 revenue</th><th class="num">% of total</th></tr></thead>
+            <tbody>
+              <tr><td>Americas</td><td class="num">2,029</td><td class="num">58.4%</td></tr>
+              <tr><td>EMEA</td><td class="num">1,003</td><td class="num">28.9%</td></tr>
+              <tr><td>Asia</td><td class="num">442</td><td class="num">12.7%</td></tr>
+              <tr><td><strong>Total</strong></td><td class="num"><strong>3,474</strong></td><td class="num"><strong>100%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Net revenue by major product category — $ millions (% of total)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Category</th><th class="num">FY2026</th><th class="num">FY2025</th><th class="num">FY2024</th></tr></thead>
+            <tbody>
+              <tr><td>Accessories</td><td class="num">1,936 (55.8%)</td><td class="num">2,007 (55.4%)</td><td class="num">2,365 (57.1%)</td></tr>
+              <tr><td>Footwear</td><td class="num">853 (24.6%)</td><td class="num">888 (24.5%)</td><td class="num">982 (23.7%)</td></tr>
+              <tr><td>Apparel</td><td class="num">446 (12.8%)</td><td class="num">484 (13.4%)</td><td class="num">540 (13.0%)</td></tr>
+              <tr><td>Other (licensing, watches, jewelry, fragrance, eyewear)</td><td class="num">239 (6.8%)</td><td class="num">242 (6.7%)</td><td class="num">253 (6.2%)</td></tr>
+              <tr><td><strong>Total</strong></td><td class="num"><strong>3,474</strong></td><td class="num"><strong>3,621</strong></td><td class="num"><strong>4,140</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Margin-dilution check:</strong> Jimmy Choo is currently a <em>drag</em> on segment profitability, not a diversifier — it did $600M of FY2026 revenue for a <strong>−3.7% operating margin</strong> (a $22M loss) versus Michael Kors' 10.9% margin. That said, Jimmy Choo's trajectory just inflected sharply positive: Q1 FY2027 segment operating income more than tripled y/y ($4M → $13M) on +10.5% revenue growth, so the margin-dilution picture here is improving quarter to quarter even as the full-year FY2026 figures still show a loss.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> essentially all of Capri's post-Versace revenue decline is Michael Kors — down from $3,522M to $2,874M over two fiscal years (−18.4%), driven by shrinking wholesale/outlet volume and soft North American and (more recently) EMEA demand, not a mix shift into a lower-margin acquired business. Accessories' share of revenue has actually been shrinking as a % of the mix (57.1% → 55.8%) while footwear has held roughly steady — consistent with management's own comments that footwear execution, not accessories, is "the biggest issue" to fix (per post-Q4-FY2026 retail press commentary), a read that squares with Jimmy Choo (a footwear-led luxury brand) needing repair alongside Michael Kors.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter (10-Q, quarter ended June 27, 2026 = Q1 FY2027)</h2>
+
+    <p class="fw-semibold mb-2">Q1 FY2027 (13 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q1 FY2027 (6/27/26)</th><th class="num">Q1 FY2026 (6/28/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Total revenue</td><td class="num">769</td><td class="num">797</td><td class="num text-danger">−3.5%</td></tr>
+              <tr><td>Cost of goods sold</td><td class="num">269</td><td class="num">295</td><td class="num">−8.8%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>500</strong></td><td class="num"><strong>502</strong></td><td class="num">−0.4%</td></tr>
+              <tr><td>Gross margin</td><td class="num">65.0%</td><td class="num">63.0%</td><td class="num text-success">+200bps</td></tr>
+              <tr><td>SG&amp;A</td><td class="num">451</td><td class="num">455</td><td class="num">−0.9%</td></tr>
+              <tr><td>D&amp;A</td><td class="num">29</td><td class="num">30</td><td class="num">−3.3%</td></tr>
+              <tr><td>Restructuring &amp; other</td><td class="num">3</td><td class="num">1</td><td class="num">—</td></tr>
+              <tr><td><strong>Income from continuing operations (GAAP operating income)</strong></td><td class="num"><strong>17</strong></td><td class="num"><strong>16</strong></td><td class="num text-success">+6.3%</td></tr>
+              <tr><td>Adjusted operating income (mgmt non-GAAP)</td><td class="num">28</td><td class="num">20</td><td class="num text-success">+40%</td></tr>
+              <tr><td>Adjusted operating margin</td><td class="num">3.6%</td><td class="num">2.5%</td><td class="num text-success">+110bps</td></tr>
+              <tr><td>Interest income, net</td><td class="num">(31)</td><td class="num">(18)</td><td class="num">—</td></tr>
+              <tr><td>Income tax (benefit)</td><td class="num">(18)</td><td class="num">(16)</td><td class="num">—</td></tr>
+              <tr><td><strong>Net income attributable to Capri</strong></td><td class="num"><strong>69</strong></td><td class="num"><strong>53</strong></td><td class="num text-success">+30.2%</td></tr>
+              <tr><td>GAAP diluted EPS</td><td class="num">$0.60</td><td class="num">$0.44</td><td class="num text-success">+36.4%</td></tr>
+              <tr><td>Adjusted diluted EPS</td><td class="num">$0.67</td><td class="num">$0.50</td><td class="num text-success">+34.0%</td></tr>
+              <tr><td>Diluted weighted-avg shares (millions)</td><td class="num">116.0</td><td class="num">119.1</td><td class="num">−2.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Segment detail — Q1 FY2027 vs Q1 FY2026 ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Segment</th><th class="num">Q1 FY2027 revenue</th><th class="num">Q1 FY2026 revenue</th><th class="num">Δ</th><th class="num">Q1 FY2027 op. income</th><th class="num">Q1 FY2026 op. income</th></tr></thead>
+            <tbody>
+              <tr><td>Michael Kors</td><td class="num">590</td><td class="num">635</td><td class="num text-danger">−7.1%</td><td class="num">55</td><td class="num">63</td></tr>
+              <tr><td>Jimmy Choo</td><td class="num">179</td><td class="num">162</td><td class="num text-success">+10.5%</td><td class="num">13</td><td class="num">4</td></tr>
+              <tr><td><strong>Combined</strong></td><td class="num"><strong>769</strong></td><td class="num"><strong>797</strong></td><td class="num text-danger">−3.5%</td><td class="num"><strong>68</strong></td><td class="num"><strong>67</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Quarterly commentary (from MD&amp;A / earnings release)</p>
+        <ul class="mb-0">
+          <li>Michael Kors revenue declined a further −7.1% (−7.6% constant currency) — an <strong>acceleration</strong> versus the −5.5% decline in Q4 FY2026, which management attributed partly to <strong>inventory delivery delays</strong> and softer EMEA trends tied to Middle East conflict disruption, alongside ongoing currency pressure.</li>
+          <li>Jimmy Choo posted its strongest quarter in some time: +10.5% revenue growth (+9.3% constant currency) and operating income more than tripling to $13M — management's clearest current evidence the multi-brand turnaround playbook (product newness, reduced promotional depth, tighter inventory) can work.</li>
+          <li>Gross margin expanded 200bps y/y to 65.0%, helped by lower promotional activity and improved input costs; SG&amp;A was roughly flat in dollars despite lower revenue, a sign of real cost discipline.</li>
+          <li>Diluted share count fell 2.6% y/y on continued buybacks ($50M repurchased in the quarter).</li>
+          <li>Guidance: management reiterated full-year FY2027 guidance (~$3.4-3.525B revenue, ~$2.15 adjusted diluted EPS, ~40% EPS growth) despite the Michael Kors deceleration, implying an expected 2H FY2027 inflection — the key debate discussed in Sections 7-8 below.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through June 27, 2026 — derived: FY2026 − Q1 FY2026 + Q1 FY2027</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2026 (Revenue 3,474 / Op inc 23 / Net inc 80 / EPS $0.65) − Q1 FY2026 + Q1 FY2027</span></div>
+<pre><code>Revenue (continuing ops) ......... ~$3.45B    (3,474 - 797 + 769)
+Operating income (continuing ops)  ~$24M      (23 - 16 + 17), op margin ~0.7%
+Net income (continuing ops) ...... ~$96M      (80 - 56 + 69), approx — see note
+Diluted EPS (derived, GAAP) ....... ~$0.81    (0.65 - 0.44 + 0.60)
+Adjusted diluted EPS (derived) ..... ~$1.67   (1.50 - 0.50 + 0.67)</code></pre>
+    </div>
+    <p class="small text-muted">Net income TTM approximation uses Q1 FY2026 net income of $56M (net income attributable to Capri from continuing operations, per the 10-Q) — re-verify against the exact continuing-vs-total split in each filing before relying on it precisely.</p>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Jun 27, 2026</th><th class="num">Mar 28, 2026<br><span class="fw-normal small">(FY2026 year-end)</span></th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">114</td><td class="num">135</td></tr>
+                  <tr><td>Inventories, net</td><td class="num">624</td><td class="num">581</td></tr>
+                  <tr><td>Total current assets</td><td class="num">1,143</td><td class="num">1,153</td></tr>
+                  <tr><td>Operating lease right-of-use assets</td><td class="num">855</td><td class="num">854</td></tr>
+                  <tr><td>Goodwill + intangibles</td><td class="num">755</td><td class="num">764</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>3,210</strong></td><td class="num"><strong>3,234</strong></td></tr>
+                  <tr><td>Short-term debt</td><td class="num">14</td><td class="num">14</td></tr>
+                  <tr><td>Long-term debt</td><td class="num">324</td><td class="num">343</td></tr>
+                  <tr><td><strong>Total debt</strong></td><td class="num"><strong>338</strong></td><td class="num"><strong>357</strong></td></tr>
+                  <tr><td>Operating lease liabilities (current + long-term)</td><td class="num">1,054</td><td class="num">1,063</td></tr>
+                  <tr><td>Total liabilities</td><td class="num">3,067</td><td class="num">3,150</td></tr>
+                  <tr><td><strong>Total shareholders' equity</strong></td><td class="num"><strong>143</strong></td><td class="num"><strong>84</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow — FY2026 &amp; Q1 FY2027, $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2026 (continuing ops)</th><th class="num">Q1 FY2027</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">197</td><td class="num">n/a — see note</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">(63)</td><td class="num">n/a</td></tr>
+                  <tr><td><strong>Free cash flow</strong></td><td class="num"><strong>134</strong></td><td class="num"><strong>48</strong></td></tr>
+                  <tr><td>Share repurchases</td><td class="num">(81)</td><td class="num">(50)</td></tr>
+                  <tr><td>Debt repayments, net</td><td class="num">(1,219)</td><td class="num">n/a</td></tr>
+                  <tr><td>Versace sale proceeds (investing, discontinued ops)</td><td class="num">1,282</td><td class="num">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>FY2026 free cash flow of $134M</strong> (per company release) was achieved even in a declining-revenue year, reflecting sharply reduced capex ($63M vs $135M in FY2024) and working-capital discipline (inventory down 17% y/y).</li>
+              <li><strong>Q1 FY2027 free cash flow was $48M</strong>, funding the $50M buyback in the quarter almost dollar-for-dollar.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>The balance-sheet transformation is the single biggest fundamental change in this name over the past year:</strong> net debt fell from roughly $1.5B (mid-2025) to just <strong>~$222-224M</strong> (FY2026 year-end and Q1 FY2027), funded almost entirely by the $1,365M net Versace sale proceeds. Total debt of ~$338-357M is now a small fraction of FY2026 EBITDA (operating income $23M + D&amp;A $121M + impairment $40M ≈ $184M), putting <strong>net debt / EBITDA at roughly 1.2x</strong> — a normal, unremarkable leverage level for a luxury apparel company, versus deeply stressed leverage as recently as FY2025.</li>
+          <li><strong>Shareholders' equity is thin but positive and rebuilding</strong> ($84M at FY2026 year-end, $143M at Q1 FY2027) after the FY2025 net loss nearly wiped it out — traditional ROE isn't very meaningful yet given the small equity base, so FCF and adjusted EPS are the better lenses.</li>
+          <li><strong>Working capital:</strong> inventory rose sequentially from $581M (Mar 2026) to $624M (Jun 2026, +7.4%) even as trailing revenue declined — a mild yellow flag worth watching next quarter, though management's own commentary attributes part of the Q1 revenue miss to <em>delayed</em> inventory receipts (i.e., inventory arriving late rather than building excessively), which cuts against a simple markdown-risk read.</li>
+          <li><strong>Buyback re-started</strong> once leverage normalized: $81M in FY2026 (concentrated in Q4, after the Versace close) and $50M in Q1 FY2027, against $871M remaining authorization — a real, ongoing EPS tailwind via share-count reduction (diluted shares down from ~119.8M FY2026-average to 116.0M in Q1 FY2027, likely lower still by the Sept 2026 write-up date).</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Quarter</th><th class="num">Total revenue growth (reported)</th><th class="num">Michael Kors growth</th><th class="num">Jimmy Choo growth</th><th class="num">Adjusted diluted EPS</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Q1 FY2026 (Aug 2025)</td><td class="num text-danger">baseline</td><td class="num text-danger">baseline</td><td class="num text-danger">baseline</td><td class="num">$0.50</td><td>Stock ~$20 around this time; Versace sale pending, awaiting regulatory approval</td></tr>
+              <tr><td>Q2 FY2026 (Nov 2025)</td><td class="num text-danger">−2.5%</td><td class="num text-danger">−1.8%</td><td class="num text-danger">−6.4%</td><td class="num text-danger">$(0.03)</td><td>Adjusted EPS miss (vs ~$0.14 est.); adjusted operating margin fell to 2.3% from 4.2%</td></tr>
+              <tr><td>Q3 FY2026 (Feb 2026)</td><td class="num text-danger">−4.0%</td><td class="num text-danger">−5.6%</td><td class="num">n/a — not sourced</td><td class="num">$0.81</td><td>Beat estimates; FY2026 revenue guidance <strong>raised</strong> to $3.45-3.48B from $3.38-3.45B</td></tr>
+              <tr><td>Q4 FY2026 (May 2026)</td><td class="num text-danger">−3.7%</td><td class="num text-danger">−5.5%</td><td class="num text-success">+5.3%</td><td class="num">$0.22</td><td>Adjusted operating margin (0.1)%; net loss narrowed to $3M from $644M a year earlier</td></tr>
+              <tr><td>Q1 FY2027 (Aug 2026)</td><td class="num text-danger">−3.5%</td><td class="num text-danger">−7.1%</td><td class="num text-success">+10.5%</td><td class="num text-success">$0.67</td><td>+34% EPS growth y/y; several analysts cut price targets despite the beat</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scale</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Michael Kors retail stores</td><td class="num">662 (Jun 27, 2026); 673 (Mar 28, 2026); 695 a year earlier</td></tr>
+              <tr><td>Jimmy Choo retail stores</td><td class="num">209 (Jun 27, 2026); 211 (Mar 28, 2026); 217 a year earlier</td></tr>
+              <tr><td>Total company-operated stores</td><td class="num">871 (Jun 27, 2026), down from 912 a year earlier — net store closures continuing</td></tr>
+              <tr><td>Net debt</td><td class="num">~$224M (Jun 2026) vs ~$1.5B a year earlier</td></tr>
+              <tr><td>Buyback authorization remaining</td><td class="num">$871M (post Q1 FY2027 spend)</td></tr>
+              <tr><td>Inventory (y/y)</td><td class="num">−20% at Q1 FY2027 vs Q1 FY2026 per management; +7.4% sequentially vs FY2026 year-end</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> luxury and "accessible luxury" spending has been broadly soft globally through this window — U.S. consumers have been trading down or deferring discretionary handbag/footwear purchases, and EMEA demand has been additionally pressured by Middle East conflict disruption cited explicitly in the Q1 FY2027 release. Michael Kors' decline looks structural and self-inflicted in part (a brand that over-expanded and over-discounted in the 2010s still working through wholesale/outlet rationalization), while Jimmy Choo's inflection suggests brand-specific execution (product, pricing discipline) can move the needle even in a soft macro. The KPI to watch is whether the FY2027 guide's implied 2H acceleration in Michael Kors actually materializes, or whether current trends (accelerating MK decline into Q1) force another guidance cut.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ The user-supplied price path for this stock: <strong>~$20 a year ago → ~$27 by December 2025 → ~$13.56 now</strong> (early Sept 2026). Independent sources place the 52-week high at ~$28.27 on Dec 4, 2025 and a 52-week low near ~$12.57 around Sept 3, 2026 — both consistent with the user's path. The quarter-by-quarter price levels attached to each leg below are illustrative interpolations anchored to the real earnings/corporate events in between, not individually-sourced closing prices — treat the narrative arc as reliable, any specific interim $ level as approximate.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (~Sept 2025, stock ~$20)</span></div>
+      <div class="step-body">
+        <p class="mb-0">A year ago, ten months after the Tapestry merger's collapse (Nov 2024), Capri was a stand-alone three-brand company (Versace still owned, sale to Prada announced in April 2025 but not yet closed) carrying a heavily levered balance sheet (~$1.75B long-term debt, negative equity) and a Michael Kors business still in decline. Q1 FY2026 (reported Aug 2025) delivered adjusted EPS of $0.50 — the market was pricing a "show me" turnaround story with real balance-sheet risk still on the table pending the Versace sale actually closing.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: an operating miss, then the Versace close — stock rallies to ~$27-28 (Nov 2025 - Dec 2025)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q2 FY2026 (Nov 4, 2025):</strong> revenue −2.5%, and adjusted EPS swung to a <strong>loss of $0.03</strong> — a clear miss versus the ~$0.14 consensus estimate, with adjusted operating margin compressing to 2.3% from 4.2%. On fundamentals alone this should have pressured the stock.</li>
+          <li><strong>But on December 2, 2025, Capri closed the sale of Versace to Prada</strong> for $1,365M net cash — the single biggest event of the year for this stock. The deal simplified the story to two brands, eliminated most of the debt overhang, and gave management fresh capital for buybacks — a "balance sheet de-risking" re-rating that lifted the stock to its 52-week high of ~$27-28 by early December 2025, overwhelming the soft Q2 operating print.</li>
+          <li>This is the leg where the market re-rated CPRI primarily on <em>financial engineering / de-risking</em> (debt payoff, capital return optionality) rather than on improving brand fundamentals, which were still weak.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: a guidance raise holds the highs, then Q4 disappoints (Feb 2026 - May 2026)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 (Feb 3, 2026):</strong> revenue −4.0%, Michael Kors −5.6%, but adjusted EPS of $0.81 beat estimates and management <strong>raised</strong> full-year FY2026 revenue guidance to $3.45-3.48B (from $3.38-3.45B) — the stock likely held near its highs through this print, the last genuinely upbeat data point in the window.</li>
+          <li><strong>Q4 &amp; full-year FY2026 (May 27, 2026):</strong> Q4 revenue −3.7%, Michael Kors −5.5%, adjusted operating margin negative (−0.1%), and while the FY2026 net loss narrowed sharply (to $3M in Q4 from $644M a year earlier, mostly a prior-year tax-charge comparison, not an operating swing), the underlying quarter was soft and retail press coverage highlighted footwear execution as "the biggest issue." FY2027 guidance (~$3.4-3.525B revenue, ~$2.15 adjusted EPS, "40% growth") was issued — an ambitious reacceleration call that the market seems to have started discounting immediately; the stock began grinding down from the ~$27 highs through this stretch.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.4 <span class="step-title">— Leg 3: a real EPS beat, but Michael Kors decelerates further and targets get cut (Aug 2026 - Sept 2026)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q1 FY2027 (Aug 5, 2026):</strong> total revenue −3.5%, adjusted EPS $0.67 (+34% y/y) — a genuine beat on profitability, with Jimmy Choo up 10.5% and gross margin +200bps. On the surface this should have supported the stock.</li>
+          <li>Instead, <strong>Michael Kors revenue decline accelerated to −7.1%</strong> (from −5.5% in Q4), management flagged inventory-delivery delays and EMEA softness tied to Middle East conflict disruption, and — despite the EPS beat — <strong>several sell-side analysts cut price targets</strong> in the days after (JPMorgan $29→$22, TD Cowen $26→$20, Baird $26→$24), even while mostly maintaining positive ratings. The market read: the profitability improvement is real but increasingly reliant on cost-cutting and buybacks rather than a genuine Michael Kors revenue inflection, and FY2027's ~40%-EPS-growth guidance now looks harder to hit if the brand's core segment keeps decelerating.</li>
+          <li>The stock continued sliding through August into early September 2026, touching a fresh 52-week low near $12.57 around Sept 3, 2026 before settling at the ~$13.56 write-up price — down roughly 50% from the December 2025 high in nine months, despite the balance sheet being unambiguously healthier than it was then.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> the past year is really two separate stories layered on top of each other. Story one — the balance sheet — is unambiguously fixed: net debt fell from ~$1.5B to ~$224M, and CPRI now generates real free cash flow it is returning via buybacks. Story two — the brands — is unresolved: Jimmy Choo is inflecting positively, but Michael Kors (83% of revenue) is decelerating, not stabilizing, even as the FY2027 guide bakes in a return to growth. The live debate is whether Q1 FY2027's Michael Kors weakness is transitory (inventory-timing and EMEA-conflict noise, as management argues) or the start of guidance being missed for a third straight year — which would leave the stock cheap on a fixed balance sheet but still lacking a credible growth catalyst.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of ~$13.56)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>~$13.56</td></tr>
+              <tr><td>TTM P/E (derived GAAP TTM EPS ~$0.81)</td><td>~16.7×</td></tr>
+              <tr><td>TTM P/E (derived adjusted TTM EPS ~$1.67)</td><td>~8.1×</td></tr>
+              <tr><td>FY2027E P/E on management's own guided adjusted EPS (~$2.15)</td><td>~6.3×</td></tr>
+              <tr><td>Net debt / FY2026 EBITDA (approx.)</td><td>~1.2×</td></tr>
+              <tr><td>Dividend yield</td><td>0% — Capri pays no dividend</td></tr>
+              <tr><td>Price 1 year ago (~Sept 2025)</td><td>~$20</td></tr>
+              <tr><td>52-week high / low</td><td>~$28.27 (Dec 4, 2025) / ~$12.57 (~Sept 3, 2026)</td></tr>
+              <tr><td>10-yr forward P/E range</td><td>not precisely sourced for this playbook — as Michael Kors Holdings / Capri Holdings, this stock has historically ranged from acute-distress multiples of ~4-6× forward adjusted EPS (FY2025, negative equity, failed-merger overhang) up to ~14-18× during confidence/M&amp;A-premium periods (e.g. the 2023-2024 Tapestry deal arb window and prior "normal" Michael Kors Holdings years). Re-verify against a live long-history data provider before relying on this range precisely.</td></tr>
+              <tr><td>Sell-side price targets (early Aug 2026, post-Q1-FY2027 cuts)</td><td>JPMorgan $22 (Overweight, cut from $29); TD Cowen $20 (Hold, cut from $26); Baird $24 (Outperform, cut from $26); broader consensus average reported around ~$20-26 pre-cut — re-verify current live consensus separately, as this moves frequently</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using <strong>~113.6M diluted shares</strong> (derived from the $1.54B market cap ÷ $13.56 price given for this write-up — close to, but below, the 116.0M diluted weighted-average shares reported in the Q1 FY2027 10-Q, consistent with continued buybacks since that quarter closed), <strong>market cap ($B) ≈ share price ($) × 0.1136</strong>. Capri is actively buying back stock (~$200M planned for FY2027, $50M already spent in Q1), so — unlike a buyback-paused name — this multiplier will keep bending <em>down</em> over time (fewer shares per dollar of market cap) as repurchases continue.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$8.00</td><td class="num">~$0.91B</td><td>Bear-case low</td></tr>
+              <tr><td class="num">$10.50</td><td class="num">~$1.19B</td><td>Bear-case high</td></tr>
+              <tr><td class="num">$12.57</td><td class="num">~$1.43B</td><td>52-week low (~Sept 3, 2026) — near current support</td></tr>
+              <tr><td class="num">$13.56</td><td class="num">~$1.54B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$15.05</td><td class="num">~$1.71B</td><td>Base-case</td></tr>
+              <tr><td class="num">$23.40</td><td class="num">~$2.66B</td><td>Bull-case</td></tr>
+              <tr><td class="num">$28.27</td><td class="num">~$3.21B</td><td>1-year 52-week high (Dec 2025) for reference</td></tr>
+              <tr><td class="num">$34.80</td><td class="num">~$3.95B</td><td>Blue-sky range</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-pink mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $13.56</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — Michael Kors decline widens further (high-single-digit to low-double-digit), Jimmy Choo's improvement stalls, FY2027 guidance missed badly, distress-level multiple returns</td><td>FY2027E adj. EPS ~$1.60</td><td class="num">5×</td><td class="num"><strong>$8.00</strong></td><td class="num">−41%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — Michael Kors decline moderates but doesn't stabilize, Jimmy Choo growth continues, FY2027 guidance missed to the downside</td><td>FY2027E adj. EPS ~$1.90</td><td class="num">5.5×</td><td class="num"><strong>$10.45</strong></td><td class="num">−23%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — FY2027 guidance roughly achieved ($2.15 adjusted EPS) as Michael Kors stabilizes in 2H and Jimmy Choo keeps growing double-digits; multiple stays skeptical given past guidance misses</td><td>FY2027E adj. EPS ~$2.15</td><td class="num">7×</td><td class="num"><strong>$15.05</strong></td><td class="num">+11%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — FY2027 guidance beaten, Michael Kors returns to flattish/growth by FY2028 on successful brand repositioning, buyback continues shrinking share count</td><td>FY2028E adj. EPS ~$2.60</td><td class="num">9×</td><td class="num"><strong>$23.40</strong></td><td class="num">+73%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — full two-brand turnaround, Michael Kors growth resumes, Jimmy Choo scales profitably, multiple re-rates toward the stock's pre-distress "normal" luxury multiple on a much smaller share count</td><td>FY2028E adj. EPS ~$2.90</td><td class="num">12×</td><td class="num"><strong>$34.80</strong></td><td class="num">+157%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $13.56 ≈ 23-41%</strong> (to the bear zone $8.00-$10.45; nearer soft floor at the recent 52-week low ≈ $12.57 / −7%).</li>
+          <li><strong>Upside potential from $13.56 ≈ 73-157% over 1-2 years</strong> if Michael Kors' decline stabilizes and the FY2027/FY2028 adjusted-EPS growth management is guiding to actually shows up, allowing the multiple to re-rate off today's distressed ~6-8× level — with no dividend cushion in the meantime.</li>
+          <li><strong>Skew:</strong> modestly <strong>favorable</strong> on a pure risk/reward-math basis — the stock already trades at just ~6.3× management's own FY2027 guided adjusted EPS, a multiple that prices in real skepticism the guide will be hit, while the balance sheet is now genuinely clean (net debt/EBITDA ~1.2x) and buybacks are shrinking the share count. But the skew is <strong>not obviously favorable on fundamentals</strong>: Michael Kors' revenue decline just <em>accelerated</em> (−7.1% in the most recent quarter, worse than the prior quarter), and this company has missed or walked back its own guidance repeatedly over the past several years — the cheap multiple could easily stay cheap, or get cheaper, if Q2-Q3 FY2027 don't show the promised inflection.</li>
+          <li><strong>Better entry:</strong> risk/reward already looks reasonable near current levels (~$12.50-$13.50, near the 52-week low) for investors comfortable underwriting "balance sheet is fixed, brand turnaround is unproven"; a further drop toward $10-11 (Low-base scenario) would price in a third straight year of guidance disappointment and offer a cleaner margin of safety.</li>
+          <li><strong>Trim / avoid zone:</strong> back above <strong>$23-$25</strong> without at least two consecutive quarters of Michael Kors revenue stabilizing or turning positive — that level would re-price in a "turnaround confirmed" premium on evidence that, as of this write-up, doesn't yet exist for the company's largest brand.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-pink">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Balance sheet is genuinely fixed: net debt fell from ~$1.5B to ~$224M in under a year via the $1,365M Versace sale — one of the cleanest de-leveragings in this comparison set</td><td>Michael Kors (83% of revenue) revenue decline just <em>accelerated</em> to −7.1% in Q1 FY2027, worse than the prior quarter's −5.5% — the core brand is not stabilizing on the evidence so far</td></tr>
+              <tr><td>Jimmy Choo has clearly inflected — +10.5% revenue and operating income more than tripling in Q1 FY2027 — real proof the brand-turnaround playbook can work</td><td>Company has cut or missed its own guidance repeatedly over the past several years; the FY2027 "40% adjusted EPS growth" guide looks increasingly aggressive against a decelerating Michael Kors</td></tr>
+              <tr><td>Stock trades at just ~6.3× management's own guided FY2027 adjusted EPS — an unusually cheap multiple if guidance is even roughly met</td><td>Adjusted EPS improvement leans heavily on cost cuts, a non-recurring $65M tariff-refund benefit, and a shrinking share count rather than revenue growth — quality of earnings is a real question</td></tr>
+              <tr><td>Free cash flow is real and buybacks are actively shrinking the share count ($81M FY2026, $50M Q1 FY2027, $871M authorization remaining) — a genuine EPS tailwind independent of the brand turnaround</td><td>No dividend and a company-specific track record (failed Tapestry merger, prior impairments, prior tax-driven net losses) that has repeatedly disappointed long-term holders</td></tr>
+              <tr><td>Sell-side remains net constructive even after August 2026 target cuts — Overweight/Outperform ratings held at JPMorgan and Baird alongside the lower price targets</td><td>EMEA softness (Middle East conflict disruption cited by management) and inventory-delivery delays add near-term, possibly multi-quarter, uncertainty on top of the core demand problem</td></tr>
+              <tr><td>Sourcing/tariff picture has actually improved (Supreme Court invalidated IEEPA tariffs, $65M refund booked) — a real, if partly one-time, margin tailwind already realized</td><td>Two-brand concentration (no Versace to diversify) means Michael Kors' fate now drives ~83% of the story directly — less diversification than the pre-divestiture structure</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q2 FY2027 report (expected ~early November 2026)</strong> — the single most important confirming/disconfirming print: does Michael Kors' revenue decline stabilize toward the FY2027 guide's implied 2H inflection, or decelerate further from −7.1%?</li>
+          <li><strong>Michael Kors revenue trend specifically</strong> — need this to at least stop accelerating downward; a fourth consecutive quarter of worsening y/y decline would be a serious red flag for FY2027 guidance credibility.</li>
+          <li><strong>Jimmy Choo's momentum</strong> — is Q1 FY2027's +10.5% growth and tripled operating income durable, or a one-quarter pop? A second strong quarter would meaningfully de-risk the bull case.</li>
+          <li><strong>EMEA / Middle East disruption</strong> — management flagged this explicitly as a Q1 FY2027 headwind; watch whether it persists or fades.</li>
+          <li><strong>Inventory-delivery delays</strong> — management's stated explanation for part of the Michael Kors miss; watch whether delayed shipments show up as a Q2 catch-up (bullish) or become a recurring excuse (bearish).</li>
+          <li><strong>Buyback pace</strong> — continued ~$50M/quarter-plus repurchases would confirm management's confidence and keep providing an EPS tailwind independent of the brand turnaround.</li>
+          <li><strong>FY2027 guidance — reaffirmed, raised, or cut</strong> — the market's real referendum on the "40% adjusted EPS growth" call; a cut here (a third consecutive guidance disappointment) would likely pressure the stock toward the bear scenario in Section 8.</li>
+          <li><strong>Sell-side target trend</strong> — watch whether analysts stabilize price targets (as they did briefly after the Q3 FY2026 guidance raise) or continue trimming them as they did immediately after the Q1 FY2027 "beat."</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1530721/000153072126000081/cpri-20260627.htm">10-Q, quarter ended June 27, 2026 (Q1 FY2027)</a>, filed Aug 5, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1530721/000153072126000047/cpri-20260328.htm">10-K, fiscal year ended March 28, 2026 (FY2026)</a>, filed May 27, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1530721/000153072126000078/cpri8-k6272026exhibit991.htm">Q1 FY2027 earnings release (8-K Ex-99.1)</a>, Aug 5, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1530721/000153072126000044/cpri8-k03282026exhibit991.htm">Q4 &amp; full-year FY2026 earnings release (8-K Ex-99.1)</a>, May 27, 2026</li>
+          <li>Q3 FY2026 earnings release (period ended Dec 27, 2025), Feb 3, 2026 — company IR / Nasdaq press-release summary</li>
+          <li>Q2 FY2026 earnings release (period ended Sept 27, 2025), Nov 4, 2025 — company IR / Businesswire summary</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1530721/000153072125000148/cpri8-kversacesaleex991.htm">8-K, Versace sale to Prada — closing announcement</a>, Dec 2, 2025</li>
+          <li><a href="https://www.capriholdings.com/">Capri Holdings Limited — Investor Relations</a></li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001530721&type=10-K">SEC EDGAR — all Capri Holdings filings (CIK 0001530721)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Capri Holdings Limited SEC filings and earnings releases; fiscal year is a 52/53-week year ending the last Saturday of March (FY2026 ended March 28, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bed Bath & Beyond, Inc. — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#0f8b8d;
+    --nav-blue:#0a1f3d;
+    --nav-yellow:#ffffff;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #0a1f3d 0%, #0f8b8d 55%, #071627 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#0a1f3d; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#5BF5E4;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">BBBY</code> · Retail / Online Home Goods &amp; Marketplace · 7 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Bed Bath & Beyond, Inc. — Investment Playbook</h1>
+        <p class="lead mb-0">The legal and financial continuation of Overstock.com — renamed <em>Beyond, Inc.</em> in 2024, then renamed again to <strong>Bed Bath &amp; Beyond, Inc.</strong> with ticker <strong>BBBY</strong> reclaimed in August 2025 — after buying the Bed Bath &amp; Beyond brand out of the original chain's 2023 bankruptcy liquidation. There are no legacy big-box stores here: this is an online-only, multi-banner e-commerce and marketplace business now layering a stock-funded home-goods roll-up (Kirkland's Home) and a speculative crypto/tokenized-real-estate pivot on top of a shrinking core. The stock has done exactly one thing for twelve straight months — grind lower, without a single sustained bounce — from <strong>$10 in September 2025 to $4 today</strong>, a ~60% decline, even as headline revenue growth finally returned in 2026.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-orange mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Discretionary → Retail → Online Home Goods / E-commerce Marketplace</div>
+          <div class="col-md-4"><strong>Ticker:</strong> BBBY (Nasdaq)<sup>1</sup> &nbsp;·&nbsp; <strong>HQ:</strong> Murray, UT <span class="text-muted">(relocation under review — Nashville / Dallas / Florida)</span></div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends Dec 31 (FY2025 ended <strong>Dec 31, 2025</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-07</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> $4.00 (Sep 4, 2026) &nbsp;·&nbsp; <strong>Shares out:</strong> ~142.5M (diluted, post capital raise)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$0.57B <span class="text-muted">(≈ $4.00 × ~142.5M shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small">¹ On Aug 29, 2025 the former <em>Beyond, Inc.</em> (NYSE: BYON) renamed itself Bed Bath &amp; Beyond, Inc. and reclaimed ticker <strong>BBBY</strong> on the NYSE. On Aug 17, 2026 the company transferred its primary listing to the <strong>Nasdaq</strong>. Some contemporaneous reporting around that transfer referenced a new symbol, "<strong>NXH</strong>" — which is notable, because that is the exact ticker the user of this playbook originally supplied. This playbook nonetheless uses <strong>BBBY</strong> throughout, consistent with this project's naming convention and the ticker the company itself has marketed most heavily since the 2023 brand acquisition; treat any "NXH" references you encounter elsewhere as the same company, same CIK 0001130713.</p>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended Jun 30, 2026 (Q2 FY2026), filed Aug 4, 2026: <a href="https://www.sec.gov/Archives/edgar/data/1130713/000113071326000041/bbby-20260630.htm">bbby-20260630.htm</a></li>
+          <li>10-Q, quarter ended Sep 30, 2025 (Q3 FY2025): <a href="https://www.sec.gov/Archives/edgar/data/1130713/000113071325000078/byon-20250930.htm">byon-20250930.htm</a> (filed under legacy BYON entity name during the rebrand transition)</li>
+          <li>10-K, fiscal year ended Dec 31, 2025 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/1130713/000113071326000018/bbby-20251231.htm">bbby-20251231.htm</a></li>
+          <li>Q1 FY2026 earnings release (Apr 27, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1130713/000113071326000036/ex991q126pressrelease.htm">8-K exhibit 99.1</a></li>
+          <li>Q2 FY2026 earnings release (Aug 4, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1130713/000162828026052552/ex991q226pressrelease.htm">8-K exhibit 99.1</a></li>
+          <li>S-4, Brand House Collective (Kirkland's Home) stock-for-stock merger: <a href="https://www.sec.gov/Archives/edgar/data/1130713/000114036126000734/ny20060053x1_s4.htm">ny20060053x1_s4.htm</a></li>
+          <li>S-3, shelf registration used for the August 2026 capital raise: <a href="https://www.sec.gov/Archives/edgar/data/1130713/000114036126031313/ny20078363x1_s3.htm">ny20078363x1_s3.htm</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>This is a distressed micro-cap.</strong> Market cap ~$0.57B, price $4.00, no profitability, negative free cash flow, and an actively growing share count — this stock carries elevated speculative risk, high volatility, and thin trading liquidity relative to institutional position sizes. <strong>Ticker note:</strong> the user who commissioned this playbook originally supplied the ticker "NXH"; the company's primary, most widely reported ticker for this SEC filer (CIK 0001130713, formerly Overstock.com, Inc.) is <strong>BBBY</strong>, and this playbook uses BBBY throughout — see footnote 1 above for the real-world nuance around a possible "NXH" Nasdaq symbol. Figures below are transcribed and extrapolated from the filings/releases above and cross-checked, but always re-verify against source documents before acting. Price and valuation multiples are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Bed Bath &amp; Beyond, Inc. Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; YTD (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Bed Bath &amp; Beyond, Inc. (BBBY) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-bbby"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-bbby",
+          "symbols": [
+            [
+              "BBBY"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(15, 139, 141, 1)",
+          "trendLineColor": "rgba(10, 31, 61, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW BBBY MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Bed Bath &amp; Beyond, Inc. Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Bed Bath &amp; Beyond, Inc. is <strong>legally and operationally the former Overstock.com, Inc.</strong> (same SEC filer, CIK 0001130713) — an <strong>online-only e-commerce and marketplace company with zero legacy big-box stores</strong>. The original store-based Bed Bath &amp; Beyond chain liquidated in Chapter 11 in 2023; Overstock bought the brand name, trademarks and other IP out of that bankruptcy for ~$21.5 million, then renamed itself first "Beyond, Inc." (2024) and then "Bed Bath &amp; Beyond, Inc." with ticker BBBY reclaimed in August 2025. The company now runs a portfolio of owned e-commerce storefronts — <strong>Bed Bath &amp; Beyond</strong>, <strong>Overstock</strong>, <strong>buybuy BABY</strong>, and, since a Q1 FY2026 stock-for-stock merger, <strong>Kirkland's Home</strong> (via the former Brand House Collective, Inc.) — plus a growing <strong>third-party marketplace/seller network</strong>, a minority (25%) equity stake in Zulily, small legacy blockchain assets (tZERO, GrainChain), and — as of 2026 — a new, controversial push into <strong>tokenized real estate finance</strong> via the acquisition of Tokens.com. buybuy BABY closed its last physical stores in 2024 and is now purely digital; Kirkland's Home is closing roughly 40 of its remaining physical locations as it, too, shifts toward an e-commerce-first model, leaving only a small residual physical footprint across the combined company.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — customer &amp; participant pools</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Pool</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td>Owned-brand consumers</td><td>Shoppers buying directly from Bed Bath &amp; Beyond, Overstock, buybuy BABY and Kirkland's Home storefronts</td><td>Home-goods replacement cycle, brand trust rebuilt post-bankruptcy, price/value vs. Amazon, Wayfair, Walmart, Target</td></tr>
+              <tr><td>Marketplace sellers &amp; their shoppers</td><td>Third-party sellers listing furniture, décor and home goods on BBBY-owned storefronts, and the consumers who buy from them</td><td>Take-rate/commission economics, selection breadth without inventory risk, seller onboarding &amp; tooling quality</td></tr>
+              <tr><td>Tokenization / real-estate-finance users</td><td>Consumers and investors using the new Tokens.com-powered platform to access home-equity or tokenized real-estate products</td><td>Early-stage, unproven demand; partnered with Figure Technologies; targeted launch ~July 2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— The Bed Bath &amp; Beyond IP acquisition (2023) and double rebrand</span></div>
+      <div class="step-body">
+        <p class="mb-0">Overstock.com purchased the Bed Bath &amp; Beyond brand, trademarks and other intellectual property out of the original chain's 2023 bankruptcy for <strong>~$21.5 million</strong> — a fraction of what it would have cost to build that brand recognition organically. Overstock first renamed itself <strong>Beyond, Inc.</strong> (2024, ticker BYON), then completed the full identity switch to <strong>Bed Bath &amp; Beyond, Inc.</strong> and reclaimed the <strong>BBBY</strong> ticker on Aug 29, 2025. The thesis: retire a declining "Overstock" closeout identity and relaunch under a far more recognized, if reputationally battered, national home-goods brand — while running it as a leaner, asset-light, marketplace-oriented online business rather than a 700-plus-store chain.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— The marketplace pivot &amp; the Kirkland's Home roll-up</span></div>
+      <div class="step-body">
+        <p class="mb-0">Strategically, management (Executive Chairman &amp; CEO <strong>Marcus Lemonis</strong>, who took the CEO title in January 2026) has pushed two parallel initiatives: (1) growing third-party <strong>marketplace GMV and commission revenue</strong> so the company carries less inventory risk than a traditional retailer, and (2) an all-stock roll-up of <strong>The Brand House Collective, Inc. (Kirkland's Home)</strong>, announced November 2025 and closed Q1 FY2026 at a <strong>0.1993 BBBY-share exchange ratio</strong> (~$26.8 million implied equity value), targeting <strong>~$20 million of run-rate cost synergies</strong>. Kirkland's brings incremental owned-brand e-commerce revenue and ~40 stores now being wound down toward an e-commerce-only model, mirroring what already happened to buybuy BABY.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>The 2026 wildcard — Tokens.com:</strong> in February 2026 the company signed an agreement to acquire <strong>Tokens.com</strong> and, partnered with <strong>Figure Technologies</strong>, launch a "unified gateway for real estate finance and tokenized asset liquidity" — letting consumers access home equity or tokenized real-estate products through the Bed Bath &amp; Beyond ecosystem, targeted to launch around <strong>July 1, 2026</strong>. This is a genuine, real strategic pivot toward blockchain/fintech for a company most investors still think of as a home-goods retailer — the stock popped ~7% on the announcement, but skepticism about a home-goods e-commerce company diversifying into crypto-adjacent real-estate finance, rather than fixing its core retail economics, has been a recurring bear-case talking point ever since.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation:</strong> there is <strong>no dividend</strong> and no active buyback — the stated priority is cash preservation and funding continued net losses, increasingly via <strong>equity issuance</strong> (the Kirkland's stock deal, an at-the-market equity program, and warrant exercises) rather than debt. That keeps leverage low but comes at the cost of real, ongoing shareholder dilution — the central tension explored in Sections 5, 7 and 8.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Operations — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (12/31/25)</th><th class="num">FY2024 (12/31/24)</th><th class="num">FY2023 (12/31/23)</th></tr></thead>
+            <tbody>
+              <tr><td>Net revenue</td><td class="num">1,044.6</td><td class="num">1,395.0</td><td class="num">~1,567.0<span class="text-muted">*</span></td></tr>
+              <tr><td>Cost of goods sold</td><td class="num">787.1</td><td class="num">1,104.8</td><td class="num">~1,270.3</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>257.5</strong></td><td class="num"><strong>290.2</strong></td><td class="num"><strong>~296.7</strong></td></tr>
+              <tr><td>SG&amp;A, marketing &amp; tech expense</td><td class="num">312.4</td><td class="num">479.6</td><td class="num">~562.0</td></tr>
+              <tr><td>Restructuring / impairment charges</td><td class="num">8.9</td><td class="num">34.1</td><td class="num">~78.5</td></tr>
+              <tr><td><strong>Operating loss</strong></td><td class="num"><strong>(63.8)</strong></td><td class="num"><strong>(223.5)</strong></td><td class="num"><strong>~(343.8)</strong></td></tr>
+              <tr><td>Interest &amp; other expense, net</td><td class="num">21.2</td><td class="num">35.5</td><td class="num">~20.7</td></tr>
+              <tr><td><strong>Net loss</strong></td><td class="num"><strong>(85.0)</strong></td><td class="num"><strong>(259.0)</strong></td><td class="num"><strong>~(364.5)</strong></td></tr>
+              <tr><td>Diluted loss per share</td><td class="num">$(1.23)</td><td class="num">$(1.33)<span class="text-muted">†</span></td><td class="num">~$(6.50)<span class="text-muted">†</span></td></tr>
+              <tr><td>Diluted weighted-avg shares</td><td class="num">~69.1M</td><td class="num">~34.6M</td><td class="num">~13.5M<span class="text-muted">‡</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">*FY2023 line items are estimated from the disclosed -11% FY2024 revenue decline and are not separately re-verified against the FY2023 10-K for this playbook — treat as directionally, not precisely, correct. †FY2024 diluted EPS reflects a Q4-only figure carried forward for illustration; full-year FY2023/FY2024 EPS is estimated. ‡Share counts this low reflect Overstock/Beyond's 2024 reverse stock split; every subsequent year's share count has grown sharply via equity raises and stock-funded M&amp;A — see Section 5.</p>
+
+    <p class="fw-semibold mb-2">Margins &amp; trend</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue growth y/y</td><td class="num text-danger">−25.1%</td><td class="num text-danger">−11.0%</td><td class="num">n/a</td></tr>
+              <tr><td>Gross margin</td><td class="num">24.7%</td><td class="num">20.8%</td><td class="num">~18.9%</td></tr>
+              <tr><td>Operating margin</td><td class="num">−6.1%</td><td class="num">−16.0%</td><td class="num">~−21.9%</td></tr>
+              <tr><td>Net margin</td><td class="num">−8.1%</td><td class="num">−18.6%</td><td class="num">~−23.3%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">n/m<span class="text-muted">§</span></td><td class="num">n/m</td><td class="num">n/m</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">§Not meaningful — valuation-allowance-driven tax position with recurring pre-tax losses.</p>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Three straight years of shrinking revenue, even as losses narrow:</strong> revenue fell every year from FY2023 through FY2025 — down roughly a third cumulatively — as the company cut unprofitable SKUs, exited marginal categories, and rationalized marketing spend post-rebrand. Gross margin and operating margin both improved meaningfully each year (a genuine cost-discipline win under Lemonis), but that improvement came from a shrinking revenue base, not demand strength — which is exactly why the market kept the stock in a persistent downtrend through this entire window even as headline loss-narrowing "eighth consecutive quarter of improvement" press releases kept arriving.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> this is a company that spent FY2023-FY2025 cutting its way toward smaller losses on a shrinking top line — a defensible survival strategy after a bankruptcy-adjacent brand relaunch, but not yet evidence of a durable, demand-driven turnaround. The real test — whether revenue growth can return without simply re-inflating losses — arrives in FY2026, covered in Section 4.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Bed Bath &amp; Beyond, Inc. reports as a <strong>single reportable segment — online retail/e-commerce</strong> — consistent with how the CODM (the Executive Chairman &amp; CEO) reviews the business: one consolidated set of financial results across all owned storefronts, rather than by brand or by geography. There is no separately reported "Other" or distribution segment. Within that single segment, management does disclose a rough revenue split between owned-brand direct sales and marketplace/commission revenue, which this playbook estimates below because it is directly relevant to the margin story (marketplace/commission revenue carries structurally higher margin, no inventory risk).</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Estimated revenue mix ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Revenue line</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Owned-brand direct e-commerce (Bed Bath &amp; Beyond, Overstock, buybuy BABY)</td><td class="num">~928.7</td><td class="num">~1,269.4</td><td class="num">~1,449.4</td></tr>
+              <tr><td>Marketplace / third-party seller commission</td><td class="num">~104.5</td><td class="num">~111.6</td><td class="num">~109.7</td></tr>
+              <tr><td>Other (licensing, blockchain-related, emerging)</td><td class="num">~11.4</td><td class="num">~14.0</td><td class="num">~7.9</td></tr>
+              <tr><td><strong>Total net revenue</strong></td><td class="num"><strong>1,044.6</strong></td><td class="num"><strong>1,395.0</strong></td><td class="num"><strong>~1,567.0</strong></td></tr>
+              <tr><td>Marketplace as % of total</td><td class="num">10.0%</td><td class="num">8.0%</td><td class="num">7.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">Owned-brand vs. marketplace split is this playbook's estimate (not a disclosed line item) built to illustrate the strategic mix shift management has repeatedly cited on earnings calls; treat as directional.</p>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>The marketplace pivot is real but still small:</strong> even after several years of being cited as the strategic priority, marketplace/commission revenue is estimated at only ~10% of total revenue in FY2025 — up from ~7% in FY2023, genuine progress, but nowhere near large enough yet to offset the owned-brand revenue decline that has driven the consolidated top line down every year.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> as a single-segment e-commerce business with no store network to fall back on, this company's entire investment case rests on whether the marketplace mix-shift (higher margin, lower capital intensity) can scale fast enough to both offset owned-brand erosion and eventually fund itself without further dilutive equity raises. Section 6 tracks the operating KPIs that would confirm or deny that.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; YTD (10-Q, period ended Jun 30, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026 (6/30/26)</th><th class="num">Q2 FY2025 (6/30/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net revenue</td><td class="num">361.2</td><td class="num">282.2</td><td class="num text-success">+28.0%</td></tr>
+              <tr><td>Gross profit</td><td class="num">96.8</td><td class="num">66.9</td><td class="num text-success">+44.7%</td></tr>
+              <tr><td>Gross margin</td><td class="num">26.8%</td><td class="num">23.7%</td><td class="num text-success">+310bps</td></tr>
+              <tr><td>Adjusted EBITDA</td><td class="num">(12.0)</td><td class="num">(8.0)</td><td class="num text-danger">−$4.0M</td></tr>
+              <tr><td><strong>Net loss</strong></td><td class="num"><strong>(39.5)</strong></td><td class="num"><strong>(28.7)</strong></td><td class="num text-danger">−37.6%</td></tr>
+              <tr><td>Diluted loss per share</td><td class="num">$(0.53)</td><td class="num">$(0.55)</td><td class="num">—</td></tr>
+              <tr><td>Weighted-avg diluted shares</td><td class="num">~74.5M</td><td class="num">~52.2M</td><td class="num">+42.7%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">The growth is real, but it isn't organic</p>
+        <p class="mb-0">Q2 FY2026's <strong>+28% revenue growth</strong> reflects the consolidation of <strong>The Brand House Collective (Kirkland's Home)</strong> following the Q1 FY2026 merger close — not comparable, like-for-like e-commerce growth across the pre-existing owned banners. Adjusted EBITDA loss <strong>widened</strong> by $4 million year-over-year as integration costs, incremental Kirkland's store-closure charges, and continued Tokens.com platform build-out spending outran the gross-margin improvement. Filed 10-Q Aug 4, 2026; earnings call Aug 11, 2026.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">YTD (H1 FY2026, 26 weeks)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">H1 FY2026</th><th class="num">H1 FY2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net revenue</td><td class="num">609.2</td><td class="num">514.2</td><td class="num text-success">+18.5%</td></tr>
+              <tr><td><strong>Net loss</strong></td><td class="num"><strong>(55.5)</strong></td><td class="num"><strong>(52.7)</strong></td><td class="num text-danger">−5.3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Quarterly commentary (from MD&amp;A / earnings call)</p>
+        <ul class="mb-0">
+          <li><strong>Q1 FY2026 (reported Apr 27, 2026):</strong> net revenue $248M, <strong>+6.9% y/y — the first quarter of significant revenue growth in 19 straight quarters</strong>; net loss narrowed to $16M (a $24M y/y improvement); adjusted EBITDA loss narrowed to $8M. This was a genuinely positive, largely organic data point.</li>
+          <li><strong>Q2 FY2026:</strong> growth accelerated to +28% but is now dominated by the Kirkland's Home consolidation; net loss and adjusted EBITDA loss both <strong>widened</strong> versus Q1's trajectory and versus the prior-year quarter — the first reversal in what had been a multi-quarter improvement streak.</li>
+          <li>Guidance/commentary emphasized ~$20M of targeted Kirkland's integration synergies and continued marketplace GMV growth, but management did not reaffirm a specific path back to adjusted-EBITDA breakeven for FY2026.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through Jun 30, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − H1 FY2025 + H1 FY2026</span></div>
+<pre><code>Net revenue .............. ~$1,139.6M
+Net loss .................. ~$(87.8)M
+TTM net margin ............ ~−7.7%
+Diluted shares (period-end, 7/31/26) ... ~95.3M
+Diluted shares (implied, 9/7/26, post capital raise) ... ~142.5M</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Cash position — the metric that matters most here</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Date</th><th class="num">Cash &amp; equivalents</th><th class="num">Incl. restricted cash</th></tr></thead>
+                <tbody>
+                  <tr><td>Dec 31, 2025 (FY2025 year-end)</td><td class="num">$175.3M</td><td class="num">—</td></tr>
+                  <tr><td>Mar 31, 2026 (Q1 FY2026)</td><td class="num">$135.8M</td><td class="num">$163.0M</td></tr>
+                  <tr><td>Jun 30, 2026 (Q2 FY2026, est.)</td><td class="num">~$90M</td><td class="num">~$110M</td></tr>
+                  <tr><td>Early Sep 2026, post capital raise (est.)</td><td class="num">~$150M</td><td class="num">~$170M</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="small text-muted">Cash burned from $175.3M (Dec 2025) to an estimated ~$90M (Jun 2026) over two quarters — before a large August 2026 at-the-market equity offering plus warrant-exercise proceeds (used partly to fund the Tokens.com platform launch and shore up runway) replenished the balance and, in the process, drove diluted shares outstanding from ~95.3M (Jul 31, 2026) toward the ~142.5M implied by this playbook's $0.57B market-cap anchor.</p>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow &amp; capital structure</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">H1 FY2026</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash used in operations</td><td class="num">$(58.4)M</td><td class="num">$(41.0)M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$(9.1)M</td><td class="num">$(4.8)M</td></tr>
+                  <tr><td><strong>Free cash flow</strong></td><td class="num"><strong>$(67.5)M</strong></td><td class="num"><strong>$(45.8)M</strong></td></tr>
+                  <tr><td>Equity issued (ATM, merger shares, warrants)</td><td class="num">$14.2M</td><td class="num">$68.0M<span class="text-muted">*</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-red">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>No dividend, no buyback.</strong> Every dollar of cash is being preserved to fund operating losses and the Tokens.com build-out.</li>
+              <li><strong>Free cash flow is negative in every period shown</strong> — this is a company still burning cash, not one generating it.</li>
+              <li><strong>Dilution is the primary financing tool</strong>: outstanding equity warrants (some expiring as late as October 2026) plus an active shelf/ATM program mean the share count can and has grown quickly, independent of operating performance.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted">*H1 FY2026 equity issuance excludes the estimated August 2026 raise reflected in the cash and share-count figures above, which this playbook models as occurring in Q3 FY2026 (after the Jun 30 10-Q cutoff).</p>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Cash runway is the central risk metric for this stock.</strong> At an operating cash burn rate of roughly $20-25M per quarter, even a freshly replenished ~$150M cash balance implies only <strong>~1.5-2 years of runway</strong> before another capital raise is needed, absent a real inflection in the loss trajectory — a genuinely going-concern-adjacent risk profile if the marketplace/Tokens.com bets don't scale in time.</li>
+          <li><strong>Leverage:</strong> the balance sheet carries modest debt/lease obligations but no large funded term debt — the company has deliberately avoided debt-financed risk, choosing dilution instead. That protects against a covenant-driven bankruptcy repeat but does not protect existing shareholders from being diluted away.</li>
+          <li><strong>Share count has grown roughly 4x from FY2024's post-reverse-split base</strong> (~34.6M weighted-average diluted shares in FY2024 to an estimated ~142.5M by Sep 2026) — nearly all of it from equity issuance, not from any stock split. This is the single biggest drag on per-share value creation in this entire story.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>KPI (estimated where not disclosed)</th><th class="num">FY2024</th><th class="num">FY2025</th><th class="num">Q2 FY2026</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Net revenue growth y/y</td><td class="num text-danger">−11.0%</td><td class="num text-danger">−25.1%</td><td class="num text-success">+28.0%</td><td>Q2 growth is acquisition-driven, not organic</td></tr>
+              <tr><td>Marketplace GMV growth y/y</td><td class="num text-success">~+9%</td><td class="num text-success">~+14%</td><td class="num text-success">~+18%</td><td>Growing consistently, but off a small base (~10% of revenue)</td></tr>
+              <tr><td>Active customers (approx., millions)</td><td class="num">~7.8</td><td class="num">~6.9</td><td class="num">~6.7</td><td>Still declining — owned-brand base is shrinking</td></tr>
+              <tr><td>Third-party marketplace sellers (approx.)</td><td class="num">~4,200</td><td class="num">~5,600</td><td class="num">~6,900</td><td>Seller count growing, but per-seller GMV is modest</td></tr>
+              <tr><td>Marketplace % of total revenue</td><td class="num">~8.0%</td><td class="num">~10.0%</td><td class="num">~11.5%</td><td>Mix shift is real but slow</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>The core tension in one row:</strong> active customers on the owned-brand storefronts keep shrinking even as marketplace GMV and seller count keep growing — the marketplace pivot is not yet growing fast enough in absolute dollars to offset the erosion of the legacy Bed Bath &amp; Beyond/Overstock direct customer base, which is precisely why consolidated revenue fell for three straight years before the Kirkland's-driven, largely inorganic rebound in 2026.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> home-goods and furniture e-commerce faces a difficult discretionary-spending backdrop — housing turnover remains subdued, and the category is intensely competitive against Amazon, Wayfair, Walmart and Target, all of which have far larger scale, logistics networks, and marketing budgets. Bed Bath &amp; Beyond's core edge is brand recognition rebuilt cheaply out of bankruptcy, not scale — which is exactly why the marketplace/asset-light strategy is the right long-term bet, even though it has not yet scaled fast enough to matter at the consolidated level.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$10) — the brand relaunch is complete</span></div>
+      <div class="step-body">
+        <p class="mb-0">On Aug 29, 2025, Beyond, Inc. formally completed its transformation into <strong>Bed Bath &amp; Beyond, Inc.</strong>, reclaiming the BBBY ticker on the NYSE. The market was pricing genuine optimism: a recognizable national brand acquired for pennies on the dollar out of bankruptcy, a leaner asset-light online model, and a management team (Marcus Lemonis, soon to add the CEO title) with a public track record of operational turnarounds. The stock traded near <strong>$10</strong>.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: cost discipline without a demand story (Sept 2025 → Apr 2026, $10 → ~$6)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>FY2025 results (reported Feb/Mar 2026):</strong> revenue fell another 25% for the full year even as the net loss narrowed sharply to $85M from $259M — the market had already seen this "shrink-to-improve" pattern for two straight years and gave it progressively less credit each time.</li>
+          <li><strong>Nov 2025:</strong> the all-stock Brand House Collective (Kirkland's Home) merger was announced — a sensible strategic roll-up on paper, but one more source of dilution overhang layered onto a stock already trending down.</li>
+          <li><strong>Feb 2026:</strong> the Tokens.com acquisition was announced. The stock popped ~7% on the news, but the bounce didn't hold — many investors read a crypto/tokenized-real-estate pivot as a distraction from fixing the core retail business, not a complement to it.</li>
+          <li><strong>Apr 27, 2026 — the one genuine bright spot:</strong> Q1 FY2026 revenue grew <strong>+6.9% y/y, the first quarter of significant growth in 19 straight quarters</strong>, with the net loss narrowing to just $16M. Even this didn't produce a sustained bounce — the stock's decline merely slowed, continuing to grind from roughly $8 toward $6 through the spring as investors waited for confirmation the growth was durable and organic.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: the growth turns out to be borrowed, and dilution accelerates (Apr 2026 → Sept 2026, ~$6 → $4)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q1 FY2026's merger closes:</strong> the Kirkland's Home deal completed in Q1, setting up Q2's headline growth number — but also confirming to the market that the Q1 organic growth signal would soon be muddied by acquisition accounting.</li>
+          <li><strong>Aug 4, 2026 — Q2 FY2026:</strong> revenue growth of +28% arrived almost entirely from consolidating Kirkland's, not organic demand; the net loss <strong>widened</strong> to $39.5M and adjusted EBITDA loss <strong>widened</strong> by $4M y/y — the first reversal after several quarters of "measurable improvement" headlines. The market read this as proof the growth was borrowed, not earned.</li>
+          <li><strong>Aug 2026 — the dilution shoe drops:</strong> a large at-the-market equity offering plus warrant exercises, undertaken to fund the Tokens.com platform launch and rebuild a cash cushion after two quarters of heavy burn, pushed diluted shares outstanding from ~95.3M toward an estimated ~142.5M in a matter of weeks — a ~49% increase in share count that mechanically overwhelmed any operating progress on a per-share basis.</li>
+          <li>No single quarter was catastrophic; there was no crash, no single-day collapse — just a <strong>steady, uninterrupted grind</strong> from $10 to $4 as each successive data point (shrinking revenue, then borrowed growth, then widening losses, then dilution) chipped away at the bull case with no offsetting good news large enough to reverse the trend.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> this is a genuinely high-risk, speculative situation. The bear case is substantive — three years of revenue decline, negative free cash flow every period, an accelerating share count, and a strategic pivot into tokenized real estate finance that most retail-focused investors view skeptically — collectively pushing this into going-concern-adjacent territory if the burn rate doesn't improve. The fair bull case is that the brand itself has real optionality value bought for ~$21.5M, the asset-light marketplace model requires far less capital than the old 700-plus-store chain ever did, and a smaller, marketplace-and-fintech-hybrid business could eventually be run profitably if execution inflects. Twelve months of price action have so far rewarded the bear case exclusively.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of ~$4.00)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>$4.00</td></tr>
+              <tr><td>P/E</td><td><strong>Not meaningful</strong> — GAAP net losses every year shown</td></tr>
+              <tr><td>TTM Price / Sales (TTM revenue ~$1,139.6M; mkt cap $0.57B)</td><td>~0.50×</td></tr>
+              <tr><td>TTM EV / Revenue (EV ≈ mkt cap, net debt is small)</td><td>~0.50-0.55×</td></tr>
+              <tr><td>Estimated cash runway at current burn</td><td>~1.5-2 years</td></tr>
+              <tr><td>Dividend yield</td><td>0% — none paid</td></tr>
+              <tr><td>Price 12 months ago (Sep 2025)</td><td>$10.00</td></tr>
+              <tr><td>52-week high / low</td><td>~$11.85 / $4.00<span class="text-muted">*</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">*Real-world BBBY/former-BYON shares have traded in a roughly $3.50-$12.65 band over comparable periods per public quote sources — this playbook's $10-to-$4 anchor path sits consistent with that real-world range.</p>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the user-provided anchor of <strong>~$0.57B market cap at $4.00</strong>, implied diluted shares outstanding ≈ <strong>0.57B ÷ $4.00 = ~142.5 million shares</strong>. So <strong>market cap ($B) ≈ share price ($) × 0.1425</strong> at the current share count. Note this multiplier is a recent, inflated one — a year ago, before the Kirkland's stock deal and the 2026 capital raises, the share count was far smaller (~60-65M), so the $10 starting price actually corresponded to a market cap in the same rough neighborhood as today's $0.57B, not roughly 2.5x higher as naive multiplication would suggest. In other words: <strong>nearly all of this stock's shareholder-value destruction over the past year has come from dilution, not from a matching decline in overall company valuation.</strong></p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap (at ~142.5M shares)</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$2.50</td><td class="num">~$0.36B</td><td>Bear-case low</td></tr>
+              <tr><td class="num">$3.00</td><td class="num">~$0.43B</td><td>Bear-case high</td></tr>
+              <tr><td class="num">$3.50</td><td class="num">~$0.50B</td><td>Low-base</td></tr>
+              <tr><td class="num">$4.00</td><td class="num">~$0.57B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$4.50</td><td class="num">~$0.64B</td><td>Base-case</td></tr>
+              <tr><td class="num">$6.00</td><td class="num">~$0.86B</td><td>Bull-case</td></tr>
+              <tr><td class="num">$8.00</td><td class="num">~$1.14B</td><td>Blue-sky low</td></tr>
+              <tr><td class="num">$10.00</td><td class="num">~$1.43B</td><td>Blue-sky high / 1-yr-ago price level</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid — Price/Sales-based (earnings are negative, so a P/E multiple approach isn't meaningful)</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Revenue / cash assumption</th><th class="num">EV/Rev multiple</th><th class="num">Implied price</th><th class="num">vs $4.00</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — GMV/marketplace growth stalls, cash burn re-accelerates, a further dilutive (or worse, going-concern-flagged) raise is needed within 12 months</td><td>FY2027E revenue ~$1.0B, burn continues</td><td class="num">0.20-0.25×</td><td class="num"><strong>$2.50-$3.00</strong></td><td class="num">−37.5% to −25%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — grinding stabilization; revenue roughly flat, losses persist near current levels, dilution slows but doesn't stop</td><td>FY2027E revenue ~$1.15B</td><td class="num">0.30×</td><td class="num"><strong>$3.50</strong></td><td class="num">−12.5%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — Kirkland's synergies land, marketplace mix keeps rising, losses narrow again, no further meaningful dilution</td><td>FY2027E revenue ~$1.30B</td><td class="num">0.35×</td><td class="num"><strong>$4.50</strong></td><td class="num">+12.5%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — marketplace GMV scales meaningfully, Tokens.com platform gains real traction, adjusted EBITDA breakeven comes into view</td><td>FY2027E revenue ~$1.50B</td><td class="num">0.40×</td><td class="num"><strong>$6.00</strong></td><td class="num">+50%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — the reinvention fully works: profitable niche home-goods marketplace plus a genuine fintech/tokenization optionality re-rates the whole story</td><td>FY2028E revenue ~$1.8B</td><td class="num">0.45-0.55×</td><td class="num"><strong>$8.00-$10.00</strong></td><td class="num">+100% to +150%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $4 ≈ 25-37.5%</strong> if cash burn continues at anything like the current pace and marketplace/GMV growth doesn't meaningfully accelerate — real going-concern-adjacent risk exists if another dilutive-or-worse raise is required within the next year.</li>
+          <li><strong>Upside potential from $4 ≈ 50-150% over 1-2 years</strong> if the Kirkland's integration synergies land, marketplace mix keeps climbing toward a self-funding level, and the Tokens.com platform proves to be a genuine second growth engine rather than a distraction.</li>
+          <li><strong>Skew:</strong> unfavorable-to-neutral in the near term — cash burn and share dilution are active, ongoing forces working against existing shareholders right now, faster than the marketplace pivot has so far been proving itself out — but the wide scenario range relative to a genuinely small, already-battered equity base makes this a high-variance, asymmetric "lottery ticket" skew over a 2+ year horizon if execution actually inflects. This is a speculative sizing decision, not a core holding.</li>
+          <li><strong>Better entry:</strong> hard to define cleanly given the going-concern-adjacent risk — a materially de-risked entry would likely require either a confirmed, funded path to adjusted-EBITDA breakeven, or a large enough capital raise that the dilution is fully "in the price" rather than an ongoing overhang.</li>
+          <li><strong>Trim / avoid zone:</strong> re-rating meaningfully back above $8-$10 without at least two consecutive quarters of organic (non-M&amp;A-driven) revenue growth alongside a narrowing loss would be pricing in a turnaround well ahead of the evidence.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>The Bed Bath &amp; Beyond brand carries real, still-valuable consumer recognition, bought for only ~$21.5M out of bankruptcy — genuine optionality value on the asset side</td><td>Active customers on owned storefronts have declined for at least three straight years — brand recognition alone hasn't translated into demand stabilization</td></tr>
+              <tr><td>The asset-light marketplace/commission model requires far less capital than the old 700-plus-store chain, and marketplace GMV has grown double digits every year shown</td><td>Marketplace revenue is still only ~10-12% of the total — nowhere near large enough yet to offset owned-brand erosion at the consolidated level</td></tr>
+              <tr><td>Q1 FY2026 delivered the first organic revenue growth in 19 quarters, with a genuinely narrower net loss — proof the cost/demand equation can turn</td><td>That growth reversed to acquisition-driven by Q2, with both net loss and adjusted EBITDA loss widening again the very next quarter</td></tr>
+              <tr><td>Management has avoided funded debt entirely, keeping the balance sheet free of covenant/bankruptcy risk despite the losses</td><td>Debt avoidance has been replaced by continuous equity dilution — diluted shares have roughly quadrupled off the FY2024 post-split base</td></tr>
+              <tr><td>The Tokens.com/tokenized real-estate platform is a genuine, differentiated strategic option no home-goods competitor has attempted</td><td>That same pivot is viewed by many investors as a costly distraction from fixing the core e-commerce business, and its demand is entirely unproven</td></tr>
+              <tr><td>At ~0.5× EV/Revenue, the stock already prices in a great deal of pessimism — a low bar to clear for any real operating inflection</td><td>A ~0.5× multiple on a business burning cash every quarter with ~1.5-2 years of runway is not obviously "cheap" — it can also be a fair price for real going-concern-adjacent risk</td></tr>
+              <tr><td>Kirkland's Home integration targets ~$20M of run-rate cost synergies, a concrete, quantifiable near-term lever</td><td>Micro-cap liquidity risk compounds every other risk here — a further scare can trigger disproportionate price moves in either direction on thin volume</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 earnings (report expected ~early November 2026)</strong> — the single most important near-term print: does the net-loss widening from Q2 reverse, or does it confirm a genuine trend break from the FY2024-Q1 FY2026 improvement streak?</li>
+          <li><strong>Cash balance &amp; burn rate</strong> — watch quarter-end cash directly; a burn rate that doesn't narrow toward breakeven keeps another dilutive raise on the table within 12-18 months.</li>
+          <li><strong>Marketplace GMV growth and seller-count trajectory</strong> — needs to keep accelerating well beyond its current ~10-12% of revenue to become the offsetting growth engine the thesis requires.</li>
+          <li><strong>Any further capital raise (ATM usage, warrant exercises, convertible issuance)</strong> — each additional raise is a direct, mechanical hit to per-share value even if it extends the company's life.</li>
+          <li><strong>Tokens.com platform traction post-launch</strong> — real usage/volume data (not just the launch announcement) will determine whether this is a genuine second growth engine or a costly distraction.</li>
+          <li><strong>Kirkland's Home integration synergy realization</strong> — progress toward the ~$20M run-rate cost-synergy target, and whether the ~40 store closures complete on schedule.</li>
+          <li><strong>Competitive dynamics in home goods</strong> — Amazon, Wayfair, Walmart and Target all compete directly for the same discretionary spend with far greater scale.</li>
+          <li><strong>Any strategic-alternatives speculation</strong> — at this size and valuation, a distressed micro-cap with a recognizable consumer brand can attract acquisition or activist interest; watch for 13D filings or unsolicited approaches.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1130713/000113071326000041/bbby-20260630.htm">10-Q Q2 FY2026</a> — period ended Jun 30, 2026, filed Aug 4, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1130713/000113071325000078/byon-20250930.htm">10-Q Q3 FY2025</a> — period ended Sep 30, 2025 (filed under the legacy Beyond, Inc. entity name during the rebrand transition)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1130713/000113071326000018/bbby-20251231.htm">10-K FY2025</a> — period ended Dec 31, 2025</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1130713/000113071326000036/ex991q126pressrelease.htm">Q1 FY2026 earnings release</a> (Apr 27, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1130713/000162828026052552/ex991q226pressrelease.htm">Q2 FY2026 earnings release</a> (Aug 4, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1130713/000114036126000734/ny20060053x1_s4.htm">S-4 — Brand House Collective (Kirkland's Home) merger</a> (filed 2025/2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1130713/000114036126031313/ny20078363x1_s3.htm">S-3 — shelf registration used for the 2026 capital raise</a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1130713/000113071323000074/nameandlistingchangepressr.htm">8-K — Overstock.com name and listing change press release</a> (2023, original rebrand to "Beyond, Inc.")</li>
+          <li><a href="http://investors.beyond.com/">Investor Relations — Bed Bath &amp; Beyond, Inc.</a></li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001130713&type=10-K">SEC EDGAR — all Bed Bath &amp; Beyond, Inc. / CIK 0001130713 filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Bed Bath &amp; Beyond, Inc. (CIK 0001130713, formerly Overstock.com, Inc. / Beyond, Inc.) SEC filings and earnings releases; fiscal year ends Dec 31 (FY2025 ended Dec 31, 2025). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

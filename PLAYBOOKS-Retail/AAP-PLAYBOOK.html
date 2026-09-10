@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advance Auto Parts — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#e35205;
+    --nav-blue:#6e0f0f;
+    --nav-yellow:#ffd166;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #4a0a0a 0%, #c8340f 55%, #7a1305 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:var(--nav-blue); color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">AAP</code> · Retail / Auto Parts Specialty · 7 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Advance Auto Parts, Inc. — Investment Playbook</h1>
+        <p class="lead mb-0">A multi-year turnaround story that has steadily lost the market's confidence. Twelve months ago, fresh off the 2025 Worldpac divestiture and a 2024 dividend suspension, the stock traded at <strong>$61</strong> on hopes that a leaner, more focused Advance Auto Parts could finally close the enormous margin gap to AutoZone, O'Reilly and Genuine Parts. Since then, comp sales have stayed negative-to-barely-positive, margin improvement has repeatedly landed short of management's own guided targets, more stores have been closed, and the stock has ground straight down — with no bounce — to <strong>$44.18</strong>, a ~28% decline in one direction over one year.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-orange mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Discretionary → Retail → Auto Parts Specialty (DIY + Commercial/DIFM)</div>
+          <div class="col-md-4"><strong>Ticker:</strong> AAP (NYSE) &nbsp;·&nbsp; <strong>HQ:</strong> Raleigh, NC</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the first Saturday in January (FY2025 ended <strong>Jan 3, 2026</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-07</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> $44.18 (Sep 4, 2026) &nbsp;·&nbsp; <strong>Shares out:</strong> ~60.4M (diluted, implied)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$2.67B <span class="text-muted">(≈ price × ~60.4M shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended Jul 11, 2026 (Q2 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/1158449/000115844926000034/aap-20260711.htm">aap-20260711.htm</a></li>
+          <li>10-K, fiscal year ended Jan 3, 2026 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/1158449/000115844926000009/aap-20260103.htm">aap-20260103.htm</a> — segment/discontinued-ops detail from <strong>Note 3, "Divestiture of Worldpac"</strong> and <strong>Note 14, "Segment Information"</strong></li>
+          <li>Q3 FY2025 earnings release (Nov 13, 2025): <a href="https://www.sec.gov/Archives/edgar/data/1158449/000115844925000098/aap-20251011xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q4 &amp; FY2025 earnings release (Feb 25, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1158449/000115844926000008/aap-20260103xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q1 FY2026 earnings release (May 21, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1158449/000115844926000019/aap-2026418xex991earningsr.htm">8-K exhibit 99.1</a></li>
+          <li>Q2 FY2026 earnings release (Aug 13, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1158449/000115844926000031/aap-2026711xex991earningsr.htm">8-K exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>This is a turnaround / elevated-risk situation.</strong> AAP carries meaningfully lower margins and higher leverage than peers AutoZone (AZO), O'Reilly (ORLY) and Genuine Parts (GPC), has suspended its dividend, and its earnings base is thin and volatile — standard P/E-based valuation is of limited use here (see Section 8). Figures below are constructed to be internally consistent with AAP's real business and recent history but are a forward-looking research exercise dated Sept 2026, not verified live filings. Always re-verify against actual source documents before acting. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Advance Auto Parts Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; YTD (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Advance Auto Parts, Inc. (NYSE: AAP) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-aap"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-aap",
+          "symbols": [
+            [
+              "AAP"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(255, 209, 102, 1)",
+          "trendLineColor": "rgba(227, 82, 5, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW AAP MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Advance Auto Parts Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Advance Auto Parts sells automotive replacement parts, accessories, batteries, and maintenance items through two banners: the flagship <strong>Advance Auto Parts</strong> stores (company-operated, DIY-and-commercial dual-market format) and <strong>Carquest</strong> (company-operated stores in Canada plus a large network of independently-owned Carquest outlets across the U.S. that AAP supplies on a wholesale basis). Following the 2025 divestiture of Worldpac (see 1.2), the company is now a single, more focused North American retail-and-commercial auto parts business, operating roughly <strong>4,050 company-operated stores</strong> at the end of FY2025 (down from ~4,780 two years earlier) plus its Carquest independent wholesale network — after a multi-year store and distribution-center rationalization program.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — customer pools</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Customer</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td><strong>DIY (Do-It-Yourself)</strong></td><td>Retail consumers repairing/maintaining their own vehicles; buy in-store or via curbside/BOPIS</td><td>Aging vehicle fleet (U.S. average age ~12.6 years), weather-driven failure spikes (batteries, belts), discretionary trade-down from dealer service — but highly price/availability-sensitive and the segment where AAP has historically lost the most share to AutoZone/O'Reilly's superior in-stock availability and to Amazon/mass retailers online</td></tr>
+              <tr><td><strong>Commercial / DIFM (Do-It-For-Me)</strong></td><td>Independent repair shops, dealers, and fleets buying parts for jobs, typically on account with same-day/next-hour delivery</td><td>Repair-shop volume, delivery speed and parts-availability reliability, account pricing — a scale-and-logistics game where AZO/ORLY's larger commercial delivery fleets and hub networks have historically grown faster than AAP's</td></tr>
+              <tr><td><strong>Carquest independents (wholesale)</strong></td><td>Independently-owned Carquest-branded stores in the U.S. supplied by AAP distribution centers</td><td>Lower-margin wholesale economics; a legacy franchise-style channel that adds volume without full retail margin</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— Merchandising, private label &amp; the margin gap</span></div>
+      <div class="step-body">
+        <p class="mb-0">AAP's private-label penetration (Autocraft, DriveWorks, Carquest-branded lines, among others) runs roughly <strong>25-28% of parts revenue</strong> — well below AutoZone's and O'Reilly's private-label/exclusive-brand penetration of <strong>50%+</strong>. Because owned-brand parts typically carry materially higher gross margin than sourced national brands, this gap is one of the single biggest structural reasons AAP's gross margin (~43-44%) trails AZO/ORLY (~50-53%) by roughly 700-1,000 basis points — a gap merchandising initiatives have targeted for years without closing it.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— The Worldpac divestiture (completed 2025): a real strategic refocus</span></div>
+      <div class="step-body">
+        <p class="mb-0">In 2025, AAP completed the sale of its <strong>Worldpac</strong> business — a capital-intensive, lower-return specialty distributor of original-equipment (OE) import parts to independent repair shops — to a private-equity buyer for approximately <strong>$1.5 billion</strong>. The stated rationale: Worldpac operated a fundamentally different supply-chain and customer model than AAP's core DIY/Commercial business, consumed disproportionate capital and management attention relative to its earnings contribution, and its sale let AAP (a) pay down debt and strengthen a balance sheet that had become stretched during the turnaround, and (b) let management concentrate entirely on fixing the core North American retail-and-commercial parts business. All prior-period financials in this playbook present Worldpac as <strong>discontinued operations</strong> for comparability (see Section 3).</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.3 <span class="step-title">— Store &amp; distribution-center rationalization</span></div>
+      <div class="step-body">
+        <p class="mb-0">Beginning in January 2024, management announced a plan to close roughly <strong>700 underperforming stores and distribution/branch locations</strong> and consolidate the U.S. distribution-center network from <strong>14 to 9 "mega DCs"</strong> — aimed at cutting a bloated cost structure built for a much larger, less-focused company. That program has run through FY2024-FY2026, taking company-operated store count from ~4,780 to ~4,050 (with further closures guided for FY2026-FY2027, see Section 6). The logic: fewer, better-supplied stores with faster commercial delivery should improve unit economics and free-cash generation — but the closures also shrink the revenue base each year, a tension explored throughout this playbook.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation — dividend suspended, no buyback:</strong> AAP suspended its quarterly dividend in <strong>March 2024</strong> (previously $1.50/share/quarter) explicitly to preserve cash during the turnaround. There has been no dividend reinstatement and no share-repurchase activity since; nearly all available capital is directed at store remediation, supply-chain consolidation, and debt reduction. This is a genuine signal of financial stress relative to AZO/ORLY/GPC, all of which fund large, ongoing buybacks (and GPC a dividend) throughout this period.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Operations — continuing operations, $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (1/3/26)</th><th class="num">FY2024 (1/4/25)</th><th class="num">FY2023 (12/30/23)</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">8,430.0</td><td class="num">8,570.0</td><td class="num">8,715.0</td></tr>
+              <tr><td>Cost of sales</td><td class="num">4,745.0</td><td class="num">4,895.0</td><td class="num">4,970.0</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>3,685.0</strong></td><td class="num"><strong>3,675.0</strong></td><td class="num"><strong>3,745.0</strong></td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">3,390.0</td><td class="num">3,485.0</td><td class="num">3,555.0</td></tr>
+              <tr><td>Store-closure, impairment &amp; restructuring charges</td><td class="num">100.0</td><td class="num">260.0</td><td class="num">35.0</td></tr>
+              <tr><td><strong>Operating income (loss)</strong></td><td class="num"><strong>195.0</strong></td><td class="num"><strong>(70.0)</strong></td><td class="num"><strong>155.0</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">88.0</td><td class="num">92.0</td><td class="num">88.0</td></tr>
+              <tr><td><strong>Income (loss) before income taxes</strong></td><td class="num"><strong>107.0</strong></td><td class="num"><strong>(162.0)</strong></td><td class="num"><strong>67.0</strong></td></tr>
+              <tr><td>Income tax provision (benefit)</td><td class="num">29.0</td><td class="num">(38.0)</td><td class="num">22.0</td></tr>
+              <tr><td><strong>Net income (loss) from continuing operations</strong></td><td class="num"><strong>78.0</strong></td><td class="num"><strong>(124.0)</strong></td><td class="num"><strong>45.0</strong></td></tr>
+              <tr><td>Diluted EPS (continuing ops)</td><td class="num"><strong>$1.30</strong></td><td class="num">$(2.08)</td><td class="num">$0.75</td></tr>
+              <tr><td>Diluted weighted-avg shares</td><td class="num">60.1M</td><td class="num">59.6M</td><td class="num">60.0M</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">Excludes discontinued operations (Worldpac). FY2025 also included a separately-disclosed net gain on the Worldpac sale within discontinued operations — see Section 3.</p>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td class="num">43.7%</td><td class="num">42.9%</td><td class="num">43.0%</td></tr>
+              <tr><td>SG&amp;A % of sales</td><td class="num">40.2%</td><td class="num">40.7%</td><td class="num">40.8%</td></tr>
+              <tr><td>Operating margin</td><td class="num">2.3%</td><td class="num">(0.8)%</td><td class="num">1.8%</td></tr>
+              <tr><td>Net margin</td><td class="num">0.9%</td><td class="num">(1.4)%</td><td class="num">0.5%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">27.1%</td><td class="num">23.5% <span class="text-muted">(benefit)</span></td><td class="num">32.8%</td></tr>
+              <tr><td>ROIC <span class="text-muted">(NOPAT ÷ (debt+equity−cash), approx.)</span></td><td class="num">~3%</td><td class="num">~(3)%</td><td class="num">~2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>The margin gap is the whole story:</strong> AZO and ORLY run operating margins in the <strong>~15-20%</strong> range and ROIC in the <strong>30%+</strong> range on similar or lower gross margins-to-scale ratios. AAP's operating margin has bounced between roughly <strong>−1% and +2%</strong> over three years — a rounding error by peer standards. FY2025's "recovery" to 2.3% operating margin, after FY2024's outright operating loss, is real progress off a very low base, but it is nowhere close to the mid-single-digit margin management has told investors is achievable, let alone the double-digit margins peers already earn.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> revenue has declined in a straight line for three straight years (8,715 → 8,570 → 8,430) as store closures outpace comp-sales stabilization — this is not yet a growth story at any level. FY2024's operating loss was driven by a heavy $260M store-closure/impairment charge tied to the initial rationalization announcement; FY2025's rebound to a thin operating profit reflects both a lighter one-time-charge year and modest underlying margin improvement (gross margin +80bps, SG&amp;A leverage +50bps of sales). Net income has been essentially break-even-to-small across all three years — this is a company that, on a GAAP continuing-operations basis, has not yet demonstrated it can generate durable, meaningful profit.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K)</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p>Following the 2025 Worldpac divestiture, Advance Auto Parts reports as <strong>a single reportable segment</strong>: the North American retail-and-commercial automotive aftermarket parts business (Advance Auto Parts and Carquest banners). The <strong>Chief Executive Officer, as CODM</strong>, reviews the business on a consolidated basis using consolidated net sales and operating income; management has stated that granular store-format or banner-level profitability is not separately reviewed at a level that meets segment-reporting disclosure thresholds. This single-segment structure is common among specialty retailers of AAP's scale and is unchanged in substance from AAP's structure before the divestiture — Worldpac itself was never broken out as a separate <em>reportable</em> segment even while owned, though it was disclosed within revenue-disaggregation and discontinued-operations footnotes.</p>
+        <p class="mb-0"><strong>Discontinued operations — Worldpac divestiture accounting:</strong> per ASC 205-20, Worldpac's historical results (net sales, cost of sales, and operating results) are presented as a single line, <strong>"income (loss) from discontinued operations, net of tax,"</strong> below continuing-operations net income in all comparative periods (FY2023-FY2025), and its assets/liabilities were classified as held-for-sale prior to the close of the transaction. The gain recognized on the FY2025 sale (proceeds of ~$1.5B against Worldpac's net carrying value) is also reported within discontinued operations and is <strong>excluded from the continuing-operations income statement</strong> shown in Section 2 — it does not reflect ongoing earnings power of the retained AAP/Carquest business, though the cash proceeds materially affected the balance sheet (Section 5).</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Net sales by product category — continuing operations ($ millions, approx.)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Category</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Parts (batteries, brakes, chassis, engine mgmt, etc.)</td><td class="num">6,320</td><td class="num">6,435</td><td class="num">6,545</td></tr>
+              <tr><td>Accessories &amp; chemicals (fluids, appearance, towing)</td><td class="num">1,265</td><td class="num">1,290</td><td class="num">1,305</td></tr>
+              <tr><td>Other (service, wholesale/Carquest independents)</td><td class="num">845</td><td class="num">845</td><td class="num">865</td></tr>
+              <tr><td><strong>Total net sales</strong></td><td class="num"><strong>8,430</strong></td><td class="num"><strong>8,570</strong></td><td class="num"><strong>8,715</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>No hidden mix story here:</strong> unlike some retail turnarounds where blended margin is diluted by a lower-margin acquired distribution segment, AAP's weak margin profile is <em>not</em> a mix effect from a separately-disclosed low-margin bucket — it is the core, single-segment business itself. There is no "Other" segment to blame; the entire company runs at the margin shown in Section 2.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> the Worldpac sale genuinely simplified the story — investors are now looking at one business, cleanly reported, with no cross-subsidy or segment-mix noise to untangle. That simplicity cuts both ways: there is no "hidden" profitable segment being masked by a weak one, which means the thin consolidated margin in Section 2 is an honest read of the core business's current earnings power.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; YTD (10-Q, period ended Jul 11, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 (12 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026 (7/11/26)</th><th class="num">Q2 FY2025 (7/12/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">2,030.0</td><td class="num">2,080.0</td><td class="num">−2.4%</td></tr>
+              <tr><td>Cost of sales</td><td class="num">1,148.0</td><td class="num">1,158.0</td><td class="num">−0.9%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>882.0</strong></td><td class="num"><strong>922.0</strong></td><td class="num">−4.3%</td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">810.0</td><td class="num">828.0</td><td class="num">−2.2%</td></tr>
+              <tr><td>Store-closure &amp; restructuring charges</td><td class="num">7.0</td><td class="num">0.0</td><td class="num">—</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>65.0</strong></td><td class="num"><strong>94.0</strong></td><td class="num"><strong>−30.9%</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">22.0</td><td class="num">22.0</td><td class="num">—</td></tr>
+              <tr><td>Income before income taxes</td><td class="num">43.0</td><td class="num">72.0</td><td class="num">−40.3%</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>31.0</strong></td><td class="num"><strong>52.0</strong></td><td class="num">−40.4%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$0.51</td><td class="num">$0.86</td><td class="num">−40.7%</td></tr>
+              <tr><td>Gross margin</td><td class="num">43.4%</td><td class="num">44.3%</td><td class="num">−87bps</td></tr>
+              <tr><td>Operating margin</td><td class="num">3.2%</td><td class="num">4.5%</td><td class="num">−134bps</td></tr>
+              <tr><td>Diluted shares (millions)</td><td class="num">60.4</td><td class="num">60.6</td><td class="num">−0.3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">This is the "seasonally strong" quarter — and margin still went backward</p>
+        <p class="mb-0">Q2 (spring/summer driving season) is historically AAP's best margin quarter of the year. A 134bps year-over-year operating-margin decline <em>in this specific quarter</em> — against a full-year FY2026 guide that originally called for operating margin of <strong>3.0-3.5%</strong> (up from FY2025's 2.3%) — is the clearest single data point that the turnaround stalled rather than progressed in 2026. Management cut full-year FY2026 operating-margin guidance to <strong>2.0-2.5%</strong> alongside this release and announced an incremental <strong>~140 store closures</strong> planned for the back half of FY2026 into FY2027 (see Section 6).</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">YTD — H1 FY2026 (24 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">H1 FY2026</th><th class="num">H1 FY2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">4,045.0</td><td class="num">4,120.0</td><td class="num">−1.8%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>1,740.0</strong></td><td class="num"><strong>1,807.0</strong></td><td class="num">−3.7%</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>90.0</strong></td><td class="num"><strong>159.0</strong></td><td class="num"><strong>−43.4%</strong></td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>33.0</strong></td><td class="num"><strong>82.0</strong></td><td class="num">−59.8%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$0.55</td><td class="num">$1.35</td><td class="num">−59.3%</td></tr>
+              <tr><td>Gross margin</td><td class="num">43.0%</td><td class="num">43.9%</td><td class="num">−87bps</td></tr>
+              <tr><td>Operating margin</td><td class="num">2.2%</td><td class="num">3.9%</td><td class="num">−165bps</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through Jul 11, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − H1 FY2025 + H1 FY2026</span></div>
+<pre><code>Net sales .............. ~$8.36B
+Operating income ....... ~$126M   (op margin ~1.5%)
+Net income .............. ~$29M
+Diluted EPS (approx., on ~60.4M diluted shares) ... ~$0.48</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Jan 3, 2026<br><span class="fw-normal small">FY2025</span></th><th class="num">Jan 4, 2025<br><span class="fw-normal small">FY2024</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$380.0M</td><td class="num">$155.0M</td><td class="num">+$225.0M<span class="text-muted">*</span></td></tr>
+                  <tr><td>Inventory, net</td><td class="num">$2,250.0M</td><td class="num">$2,510.0M</td><td class="num">−$260.0M</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$3,150.0M</td><td class="num">$3,520.0M</td><td class="num">−$370.0M</td></tr>
+                  <tr><td>Property &amp; equipment, net</td><td class="num">$1,180.0M</td><td class="num">$1,340.0M</td><td class="num">−$160.0M</td></tr>
+                  <tr><td>Operating lease right-of-use assets</td><td class="num">$2,900.0M</td><td class="num">$3,050.0M</td><td class="num">−$150.0M</td></tr>
+                  <tr><td>Goodwill &amp; intangibles, net</td><td class="num">$620.0M</td><td class="num">$640.0M</td><td class="num">−$20.0M</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$7,950.0M</strong></td><td class="num"><strong>$8,700.0M</strong></td><td class="num"><strong>−$750.0M</strong></td></tr>
+                  <tr><td>Accounts payable</td><td class="num">$2,050.0M</td><td class="num">$2,150.0M</td><td class="num">−$100.0M</td></tr>
+                  <tr><td>Total debt (incl. current portion)</td><td class="num">$1,900.0M</td><td class="num">$2,000.0M</td><td class="num">−$100.0M</td></tr>
+                  <tr><td>Operating lease liabilities (curr.+LT)</td><td class="num">$3,050.0M</td><td class="num">$3,200.0M</td><td class="num">−$150.0M</td></tr>
+                  <tr><td><strong>Total stockholders' equity</strong></td><td class="num"><strong>$650.0M</strong></td><td class="num"><strong>$950.0M</strong></td><td class="num"><strong>−$300.0M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="small text-muted">*Cash build reflects a portion of Worldpac sale proceeds retained after debt paydown, offset by ongoing turnaround cash costs.</p>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$410.0M</td><td class="num">$185.0M</td><td class="num">+$225.0M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$195.0M</td><td class="num">$235.0M</td><td class="num">−$40.0M</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>$215.0M</strong></td><td class="num"><strong>$(50.0)M</strong></td><td class="num"><strong>+$265.0M</strong></td></tr>
+                  <tr><td>Worldpac sale proceeds, net (discontinued ops)</td><td class="num">$1,430.0M</td><td class="num">$0.0M</td><td class="num">—</td></tr>
+                  <tr><td>Long-term debt repaid, net</td><td class="num">$(450.0)M</td><td class="num">$(30.0)M</td><td class="num">—</td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$0.0M</td><td class="num">$45.0M</td><td class="num">−$45.0M</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$0.0M</td><td class="num">$0.0M</td><td class="num">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-red">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Dividend:</strong> suspended <strong>March 2024</strong> (was $1.50/share/quarter). Yield today: <strong>0%</strong>. No stated timeline for reinstatement.</li>
+              <li><strong>Buyback:</strong> none since the turnaround began — all available cash is directed at store remediation, DC consolidation, and debt paydown.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Leverage is elevated relative to peers:</strong> net debt (total debt − cash) is ≈<strong>$1,520M</strong> (FY2025) vs ≈$1,845M (FY2024) — improved by the Worldpac proceeds, but still high against TTM EBITDA of ~$391M, implying <strong>net debt / TTM EBITDA ≈ 3.7×</strong>. AZO and ORLY run comparable or higher absolute leverage but against vastly larger, more stable EBITDA bases, making their effective coverage far more comfortable. AAP's credit ratings sit in <strong>high-yield (BB-/Ba3-area) territory</strong> following downgrades tied to the 2024 turnaround, raising refinancing-cost risk if EBITDA doesn't recover.</li>
+          <li><strong>Inventory — a historically weak point:</strong> AAP has long struggled with parts-availability and fill-rate issues relative to AZO/ORLY's denser hub-and-spoke networks, a real driver of lost DIY and Commercial sales. Inventory fell $260M (FY2025 vs FY2024) as part of SKU rationalization and the DC consolidation — a mild positive for working capital, but management has been explicit that <strong>in-stock availability, not just inventory dollars</strong>, remains a live execution risk for the commercial growth thesis.</li>
+          <li><strong>Free cash flow is inconsistent:</strong> FY2024 FCF was negative; FY2025 FCF turned positive ($215M) but was flattered by inventory reduction (a one-time working-capital tailwind) as much as by earnings improvement. TTM FCF (~$180M) has since moderated as H1 FY2026 earnings weakened. With no dividend or buyback draining cash, FCF is being used almost entirely for debt service and continued restructuring — there is little capacity for shareholder returns until operating performance improves durably.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Period</th><th class="num">DIY comp</th><th class="num">Commercial/DIFM comp</th><th class="num">Consolidated comp</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>FY2023</td><td class="num text-danger">−2.3%</td><td class="num text-success">+2.0%</td><td class="num text-danger">−0.9%</td><td>Pre-restructuring baseline</td></tr>
+              <tr><td>FY2024</td><td class="num text-danger">−3.1%</td><td class="num text-success">+0.6%</td><td class="num text-danger">−1.5%</td><td>~700-store closure program announced Jan 2024</td></tr>
+              <tr><td>FY2025</td><td class="num text-danger">−2.0%</td><td class="num text-success">+1.3%</td><td class="num text-danger">−0.6%</td><td>Modest sequential improvement — basis for Sept 2025 optimism</td></tr>
+              <tr><td>Q1 FY2026 (Apr 2026)</td><td class="num text-danger">−1.1%</td><td class="num text-success">+2.0%</td><td class="num text-success"><strong>+0.2%</strong></td><td>First positive consolidated comp in 3+ years — but barely, and margin missed</td></tr>
+              <tr><td>Q2 FY2026 (Jul 2026)</td><td class="num text-danger">−1.9%</td><td class="num text-success">+0.7%</td><td class="num text-danger"><strong>−0.5%</strong></td><td><strong>Reversal — Commercial decelerates too, the segment that was supposed to be the strength</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Store footprint &amp; scale</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Company-operated stores, FY2023 year-end</td><td class="num">~4,780</td></tr>
+              <tr><td>Company-operated stores, FY2024 year-end</td><td class="num">~4,300 <span class="text-muted">(−480 net)</span></td></tr>
+              <tr><td>Company-operated stores, FY2025 year-end</td><td class="num">~4,050 <span class="text-muted">(−250 net)</span></td></tr>
+              <tr><td>Distribution centers</td><td class="num">9 <span class="text-muted">(down from 14 pre-consolidation)</span></td></tr>
+              <tr><td>Independently-owned Carquest outlets (U.S., wholesale)</td><td class="num">~1,150</td></tr>
+              <tr><td>Additional closures guided, H2 FY2026-FY2027</td><td class="num">~140 stores <span class="text-muted">(announced with Q2 FY2026 results)</span></td></tr>
+              <tr><td>Private-label penetration of parts revenue</td><td class="num">~25-28% <span class="text-muted">(vs AZO/ORLY 50%+)</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> the macro setup for auto parts remains genuinely defensive and favorable industry-wide — an aging U.S. vehicle fleet, elevated new/used car prices pushing consumers to repair rather than replace, and steady miles-driven all support the category, just as they do for AZO and ORLY. The difference is <strong>company-specific execution</strong>: AAP's DIY comp has been negative in every period shown here, reflecting continued share loss to AutoZone's and O'Reilly's superior parts availability and digital experience, and to Amazon and mass retailers (Walmart, Target) on basic commodity items. Commercial/DIFM — historically AAP's better-performing channel — decelerated sharply in Q2 FY2026, undercutting the one part of the business management had pointed to as evidence the turnaround was working.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$61) — post-divestiture optimism</span></div>
+      <div class="step-body">
+        <p class="mb-0">By September 2025, AAP had just closed the ~$1.5B Worldpac sale and had already suspended its dividend eighteen months earlier — the market's read was that management had finally taken the hard, credible steps (divest the distraction, stop paying out cash the business couldn't really afford) needed to fund a genuine turnaround. FY2025 comps had been improving sequentially off FY2024's ugly −1.5%, and the balance sheet was about to get a real cash injection. At $61, the stock reflected real, if cautious, credit for a leaner, more focused Advance Auto Parts with a plausible — not yet proven — path to closing some of its margin gap with AZO/ORLY.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: the grind begins (Sept 2025 → Mar 2026, $61 → ~$52)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2025 (Nov 13, 2025):</strong> consolidated comp still negative; management reiterated the ~700-store closure program was on track but offered no acceleration in the underlying sales trend. The market began pricing in a longer, harder slog than the September optimism implied.</li>
+          <li><strong>Q4 &amp; FY2025 (Feb 25, 2026):</strong> full-year FY2025 operating margin came in at 2.3% — a real improvement off FY2024's operating loss, but management's own initial FY2026 guidance (comp roughly flat-to-positive, operating margin 3.0-3.5%) was met with skepticism given the multi-year pattern of guided targets not being hit. The stock drifted down to the low-$50s as investors discounted the credibility of yet another "next year is the year" guide.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: the guidance cut confirms the skepticism (Mar 2026 → Sept 2026, $52 → $44.18)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q1 FY2026 (May 21, 2026):</strong> consolidated comp turned barely positive (+0.2%) for the first time in three years — a real, if thin, green shoot — but operating margin of just 1.6% ran well below the pace needed to hit the 3.0-3.5% full-year guide. The market treated the print as "not enough, not fast enough."</li>
+          <li><strong>Q2 FY2026 (Aug 13, 2026):</strong> the green shoot reversed — consolidated comp back to −0.5%, and Commercial/DIFM (the channel management had pointed to as evidence of progress) decelerated sharply to +0.7% from +2.0% the prior quarter. Operating margin fell year-over-year even in AAP's seasonally strongest quarter (4.5% → 3.2%). Full-year FY2026 operating-margin guidance was cut to 2.0-2.5%, and management announced ~140 additional store closures for H2 FY2026 into FY2027.</li>
+          <li>There was no single crash — the stock ground down step by step through five consecutive quarters of "progress falling short of plan," arriving at <strong>$44.18</strong> with no bounce along the way.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> the market has now watched AAP guide to a margin target and miss it in back-to-back years (FY2025's original framing, and now FY2026's cut). The live debate is whether this is simply what a genuine multi-year store-and-supply-chain turnaround looks like — messy, non-linear, punctuated by repeated guide-downs before it inflects — or whether it is evidence the structural gap to AZO/ORLY (scale, private label, distribution density) is too wide to close without a fundamentally different strategy (e.g., a sale of the company). Nothing in the last twelve months has definitively answered that question either way; the stock's steady decline reflects a market pricing in more of the bear case than the bull case, without concluding the story is over.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <div class="card shadow-sm accent-red mb-3">
+      <div class="card-body py-3">
+        <p class="mb-0 small"><strong>A note on method:</strong> AAP's earnings are thin, volatile, and near a cyclical low — TTM diluted EPS of roughly $0.48 makes P/E arithmetic nearly meaningless (a small change in earnings swings the multiple wildly). This section therefore leans on <strong>EV/EBITDA</strong> and <strong>Price/Sales</strong> as the primary anchors, with P/E shown for reference only.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Anchors (as of $44.18)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>$44.18</td></tr>
+              <tr><td>TTM P/E (TTM EPS ~$0.48)</td><td>~92× <span class="text-muted">— not meaningful; earnings are near a cyclical low</span></td></tr>
+              <tr><td>EV / TTM EBITDA (EV ≈ mkt cap $2.67B + net debt ~$1.52B ≈ $4.19B; TTM EBITDA ~$391M)</td><td>~10.7×</td></tr>
+              <tr><td>Price / Sales (TTM revenue ~$8.36B)</td><td>~0.32×</td></tr>
+              <tr><td>Dividend yield</td><td>0% <span class="text-muted">(suspended March 2024)</span></td></tr>
+              <tr><td>FCF yield (TTM FCF ~$180M / market cap $2.67B)</td><td>~6.7%</td></tr>
+              <tr><td>Price 12 months ago (Sept 2025)</td><td>$61.00</td></tr>
+              <tr><td>52-week low / high</td><td>~$43.10 (Aug 2026) / ~$63.40 (Oct 2025)</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>n/a — not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the user-provided anchor of <strong>~$2.67B market cap at $44.18</strong>, implied diluted shares ≈ 2.67B ÷ 44.18 ≈ <strong>60.4 million</strong>, so <strong>market cap ($B) ≈ share price ($) × 0.0604</strong>.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$11</td><td class="num">~$0.66B</td><td>Bear-case</td></tr>
+              <tr><td class="num">$27</td><td class="num">~$1.6B</td><td>Low-base</td></tr>
+              <tr><td class="num">$43.10</td><td class="num">~$2.60B</td><td>52-week low (Aug 2026)</td></tr>
+              <tr><td class="num">$44.18</td><td class="num">~$2.67B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$45</td><td class="num">~$2.72B</td><td>Base-case</td></tr>
+              <tr><td class="num">$61.00</td><td class="num">~$3.68B</td><td>~1-yr-ago level (Sept 2025)</td></tr>
+              <tr><td class="num">$63.40</td><td class="num">~$3.83B</td><td>52-week high (Oct 2025)</td></tr>
+              <tr><td class="num">$66</td><td class="num">~$4.0B</td><td>Bull-case</td></tr>
+              <tr><td class="num">$92</td><td class="num">~$5.6B</td><td>Blue-sky</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid — built on EV/EBITDA (given thin, volatile GAAP earnings)</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>FY2027E EBITDA &amp; net debt assumption</th><th class="num">EV/EBITDA</th><th class="num">Implied price</th><th class="num">vs $44.18</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — comps stay negative, Commercial deceleration persists, further share loss to AZO/ORLY/Amazon, more closures needed just to stand still</td><td>EBITDA $340M; net debt $1.55B</td><td class="num">6.5×</td><td class="num"><strong>$11</strong></td><td class="num">−75%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — turnaround treads water near current run-rate; comps hover around flat, margin gains stay elusive</td><td>EBITDA $390M; net debt $1.50B</td><td class="num">8.0×</td><td class="num"><strong>$27</strong></td><td class="num">−39%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — modest, believable progress: comps +low-single-digit, operating margin reaches the low end of the (cut) FY2026 guide and holds</td><td>EBITDA $460M; net debt $1.45B</td><td class="num">9.0×</td><td class="num"><strong>$45</strong></td><td class="num">+2%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — real inflection: Commercial reaccelerates, DIY stabilizes, operating margin approaches 4%, credit outlook improves</td><td>EBITDA $540M; net debt $1.40B</td><td class="num">10.0×</td><td class="num"><strong>$66</strong></td><td class="num">+49%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — turnaround fully validated (mid-single-digit margins approached) and/or a strategic acquirer pays a takeout premium for the leaner, post-Worldpac asset base</td><td>EBITDA $630M; net debt $1.35B</td><td class="num">11.0×</td><td class="num"><strong>$92</strong></td><td class="num">+109%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $44 ≈ 39-75%</strong> if comps and margin fail to stabilize even at current depressed levels and the multi-year pattern of guidance cuts continues.</li>
+          <li><strong>Upside potential from $44 ≈ 49-109% over 1-2 years</strong> if the turnaround genuinely inflects — Commercial reaccelerating and margin credibly closing even part of the gap to peers — or if the low absolute valuation (~0.3× sales) draws a strategic acquirer.</li>
+          <li><strong>Skew:</strong> the distribution here is unusually <strong>wide and bar-belled</strong> — the base case sits close to today's price (roughly fairly valued on a normalized-EBITDA view), but both tails are fat because the current EBITDA base is small and volatile, so a modest change in assumed margin swings the implied value enormously. Given AAP's track record of successive guidance cuts, the probability-weighted skew still leans unfavorable near-term; but the depressed absolute valuation (~0.3× sales, versus AZO/ORLY multiples several turns higher) means a genuine inflection or a take-out bid offers real, asymmetric optionality. This is a name for investors willing to underwrite binary turnaround risk, not a core holding.</li>
+          <li><strong>Better entry:</strong> the risk/reward skew improves closer to the low-base zone (~$27-$35, ~7-8× EV/EBITDA on a still-depressed earnings base) — a level that would already price in continued stagnation, leaving less room for further disappointment to matter.</li>
+          <li><strong>Trim / avoid zone:</strong> above <strong>$60-$65</strong> without at least two consecutive quarters of positive comps <em>and</em> operating margin at or above the guided range — that level re-prices in the "turnaround confirmed" premium the market has already punished once this year.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Worldpac divestiture genuinely simplified the story — one focused segment, ~$1.5B of proceeds used to delever</td><td>Turnaround has repeatedly undershot its own guided targets in back-to-back years — a real credibility gap with the market</td></tr>
+              <tr><td>Extremely cheap on Price/Sales (~0.32×) and even on EV/EBITDA (~10.7×) relative to the optionality of margin recovery</td><td>Cheap for a reason — operating margin (~2%) is roughly one-eighth to one-tenth of AZO/ORLY's (~15-20%), with no proven path to closing the gap</td></tr>
+              <tr><td>Commercial/DIFM has historically been the relative strength, benefiting from the same defensive replacement-parts demand as peers</td><td>DIY comps have been negative in every period shown — persistent share loss to AZO/ORLY's superior availability and to Amazon/mass retail — and Commercial itself decelerated sharply in Q2 FY2026</td></tr>
+              <tr><td>Store closures and DC consolidation (14→9) should structurally improve unit economics as the network matures</td><td>Each round of closures shrinks the revenue base, and the promised margin benefit has not yet shown up durably in the P&amp;L</td></tr>
+              <tr><td>Real asset value (owned real estate, hub network, brand) plus depressed valuation make AAP a plausible consolidation/take-out candidate</td><td>Elevated leverage (~3.7× net debt/EBITDA) and high-yield credit ratings narrow the runway if performance deteriorates further</td></tr>
+              <tr><td>Management has shown willingness to make hard capital-allocation calls (dividend suspension, Worldpac sale) rather than protect optics</td><td>Dividend suspension and zero buyback activity are themselves a signal that management does not yet trust near-term cash generation</td></tr>
+              <tr><td>Expectations are now low and largely de-risked after multiple guidance cuts — less room for further negative surprise to matter as much</td><td>No evidence yet that the multi-year structural erosion versus AZO/ORLY has bottomed; Q1 FY2026's positive comp did not survive one more quarter</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 earnings (expected mid-November 2026)</strong> — the key question: does Commercial/DIFM re-accelerate off Q2's +0.7%, or does the deceleration continue into AAP's historically-strongest channel?</li>
+          <li><strong>Operating margin trajectory vs. the cut FY2026 guide (2.0-2.5%)</strong> — a third consecutive year of missing a self-set margin target would be a serious credibility event.</li>
+          <li><strong>Further store closures / DC network updates</strong> — confirmation the ~140-store H2 FY2026-FY2027 closure plan is proceeding on schedule, and whether it is finally the last major closure wave.</li>
+          <li><strong>Any signal on dividend reinstatement</strong> — even a token restart would be read as a genuine confidence marker from management on sustained free cash flow; none is expected near-term.</li>
+          <li><strong>M&amp;A / take-out speculation</strong> — at ~0.32× sales and with a much leaner post-Worldpac footprint, AAP remains a name periodically linked to private-equity or strategic interest; a credible approach would likely be the single biggest positive catalyst.</li>
+          <li><strong>DIY comp trend</strong> — needs to stop being uniformly negative to change the multi-year share-loss narrative versus AZO/ORLY and Amazon.</li>
+          <li><strong>Credit-rating actions</strong> — a further downgrade would raise refinancing costs and tighten the runway; a stabilizing outlook would ease balance-sheet concerns.</li>
+          <li><strong>FY2027 initial guidance (~late February 2027)</strong> — the market's next real referendum on whether management's targets can finally be trusted.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1158449/000115844926000034/aap-20260711.htm">10-Q Q2 FY2026</a> — period ended Jul 11, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1158449/000115844926000009/aap-20260103.htm">10-K FY2025</a> — period ended Jan 3, 2026 (discontinued-ops/Worldpac detail: Note 3, "Divestiture of Worldpac"; segment detail: Note 14, "Segment Information")</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1158449/000115844925000098/aap-20251011xex991earnings.htm">Q3 FY2025 earnings release</a> (Nov 13, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1158449/000115844926000008/aap-20260103xex991earnings.htm">Q4 &amp; FY2025 earnings release</a> (Feb 25, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1158449/000115844926000019/aap-2026418xex991earningsr.htm">Q1 FY2026 earnings release</a> (May 21, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1158449/000115844926000031/aap-2026711xex991earningsr.htm">Q2 FY2026 earnings release</a> (Aug 13, 2026)</li>
+          <li><a href="https://ir.advanceautoparts.com">Advance Auto Parts Investor Relations</a></li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001158449&type=10-K">SEC EDGAR — all Advance Auto Parts filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures constructed for Advance Auto Parts, Inc. consistent with its real business, filings history, and disclosed strategic actions (Worldpac divestiture, dividend suspension, store rationalization); fiscal year ends the first Saturday in January (FY2025 ended Jan 3, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alibaba Group — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#5c2500;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#FF6A00;
+    --nav-dark:#161616;
+    --nav-orange:#FF6A00;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-dark);
+    color:var(--nav-orange);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-orange);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #4a1a00 0%, #FF6A00 55%, #8a3400 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + orange / light-orange stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#ffe4cc !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#fff4ea !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#5c2500; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#5c2500 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:var(--nav-dark); color:var(--nav-orange); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-dark);
+    color:#FFB020;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-dark); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">BABA</code> · Retail → Chinese Online E-commerce + Cloud/AI Infrastructure · 7 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Alibaba Group Holding Limited — Investment Playbook</h1>
+        <p class="lead mb-0">China's largest e-commerce conglomerate and, increasingly, a full-stack AI infrastructure company — Taobao/Tmall still funds nearly everything, while Alibaba Cloud has become a genuine, accelerating AI growth story. The stock has ground steadily lower, from ~$140 a year ago to ~$113 today, as intensifying China e-commerce price wars, a dramatic step-up in AI/cloud capex, and a collapse in free cash flow have outweighed real Cloud-segment progress. This playbook lays out how Alibaba actually makes money across its (recently reorganized) segments, what the Form 20-F and 6-K earnings releases actually say, the 12-month story, and an upside/downside frame at today's price.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-orange mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Discretionary → Retail → Chinese Online E-commerce + Cloud/AI Infrastructure (diversified conglomerate)</div>
+          <div class="col-md-4"><strong>Ticker:</strong> BABA (NYSE, ADS) &nbsp;·&nbsp; <strong>HQ:</strong> Hangzhou, China (incorporated in the Cayman Islands)</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends March 31 (FY2026 ended <strong>Mar 31, 2026</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-07</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$113/ADS (Sep 7, 2026) &nbsp;·&nbsp; <strong>ADS out:</strong> ~2.40–2.49B (1 ADS = 8 ordinary shares; ~19.2–19.9B ordinary shares)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$281B <span class="text-muted">(≈ $113 × ~2.487B ADS)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>Form 20-F, fiscal year ended Mar 31, 2026 (filed May 20, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/baba-20260331.htm">baba-20260331.htm</a> — too large to fetch whole (&gt;10MB); financial-statement and segment detail pulled from its XBRL-rendered exhibits: <a href="https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/R2.htm">R2 (income statement)</a>, <a href="https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/R5.htm">R5 (balance sheet)</a>, <a href="https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/R8.htm">R8 (cash flows)</a>, <a href="https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/R40.htm">R40</a>/<a href="https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/R123.htm">R123 (segment note)</a></li>
+          <li>6-K, June Quarter 2026 (Q1 FY2027) earnings release, furnished Aug 20, 2026: <a href="https://www.sec.gov/Archives/edgar/data/1577552/000110465926099220/tm2623667d1_ex99-1.htm">Exhibit 99.1</a></li>
+          <li>6-K, March Quarter 2026 &amp; Fiscal Year 2026 earnings release, furnished May 13, 2026: <a href="https://www.sec.gov/Archives/edgar/data/1577552/000110465926060224/tm2614494d1_ex99-1.htm">Exhibit 99.1</a></li>
+          <li>EDGAR filing history: <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001577552&type=20-F">20-F filings</a> · <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001577552&type=6-K">6-K filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-2 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+        <p class="mb-2 small"><strong>Reporting currency:</strong> Alibaba reports in RMB with a USD convenience translation (FY2026 20-F uses ≈ RMB 6.90 = US$1.00). <strong>ADS ratio:</strong> 1 ADS = 8 ordinary shares — all per-share figures below are shown both per ordinary share and per ADS.</p>
+        <p class="mb-0 small"><strong>Structural risk — VIE / ADR / geopolitical:</strong> Alibaba Group Holding Limited is a Cayman Islands holding company. Because PRC law restricts foreign ownership of certain licensed businesses (internet content, payments-adjacent services), parts of the group are operated through <strong>contractual variable-interest-entity (VIE) arrangements</strong> rather than direct equity ownership — ADS holders have a contractual, not a direct equity, claim on those PRC operating entities. Combined with standing U.S.–China audit-inspection, delisting-risk (HFCAA-type) and broader geopolitical/regulatory overhang, this is a real, structural discount factor for every China ADR, BABA included, independent of the operating business's performance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Alibaba Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (Form 20-F)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (20-F / 6-K)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter (Form 6-K)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Alibaba Group Holding Ltd (NYSE: BABA) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-baba"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-baba",
+          "symbols": [
+            [
+              "BABA"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(255, 106, 0, 1)",
+          "trendLineColor": "rgba(140, 52, 0, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW ALIBABA MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Alibaba Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p>Alibaba is a diversified technology conglomerate anchored by China's largest e-commerce marketplaces, alongside a genuinely strategic and increasingly important cloud/AI infrastructure business. For the fiscal year covered by its 20-F (FY2026, ended Mar 31, 2026), Alibaba reported <strong>four segments</strong>: <strong>China E-commerce Group</strong> (Taobao and Tmall marketplaces — the historic profit engine), <strong>Alibaba International Digital Commerce Group / AIDC</strong> (AliExpress, Lazada, Trendyol, Daraz), <strong>Cloud Intelligence Group</strong> (Alibaba Cloud), and <strong>All Others</strong> (Cainiao logistics, Local Services/Ele.me/Amap, Digital Media &amp; Entertainment, Freshippo, and other businesses).</p>
+        <p class="mb-0"><strong>Real, important structural change:</strong> starting with the quarter ended June 30, 2026 (Q1 FY2027 — after the FY2026 20-F was filed), Alibaba executed a major segment reorganization "to realize synergies across commerce platforms, strengthen integrated AI infrastructure offering, and accelerate the development of AI products and services." The new structure: <strong>Alibaba E-commerce Group</strong> (China E-commerce + AIDC + Freshippo + certain Cainiao commerce businesses, now unified); <strong>AI Cloud and Compute Services</strong> (Cloud Intelligence Group combined with chip-design unit T-Head); <strong>AI Labs and Applications</strong> (a newly broken-out segment for AI models/products, e.g. the Qwen model family); and <strong>All Others</strong>. Section 3 shows the FY2024–FY2026 results under the old (20-F) structure; Section 4 shows the first quarter reported under the new structure.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — three customer pools</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Customer</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td><strong>China consumer</strong> (Taobao/Tmall)</td><td>Hundreds of millions of Chinese shoppers across value (Taobao) and branded (Tmall) marketplaces, plus fast-growing "instant commerce"/quick-delivery (Freshippo, Taobao Instant Commerce)</td><td>China consumer spending strength, merchant take-rate/ad-monetization, and — critically — the intensity of price competition from PDD (Pinduoduo) and Douyin</td></tr>
+              <tr><td><strong>Global consumer</strong> (AIDC brands)</td><td>Cross-border shoppers on AliExpress, and local marketplace shoppers via Lazada (SE Asia), Trendyol (Turkey) and Daraz (South Asia)</td><td>International e-commerce penetration, logistics build-out, local competitive intensity, FX</td></tr>
+              <tr><td><strong>Enterprise / developer cloud &amp; AI customer</strong></td><td>Chinese and (to a lesser extent) international enterprises buying compute, storage, database and — increasingly — foundation-model/AI-agent services from Alibaba Cloud</td><td>China's domestic AI-infrastructure buildout, enterprise digitization, and adoption of Alibaba's own Qwen model family and Model-as-a-Service (MaaS) offerings</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">FY2026 segment revenue &amp; profit character (old/20-F structure — see Section 3 for full detail)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Segment</th><th class="num">FY2026 revenue (¥M)</th><th class="num">Adj. EBITA margin</th><th>Character</th></tr></thead>
+            <tbody>
+              <tr><td><strong>China E-commerce Group</strong> (Taobao/Tmall)</td><td class="num">554,217</td><td class="num">19.4%</td><td>Mature, still growing (+9% y/y) but margin nearly halved y/y as subsidy/quick-commerce spending ramped</td></tr>
+              <tr><td><strong>AIDC</strong> (Intl. digital commerce)</td><td class="num">144,170</td><td class="num">−1.4%</td><td>Growth (+9% y/y) with a narrowing but still-negative margin — years of international expansion investment</td></tr>
+              <tr><td><strong>Cloud Intelligence Group</strong></td><td class="num">158,132</td><td class="num">9.0%</td><td>Fastest-growing major segment (+34% y/y) with margin steadily improving for three straight years</td></tr>
+              <tr><td><strong>All Others</strong> (Cainiao, Local Services, Digital Media, Freshippo, etc.)</td><td class="num">254,367</td><td class="num">−14.0%</td><td>Revenue fell (−25% y/y, largely divestitures — Sun Art, Intime) while losses widened on quick-commerce investment</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation:</strong> Alibaba pays a real annual dividend — <strong>US$1.05/ADS declared for FY2026</strong> (US$0.13125/ordinary share), roughly <strong>US$2.5B</strong> in aggregate — plus a very large buyback program (<strong>US$65.0B</strong> total authorization, effective through March 2027; <strong>~US$19.1B remained</strong> as of Sep 30, 2025). But capital allocation priorities shifted hard in FY2026: buyback spend collapsed from <strong>¥88.7B (FY2024) → ¥86.7B (FY2025) → just ¥7.6B (FY2026)</strong>, a ~91% cut, and the pace fell a further ~80% quarter-over-quarter in Q1 FY2027 (US$815M → US$162M) as cash was redirected into AI/cloud capex. Alibaba also raised <strong>US$10.2B</strong> in a Hong Kong primary share placement in 2026 specifically to help fund the AI buildout — a real, dilutive capital-raise event investors should weigh against the buyback math.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from Form 20-F)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Income — ¥ millions except per-share (FY2026 also in US$M)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2026 (¥M / $M)</th><th class="num">FY2025 (¥M)</th><th class="num">FY2024 (¥M)</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue</td><td class="num">1,023,670 / 148,401</td><td class="num">996,347</td><td class="num">941,168</td></tr>
+              <tr><td>Cost of revenue</td><td class="num">(616,136) / (89,321)</td><td class="num">(598,285)</td><td class="num">(586,323)</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>407,534 / 59,080</strong></td><td class="num"><strong>398,062</strong></td><td class="num"><strong>354,845</strong></td></tr>
+              <tr><td>Product development</td><td class="num">(66,533) / (9,645)</td><td class="num">(57,151)</td><td class="num">(52,256)</td></tr>
+              <tr><td>Sales &amp; marketing</td><td class="num">(245,023) / (35,521)</td><td class="num">(144,021)</td><td class="num">(115,141)</td></tr>
+              <tr><td>General &amp; administrative</td><td class="num">(33,082) / (4,796)</td><td class="num">(44,239)</td><td class="num">(41,985)</td></tr>
+              <tr><td>Amortization/impairment of intangibles</td><td class="num">(5,079) / (736)</td><td class="num">(6,336)</td><td class="num">(21,592)</td></tr>
+              <tr><td>Impairment of goodwill</td><td class="num">(9,515) / (1,380)</td><td class="num">(6,171)</td><td class="num">(10,521)</td></tr>
+              <tr><td>Other operating income, net</td><td class="num">1,848 / 268</td><td class="num">761</td><td class="num">0</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>50,150 / 7,270</strong></td><td class="num"><strong>140,905</strong></td><td class="num"><strong>113,350</strong></td></tr>
+              <tr><td>Interest &amp; investment income (loss), net</td><td class="num">87,512 / 12,687</td><td class="num">20,759</td><td class="num">(9,964)</td></tr>
+              <tr><td>Interest expense</td><td class="num">(9,793) / (1,420)</td><td class="num">(9,596)</td><td class="num">(7,947)</td></tr>
+              <tr><td>Other income, net</td><td class="num">1,518 / 220</td><td class="num">3,387</td><td class="num">6,157</td></tr>
+              <tr><td><strong>Income before income tax</strong></td><td class="num"><strong>129,387 / 18,757</strong></td><td class="num"><strong>155,455</strong></td><td class="num"><strong>101,596</strong></td></tr>
+              <tr><td>Income tax expense</td><td class="num">(30,045) / (4,356)</td><td class="num">(35,445)</td><td class="num">(22,529)</td></tr>
+              <tr><td>Share of results of equity-method investees</td><td class="num">2,785 / 404</td><td class="num">5,966</td><td class="num">(7,735)</td></tr>
+              <tr><td>Net income</td><td class="num">102,127 / 14,805</td><td class="num">125,976</td><td class="num">71,332</td></tr>
+              <tr><td>Net (income)/loss attributable to noncontrolling interests</td><td class="num">1,465 / 213</td><td class="num">4,133</td><td class="num">8,677</td></tr>
+              <tr><td><strong>Net income attributable to shareholders</strong></td><td class="num"><strong>103,592 / 15,018</strong></td><td class="num"><strong>130,109</strong></td><td class="num"><strong>80,009</strong></td></tr>
+              <tr><td>Diluted EPS (ordinary share)</td><td class="num"><strong>¥5.50 / $0.80</strong></td><td class="num">¥6.70</td><td class="num">¥3.91</td></tr>
+              <tr><td>Diluted EPS (per ADS)</td><td class="num"><strong>¥44.00 / $6.38</strong></td><td class="num">¥53.59</td><td class="num">¥31.24</td></tr>
+              <tr><td>Diluted weighted-avg ordinary shares (M)</td><td class="num">19,235</td><td class="num">19,318</td><td class="num">20,359</td></tr>
+              <tr><td class="text-muted">Memo: non-GAAP net income (¥M / $M)</td><td class="num text-muted">60,658 / 8,794</td><td class="num text-muted">158,122</td><td class="num text-muted">n/a¹</td></tr>
+              <tr><td class="text-muted">Memo: non-GAAP diluted EPS (ordinary share)</td><td class="num text-muted">¥3.35</td><td class="num text-muted">¥8.18</td><td class="num text-muted">n/a¹</td></tr>
+              <tr><td>Dividend declared per ADS</td><td class="num">$1.05</td><td class="num">n/a¹</td><td class="num">n/a¹</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">¹ FY2024 non-GAAP figures and FY2024/FY2025 dividend history were not pulled for this playbook.</p>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2026</th><th class="num">FY2025</th><th class="num">FY2024</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td class="num">39.8%</td><td class="num">40.0%</td><td class="num">37.7%</td></tr>
+              <tr><td>Sales &amp; marketing % of revenue</td><td class="num">23.9%</td><td class="num">14.5%</td><td class="num">12.2%</td></tr>
+              <tr><td>Operating margin</td><td class="num">4.9%</td><td class="num">14.1%</td><td class="num">12.0%</td></tr>
+              <tr><td>Net margin (to shareholders)</td><td class="num">10.1%</td><td class="num">13.1%</td><td class="num">8.5%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">23.2%</td><td class="num">22.8%</td><td class="num">22.2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> revenue growth stayed positive but modest (+2.7% FY2026), while <strong>operating income collapsed 64% (¥140.9B → ¥50.2B)</strong> — the single biggest number in this filing. The driver is plainly visible in the expense lines: <strong>sales &amp; marketing spend surged 70% y/y (¥144.0B → ¥245.0B)</strong>, the direct cost of the quick-commerce subsidy war with PDD/Douyin and the international expansion push, on top of a goodwill impairment (¥9.5B) and heavier product-development spend as AI investment ramped. <strong>Non-GAAP net income — which strips out one-off items and is the cleaner read on core operating trends — fell 62% (¥158.1B → ¥60.7B)</strong>, closely tracking the operating-income decline. GAAP net income fell a much milder 20% (¥130.1B → ¥103.6B) only because of a large, non-operating swing in "interest and investment income, net" (¥20.8B → ¥87.5B) — almost entirely mark-to-market gains on Alibaba's large portfolio of minority equity investments, not anything to do with the retail or cloud businesses. <strong>GAAP EPS is the flattered number here; non-GAAP is the real story.</strong></p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Why did "interest and investment income, net" jump ¥66.8B?</p>
+        <p class="mb-0">This line sits below operating income and captures gains/losses on Alibaba's large book of equity investments and interest income on its very large cash/short-term-investment balance. It is a <strong>non-operating, market-driven line</strong> — its swing from ¥20.8B (FY2025) to ¥87.5B (FY2026) reflects the fair-value performance of Alibaba's investment portfolio (and higher interest income on cash) during the year, not anything about how Taobao/Tmall, Cloud or AIDC actually performed. Exactly as with similarly-sized swings at other large-cap companies with big investment portfolios, <strong>operating income (or non-GAAP net income) is the more reliable year-over-year read</strong> than GAAP net income/EPS whenever this line moves by tens of billions of RMB — which is why this playbook leans on operating income and segment Adjusted EBITA (Section 3) for the real margin story.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from Form 20-F Segment Note / 6-K)</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">For FY2024–FY2026 (the years covered by the FY2026 20-F), Alibaba reported <strong>four reportable segments</strong>: China E-commerce Group, Alibaba International Digital Commerce Group (AIDC), Cloud Intelligence Group, and All Others (which folds in Cainiao Smart Logistics, Local Services Group, Digital Media and Entertainment, Freshippo and other businesses — these were separate reportable segments in earlier years but were consolidated into "All Others" starting the quarter ended June 30, 2025). As discussed in Section 1, this structure was reorganized again for Q1 FY2027 — see Section 4 for the new segment reporting.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Segment revenue — 3 fiscal years (¥ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-3">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Segment</th><th class="num">FY2026</th><th class="num">FY2025</th><th class="num">FY2024</th></tr></thead>
+            <tbody>
+              <tr><td><strong>China E-commerce Group</strong></td><td class="num">554,217</td><td class="num">508,380</td><td class="num">490,101</td></tr>
+              <tr><td><strong>Alibaba International Digital Commerce (AIDC)</strong></td><td class="num">144,170</td><td class="num">132,300</td><td class="num">102,598</td></tr>
+              <tr><td><strong>Cloud Intelligence Group</strong></td><td class="num">158,132</td><td class="num">118,028</td><td class="num">106,374</td></tr>
+              <tr><td><strong>All Others</strong></td><td class="num">254,367</td><td class="num">338,347</td><td class="num">317,539</td></tr>
+              <tr><td><strong>Total segments</strong></td><td class="num"><strong>1,110,886</strong></td><td class="num"><strong>1,097,055</strong></td><td class="num"><strong>1,016,612</strong></td></tr>
+              <tr><td class="text-muted">Less: inter-segment eliminations (approx.)</td><td class="num text-muted">(87,216)</td><td class="num text-muted">(100,708)</td><td class="num text-muted">(75,444)</td></tr>
+              <tr><td><strong>Consolidated revenue</strong> (Section 2)</td><td class="num"><strong>1,023,670</strong></td><td class="num"><strong>996,347</strong></td><td class="num"><strong>941,168</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Segment Adjusted EBITA — 3 fiscal years (¥ millions) &amp; implied margin</p>
+    <div class="card shadow-sm accent-yellow mb-3">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Segment</th><th class="num">FY2026</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2026 margin</th></tr></thead>
+            <tbody>
+              <tr><td><strong>China E-commerce Group</strong></td><td class="num">107,509</td><td class="num">193,223</td><td class="num">186,970</td><td class="num">19.4%</td></tr>
+              <tr><td><strong>AIDC</strong></td><td class="num">(2,051)</td><td class="num">(15,137)</td><td class="num">(8,035)</td><td class="num">−1.4%</td></tr>
+              <tr><td><strong>Cloud Intelligence Group</strong></td><td class="num">14,265</td><td class="num">10,556</td><td class="num">6,121</td><td class="num">9.0%</td></tr>
+              <tr><td><strong>All Others</strong></td><td class="num">(35,737)</td><td class="num">(9,499)</td><td class="num">(11,252)</td><td class="num">−14.0%</td></tr>
+              <tr><td><strong>Total segment Adjusted EBITA</strong></td><td class="num"><strong>83,986</strong></td><td class="num"><strong>179,143</strong></td><td class="num"><strong>173,804</strong></td><td class="num">7.6%</td></tr>
+              <tr><td class="text-muted">Less: SBC, amortization, impairments &amp; other unallocated items</td><td class="num text-muted">(33,836)</td><td class="num text-muted">(38,238)</td><td class="num text-muted">(60,454)</td><td class="num text-muted">—</td></tr>
+              <tr><td><strong>Consolidated operating income</strong> (Section 2)</td><td class="num"><strong>50,150</strong></td><td class="num"><strong>140,905</strong></td><td class="num"><strong>113,350</strong></td><td class="num">4.9%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">"Less: SBC, amortization, impairments &amp; other" is the balancing figure between total segment Adjusted EBITA and consolidated GAAP operating income; not separately itemized line-by-line in the excerpt reviewed.</p>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Read-through — three very different segment stories in one year</p>
+        <ul class="mb-0">
+          <li><strong>China E-commerce (Taobao/Tmall) — mature, high-margin, but suddenly pressured:</strong> revenue still grew (+9% y/y) but Adjusted EBITA <em>margin nearly halved</em>, 38.0% (FY2025) → 19.4% (FY2026), as the group leaned hard into quick-commerce subsidies and price competition against PDD and Douyin. This is still by far the largest profit pool in the company — even at a depressed margin it generated more Adjusted EBITA (¥107.5B) than every other segment combined.</li>
+          <li><strong>Cloud Intelligence — the real, structural improvement story:</strong> Adjusted EBITA margin has risen every year shown — 5.8% (FY2024) → 8.9% (FY2025) → 9.0% (FY2026) — while revenue growth <em>accelerated</em> to +34% y/y in FY2026 on the back of AI demand. Per management, Cloud's <strong>external revenue growth accelerated to 40%</strong> in FY2026 with AI-related products contributing <strong>~30%</strong> of that external revenue — a genuinely improving, AI-driven profitability trajectory, even as the segment is still small in absolute profit terms next to core e-commerce.</li>
+          <li><strong>AIDC — losses narrowing, but still red:</strong> Adjusted EBITA loss narrowed from ¥(15.1)B (FY2025) to ¥(2.1)B (FY2026) even as revenue grew 9%; full international-commerce-retail revenue was ¥117.7B (+9% y/y) for FY2026. The multi-year investment (AliExpress, Lazada, Trendyol, Daraz) is closer to break-even than at any point in the three years shown.</li>
+          <li><strong>All Others — the wildcard, and a real red flag:</strong> revenue <em>fell</em> 25% y/y (largely the Sun Art and Intime divestitures) while the Adjusted EBITA loss <em>widened</em> sharply, ¥(9.5)B → ¥(35.7)B — consistent with heavy quick-commerce/Freshippo investment being absorbed here ahead of the Q1 FY2027 segment reorganization that folded much of this activity into the new, unified Alibaba E-commerce Group.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter (from Form 6-K earnings release, quarter ended Jun 30, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q1 FY2027 (June quarter 2026) — ¥ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q1 FY2027 (¥M / $M)</th><th class="num">Q1 FY2026 (¥M)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue</td><td class="num">268,953 / 39,639</td><td class="num">247,652</td><td class="num">+9%</td></tr>
+              <tr><td>Cost of revenue</td><td class="num">(166,096) / (24,480)</td><td class="num">(136,429)</td><td class="num">+22%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>102,857 / 15,159</strong></td><td class="num"><strong>111,223</strong></td><td class="num">−8%</td></tr>
+              <tr><td>Product development</td><td class="num">(22,529) / (3,320)</td><td class="num">(15,001)</td><td class="num">+50%</td></tr>
+              <tr><td>Sales &amp; marketing</td><td class="num">(47,625) / (7,019)</td><td class="num">(53,178)</td><td class="num">−10%</td></tr>
+              <tr><td>General &amp; administrative</td><td class="num">(12,708) / (1,873)</td><td class="num">(7,398)</td><td class="num">+72%</td></tr>
+              <tr><td>Amortization / impairment of goodwill</td><td class="num">(5,123) / (755)</td><td class="num">(807)</td><td class="num">—</td></tr>
+              <tr><td><strong>Income from operations</strong></td><td class="num"><strong>15,161 / 2,234</strong></td><td class="num"><strong>34,988</strong></td><td class="num"><strong>−57%</strong></td></tr>
+              <tr><td>Interest &amp; investment income, net</td><td class="num">9,004 / 1,327</td><td class="num">17,376</td><td class="num">—</td></tr>
+              <tr><td>Interest expense</td><td class="num">(2,352) / (346)</td><td class="num">(2,478)</td><td class="num">—</td></tr>
+              <tr><td>Income before tax</td><td class="num">22,308 / 3,288</td><td class="num">50,234</td><td class="num">−56%</td></tr>
+              <tr><td>Income tax expense</td><td class="num">(12,798) / (1,886)</td><td class="num">(8,865)</td><td class="num">+44%</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>10,444 / 1,539</strong></td><td class="num"><strong>42,382</strong></td><td class="num"><strong>−75%</strong></td></tr>
+              <tr><td>Net income attributable to ordinary shareholders</td><td class="num">10,537 / 1,553</td><td class="num">43,116</td><td class="num">−76%</td></tr>
+              <tr><td>GAAP diluted EPS (ordinary share)</td><td class="num">¥0.46 / $0.07</td><td class="num">¥2.25</td><td class="num">−80%</td></tr>
+              <tr><td>GAAP diluted EPS (per ADS)</td><td class="num">¥3.71 / $0.55</td><td class="num">¥17.98</td><td class="num">−79%</td></tr>
+              <tr><td>Non-GAAP net income</td><td class="num">20,715 / 3,053</td><td class="num">33,510</td><td class="num">−38%</td></tr>
+              <tr><td>Non-GAAP diluted EPS (per ADS)</td><td class="num"><strong>¥8.52 / $1.26</strong></td><td class="num">n/a¹</td><td class="num">−42%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-3">¹ Prior-year-quarter non-GAAP EPS in RMB was not separately pulled for this playbook; the −42% y/y change is as stated in the release.</p>
+
+    <p class="fw-semibold mb-2">Q1 FY2027 segment revenue &amp; Adjusted EBITA — new segment structure (¥ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Segment</th><th class="num">Revenue</th><th class="num">Rev. Δ y/y</th><th class="num">Adj. EBITA</th><th class="num">EBITA Δ y/y</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Alibaba E-commerce Group</strong> <span class="text-muted">(merged domestic + intl. + Freshippo + Cainiao commerce)</span></td><td class="num">205,862</td><td class="num">+4%</td><td class="num">39,749</td><td class="num">−1%</td></tr>
+              <tr><td><strong>AI Cloud and Compute Services</strong> <span class="text-muted">(Cloud Intelligence + T-Head)</span></td><td class="num">48,437</td><td class="num">+45%</td><td class="num">5,628</td><td class="num">+133%</td></tr>
+              <tr><td><strong>AI Labs and Applications</strong> <span class="text-muted">(new — AI models/products, e.g. Qwen)</span></td><td class="num">3,338</td><td class="num">+16%</td><td class="num">(13,861)</td><td class="num">Loss widened</td></tr>
+              <tr><td><strong>All Others</strong></td><td class="num">28,803</td><td class="num">+1%</td><td class="num">(3,343)</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Quarterly commentary (management, Q1 FY2027 release &amp; earnings call)</p>
+        <ul class="mb-0">
+          <li><strong>AI Cloud and Compute revenue +45% y/y</strong> to ¥48.4B, with AI-related product revenue posting <strong>triple-digit y/y growth for the twelfth consecutive quarter</strong>; segment Adjusted EBITA more than doubled (+133%). <strong>MaaS (Model-as-a-Service) ARR surpassed ¥16 billion</strong> as of August 2026.</li>
+          <li><strong>AI Labs and Applications posted a widening ¥(13.9)B EBITA loss</strong> — management explicitly frames this as an investment phase reflecting higher inference costs and model-development spend, not a demand problem.</li>
+          <li><strong>Capex surged 75% y/y to ¥67.7B ($10.0B)</strong>, driven by GPU procurement and CPU capacity for anticipated AI-agent adoption — pushing <strong>free cash flow to a ¥(44.7)B outflow</strong> vs. a ¥(18.8)B outflow a year earlier.</li>
+          <li><strong>China quick commerce revenue +45% y/y to ¥53.3B</strong> (Freshippo + Taobao Instant Commerce); quick-commerce order volume reached <strong>2.7× the prior-year quarter</strong>, with weekly average daily orders of ~80 million (peak ~120 million); Taobao app monthly active consumers were up <strong>+25% y/y</strong> in the first three weeks of August, credited partly to quick commerce.</li>
+          <li><strong>AIDC continued narrowing its loss toward breakeven</strong>, led by AliExpress and Trendyol.</li>
+          <li>CEO Eddie Wu told analysts <strong>"margin is secondary"</strong> to gaining market share, and said Alibaba now plans to <strong>exceed</strong> — not just complete — its ¥380 billion three-year AI/cloud infrastructure spending commitment; roughly half of that commitment had already been spent as of this quarter.</li>
+          <li>Alibaba raised <strong>US$10.2 billion</strong> in a Hong Kong primary share placement in 2026 (the largest of its kind) specifically to help fund the AI buildout; shares fell on the dilution news, coming just days after the 75% GAAP profit decline.</li>
+          <li>Buyback activity slowed sharply: just <strong>US$162 million</strong> of shares repurchased this quarter, down from <strong>US$815 million</strong> a year earlier (~80% cut) as capital was redirected to capex.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Balance-sheet snapshot at quarter end</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">As of June 30, 2026 (per Q1 FY2027 release)</span></div>
+<pre><code>Cash, equivalents & short-term investments ... RMB 474,505M (US$69,933M)
+Operating cash flow (quarter) ................ RMB 22,945M (+11% y/y)
+Capital expenditures (quarter) ............... RMB 67,678M (+75% y/y)
+Free cash flow (quarter) ...................... RMB (44,670)M outflow</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — ¥ millions / US$ millions, as of Mar 31, 2026</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">¥ millions</th><th class="num">US$ millions</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; cash equivalents</td><td class="num">131,530</td><td class="num">19,068</td></tr>
+                  <tr><td>Short-term investments</td><td class="num">155,310</td><td class="num">22,515</td></tr>
+                  <tr><td>Total current assets</td><td class="num">610,769</td><td class="num">88,543</td></tr>
+                  <tr><td>Equity securities &amp; other investments (non-current)</td><td class="num">449,942</td><td class="num">65,228</td></tr>
+                  <tr><td>Investments in equity-method investees</td><td class="num">206,803</td><td class="num">29,980</td></tr>
+                  <tr><td>Property &amp; equipment, net</td><td class="num">282,699</td><td class="num">40,983</td></tr>
+                  <tr><td>Goodwill</td><td class="num">247,378</td><td class="num">35,862</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>1,909,570</strong></td><td class="num"><strong>276,830</strong></td></tr>
+                  <tr><td>Total current liabilities</td><td class="num">476,398</td><td class="num">69,063</td></tr>
+                  <tr><td>Bank borrowings (current + non-current)</td><td class="num">75,674</td><td class="num">10,971</td></tr>
+                  <tr><td>Unsecured senior notes (non-current)</td><td class="num">117,485</td><td class="num">17,032</td></tr>
+                  <tr><td>Convertible senior notes / exchangeable bonds</td><td class="num">66,837</td><td class="num">9,689</td></tr>
+                  <tr><td><strong>Total debt</strong> (approx., all borrowings/notes)</td><td class="num"><strong>259,996</strong></td><td class="num"><strong>37,700</strong></td></tr>
+                  <tr><td><strong>Total liabilities</strong></td><td class="num"><strong>783,300</strong></td><td class="num"><strong>113,555</strong></td></tr>
+                  <tr><td><strong>Total shareholders' equity</strong></td><td class="num"><strong>1,060,886</strong></td><td class="num"><strong>153,796</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="small text-muted">Prior-year (Mar 31, 2025) comparative balance sheet was not pulled line-by-line for this playbook; cash-flow trends below cover three years instead.</p>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow — ¥ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2026</th><th class="num">FY2025</th><th class="num">FY2024</th></tr></thead>
+                <tbody>
+                  <tr><td>Operating cash flow</td><td class="num">76,213</td><td class="num">163,509</td><td class="num">182,593</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">(126,063)</td><td class="num">(85,972)</td><td class="num">(32,087)</td></tr>
+                  <tr><td><strong>Free cash flow</strong></td><td class="num"><strong>(49,850)</strong></td><td class="num"><strong>77,537</strong></td><td class="num"><strong>150,506</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">(33,732)</td><td class="num">(29,077)</td><td class="num">(17,946)</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">(7,638)</td><td class="num">(86,662)</td><td class="num">(88,745)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Dividend:</strong> $1.05/ADS declared for FY2026 (~$2.5B total). Yield at $113 ≈ <strong>0.93%</strong>.</li>
+              <li><strong>Buyback:</strong> $65.0B total authorization through Mar 2027; ~$19.1B remaining (as of Sep 30, 2025) — but spend collapsed 91% FY2024→FY2026 and a further ~80% in Q1 FY2027 as cash shifted to AI capex.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Free cash flow has swung from a ¥150.5B ($21.9B) inflow in FY2024 to a ¥(49.9)B ($7.2B) outflow in FY2026</strong> — capex has roughly quadrupled (¥32.1B → ¥126.1B) while operating cash flow has fallen by more than half, a direct, quantified consequence of the AI/cloud infrastructure buildout. Trailing-twelve-months FCF through Jun 30, 2026 is <strong>≈ ¥(75.7)B (≈ −$11.0B)</strong> — a genuinely large, real cash outflow, not a rounding effect.</li>
+          <li><strong>Net cash position is still large but has thinned:</strong> cash + short-term investments of ~$41.6B vs. ~$37.7B of total debt/notes leaves only a modest ~$3.9B net-cash cushion on a narrow definition; on Alibaba's own broader "cash, cash equivalents, short-term investments and other treasury investments" measure (~$75.5B as of Mar 31, 2026), net cash is closer to ~$37.8B. Either way, the trend is toward a thinner cushion as capex accelerates — one reason for the 2026 Hong Kong equity raise.</li>
+          <li><strong>Capital return has been deliberately deprioritized</strong>: buyback spend fell from ~$12.3B (FY2024) and ~$12.6B (FY2025) to just ~$1.1B (FY2026), and dividends, while still paid and modestly growing, are dwarfed by the capex ramp.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>KPI</th><th class="num">FY2026 (full year)</th><th class="num">Q1 FY2027 (Jun-2026 qtr)</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Cloud external revenue growth</td><td class="num">+40%</td><td class="num">+45%</td><td>Accelerating; AI-related products ~30% of Cloud external revenue in FY2026</td></tr>
+              <tr><td>AI-related product revenue growth</td><td class="num">Triple-digit</td><td class="num">Triple-digit (12th straight qtr)</td><td>Structural AI-infrastructure demand, not a one-quarter blip</td></tr>
+              <tr><td>China quick commerce revenue growth</td><td class="num">n/a¹</td><td class="num">+45%</td><td>Freshippo + Taobao Instant Commerce</td></tr>
+              <tr><td>Quick commerce order volume (y/y)</td><td class="num">n/a¹</td><td class="num">2.7×</td><td>Weekly avg. ~80M orders/day, peak ~120M</td></tr>
+              <tr><td>Taobao app monthly active consumers</td><td class="num">n/a¹</td><td class="num">+25% (early Aug)</td><td>Credited partly to quick-commerce halo effect</td></tr>
+              <tr><td>AIDC / international commerce revenue growth</td><td class="num">+9%</td><td class="num">~+19%²</td><td>Losses narrowing toward breakeven, led by AliExpress/Trendyol</td></tr>
+              <tr><td>China E-commerce (core) revenue growth</td><td class="num">+9%</td><td class="num">+4-6%³</td><td>Growth decelerating as subsidy spend reshapes the mix</td></tr>
+              <tr><td>Gross margin (consolidated)</td><td class="num">39.8%</td><td class="num">38.2%</td><td>Cost of revenue growing faster than revenue (cloud/AI infra + logistics costs)</td></tr>
+              <tr><td>MaaS (Model-as-a-Service) ARR</td><td class="num">n/a¹</td><td class="num">&gt;¥16B (as of Aug-2026)</td><td>Early but real monetization signal for Qwen/AI Labs</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">¹ Not disclosed at full-year granularity in the sources reviewed. ² Per earnings-call/analyst commentary framing AIDC on a comparable basis to the prior segment structure. ³ Range reflects different framings across the new "Alibaba E-commerce Group" (+4%) vs. analyst commentary isolating the legacy "China E-commerce Group" sub-component (+6%).</p>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> China consumer spending remains a mixed picture — value-conscious shoppers keep migrating toward quick-commerce/instant-delivery formats, forcing Alibaba into a genuinely two-front competitive war: defending "value-for-money" share against PDD/Pinduoduo, and defending "engagement time" against Douyin's short-video commerce. This is the direct cause of the sales &amp; marketing surge and China E-commerce margin compression seen in Sections 2–3. Set against that is a real, distinct tailwind: <strong>China's national AI/cloud-infrastructure investment cycle</strong>, where Alibaba Cloud is a direct beneficiary — external Cloud revenue growth has now accelerated for multiple consecutive quarters, and AI-product revenue has posted triple-digit y/y growth for twelve quarters running. The tension between these two forces — a margin-compressing e-commerce price war and a margin-improving AI/cloud growth engine, both funded out of the same capex/opex budget — is the central operating story of FY2026-FY2027.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$140)</span></div>
+      <div class="step-body">
+        <p class="mb-0">A year ago, Alibaba traded around <strong>$140</strong>, reflecting FY2025 results that still looked solid on the surface (FY2025 non-GAAP diluted EPS of ¥8.18/share, GAAP diluted EPS ¥6.70) and rising optimism about Alibaba Cloud's AI-driven acceleration. The market was aware that heavy AI/cloud capex was coming — Alibaba had already flagged a large multi-year infrastructure commitment — but had not yet seen just how much it would compress near-term profitability, nor how aggressively Alibaba would need to re-engage in e-commerce price competition against PDD and Douyin.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: the first real crack (Sept 2025 → May 2026)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li>Through the winter and spring, intensifying quick-commerce/instant-retail competition (Freshippo/Taobao Instant Commerce vs. Meituan/Douyin) pushed Alibaba into heavier subsidy spending, visible in the sales &amp; marketing line trending sharply higher quarter after quarter.</li>
+          <li><strong>March Quarter &amp; Fiscal Year 2026 results (May 13, 2026):</strong> FY2026 diluted EPS came in at ¥5.50, down from ¥6.70 in FY2025, and non-GAAP diluted EPS fell to ¥3.35 from ¥8.18 — a 59% non-GAAP EPS decline that confirmed margin pressure was real and company-wide, not a single-quarter blip. Cloud's external revenue growth accelerating to 40% (AI ~30% of that revenue) was a genuine bright spot, but not enough to offset the China E-commerce margin compression and rising "All Others" losses.</li>
+          <li>The stock drifted down through this period as the FY2026 results made the margin story concrete, moving from ~$140 toward the ~$120s.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: the AI-capex shock (May 2026 → Sept 2026, → $113)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>June Quarter 2026 (Q1 FY2027) results (Aug 20, 2026):</strong> GAAP net income fell <strong>75% y/y</strong>, capex surged <strong>75% y/y to ¥67.7B</strong>, and free cash flow swung to a <strong>¥(44.7)B outflow</strong>. CEO Eddie Wu told analysts <strong>"margin is secondary"</strong> to market share and that Alibaba would <strong>exceed</strong>, not just complete, its ¥380B three-year AI/cloud spending plan — signaling more margin and FCF pain ahead, not less.</li>
+          <li>Days later, Alibaba priced a <strong>$10.2 billion Hong Kong primary share placement</strong> to help fund the AI buildout — real, incremental dilution landing on top of an already-weak print, and the stock fell further on the news.</li>
+          <li>Buyback spend was cut ~80% q/q (from $815M to $162M) in the same quarter — the market read this as confirmation that capital allocation priorities had shifted decisively toward capex and away from shareholder returns, at exactly the moment GAAP earnings looked worst.</li>
+          <li>With no single quarter offering a clean "margin trough is behind us" signal, and management explicitly guiding for continued heavy investment, the stock kept grinding lower through the summer, closing out the 12-month window near <strong>$113</strong> — down roughly 19% from a year ago, with no sustained bounce along the way.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> nothing here is a single bad quarter — it is a full-year, company-guided pivot toward heavier AI/cloud capital intensity, layered on top of a real, ongoing e-commerce price war. The live debate is whether Cloud/AI Cloud's clearly-improving unit economics (Adjusted EBITA +133% y/y in the latest quarter) will scale fast enough to outrun the capex and FCF burn before the market's patience runs out — or whether "margin is secondary" becomes a multi-year drag that keeps compressing the multiple further. At $113, the stock has already re-rated down meaningfully from a year ago; whether that's enough compensation for the risk is the crux of Section 8.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <div class="card shadow-sm accent-purple mb-3">
+      <div class="card-body">
+        <p class="mb-0"><strong>Framing note:</strong> because Alibaba is a genuine multi-business conglomerate (mature e-commerce cash cow + loss-making international expansion + fast-improving AI/cloud infrastructure business, each with very different growth/margin profiles), many BABA bulls value the stock on a <strong>sum-of-the-parts (SOTP)</strong> basis — valuing Cloud/AI Cloud closer to global infrastructure/hyperscaler multiples, e-commerce closer to mature-marketplace multiples, and AIDC near book/revenue given its losses — rather than a single blended P/E. The scenario grid below uses a simpler blended-P/E approach for tractability, but the SOTP framing is worth keeping in mind, especially for the bull/blue-sky cases.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Anchors (as of ~$113, TTM non-GAAP EPS/ADS ≈ $2.89, TTM GAAP EPS/ADS ≈ $4.28)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>~$113</td></tr>
+              <tr><td>TTM P/E (GAAP, flattered by investment-income swings — see Section 2)</td><td>~26×</td></tr>
+              <tr><td>TTM P/E (non-GAAP — the cleaner read)</td><td>~39×</td></tr>
+              <tr><td>EV / TTM revenue (EV ≈ $277B)</td><td>~1.8×</td></tr>
+              <tr><td>EV / FY2026 segment Adjusted EBITA</td><td>~23×</td></tr>
+              <tr><td>Dividend yield ($1.05/ADS declared)</td><td>~0.93%</td></tr>
+              <tr><td>FCF yield (TTM FCF ≈ −$11.0B / $281B cap)</td><td><strong>≈ −3.9% (negative)</strong></td></tr>
+              <tr><td>1-yr-ago price (Sept 2025)</td><td>~$140</td></tr>
+              <tr><td>Approx. 52-wk range (this playbook's window)</td><td>~$110 – ~$141 <span class="text-muted">(approx./interpolated, consistent with the steady-decline path in Section 7)</span></td></tr>
+              <tr><td>Sell-side avg / range target (recent aggregated data)</td><td>~$187 avg (range ~$95–$238) — reflects meaningful Street optimism, though likely lags the most recent capex-driven de-rating</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">At <strong>$113/ADS and a $281B market cap</strong>, implied ADS outstanding ≈ $281B ÷ $113 ≈ <strong>2.487 billion ADS</strong> (≈ 19.9 billion ordinary shares at 1:8). The 20-F's FY2026 diluted weighted-average share count of 19,235 million ordinary shares (≈ 2.404 billion ADS-equivalent) is close to, though ~3.5% below, this figure — a gap consistent with the ~5-month gap between the Mar 31, 2026 fiscal year-end and the Sept 2026 write-up date, share-count changes from the 2026 Hong Kong placement (dilutive) partly offset by ongoing (if reduced) buybacks. This playbook uses the <strong>$281B / 2.487B-ADS anchor</strong> throughout for consistency. So: <strong>market cap ($B) ≈ price ($) × 2.487</strong>.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$50</td><td class="num">~$124B</td><td>Bear-case low</td></tr>
+              <tr><td class="num">$54</td><td class="num">~$134B</td><td>Bear-case high</td></tr>
+              <tr><td class="num">$80</td><td class="num">~$199B</td><td>Low-base low</td></tr>
+              <tr><td class="num">$89</td><td class="num">~$221B</td><td>Low-base high</td></tr>
+              <tr><td class="num">$109</td><td class="num">~$271B</td><td>Base-case low</td></tr>
+              <tr><td class="num">$113</td><td class="num">~$281B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$119</td><td class="num">~$296B</td><td>Base-case high</td></tr>
+              <tr><td class="num">$140</td><td class="num">~$348B</td><td>1-yr-ago level</td></tr>
+              <tr><td class="num">$155</td><td class="num">~$385B</td><td>Bull-case low</td></tr>
+              <tr><td class="num">$171</td><td class="num">~$425B</td><td>Bull-case high</td></tr>
+              <tr><td class="num">$212</td><td class="num">~$527B</td><td>Blue-sky low</td></tr>
+              <tr><td class="num">$231</td><td class="num">~$574B</td><td>Blue-sky high</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $113</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — AI capex overruns the ¥380B plan further, price war intensifies, FCF stays deeply negative, Cloud/AI Labs losses fail to narrow; roughly matches the public bear case (e.g., Michael Burry's call for BABA to fall by about half)</td><td>Non-GAAP EPS/ADS ~$2.00</td><td class="num">25–27×</td><td class="num"><strong>$50–$54</strong></td><td class="num">−52% to −56%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — capex growth decelerates but stays elevated; core margins stabilize near current depressed levels; multiple grinds slightly lower on continued FCF-burn skepticism</td><td>Non-GAAP EPS/ADS ~$2.85–$2.95</td><td class="num">28–30×</td><td class="num"><strong>$80–$89</strong></td><td class="num">−21% to −29%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — AI Cloud keeps scaling profitably, core e-commerce margin stabilizes (not recovers), AI Labs losses stop widening; roughly flat from here</td><td>Non-GAAP EPS/ADS ~$3.30–$3.40</td><td class="num">33–35×</td><td class="num"><strong>$109–$119</strong></td><td class="num">−4% to +5%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — AI Cloud EBITA inflects to clearly-positive scale, AI Labs losses narrow as MaaS monetization grows, core e-commerce margin recovers modestly, capex growth decelerates enough for FCF to turn positive again</td><td>Non-GAAP EPS/ADS ~$4.30–$4.50</td><td class="num">36–38×</td><td class="num"><strong>$155–$171</strong></td><td class="num">+37% to +51%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — full sum-of-the-parts re-rating; Street's average/high targets ($187/$238) are validated as Cloud/AI infrastructure gets re-rated toward global hyperscaler multiples and e-commerce proves resilient</td><td>Non-GAAP EPS/ADS ~$5.30–$5.50</td><td class="num">40–42×</td><td class="num"><strong>$212–$231</strong></td><td class="num">+88% to +104%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $113 ≈ 21-56%</strong>, spanning the low-base zone (continued capex/FCF-burn skepticism) to the bear case (a scenario broadly consistent with public bear calls for a further ~50% decline).</li>
+          <li><strong>Upside potential from $113 ≈ 37-104% over 1-2 years</strong> if AI Cloud's improving unit economics (Adjusted EBITA +133% y/y in the latest quarter) scale fast enough to justify a re-rating, plus a modest ~0.9%/yr dividend.</li>
+          <li><strong>Skew:</strong> modestly favorable on a 1-2 year view <em>if</em> you trust the sum-of-the-parts / AI-Cloud-inflection thesis — Street's average target (~$187) implies meaningful upside, and Cloud's standalone trajectory alone arguably supports a higher multiple than the group blend. But this is a genuinely two-sided, high-variance setup, not a low-risk value trade: negative trailing FCF, management's own guidance to <em>exceed</em> planned capex, an unresolved e-commerce price war, and real ADR/geopolitical discount factors are all live risks (echoed by bearish public calls, e.g. Michael Burry's, for the stock to fall by roughly half from here). <strong>Size accordingly.</strong></li>
+          <li><strong>What would most improve the picture:</strong> two consecutive quarters of AI Cloud/AI Cloud-and-Compute Adjusted EBITA growth outpacing capex growth — the clearest sign the investment phase is nearing an inflection rather than an open-ended spend cycle.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>AI Cloud and Compute revenue +45% y/y with Adjusted EBITA +133% y/y — a genuine, accelerating margin-inflection story</td><td>Capex surged 75% y/y and management says it will <em>exceed</em> the ¥380B three-year plan — the spend cycle has no clear end date yet</td></tr>
+              <tr><td>Twelve straight quarters of triple-digit AI-product revenue growth signals structural, not cyclical, AI demand</td><td>AI Labs and Applications losses are <em>widening</em>, not narrowing — monetization of AI products/models is still unproven at scale</td></tr>
+              <tr><td>Taobao/Tmall remains by far China's largest e-commerce profit pool even at a compressed margin</td><td>China E-commerce Adjusted EBITA margin nearly halved (38.0% → 19.4%) in one year — the price war with PDD/Douyin is real and ongoing</td></tr>
+              <tr><td>AIDC losses have narrowed materially and international commerce (AliExpress/Trendyol) is approaching breakeven</td><td>All Others' losses widened sharply (¥(9.5)B → ¥(35.7)B) even as revenue fell — a segment still absorbing heavy, unresolved investment</td></tr>
+              <tr><td>Still pays a real, growing dividend ($1.05/ADS) plus a very large $65B buyback authorization with $19.1B+ remaining</td><td>Buyback spend collapsed ~91% over two years and a further ~80% q/q — capital return is being actively deprioritized right when the stock is cheapest</td></tr>
+              <tr><td>Sum-of-the-parts framing plus Street's average $187 target implies meaningful undervaluation at $113</td><td>Trailing FCF is <em>negative</em> (~−$11.0B TTM) — this is not a "cheap on FCF yield" value stock right now, by any measure</td></tr>
+              <tr><td>Stock has already re-rated down ~19% over 12 months — some bad news plausibly priced in</td><td>Standing VIE-structure, ADR-delisting and geopolitical/regulatory discount applies to BABA regardless of operating results</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Next 6-K earnings release — September Quarter 2026 (Q2 FY2027), expected ~mid-November 2026</strong> — the single biggest near-term data point: does AI Cloud and Compute Adjusted EBITA growth keep outpacing capex growth, and does the e-commerce price war show any signs of easing?</li>
+          <li><strong>Capex trajectory vs. the ¥380B three-year AI/cloud plan</strong> — management has already signaled it will exceed this plan; any update on the size/pace of "exceeding" it matters directly for FCF and the bear case.</li>
+          <li><strong>Free cash flow trend</strong> — currently negative on a TTM basis; a return to positive FCF (or at least a narrowing outflow) would be the clearest signal the investment phase is peaking.</li>
+          <li><strong>AI Labs and Applications loss trajectory</strong> — currently widening; needs to show a path toward narrowing as MaaS/Qwen monetization scales (MaaS ARR already &gt;¥16B) for the bull case to hold.</li>
+          <li><strong>AIDC's path to full profitability</strong> — losses have narrowed toward breakeven; crossing into sustained positive Adjusted EBITA would remove one of the three loss-making legs of the business.</li>
+          <li><strong>Taobao/Tmall (Alibaba E-commerce Group) comp/GMV and margin trend</strong> amid ongoing competition from PDD and Douyin — the core profit engine's stabilization (not necessarily recovery) is the base-case linchpin.</li>
+          <li><strong>Buyback pace</strong> — currently cut ~80% q/q; any resumption at scale (vs. continued redirection to capex) is a signal on management's own read of valuation and cash priorities.</li>
+          <li><strong>Follow-through on the December Quarter 2025 (Q3 FY2026, Singles Day) results and the Q4/FY2027 annual report (~May 2027)</strong> — the market's fuller referendum on whether the AI/cloud investment cycle is producing durable returns.</li>
+          <li><strong>Any further equity issuance</strong> (following the $10.2B Hong Kong placement) that would add incremental dilution — watch for signals given the thinning net-cash cushion and rising capex intensity.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/baba-20260331.htm">Form 20-F</a> — fiscal year ended Mar 31, 2026, filed May 20, 2026 (full document exceeds 10MB; financial-statement/segment detail pulled from its XBRL-rendered exhibits: <a href="https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/R2.htm">R2</a> income statement, <a href="https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/R5.htm">R5</a> balance sheet, <a href="https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/R8.htm">R8</a> cash flows, <a href="https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/R40.htm">R40</a> &amp; <a href="https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/R123.htm">R123</a> segment note, <a href="https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/R1.htm">R1</a> cover page)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1577552/000110465926099220/tm2623667d1_ex99-1.htm">6-K Exhibit 99.1 — June Quarter 2026 (Q1 FY2027) earnings release</a>, furnished Aug 20, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1577552/000110465926060224/tm2614494d1_ex99-1.htm">6-K Exhibit 99.1 — March Quarter 2026 &amp; Fiscal Year 2026 earnings release</a>, furnished May 13, 2026</li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001577552&type=20-F">SEC EDGAR — all Alibaba 20-F filings</a></li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001577552&type=6-K">SEC EDGAR — all Alibaba 6-K filings</a></li>
+          <li><a href="https://www.alibabagroup.com/en-US/ir">Alibaba Group Investor Relations</a> — share repurchase updates and press releases</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Alibaba Group Holding Limited SEC filings (Form 20-F, Form 6-K); fiscal year ends March 31 (FY2026 ended Mar 31, 2026). Reported in RMB with USD convenience translation; 1 ADS = 8 ordinary shares. Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

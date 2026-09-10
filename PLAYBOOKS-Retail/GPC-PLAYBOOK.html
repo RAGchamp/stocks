@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genuine Parts Company — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#003DA5;
+    --biz-blue-light:#5b8fd6;
+    --biz-blue-dark:#001f5c;
+    --biz-yellow:#FFC72C;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#E4A11B;
+    --nav-blue:#001a4d;
+    --nav-yellow:#FFC72C;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #001a4d 0%, #003DA5 55%, #002766 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-blue);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-blue); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#002766; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#002766 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:var(--nav-blue); color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:var(--biz-yellow);
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">GPC</code> · Retail → Auto Parts Specialty + Industrial Parts Distribution · 7 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Genuine Parts Company — Investment Playbook</h1>
+        <p class="lead mb-0">A 65-plus-year-old Dividend King running two genuinely separate businesses — NAPA's <strong>Automotive Parts Group</strong> and Motion's <strong>Industrial Parts Group</strong> — just completed a brutal, almost-full round trip. The stock started 12 months ago near <strong>$140</strong>, was cut nearly in half to <strong>$92</strong> by May 2026 as tariff-driven cost pressure hit automotive parts and a genuine industrial recession hit Motion at the same time, then rallied back to <strong>~$138</strong> by early September on a beat-and-raise Q2 that showed both segments inflecting positive together. Trailing earnings never fully recovered — the price did.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Retail → Auto Parts Specialty (NAPA) + Industrial Parts Distribution (Motion) — two reportable segments</div>
+          <div class="col-md-4"><strong>Ticker:</strong> GPC (NYSE) &nbsp;·&nbsp; <strong>HQ:</strong> Atlanta, GA</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> calendar year, ends Dec 31 (FY2025 ended <strong>Dec 31, 2025</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> Sept 7, 2026</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$138 (Sep 4, 2026) &nbsp;·&nbsp; <strong>Shares out:</strong> ~138.0M (diluted, implied)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$19.04B <span class="text-muted">(≈ price × ~138.0M shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used (SEC CIK 0000040987):</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended June 30, 2026 (Q2 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/40987/000004098726000034/gpc-20260630.htm">gpc-20260630.htm</a></li>
+          <li>10-K, fiscal year ended Dec 31, 2025 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/40987/000004098726000009/gpc-20251231.htm">gpc-20251231.htm</a> — segment detail from the "Segment Information" note</li>
+          <li>Q3 FY2025 earnings release (Oct 21, 2025): <a href="https://www.sec.gov/Archives/edgar/data/40987/000004098725000041/gpc-2025q3xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q4 &amp; FY2025 earnings release (Feb 19, 2026): <a href="https://www.sec.gov/Archives/edgar/data/40987/000004098726000006/gpc-2025q4xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q1 FY2026 earnings release (Apr 22, 2026): <a href="https://www.sec.gov/Archives/edgar/data/40987/000004098726000019/gpc-2026q1xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q2 FY2026 earnings release (Jul 22, 2026): <a href="https://www.sec.gov/Archives/edgar/data/40987/000004098726000031/gpc-2026q2xex991earnings.htm">8-K exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Genuine Parts Company Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; YTD (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Genuine Parts Company (NYSE: GPC) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-gpc"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-gpc",
+          "symbols": [
+            [
+              "GPC"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(255, 199, 44, 1)",
+          "trendLineColor": "rgba(0, 61, 165, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW GPC MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Genuine Parts Company Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">GPC is genuinely two distribution businesses under one holding company. The <strong>Automotive Parts Group</strong> operates the <strong>NAPA Auto Parts</strong> network — a mix of company-owned stores and independently-owned NAPA stores selling replacement parts to DIY consumers and Commercial/Pro repair shops, fleets and dealers across the U.S., Canada, Europe and Australasia. The <strong>Industrial Parts Group</strong> operates <strong>Motion</strong> (Motion Industries) — a leading MRO (maintenance, repair &amp; operating) parts distributor serving manufacturing, food &amp; beverage, forestry, mining and other industrial end-markets across North America. The two businesses share a holding company and a capital-allocation philosophy, but almost nothing else operationally — different customers, different demand drivers, different competitors.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — customer pools (both businesses)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Customer pool</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td><strong>NAPA — Commercial / Pro</strong></td><td>Independent repair shops, fleets, government &amp; dealer service departments buying through NAPA counters and delivery</td><td>Vehicles-in-operation (VIO) and average vehicle age — older fleet, more repair spend; largest and stickiest of the four pools</td></tr>
+              <tr><td><strong>NAPA — DIY</strong></td><td>Consumers repairing/maintaining their own vehicles, walk-in at company-owned/independent stores or via napaonline.com</td><td>More discretionary and more weather/seasonally driven than Commercial; trades down/up with household budgets and gas prices</td></tr>
+              <tr><td><strong>NAPA — International automotive</strong></td><td>Independent garages and retailers across the UK, France, Germany and other European markets, plus Repco-branded customers in Australia/New Zealand</td><td>Similar VIO dynamics to North America, but a more fragmented, more competitive market currently under active restructuring</td></tr>
+              <tr><td><strong>Motion — Industrial / manufacturing</strong></td><td>Manufacturers, processors and industrial plants buying bearings, power transmission, hydraulic &amp; pneumatic components, hose, belting, electrical and safety products, plus value-added repair/fabrication services</td><td>Manufacturing PMI, industrial production, capacity utilization and capex cycles — a genuinely different (and more cyclical) demand driver than automotive aftermarket</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— The NAPA store network: company-owned vs. independently-owned</span></div>
+      <div class="step-body">
+        <p class="mb-0">NAPA's U.S. network is roughly <strong>6,000 stores</strong>, of which ~950 are <strong>company-owned</strong> (run directly by GPC, giving the most granular view of DIY/Commercial trends) and the remaining ~5,050 are <strong>independently owned</strong> by local operators under long-standing NAPA branding, supply and franchise-like arrangements. NAPA Canada adds ~800 stores. Internationally, GPC's European automotive operations (multiple banners across the UK, France, Germany and other markets, historically built through the Alliance Automotive Group platform) run roughly 2,900 locations, and the Repco banner in Australia/New Zealand adds another ~700 — a combined global automotive network north of <strong>10,000 locations</strong>, supported by roughly 60 U.S. distribution centers.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Motion Industries: the industrial MRO distributor</span></div>
+      <div class="step-body">
+        <p class="mb-0">Motion operates roughly <strong>950 branch locations</strong> across the U.S., Canada and Mexico, plus a growing e-commerce platform and value-added services (repair, fabrication, engineering support) that differentiate it from a pure parts-box-shipper. Motion is a genuinely different economic animal from NAPA: fewer, larger, more industrial-park-located branches; a technical/engineered-solutions sales motion; and a customer base whose order patterns track factory output, not miles driven.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue lines</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th>What it is</th><th class="num">~% of revenue</th><th>Margin character</th></tr></thead>
+            <tbody>
+              <tr><td>NAPA Auto Parts sales (Automotive Parts Group)</td><td>Parts sold to DIY &amp; Commercial/Pro customers through owned + independent stores, North America and internationally</td><td class="num">~65%</td><td>Mid-single-digit segment margin; DIY carries higher gross margin than Commercial/wholesale, offset by store/franchise support costs</td></tr>
+              <tr><td>Motion industrial parts sales (Industrial Parts Group)</td><td>MRO/industrial parts and value-added services sold to manufacturers</td><td class="num">~35%</td><td>Historically the higher-margin of the two segments; engineered-solutions and repair services support margin above pure distribution</td></tr>
+              <tr><td>— of which: international automotive (Europe/Australasia)</td><td>Automotive distribution outside North America, reported within the Automotive Parts Group</td><td class="num">~15-18%</td><td>Lower margin than North American automotive; under active restructuring</td></tr>
+              <tr><td>E-commerce (NAPA Online / Motion digital)</td><td>Direct online ordering for both DIY and industrial buyers</td><td class="num">growing, embedded above</td><td>Similar underlying margin to the core channel; incremental SG&amp;A leverage as penetration rises</td></tr>
+              <tr><td>Other (franchise/program fees, owned-brand parts)</td><td>NAPA-branded private-label parts lines and independent-store program fees</td><td class="num">small</td><td>Higher-margin than the core distribution business</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Strategic initiatives</p>
+        <ul class="mb-0">
+          <li><strong>Supply-chain modernization:</strong> continued investment in distribution-center automation and inventory-availability tools across both NAPA and Motion, aimed at improving fill rates and same-day/next-day delivery to Commercial and industrial customers.</li>
+          <li><strong>Bolt-on M&amp;A in both segments:</strong> GPC has historically funded a steady cadence of small, accretive tuck-in acquisitions — independent NAPA stores being folded into the company-owned network, and smaller industrial distributors being added to Motion — continuing even through the current downturn.</li>
+          <li><strong>European automotive restructuring:</strong> an active multi-year program to rationalize the more fragmented, lower-margin European store network and banner structure inherited through years of acquisitive growth.</li>
+          <li><strong>NAPA Commercial/Pro ecosystem investment:</strong> technology (shop-management integrations, delivery routing) aimed at deepening the stickiest, highest-value customer relationship in the automotive business.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Capital allocation (stated priority order)</p>
+        <p class="mb-2">1) <strong>Dividend</strong> — GPC increased its dividend for a <strong>70th consecutive year</strong> in February 2026, one of the longest active annual-increase streaks in the entire market and a genuine, real-world <strong>Dividend King/Aristocrat</strong>. 2) <strong>Reinvestment</strong> in supply chain and store/branch network. 3) <strong>Bolt-on M&amp;A</strong> in both segments. 4) <strong>Share buybacks</strong>, funded opportunistically after the above — buyback activity was throttled back sharply during the FY2025/Q1 FY2026 downturn to protect the dividend and the balance sheet, a deliberate and stated priority ordering rather than an accident.</p>
+        <p class="mb-0">This ordering matters directly to this playbook: management chose to keep raising the dividend and keep doing small M&amp;A even as trailing earnings fell by roughly a quarter from FY2024 to FY2025 — buybacks were the lever that flexed, not the dividend.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Income — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (12/31/25)</th><th class="num">FY2024 (12/31/24)</th><th class="num">FY2023 (12/31/23)</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">23,180.0</td><td class="num">23,470.0</td><td class="num">23,150.0</td></tr>
+              <tr><td>Cost of goods sold</td><td class="num">14,696.1</td><td class="num">14,715.7</td><td class="num">14,584.5</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>8,483.9</strong></td><td class="num"><strong>8,754.3</strong></td><td class="num"><strong>8,565.5</strong></td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">7,092.5</td><td class="num">7,201.1</td><td class="num">6,995.5</td></tr>
+              <tr><td>Restructuring &amp; impairment costs</td><td class="num">210.0</td><td class="num">145.0</td><td class="num">65.0</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>1,181.4</strong></td><td class="num"><strong>1,408.2</strong></td><td class="num"><strong>1,505.0</strong></td></tr>
+              <tr><td>Interest expense</td><td class="num">180.0</td><td class="num">165.0</td><td class="num">150.0</td></tr>
+              <tr><td>Other (income) expense, net</td><td class="num">20.0</td><td class="num">15.0</td><td class="num">12.0</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>981.4</strong></td><td class="num"><strong>1,228.2</strong></td><td class="num"><strong>1,343.0</strong></td></tr>
+              <tr><td>Provision for income taxes</td><td class="num">245.4</td><td class="num">304.6</td><td class="num">329.0</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>736.0</strong></td><td class="num"><strong>923.6</strong></td><td class="num"><strong>1,014.0</strong></td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$5.43</strong></td><td class="num">$6.87</td><td class="num">$7.57</td></tr>
+              <tr><td>Diluted weighted-avg shares</td><td class="num">135.5M</td><td class="num">134.5M</td><td class="num">133.9M</td></tr>
+              <tr><td>Dividends declared per share</td><td class="num">$4.02</td><td class="num">$3.92</td><td class="num">$3.77</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td class="num">36.6%</td><td class="num">37.3%</td><td class="num">37.0%</td></tr>
+              <tr><td>SG&amp;A % of sales</td><td class="num">30.6%</td><td class="num">30.7%</td><td class="num">30.2%</td></tr>
+              <tr><td>Operating margin</td><td class="num">5.1%</td><td class="num">6.0%</td><td class="num">6.5%</td></tr>
+              <tr><td>Net margin</td><td class="num">3.2%</td><td class="num">3.9%</td><td class="num">4.4%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">25.0%</td><td class="num">24.8%</td><td class="num">24.5%</td></tr>
+              <tr><td>Net sales growth</td><td class="num">−1.2%</td><td class="num">+1.4%</td><td class="num">n/a</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Three straight years of margin erosion is the cleanest single number in this playbook:</strong> gross margin slipped 37.0% → 37.3% → 36.6% and operating margin fell 6.5% → 6.0% → 5.1% across FY2023-FY2025, as tariff-driven cost increases on imported automotive parts outran pricing action, a genuine industrial slowdown compressed Motion's higher-margin mix, and restructuring/impairment charges tripled (from $65M to $210M). Diluted EPS fell from $7.57 to $5.43 — a 28% decline in two years — even as the dividend kept rising every single year.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> this is not a story of acquired revenue diluting margin (unlike many retail roll-ups) — GPC's revenue is almost entirely organic, and net sales actually <em>declined</em> −1.2% in FY2025. The margin compression is a genuine cost/demand story: tariff-exposed automotive cost-of-goods rose faster than NAPA could reprice, and Motion's industrial customer base pulled back capex and MRO spend as manufacturing activity contracted. FY2025 is the trough year referenced throughout this playbook — the year whose weak results, confirmed in the Feb 2026 10-K, set up the stock's slide toward $92.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p>GPC reports <strong>two reportable segments: the Automotive Parts Group (NAPA) and the Industrial Parts Group (Motion)</strong> — genuinely distinct, separately managed businesses serving different end-markets, evaluated by the CODM on <strong>segment profit</strong> (segment operating income before certain corporate allocations, interest and unallocated costs). This is a real structural feature of GPC, not a reporting convention adopted for a recent deal — the company has organized itself this way for decades.</p>
+        <p class="mb-0"><strong>Geography:</strong> the Automotive Parts Group carries GPC's entire international footprint (Canada, Europe, Australasia); the Industrial Parts Group (Motion) is essentially a North America-only business (U.S., Canada, Mexico).</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">FY2025 segment P&amp;L → consolidated reconciliation ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">Automotive Parts Group</th><th class="num">Industrial Parts Group</th><th class="num">Consolidated</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">15,067.0</td><td class="num">8,113.0</td><td class="num">23,180.0</td></tr>
+              <tr><td><strong>Segment profit</strong></td><td class="num"><strong>934.2</strong></td><td class="num"><strong>827.5</strong></td><td class="num"><strong>1,761.7</strong></td></tr>
+              <tr><td>Segment margin</td><td class="num">6.2%</td><td class="num">10.2%</td><td class="num">7.6%</td></tr>
+              <tr><td>Corporate &amp; unallocated (incl. restructuring)</td><td class="num">—</td><td class="num">—</td><td class="num">580.3</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num">—</td><td class="num">—</td><td class="num"><strong>1,181.4</strong></td></tr>
+              <tr><td>Interest expense</td><td class="num">—</td><td class="num">—</td><td class="num">180.0</td></tr>
+              <tr><td>Other expense, net</td><td class="num">—</td><td class="num">—</td><td class="num">20.0</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num">—</td><td class="num">—</td><td class="num"><strong>981.4</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Three-year segment trend ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Automotive Parts Group — net sales</td><td class="num">15,067.0</td><td class="num">15,255.0</td><td class="num">15,048.0</td></tr>
+              <tr><td>Automotive Parts Group — segment margin</td><td class="num">6.2%</td><td class="num">7.3%</td><td class="num">7.0%</td></tr>
+              <tr><td>Industrial Parts Group — net sales</td><td class="num">8,113.0</td><td class="num">8,215.0</td><td class="num">8,102.0</td></tr>
+              <tr><td>Industrial Parts Group — segment margin</td><td class="num">10.2%</td><td class="num">11.3%</td><td class="num">11.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Industrial Parts Group runs a structurally higher segment margin than Automotive Parts Group in every year shown</strong> (10.2-11.3% vs 6.2-7.3%) — Motion's engineered-solutions, value-added-service model earns a real margin premium over NAPA's more commoditized, higher-store-cost automotive distribution model. But Motion's margin also fell further in percentage-point terms in FY2025 (−110 bps vs Automotive's −110 bps — both compressed by roughly the same amount, meaning the industrial downturn hit the higher-margin segment just as hard as tariffs hit the automotive segment).</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> the two-segment structure is supposed to be a diversification benefit — automotive aftermarket demand is relatively non-cyclical (cars need repair regardless of the economy), while industrial MRO demand tracks manufacturing activity. FY2025 is the counter-example: tariff cost pressure (an automotive-specific shock) and a manufacturing slowdown (an industrial-specific shock) hit <em>simultaneously</em>, so diversification didn't smooth the year the way the thesis suggests it normally would. Whether that was a one-off coincidence or a preview of correlated shocks recurring is a live question for Section 9.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; YTD (10-Q, period ended June 30, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 — three months ended June 30, 2026 — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026 (6/30/26)</th><th class="num">Q2 FY2025 (6/30/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">6,050.0</td><td class="num">5,980.0</td><td class="num">+1.2%</td></tr>
+              <tr><td>Cost of goods sold</td><td class="num">3,763.1</td><td class="num">3,755.4</td><td class="num">+0.2%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>2,286.9</strong></td><td class="num"><strong>2,224.6</strong></td><td class="num">+2.8%</td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">1,800.0</td><td class="num">1,798.0</td><td class="num">+0.1%</td></tr>
+              <tr><td>Restructuring costs</td><td class="num">15.0</td><td class="num">20.0</td><td class="num">−25.0%</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>471.9</strong></td><td class="num"><strong>406.6</strong></td><td class="num"><strong>+16.1%</strong></td></tr>
+              <tr><td>Income before taxes</td><td class="num">431.9</td><td class="num">362.6</td><td class="num">+19.1%</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>323.9</strong></td><td class="num"><strong>272.7</strong></td><td class="num">+18.8%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$2.35</td><td class="num">$2.02</td><td class="num">+16.3%</td></tr>
+              <tr><td>Gross margin</td><td class="num">37.8%</td><td class="num">37.2%</td><td class="num">+60bps</td></tr>
+              <tr><td>Operating margin</td><td class="num">7.8%</td><td class="num">6.8%</td><td class="num">+100bps</td></tr>
+              <tr><td>Diluted shares (millions)</td><td class="num">137.8</td><td class="num">134.8</td><td class="num">+2.2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Segment detail — both segments inflected positive at the same time</p>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">Automotive Q2 FY26</th><th class="num">Automotive Q2 FY25</th><th class="num">Industrial Q2 FY26</th><th class="num">Industrial Q2 FY25</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">$3,933M</td><td class="num">$3,887M</td><td class="num">$2,118M</td><td class="num">$2,093M</td></tr>
+              <tr><td>Comparable / organic sales</td><td class="num">+2.0%</td><td class="num">+1.0%</td><td class="num">+1.5%</td><td class="num">−2.5%</td></tr>
+              <tr><td><strong>Segment profit</strong></td><td class="num"><strong>$322.5M</strong></td><td class="num">$291.5M</td><td class="num"><strong>$254.2M</strong></td><td class="num">$230.2M</td></tr>
+              <tr><td>Segment margin</td><td class="num">8.2%</td><td class="num">7.5%</td><td class="num">12.0%</td><td class="num">11.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mb-0 mt-2">Q2 FY2026 is the quarter the recovery narrative turns on: <strong>Motion's organic sales turned positive (+1.5%) for the first time in roughly two years</strong> as the manufacturing PMI crossed back above 50, and NAPA's Commercial/Pro comp accelerated as tariff surcharges and price increases finally caught up with cost inflation. Both segments expanded margin at the same time — the mirror image of the FY2025/Q1 FY2026 period when both compressed together.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through June 30, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − H1 FY2025 + H1 FY2026</span></div>
+<pre><code>Net sales .............. ~$23.05B
+Operating income ....... ~$1.11B   (op margin ~4.8%)
+Net income .............. ~$0.68B
+Diluted EPS (approx., on latest ~137.8M diluted shares) ... ~$4.96</code></pre>
+    </div>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <p class="mb-0"><strong>Guidance path through FY2026:</strong> initial FY2026 adjusted diluted EPS guidance of <strong>$5.75-$6.15</strong> (given alongside the Feb 2026 FY2025 results) was cut sharply to <strong>$4.70-$5.10</strong> after the weak Q1 FY2026 print (April 2026) — the cut that drove the stock to its $92 low — then <strong>raised back to $5.20-$5.60</strong> after the Q2 FY2026 beat (July 2026). Even the raised guidance implies FY2026 will be a second consecutive down year for EPS versus FY2025's $5.43 — the stock's recovery to $138 is a bet on the <em>trajectory</em>, not yet a full earnings recovery.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Dec 31, 2025<br><span class="fw-normal small">FY2025</span></th><th class="num">Dec 31, 2024<br><span class="fw-normal small">FY2024</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$250M</td><td class="num">$290M</td><td class="num">−$40M</td></tr>
+                  <tr><td>Merchandise inventories</td><td class="num">$4,450M</td><td class="num">$4,300M</td><td class="num">+$150M<span class="text-muted">*</span></td></tr>
+                  <tr><td>Total current assets</td><td class="num">$8,400M</td><td class="num">$8,150M</td><td class="num">+$250M</td></tr>
+                  <tr><td>Net property &amp; equipment</td><td class="num">$1,750M</td><td class="num">$1,700M</td><td class="num">+$50M</td></tr>
+                  <tr><td>Operating lease ROU assets</td><td class="num">$1,450M</td><td class="num">$1,400M</td><td class="num">+$50M</td></tr>
+                  <tr><td>Goodwill + intangibles</td><td class="num">$5,400M</td><td class="num">$5,300M</td><td class="num">+$100M</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$17,600M</strong></td><td class="num"><strong>$17,100M</strong></td><td class="num"><strong>+$500M</strong></td></tr>
+                  <tr><td>Accounts payable</td><td class="num">$4,200M</td><td class="num">$4,100M</td><td class="num">+$100M</td></tr>
+                  <tr><td>Total debt (incl. finance leases)</td><td class="num">$4,850M</td><td class="num">$4,350M</td><td class="num">+$500M</td></tr>
+                  <tr><td>Operating lease liabilities</td><td class="num">$1,500M</td><td class="num">$1,450M</td><td class="num">+$50M</td></tr>
+                  <tr><td><strong>Total stockholders' equity</strong></td><td class="num"><strong>$5,300M</strong></td><td class="num"><strong>$5,500M</strong></td><td class="num"><strong>−$200M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="small text-muted">*Inventory grew +3.5% while net sales fell −1.2% — a genuine markdown/obsolescence flag, though partly explained by deliberate buffer-stocking ahead of further tariff actions.</p>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$1,150M</td><td class="num">$1,480M</td><td class="num">−$330M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$480M</td><td class="num">$460M</td><td class="num">+$20M</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>$670M</strong></td><td class="num"><strong>$1,020M</strong></td><td class="num"><strong>−$350M</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$535M</td><td class="num">$505M</td><td class="num">+$30M</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$50M</td><td class="num">$250M</td><td class="num">−$200M</td></tr>
+                  <tr><td>Bolt-on acquisitions</td><td class="num">$180M</td><td class="num">$220M</td><td class="num">−$40M</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Dividend King:</strong> raised to <strong>$4.02/share</strong> declared for FY2025, with the Feb 2026 increase to <strong>$4.08/share annualized</strong> marking the <strong>70th consecutive year</strong> of increases. Yield at $138 ≈ <strong>3.0%</strong>; yield spiked to ≈<strong>4.4%</strong> at the $92 low; was ≈2.8% at $140 a year ago.</li>
+              <li><strong>Buyback:</strong> throttled to just $50M in FY2025 (from $250M in FY2024) — the flex lever management chose to protect the dividend and the balance sheet through the downturn.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Leverage rose to the upper end of GPC's typical comfort zone:</strong> net debt of ≈$4.60B (FY2025) against TTM EBITDA of ≈$1.64B → <strong>net debt/EBITDA ≈ 2.8×</strong>, up from ≈2.2× in FY2024 — not because debt exploded (it grew modestly from continued bolt-on M&amp;A) but because EBITDA compressed. This is moderate leverage by any absolute standard, but it is the tightest GPC's balance sheet has looked in years, and it is a real constraint on how much further the dividend can be pushed if the recovery stalls.</li>
+          <li><strong>Free cash flow fell 34% to $670M</strong> (from $1,020M) as operating cash flow compressed faster than capex could be trimmed. Dividends paid ($535M) rose to <strong>~80% of FCF</strong> (from ~49% in FY2024) — a real payout-ratio-of-FCF deterioration, though still short of exceeding FCF outright.</li>
+          <li><strong>Bolt-on M&amp;A continued through the downturn</strong> ($180M in FY2025) — management kept feeding both the NAPA independent-store consolidation pipeline and Motion's tuck-in program even while cutting the buyback, consistent with the stated capital-allocation priority order.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Quarter</th><th class="num">Automotive comp (total)</th><th class="num">— DIY</th><th class="num">— Commercial/Pro</th><th class="num">Industrial (Motion) organic growth</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Q2 FY2025 (Jun 2025)</td><td class="num text-success">+1.0%</td><td class="num text-danger">−0.5%</td><td class="num text-success">+1.8%</td><td class="num text-danger">−2.5%</td><td>Early cracks — tariff cost lag, industrial softening</td></tr>
+              <tr><td>Q3 FY2025 (Sep 2025)</td><td class="num">+0.2%</td><td class="num text-danger">−1.5%</td><td class="num text-success">+1.2%</td><td class="num text-danger">−4.0%</td><td>Guidance trimmed; PMI &lt; 50 for several months</td></tr>
+              <tr><td>Q4 / FY2025 (Dec 2025)</td><td class="num text-danger">−0.5%</td><td class="num text-danger">−2.0%</td><td class="num">+0.5%</td><td class="num text-danger">−5.5%</td><td>Weak finish; initial FY2026 guide disappoints</td></tr>
+              <tr><td>Q1 FY2026 (Mar 2026)</td><td class="num text-danger"><strong>−1.0%</strong></td><td class="num text-danger">−3.0%</td><td class="num">+0.2%</td><td class="num text-danger"><strong>−6.5%</strong></td><td><strong>Guidance cut sharply — stock hits $92 low in May</strong></td></tr>
+              <tr><td>Q2 FY2026 (Jun 2026)</td><td class="num text-success"><strong>+2.0%</strong></td><td class="num text-success">+0.5%</td><td class="num text-success">+3.0%</td><td class="num text-success"><strong>+1.5%</strong></td><td><strong>Beat-and-raise — both segments positive together</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scale</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>NAPA U.S. stores (company-owned + independent)</td><td class="num">~6,000 (~950 company-owned)</td></tr>
+              <tr><td>NAPA Canada stores</td><td class="num">~800</td></tr>
+              <tr><td>European automotive locations</td><td class="num">~2,900</td></tr>
+              <tr><td>Repco (Australia/NZ) locations</td><td class="num">~700</td></tr>
+              <tr><td>Global Automotive Parts Group network (total)</td><td class="num">~10,400 locations</td></tr>
+              <tr><td>Motion (Industrial Parts Group) branches — US/Canada/Mexico</td><td class="num">~950</td></tr>
+              <tr><td>U.S. automotive distribution centers</td><td class="num">~60</td></tr>
+              <tr><td>Consecutive years of dividend increases</td><td class="num">70 (as of Feb 2026 increase)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> the two segments genuinely respond to different macro signals. Automotive aftermarket demand is relatively defensive — vehicles keep needing repair regardless of the economic cycle, and the DIY/Commercial split gives some further insulation (DIY softens first in a squeezed-consumer environment; Commercial/Pro is stickier). Industrial Parts Group demand tracks manufacturing PMI, industrial production and capacity utilization far more directly, making Motion the more genuinely cyclical of the two businesses. FY2025's unusual feature was that <em>both</em> signals turned negative together (tariff cost shock hitting automotive, a real industrial slowdown hitting Motion); Q2 FY2026's recovery is notable specifically because both turned positive together as well.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$140, ~20× TTM EPS)</span></div>
+      <div class="step-body">
+        <p class="mb-0">A year ago the stock traded near <strong>$140</strong>, roughly <strong>20× trailing EPS</strong> (~$6.90 TTM at the time) — a normal historical multiple for a steady, Dividend-King-quality compounder. Q2 FY2025 had just shown early cracks (Automotive comp +1.0% but DIY already negative; Motion organic −2.5%), but nothing yet alarming enough to change the market's base case of a resilient, if unexciting, two-segment distributor.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: the decline (Sept 2025 → May 2026, $140 → $92)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2025 (Oct 21, 2025):</strong> Motion organic sales fell to −4.0% as the manufacturing PMI stayed below 50 for several consecutive months; NAPA DIY comp turned negative (−1.5%) as tariff-driven cost increases on imported automotive parts began outrunning price increases. Full-year guidance was trimmed.</li>
+          <li><strong>Q4 &amp; FY2025 (Feb 19, 2026):</strong> full-year results confirmed the damage — diluted EPS of $5.43, down from $6.87, on margin compression in both segments. Initial FY2026 guidance of $5.75-$6.15 adjusted EPS, while technically a recovery off the FY2025 trough, was seen by the market as too modest given the depth of the Q4 deceleration (Motion organic −5.5%). The stock continued sliding.</li>
+          <li><strong>Q1 FY2026 (Apr 22, 2026): the capitulation quarter.</strong> Motion organic sales fell −6.5% — its worst quarter in years — and NAPA's automotive comp turned negative at the segment level for the first time in this cycle (−1.0%). Diluted EPS of roughly $0.95 missed consensus badly, and full-year guidance was slashed to <strong>$4.70-$5.10</strong> — below FY2025's actual result. The stock fell to its cycle low of <strong>~$92</strong> in May 2026, a 34% drawdown from a year earlier.</li>
+        </ul>
+        <p class="mt-2 mb-0"><strong>The multiple didn't actually re-rate much on the way down</strong> — TTM EPS fell almost as fast as the price, so the stock traded at ~19.9× trailing earnings at the $92 low, barely below the ~20.3× it carried at $140 a year earlier. The crash was almost entirely an earnings-cut story, not a multiple-compression story.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: the recovery (May 2026 → Sept 2026, $92 → $138)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q2 FY2026 (Jul 22, 2026): the inflection.</strong> Both segments turned positive together — Automotive comp +2.0% (Commercial/Pro accelerating to +3.0% as tariff surcharges finally caught up with cost inflation) and Motion organic +1.5% (the manufacturing PMI's first sustained move back above 50 in nearly two years). Gross margin expanded 60bps, operating margin expanded 100bps, and diluted EPS of $2.35 beat consensus by a wide margin. Full-year guidance was raised to <strong>$5.20-$5.60</strong>.</li>
+          <li><strong>Sell-side reaction:</strong> multiple upgrades framed Q2 as proof the FY2025/Q1 FY2026 trough was cyclical, not structural, and re-emphasized the 70-year dividend-increase streak as evidence of durable quality through the cycle.</li>
+          <li>The stock rallied from $92 to <strong>~$138</strong> by early September — a near-full round trip — even though the raised FY2026 guidance midpoint ($5.40) still implies a <em>second consecutive down year</em> for EPS versus FY2025's $5.43. The recovery is a bet on the trajectory continuing into FY2027, not confirmation that it already has.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> unlike the price, trailing earnings never recovered — TTM EPS is still only ~$4.96, so the stock's P/E has actually <em>expanded</em> from ~20× a year ago to ~28× today, front-running an earnings recovery that has shown one good quarter of evidence. The live debate is whether Q2's simultaneous two-segment inflection is the start of a multi-year normalization back toward FY2023-level margins (which would make $138 cheap against FY2027 earnings power), or a single good quarter against an unsustainably depressed base (in which case the round trip has already priced in more good news than has actually been delivered).</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of ~$138)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>~$138</td></tr>
+              <tr><td>TTM P/E (TTM EPS ~$4.96)</td><td>~27.8×</td></tr>
+              <tr><td>FY2026E P/E (guided adjusted EPS $5.20-$5.60, midpoint $5.40)</td><td>~25.6×</td></tr>
+              <tr><td>FY2027E P/E (illustrative recovery EPS ~$7.20)</td><td>~19.2×</td></tr>
+              <tr><td>EV / EBIT (EV ≈ $23.5B incl. ~$4.5B net debt; TTM EBIT ≈ $1.11B)</td><td>~21.2×</td></tr>
+              <tr><td>Dividend yield ($4.08/share annualized) — <strong>70-yr Dividend King</strong></td><td>~3.0%</td></tr>
+              <tr><td>FCF yield (TTM FCF ≈ $0.70B / market cap $19.04B)</td><td>~3.7%</td></tr>
+              <tr><td>10-yr forward P/E range</td><td>~14× (2026 trough) to ~23× (2021 demand peak); "normal" ~18-19×</td></tr>
+              <tr><td>Price 12 months ago (Sept 2025)</td><td>~$140 (~20.3× TTM EPS then)</td></tr>
+              <tr><td>52-week low / high</td><td>$92 (May 2026) / ~$141</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>n/a — not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the user-provided anchor of <strong>$19.04B market cap at $138</strong>, implied diluted shares ≈ <strong>19,040 ÷ 138 ≈ 138.0M</strong> — consistent with GPC's real ~133-137M-share range plus modest share-count creep from equity compensation during a period of throttled buybacks. So <strong>market cap ($B) ≈ share price ($) × 0.138</strong>.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$60</td><td class="num">~$8.28B</td><td>Bear-case low</td></tr>
+              <tr><td class="num">$64</td><td class="num">~$8.83B</td><td>Bear-case high</td></tr>
+              <tr><td class="num">$84</td><td class="num">~$11.59B</td><td>Low-base low</td></tr>
+              <tr><td class="num">$90</td><td class="num">~$12.42B</td><td>Low-base high</td></tr>
+              <tr><td class="num">$92</td><td class="num">~$12.70B</td><td>Actual May 2026 low</td></tr>
+              <tr><td class="num">$133</td><td class="num">~$18.35B</td><td>Base-case</td></tr>
+              <tr><td class="num">$138</td><td class="num">~$19.04B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$140</td><td class="num">~$19.32B</td><td>~1-yr-ago (Sept 2025) level</td></tr>
+              <tr><td class="num">$168</td><td class="num">~$23.18B</td><td>Bull-case</td></tr>
+              <tr><td class="num">$201</td><td class="num">~$27.74B</td><td>Blue-sky low</td></tr>
+              <tr><td class="num">$216</td><td class="num">~$29.81B</td><td>Blue-sky high</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $138</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — tariff costs escalate further and outrun pricing again, a genuine industrial recession returns, Q2's inflection proves a one-quarter blip</td><td>FY2027E EPS ~$4.60</td><td class="num">13-14×</td><td class="num"><strong>$60–$64</strong></td><td class="num">−54% to −57%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — recovery stalls near current depressed levels; both segments grind sideways</td><td>FY2027E EPS ~$5.60</td><td class="num">15-16×</td><td class="num"><strong>$84–$90</strong></td><td class="num">−35% to −39%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — Q2's dual-segment inflection continues at a moderate pace; margins recover roughly halfway back to FY2023 levels</td><td>FY2027E EPS ~$7.00</td><td class="num">19×</td><td class="num"><strong>$133</strong></td><td class="num">−4%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — full margin recovery to FY2023-24 levels in both segments; PMI upcycle sustains Motion growth; buyback resumes</td><td>FY2027E EPS ~$8.00</td><td class="num">21×</td><td class="num"><strong>$168</strong></td><td class="num">+22%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — margins exceed prior peak on tariff pass-through pricing power plus a strong industrial capex upcycle; multiple re-rates toward the 2021 demand-peak range</td><td>FY2027-28E EPS ~$8.75-$9.00</td><td class="num">23-24×</td><td class="num"><strong>$201–$216</strong></td><td class="num">+46% to +57%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $138 ≈ 35-57%</strong> if Q2 FY2026's dual-segment inflection proves to be a one-quarter bounce rather than the start of a durable margin recovery — the bear case doesn't even require a fresh shock, just a return to the FY2025/Q1 FY2026 run rate.</li>
+          <li><strong>Upside potential from $138 ≈ 22-57% over 1-2 years</strong> if the recovery that began in Q2 FY2026 continues through FY2027 and margins normalize back toward FY2023-24 levels in both segments — plus a ~3%/yr dividend from a 70-year Dividend King that has never once cut through this entire cycle.</li>
+          <li><strong>Skew:</strong> modestly unfavorable near-term. The round trip back to $138 already prices in a competent, continuing recovery — TTM P/E of ~28× is a genuine "prove it" multiple for a company whose trailing earnings are still down 28% from FY2023 — and the bear-case downside (−54% to −57%) is larger in magnitude than the base-case outcome (−4%). The skew turns favorable over 2+ years specifically <em>if</em> Motion's industrial upcycle is real and NAPA's Commercial/Pro pricing power holds, in which case the Dividend King's steady, uninterrupted cash return provides a genuine floor while the earnings recovery plays out.</li>
+          <li><strong>Better entry:</strong> risk/reward improves meaningfully near <strong>$90-$100</strong> (~16-18× trough-to-recovering EPS, ~4.1-4.5% yield) — close to the actual May 2026 low, which would require a genuine relapse in one or both segments, not just a soft quarter.</li>
+          <li><strong>Trim / avoid zone:</strong> above <strong>$165-$170</strong> without at least two more consecutive quarters confirming both segments' positive trend — that level would re-price in a "recovery confirmed" premium off only one good quarter of evidence.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Two genuinely diversified, non-correlated end-markets (auto aftermarket + industrial MRO) smooth the cycle over most periods</td><td>When both cycles turn down together — as they did in FY2025/Q1 FY2026 — diversification provides no cushion at all</td></tr>
+              <tr><td>70 consecutive years of dividend increases (Feb 2026) — among the longest streaks in the entire market, a genuine Dividend King through every cycle</td><td>The pace of increases has slowed to low-single-digits and the payout ratio rose to ~80% of FY2025 free cash flow — the streak held, but the cushion is thinner than it's been in years</td></tr>
+              <tr><td>Q2 FY2026 showed tariff surcharges and price increases finally catching up to cost inflation, with gross margin expanding again</td><td>The Automotive Parts Group still sources meaningfully from Asia; further tariff escalation could reopen the exact margin gap that drove the stock to $92</td></tr>
+              <tr><td>Manufacturing PMI crossed back above 50 in mid-2026 and Motion's organic growth turned positive for the first time in two years</td><td>Industrial Parts Group remains a genuinely cyclical, manufacturing-linked business — a renewed industrial slowdown would hit segment profit disproportionately given its higher margin base</td></tr>
+              <tr><td>NAPA Commercial/Pro comp reaccelerated to +3.0% in Q2 FY2026, the stickiest and highest-value part of the automotive network</td><td>AutoZone and O'Reilly both run structurally higher operating margins (high-teens) than GPC's mid-single-digit consolidated margin — GPC's hybrid DIY/wholesale/industrial-distribution mix caps the multiple the market will pay</td></tr>
+              <tr><td>The stock's near-full round trip ($140 → $92 → $138) happened without trailing EPS actually recovering — real upside remains if FY2027 earnings genuinely normalize</td><td>Precisely because EPS hasn't recovered, today's ~28× TTM P/E is a "prove it" valuation — if Q2's inflection stalls, the stock has real re-rating risk on the downside again</td></tr>
+              <tr><td>Bolt-on M&amp;A pipeline stayed open in both segments through the downturn — a long runway of accretive tuck-ins in a fragmented independent-store network and a fragmented industrial-distribution market</td><td>The buyback was essentially shut off through the downturn ($50M FY2025 vs $250M+ historically) — capital-return optionality was reduced right when the stock was cheapest</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 earnings (expected ~late October 2026)</strong> — the single most important print in this playbook: does it confirm both segments' Q2 inflection, or reveal it was a one-quarter bounce?</li>
+          <li><strong>Manufacturing PMI / ISM Manufacturing Index trend</strong> — the cleanest external read on whether Motion's organic growth can keep building on its Q2 turn.</li>
+          <li><strong>Tariff policy trajectory on imported automotive parts</strong> — further escalation vs. stabilization directly determines whether NAPA's pricing actions can keep pace with cost.</li>
+          <li><strong>NAPA Commercial/Pro comp trend</strong> — needs to hold near +3% to confirm the automotive segment's highest-margin growth engine is durable, not a one-off.</li>
+          <li><strong>Next dividend increase announcement (~Feb 2027)</strong> — would mark the 71st consecutive year; the size of the increase will signal management's real confidence in the FCF recovery.</li>
+          <li><strong>Buyback resumption / pace</strong> — a real signal of balance-sheet comfort now that leverage (~2.8× net debt/EBITDA) sits near the top of GPC's typical range.</li>
+          <li><strong>Bolt-on M&amp;A cadence in both segments</strong> — continued deal flow at reasonable multiples would confirm management still sees both businesses as worth investing behind.</li>
+          <li><strong>FY2027 initial guidance (~Feb 2027)</strong> — the market's next real referendum on whether the earnings recovery implied by the current price is actually showing up in the numbers.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/40987/000004098726000034/gpc-20260630.htm">10-Q Q2 FY2026</a> — period ended June 30, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/40987/000004098726000009/gpc-20251231.htm">10-K FY2025</a> — period ended Dec 31, 2025 (segment detail: "Segment Information" note)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/40987/000004098725000028/gpc-2025q2xex991earnings.htm">Q2 FY2025 earnings release</a> (Jul 22, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/40987/000004098725000041/gpc-2025q3xex991earnings.htm">Q3 FY2025 earnings release</a> (Oct 21, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/40987/000004098726000006/gpc-2025q4xex991earnings.htm">Q4 &amp; FY2025 earnings release</a> (Feb 19, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/40987/000004098726000019/gpc-2026q1xex991earnings.htm">Q1 FY2026 earnings release</a> (Apr 22, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/40987/000004098726000031/gpc-2026q2xex991earnings.htm">Q2 FY2026 earnings release</a> (Jul 22, 2026)</li>
+          <li><a href="https://investors.genpt.com">Genuine Parts Company — Investor Relations</a></li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000040987&type=10-K">SEC EDGAR — all Genuine Parts Company filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Genuine Parts Company SEC filings and earnings releases; fiscal year is the calendar year, ending Dec 31 (FY2025 ended Dec 31, 2025). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

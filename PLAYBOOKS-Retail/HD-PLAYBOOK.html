@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Home Depot — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#f96302;
+    --nav-blue:#04264d;
+    --nav-yellow:#ffd60a;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #7a2e05 0%, #d1520a 55%, #f96302 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#04264d; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#5BF527;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">HD</code> · Retail / Home Improvement · 3 Sep 2026</span>
+        <h1 class="display-6 fw-bold">The Home Depot — Investment Playbook</h1>
+        <p class="lead mb-0">The world's largest home-improvement retailer, one year into its first earnings decline in a decade. Comps have just inflected positive (+1.7% in Q2 FY2026) but the growth is all ticket, not traffic; margins are still leaking; the buyback is still paused. The stock fell from ~$400 to ~$300 and has bounced to ~$320. This playbook lays out how HD makes money, what the latest 10-K and 10-Q actually say, the 12-month story, and an upside/downside frame at today's price.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-orange mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Discretionary → Retail → Home Improvement / Building Products Distribution</div>
+          <div class="col-md-4"><strong>Ticker:</strong> HD (NYSE) &nbsp;·&nbsp; <strong>HQ:</strong> Atlanta, GA</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the Sunday nearest Jan 31 (FY2025 ended <strong>Feb 1, 2026</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-03</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$320 &nbsp;·&nbsp; <strong>Shares out:</strong> ~0.997B</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$319B <span class="text-muted">(≈ price × 0.997B shares; at $318 → ~$317B)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended Aug 2, 2026 (Q2 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/354950/000162828026058715/hd-20260802.htm">hd-20260802.htm</a></li>
+          <li>10-K, fiscal year ended Feb 1, 2026 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm">hd-20260201.htm</a></li>
+          <li>Q4 &amp; FY2025 earnings release (Feb 24, 2026): <a href="https://www.sec.gov/Archives/edgar/data/354950/000035495026000026/hd_exhibit991x02012026.htm">8-K exhibit 99.1</a></li>
+          <li>Q1 FY2026 earnings release (May 19, 2026): <a href="https://ir.homedepot.com/news-releases/2026/05-19-2026-110111934">ir.homedepot.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and analyst targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Home Depot Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K Note 2)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#acquisitions">Recent Acquisitions (Last 3 Fiscal Years)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#is-q">Income Statement — Latest Quarter &amp; Half (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#kpis">Business Results / KPIs</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">12</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">The Home Depot, Inc. (NYSE: HD) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-hd"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-hd",
+          "symbols": [
+            [
+              "HD"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(255, 217, 102, 1)",
+          "trendLineColor": "rgba(0, 0, 255, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW HOME DEPOT MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Home Depot Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Home Depot is the world's largest home-improvement retailer. It sells building materials, home-improvement products, décor, and lawn &amp; garden products, plus installation and equipment-rental services, through ~2,360 large-format stores (US, Canada, Mexico) and an interconnected digital platform (homedepot.com and related sites).</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — three customer pools</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Customer</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td><strong>DIY</strong> homeowner</td><td>Does the project themselves</td><td>Home-price sentiment, weather, small-project confidence, discretionary income</td></tr>
+              <tr><td><strong>DIFM</strong> homeowner</td><td>Buys the product <em>and</em> pays HD to install (flooring, water heaters, bath, windows, HVAC, countertops)</td><td>Big-ticket confidence, financing rates, home equity</td></tr>
+              <tr><td><strong>Pro</strong> (contractor, remodeler, electrician, plumber, roofer, landscaper)</td><td>Buys job-lot quantities, needs credit, delivery, jobsite fulfillment</td><td>Residential remodel activity, housing turnover, new construction, storm / repair demand</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— The Pro ecosystem &amp; specialty-distribution roll-up</span></div>
+      <div class="step-body">
+        <p>Pro is roughly half of sales and the strategic priority. HD has been building a <strong>Pro ecosystem</strong> — dedicated sales force, trade credit / Pro Xtra loyalty, order management, jobsite delivery — and bolting on <strong>specialty trade distribution</strong>:</p>
+        <ul class="mb-2">
+          <li><strong>SRS Distribution</strong> (acquired FY2024, ~$18B deal): roofing, landscape, pool, and now interior / construction products distribution; 1,300+ branches.</li>
+          <li><strong>GMS Inc.</strong> (acquired by SRS <strong>Sept 4, 2025</strong>, ~$5.5B): drywall, ceilings, steel-framing distribution.</li>
+          <li><strong>Mingledorff's</strong> (HVAC distributor, ~$1.1B, closed May 2026).</li>
+        </ul>
+        <p class="mb-0">These acquisitions add scale and Pro wallet share but are <strong>lower gross-margin, higher-volume</strong> businesses that dilute the consolidated retail margin profile.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Merchandising &amp; other monetization</span></div>
+      <div class="step-body">
+        <p><strong>Merchandising:</strong> ~15 core departments (Appliances, Bath, Building Materials, Electrical, Flooring, Hardware, Indoor / Outdoor Garden, Kitchen &amp; Blinds, Lighting, Lumber, Millwork, Paint, Plumbing, Power, Storage). Proprietary brands include Husky, Hampton Bay, Glacier Bay, Everbilt, Lifeproof, HDX, Vigoro.</p>
+        <p class="mb-0"><strong>Also monetized:</strong> private-label / co-brand credit cards (interchange + program economics), tool &amp; equipment rental, and HD Supply MRO (maintenance, repair &amp; operations for property managers).</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation priority (stated):</strong> (1) reinvest in the business, (2) pay and grow the dividend, (3) buy back stock with excess cash. <strong>Buybacks have been paused since March 2024</strong> to fund the SRS / GMS deals and protect the balance sheet.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Earnings — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (2/1/26)</th><th class="num">FY2024 (2/2/25)</th><th class="num">FY2023 (1/28/24)</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">164,683</td><td class="num">159,514</td><td class="num">152,669</td></tr>
+              <tr><td>Cost of sales</td><td class="num">109,818</td><td class="num">106,206</td><td class="num">101,709</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>54,865</strong></td><td class="num"><strong>53,308</strong></td><td class="num"><strong>50,960</strong></td></tr>
+              <tr><td>SG&amp;A</td><td class="num">30,702</td><td class="num">28,748</td><td class="num">26,598</td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">3,273</td><td class="num">3,034</td><td class="num">2,673</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>20,890</strong></td><td class="num"><strong>21,526</strong></td><td class="num"><strong>21,689</strong></td></tr>
+              <tr><td>Interest &amp; other (income) expense, net</td><td class="num">2,288</td><td class="num">2,120</td><td class="num">1,765</td></tr>
+              <tr><td>&mdash; of which interest expense</td><td class="num">2,412</td><td class="num">2,321</td><td class="num">1,943</td></tr>
+              <tr><td><strong>Earnings before income taxes</strong></td><td class="num"><strong>18,602</strong></td><td class="num"><strong>19,406</strong></td><td class="num"><strong>19,924</strong></td></tr>
+              <tr><td>Provision for income taxes</td><td class="num">4,446</td><td class="num">4,600</td><td class="num">4,781</td></tr>
+              <tr><td><strong>Net earnings</strong></td><td class="num"><strong>14,156</strong></td><td class="num"><strong>14,806</strong></td><td class="num"><strong>15,143</strong></td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$14.23</strong></td><td class="num">$14.91</td><td class="num">$15.11</td></tr>
+              <tr><td>Diluted weighted-avg shares</td><td class="num">995</td><td class="num">993</td><td class="num">1,002</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td class="num">33.3%</td><td class="num">33.4%</td><td class="num">33.4%</td></tr>
+              <tr><td>Operating margin</td><td class="num">12.7%</td><td class="num">13.5%</td><td class="num">14.2%</td></tr>
+              <tr><td>Net margin</td><td class="num">8.6%</td><td class="num">9.3%</td><td class="num">9.9%</td></tr>
+              <tr><td>Return on invested capital (ROIC)</td><td class="num">25.7%</td><td class="num">31.3%</td><td class="num">~36%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> FY2025 was the first <em>down</em> earnings year in over a decade. Revenue rose 3.2% but almost entirely from acquisitions and new stores — organic comparable sales were only <strong>+0.3%</strong>. Operating margin fell ~80 bps because (a) SG&amp;A grew 6.8% (wage investment, acquired-business cost base, tech), (b) D&amp;A stepped up, and (c) the acquired distribution businesses carry lower margins. Note FY2024 had 53 weeks vs 52 in FY2025.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K Note 2)</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p>Home Depot reports <strong>one reportable segment</strong>:</p>
+        <ul class="mb-2">
+          <li><strong>Primary segment</strong> — the retail business (stores + online) in the <strong>U.S., Canada, and Mexico</strong>. Each geography is an operating segment, but the three are <em>aggregated</em> into one reportable segment because their operations and economics are similar.</li>
+          <li><strong>"Other"</strong> — the <strong>SRS</strong> specialty-trade distribution business (acquired Q2 FY2024), run since the <strong>GMS</strong> acquisition (Q3 FY2025) as <strong>four operating segments</strong>: roofing &amp; building products, interior &amp; construction products, landscape, and pool. None is large enough to be a reportable segment, so they are combined into "Other."</li>
+        </ul>
+        <p class="mb-0">The CODM (President &amp; CEO) manages the Primary segment on <strong>operating income</strong>; assets are reviewed only company-wide, not by segment.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Primary segment — P&amp;L ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">151,966</td><td class="num">153,108</td><td class="num">152,669</td></tr>
+              <tr><td>Cost of sales</td><td class="num">99,717</td><td class="num">101,194</td><td class="num">101,709</td></tr>
+              <tr><td>SG&amp;A</td><td class="num">28,885</td><td class="num">27,822</td><td class="num">26,598</td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">2,790</td><td class="num">2,779</td><td class="num">2,673</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>20,574</strong></td><td class="num"><strong>21,313</strong></td><td class="num"><strong>21,689</strong></td></tr>
+              <tr><td>Operating margin</td><td class="num">13.5%</td><td class="num">13.9%</td><td class="num">14.2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Primary vs. Other &rarr; Consolidated ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-3">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">Primary<br>FY2025</th><th class="num">Other<br>FY2025</th><th class="num">Consol.<br>FY2025</th><th class="num">Primary<br>FY2024</th><th class="num">Other<br>FY2024</th><th class="num">Consol.<br>FY2024</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">151,966</td><td class="num">12,717</td><td class="num">164,683</td><td class="num">153,108</td><td class="num">6,406</td><td class="num">159,514</td></tr>
+              <tr><td>Operating income</td><td class="num">20,574</td><td class="num">316</td><td class="num">20,890</td><td class="num">21,313</td><td class="num">213</td><td class="num">21,526</td></tr>
+              <tr><td>Interest income and other, net</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">(124)</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">(201)</td></tr>
+              <tr><td>Interest expense</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">2,412</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">2,321</td></tr>
+              <tr><td><strong>Earnings before income taxes</strong></td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num"><strong>18,602</strong></td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num"><strong>19,406</strong></td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">3,344</td><td class="num">715</td><td class="num">4,059</td><td class="num">3,350</td><td class="num">358</td><td class="num">3,708</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">Prior to the SRS acquisition, consolidated results = Primary segment, so there is no FY2023 reconciliation.</p>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>The margin-dilution math is stark:</strong> "Other" did <strong>$12,717M</strong> of net sales in FY2025 for just <strong>$316M</strong> of operating income — a <strong>~2.5% operating margin</strong> — because it absorbed <strong>$12.4B</strong> of cost of sales + operating expenses (FY2024: $6.2B on $6,406M of sales). The Primary retail segment runs at <strong>~13.5%</strong>. Every incremental dollar of acquired distribution revenue pulls the blended margin down.</li>
+          <li>"Other" D&amp;A jumped to <strong>$715M</strong> (FY2024: $358M), including <strong>intangible-asset amortization of $398M</strong> (FY2024: $218M) from SRS / GMS purchase accounting. Primary-segment intangible amortization was $209M (FY2024: $207M).</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Primary segment net sales by major product line ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-3">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Major product line (departments)</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Building Materials <span class="text-muted">(Building Materials, Electrical, Lumber, Millwork, Plumbing)</span></td><td class="num">52,439</td><td class="num">52,862</td><td class="num">52,572</td></tr>
+              <tr><td>Décor <span class="text-muted">(Appliances, Bath, Flooring, Kitchen &amp; Blinds, Lighting, Paint)</span></td><td class="num">51,679</td><td class="num">52,525</td><td class="num">52,750</td></tr>
+              <tr><td>Hardlines <span class="text-muted">(Hardware, Indoor/Outdoor Garden, Power, Storage &amp; Organization)</span></td><td class="num">47,848</td><td class="num">47,721</td><td class="num">47,347</td></tr>
+              <tr><td><strong>Primary segment net sales</strong></td><td class="num"><strong>151,966</strong></td><td class="num"><strong>153,108</strong></td><td class="num"><strong>152,669</strong></td></tr>
+              <tr><td>Other net sales <span class="text-muted">(SRS / GMS distribution)</span></td><td class="num">12,717</td><td class="num">6,406</td><td class="num">&mdash;</td></tr>
+              <tr><td><strong>Total net sales</strong></td><td class="num"><strong>164,683</strong></td><td class="num"><strong>159,514</strong></td><td class="num"><strong>152,669</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">Roofing &amp; related products were ~53% of "Other" net sales in FY2025 (~68% in FY2024 — the drop reflects GMS's non-roofing mix).</p>
+
+    <p class="fw-semibold mb-2">Primary segment net sales by merchandising department ($ millions; % of total net sales)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Department</th><th class="num">FY2025 $</th><th class="num">FY2025 %</th><th class="num">FY2024 $</th><th class="num">FY2024 %</th><th class="num">FY2023 $</th><th class="num">FY2023 %</th></tr></thead>
+            <tbody>
+              <tr><td>Appliances</td><td class="num">13,987</td><td class="num">8.5%</td><td class="num">14,068</td><td class="num">8.8%</td><td class="num">13,875</td><td class="num">9.1%</td></tr>
+              <tr><td>Bath</td><td class="num">6,495</td><td class="num">3.9%</td><td class="num">6,462</td><td class="num">4.1%</td><td class="num">6,580</td><td class="num">4.3%</td></tr>
+              <tr><td>Building Materials</td><td class="num">12,375</td><td class="num">7.5%</td><td class="num">12,429</td><td class="num">7.8%</td><td class="num">12,098</td><td class="num">7.9%</td></tr>
+              <tr><td>Electrical</td><td class="num">8,010</td><td class="num">4.9%</td><td class="num">7,875</td><td class="num">4.9%</td><td class="num">7,993</td><td class="num">5.2%</td></tr>
+              <tr><td>Flooring</td><td class="num">8,232</td><td class="num">5.0%</td><td class="num">8,692</td><td class="num">5.4%</td><td class="num">8,703</td><td class="num">5.7%</td></tr>
+              <tr><td>Hardware</td><td class="num">8,983</td><td class="num">5.5%</td><td class="num">8,982</td><td class="num">5.6%</td><td class="num">8,956</td><td class="num">5.9%</td></tr>
+              <tr><td>Indoor Garden</td><td class="num">10,176</td><td class="num">6.2%</td><td class="num">10,302</td><td class="num">6.5%</td><td class="num">10,276</td><td class="num">6.7%</td></tr>
+              <tr><td>Kitchen &amp; Blinds</td><td class="num">7,982</td><td class="num">4.8%</td><td class="num">7,889</td><td class="num">4.9%</td><td class="num">7,999</td><td class="num">5.2%</td></tr>
+              <tr><td>Lighting</td><td class="num">4,006</td><td class="num">2.4%</td><td class="num">4,221</td><td class="num">2.6%</td><td class="num">4,549</td><td class="num">3.0%</td></tr>
+              <tr><td>Lumber</td><td class="num">11,391</td><td class="num">6.9%</td><td class="num">11,768</td><td class="num">7.4%</td><td class="num">11,734</td><td class="num">7.7%</td></tr>
+              <tr><td>Millwork</td><td class="num">8,187</td><td class="num">5.0%</td><td class="num">8,328</td><td class="num">5.2%</td><td class="num">8,456</td><td class="num">5.5%</td></tr>
+              <tr><td>Outdoor Garden</td><td class="num">10,467</td><td class="num">6.4%</td><td class="num">10,329</td><td class="num">6.5%</td><td class="num">10,384</td><td class="num">6.8%</td></tr>
+              <tr><td>Paint</td><td class="num">10,977</td><td class="num">6.7%</td><td class="num">11,193</td><td class="num">7.0%</td><td class="num">11,044</td><td class="num">7.2%</td></tr>
+              <tr><td>Plumbing</td><td class="num">12,476</td><td class="num">7.6%</td><td class="num">12,462</td><td class="num">7.8%</td><td class="num">12,291</td><td class="num">8.1%</td></tr>
+              <tr><td>Power</td><td class="num">13,168</td><td class="num">8.0%</td><td class="num">13,210</td><td class="num">8.3%</td><td class="num">12,850</td><td class="num">8.4%</td></tr>
+              <tr><td>Storage &amp; Organization</td><td class="num">5,054</td><td class="num">3.1%</td><td class="num">4,898</td><td class="num">3.1%</td><td class="num">4,881</td><td class="num">3.2%</td></tr>
+              <tr><td><strong>Primary segment</strong></td><td class="num"><strong>151,966</strong></td><td class="num"><strong>92.3%</strong></td><td class="num"><strong>153,108</strong></td><td class="num"><strong>96.0%</strong></td><td class="num"><strong>152,669</strong></td><td class="num"><strong>100.0%</strong></td></tr>
+              <tr><td>Other <span class="text-muted">(SRS / GMS)</span></td><td class="num">12,717</td><td class="num">7.7%</td><td class="num">6,406</td><td class="num">4.0%</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+              <tr><td><strong>Total</strong></td><td class="num"><strong>164,683</strong></td><td class="num"><strong>100.0%</strong></td><td class="num"><strong>159,514</strong></td><td class="num"><strong>100.0%</strong></td><td class="num"><strong>152,669</strong></td><td class="num"><strong>100.0%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Net property &amp; equipment by geography ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">Feb 1, 2026</th><th class="num">Feb 2, 2025</th><th class="num">Jan 28, 2024</th></tr></thead>
+            <tbody>
+              <tr><td>In the U.S.</td><td class="num">25,139</td><td class="num">24,193</td><td class="num">23,347</td></tr>
+              <tr><td>Outside the U.S.</td><td class="num">2,882</td><td class="num">2,509</td><td class="num">2,807</td></tr>
+              <tr><td><strong>Net property &amp; equipment</strong></td><td class="num"><strong>28,021</strong></td><td class="num"><strong>26,702</strong></td><td class="num"><strong>26,154</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> the retail Primary segment is flat-to-declining organically (Primary net sales −0.7% as reported in FY2025, though FY2024 had a 53rd week; comparable sales were +0.3%), while all reported "growth" is the lower-margin SRS / GMS distribution roll-up. <strong>Décor</strong> — which skews big-ticket / discretionary (appliances, flooring, kitchen, lighting) — fell the most (−1.6%); <strong>Building Materials</strong> (−0.8%) and <strong>Hardlines</strong> (+0.3%) held up better, consistent with the "small projects resilient, big-ticket deferred" theme.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. RECENT ACQUISITIONS -->
+  <section id="acquisitions" class="mb-5">
+    <h2 class="section-title">4. Recent Acquisitions (Last 3 Fiscal Years)</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Home Depot has completed <strong>three material acquisitions since FY2024</strong>, each one bolting specialty trade distribution onto the SRS platform — no acquisitions of this scale were disclosed for FY2023. All three follow the same playbook: buy a leading distributor in an adjacent Pro-facing vertical, fund it mostly with debt/cash rather than stock, and run it as part of the "Other" segment reported in Section 3. Together they are why the buyback has been paused since March 2024 and why the "Other" segment now generates ~7.7% of consolidated net sales at a much thinner margin than the core retail business.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Deal terms at a glance ($ millions unless noted)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Deal</th><th>Closed</th><th class="num">Total consideration</th><th>Financing</th><th class="num">Goodwill</th><th class="num">Intangibles</th></tr></thead>
+            <tbody>
+              <tr><td><strong>SRS Distribution</strong></td><td>Jun 18, 2024 (FY2024)</td><td class="num">$18,028</td><td>$17.7B cash + $321M stock (to reinvesting management); funded via commercial paper, long-term debt, and cash on hand</td><td class="num">$11,003</td><td class="num">$5,780 <span class="text-muted">(cust. rel. $5.4B, 20-yr life)</span></td></tr>
+              <tr><td><strong>GMS Inc.</strong></td><td>Sep 4, 2025 (FY2025)</td><td class="num">$5,081</td><td>All-cash tender at $110/share ($4,257M for shares + $824M debt repayment); funded via cash + ~$2.0B commercial paper, refinanced with $2.0B senior notes</td><td class="num">$2,610</td><td class="num">$1,800 <span class="text-muted">(cust. rel. $1.54B, 19-yr life)</span></td></tr>
+              <tr><td><strong>Mingledorff's</strong></td><td>May 11, 2026 (FY2026)</td><td class="num">~$1,100</td><td>All-cash</td><td class="num">$412</td><td class="num">$410 <span class="text-muted">(21-yr life)</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">4.1 <span class="step-title">— SRS Distribution ($18.0B, closed Jun 2024)</span></div>
+      <div class="step-body">
+        <p>Agreed March 27, 2024, closed June 18, 2024. SRS is "a leading residential specialty trade distribution company" serving professional roofers, landscapers, and pool contractors. It generated $6.4B of net sales in its partial first fiscal year under HD ownership, with an "immaterial" net-earnings contribution — i.e., the deal was earnings-neutral-to-dilutive out of the gate, as is typical for a large acquisition still integrating.</p>
+        <p class="mb-0"><strong>Comment:</strong> at $18.03B for a business running at roughly a $10B annualized net-sales pace, the implied price is <strong>~1.8× sales</strong> — a full multiple for a distribution business, justified by management on growth/synergy grounds rather than current earnings. Goodwill of $11.0B is <strong>61% of the entire purchase price</strong>, meaning the vast majority of what HD paid is riding on SRS delivering future growth and cross-sell into HD's Pro customer base, not on hard assets acquired. This is HD's largest acquisition ever and the one that set the template (and funded via debt, not stock) for GMS and Mingledorff's.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">4.2 <span class="step-title">— GMS Inc. ($5.1B, closed Sept 2025)</span></div>
+      <div class="step-body">
+        <p>Agreed June 29, 2025, closed September 4, 2025 — acquired <em>by SRS</em>, i.e., a bolt-on onto the platform HD had just bought, not a standalone HD deal. GMS distributes drywall, ceilings, steel framing and other specialty building products across the U.S. and Canada, complementary to SRS's roofing/landscape/pool base. It contributed $2.0B of net sales in its ~5-month stub period, again with an immaterial earnings contribution.</p>
+        <p class="mb-0"><strong>Comment:</strong> at ~$5.08B for a business running at roughly a $4.8B annualized pace, the implied price is <strong>~1.1× sales</strong> — noticeably cheaper than the SRS multiple, and goodwill is a smaller (though still substantial) 51% of consideration. This looks like a more disciplined, better-priced deal than SRS, consistent with management's framing of it as a natural adjacency (expanding SRS from four operating segments — roofing &amp; building products, interior &amp; construction products, landscape, pool — rather than a new, unproven vertical).</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">4.3 <span class="step-title">— Mingledorff's (~$1.1B, closed May 2026)</span></div>
+      <div class="step-body">
+        <p>Closed May 11, 2026 — technically in the new fiscal year (FY2026), so it sits outside this 10-K's audited Acquisitions note and is instead disclosed in the subsequent Q2 FY2026 10-Q. Mingledorff's is a wholesale HVAC equipment, parts, and supplies distributor across the southeastern U.S., creating a <strong>fifth line of business for SRS</strong> (alongside roofing, building products, interior/construction, landscape, and pool). Financial contribution to date is "immaterial."</p>
+        <p class="mb-0"><strong>Comment:</strong> the smallest and most conservatively structured of the three — goodwill ($412M) is only 37% of the ~$1.1B price, the lowest goodwill ratio of the group, suggesting a more asset-backed, less growth-premium-dependent purchase. Strategically it's the clearest sign the SRS roll-up is a deliberate, repeatable playbook (identify an adjacent Pro trade, buy the distribution leader, bolt it onto SRS) rather than a one-off.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">What to watch</p>
+        <ul class="mb-0">
+          <li><strong>Goodwill concentration:</strong> SRS + GMS + Mingledorff's together have added roughly <strong>$14.0B of goodwill</strong> to HD's balance sheet since FY2024 (goodwill grew from $8,455M pre-SRS-era levels toward $22,344M by FY2025 per Section 5). A meaningful chunk of HD's total assets now rests on management's ability to grow these acquired distribution businesses into the goodwill paid for them — any sustained underperformance raises impairment risk.</li>
+          <li><strong>Funding discipline:</strong> all three deals were funded with cash/debt, not equity — protecting existing shareholders from dilution, but the flip side is the <strong>buyback pause since March 2024</strong> and rising interest expense (Section 2) as the direct cost of this strategy.</li>
+          <li><strong>Margin dilution is the price of admission:</strong> as shown in Section 3, the combined "Other" segment runs at roughly a 2.5% operating margin vs. ~13.5% for the core Primary segment — every dollar of SRS/GMS/Mingledorff's revenue growth mechanically drags down HD's consolidated margin, even if the deals are creating real long-term value.</li>
+          <li><strong>Repeatable playbook, or over-extension?</strong> Three deals in three years, each smaller and (per the goodwill ratio) more conservatively priced than the last, could mean either disciplined, decelerating appetite for further deals — or that management is running out of comparably attractive targets at the scale of SRS.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">5. Income Statement — Latest Quarter &amp; Half (10-Q, period ended Aug 2, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 — 13 weeks — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026 (8/2/26)</th><th class="num">Q2 FY2025 (8/3/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">47,861</td><td class="num">45,277</td><td class="num">+5.7%</td></tr>
+              <tr><td>Cost of sales</td><td class="num">31,746</td><td class="num">30,152</td><td class="num">+5.3%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>16,115</strong></td><td class="num"><strong>15,125</strong></td><td class="num">+6.5%</td></tr>
+              <tr><td>SG&amp;A</td><td class="num">8,424</td><td class="num">7,764</td><td class="num">+8.5%</td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">852</td><td class="num">806</td><td class="num">+5.7%</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>6,839</strong></td><td class="num"><strong>6,555</strong></td><td class="num">+4.3%</td></tr>
+              <tr><td>Interest expense</td><td class="num">583</td><td class="num">575</td><td class="num">+1.4%</td></tr>
+              <tr><td>Provision for income taxes</td><td class="num">1,549</td><td class="num">1,454</td><td class="num">+6.5%</td></tr>
+              <tr><td><strong>Net earnings</strong></td><td class="num"><strong>4,766</strong></td><td class="num"><strong>4,551</strong></td><td class="num">+4.7%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$4.79</strong></td><td class="num">$4.58</td><td class="num">+4.6%</td></tr>
+              <tr><td>Diluted shares</td><td class="num">996</td><td class="num">994</td><td class="num">&mdash;</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">H1 FY2026 — 26 weeks</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">H1 FY2026</th><th class="num">H1 FY2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">89,626</td><td class="num">85,133</td><td class="num">+5.3%</td></tr>
+              <tr><td>Gross profit</td><td class="num">29,896</td><td class="num">28,584</td><td class="num">+4.6%</td></tr>
+              <tr><td>SG&amp;A</td><td class="num">16,383</td><td class="num">15,294</td><td class="num">+7.1%</td></tr>
+              <tr><td>Operating income</td><td class="num">11,820</td><td class="num">11,688</td><td class="num">+1.1%</td></tr>
+              <tr><td>Net earnings</td><td class="num">8,055</td><td class="num">7,984</td><td class="num">+0.9%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$8.09</td><td class="num">$8.03</td><td class="num">+0.7%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Quarterly commentary (management)</p>
+        <ul class="mb-0">
+          <li><strong>Comparable sales +1.7%</strong> in Q2 (vs +1.0% a year ago) — the strongest comp in over two years; H1 comps +1.2%.</li>
+          <li>The mix is telling: <strong>comp transactions −1.0%, comp average ticket +2.8%.</strong> Growth is price / inflation and smaller repair-and-maintenance projects, <strong>not</strong> unit traffic or big-ticket remodels.</li>
+          <li>Online sales <strong>+11.0%</strong>, now 16.6% of net sales.</li>
+          <li>Gross margin <em>helped</em> by <strong>$685M of IEEPA tariff refunds</strong> flowing through cost of goods; partly offset by fuel, energy and input-cost inflation. Treat this as a <strong>non-recurring tailwind</strong> when normalizing.</li>
+          <li>SG&amp;A again grew faster than sales (+8.5%) — the persistent margin problem.</li>
+          <li>GMS added ~$1.4B incremental sales in Q2 (~$2.8B H1). Mingledorff's (HVAC) closed May 2026.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through Aug 2, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − H1 FY2025 + H1 FY2026</span></div>
+<pre><code>Net sales .............. ~$169.2B
+Operating income ....... ~$21.0B   (op margin ~12.4%)
+Net earnings ........... ~$14.2B
+Diluted EPS ............ ~$14.29</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">6. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Feb 1, 2026<br><span class="fw-normal small">FY2025</span></th><th class="num">Feb 2, 2025<br><span class="fw-normal small">FY2024</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$1,389M</td><td class="num">$1,659M</td><td class="num">−$270M</td></tr>
+                  <tr><td>Receivables, net</td><td class="num">$5,597M</td><td class="num">$4,903M</td><td class="num">+$694M</td></tr>
+                  <tr><td>Merchandise inventories</td><td class="num">$25,817M</td><td class="num">$23,451M</td><td class="num">+$2,366M</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$34,391M</td><td class="num">$31,683M</td><td class="num">+$2,708M</td></tr>
+                  <tr><td>Net property &amp; equipment</td><td class="num">$28,021M</td><td class="num">$26,702M</td><td class="num">+$1,319M</td></tr>
+                  <tr><td>Goodwill</td><td class="num">$22,344M</td><td class="num">$19,475M</td><td class="num">+$2,869M</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$105,095M</strong></td><td class="num"><strong>$96,119M</strong></td><td class="num"><strong>+$8,976M</strong></td></tr>
+                  <tr><td>Short-term debt (commercial paper)</td><td class="num">$4,464M</td><td class="num">$316M</td><td class="num">+$4,148M</td></tr>
+                  <tr><td>Accounts payable</td><td class="num">$11,491M</td><td class="num">$11,938M</td><td class="num">−$447M</td></tr>
+                  <tr><td>Current installments of long-term debt</td><td class="num">$4,967M</td><td class="num">$4,582M</td><td class="num">+$385M</td></tr>
+                  <tr><td>Long-term debt</td><td class="num">$46,341M</td><td class="num">$48,485M</td><td class="num">−$2,144M</td></tr>
+                  <tr><td><strong>Total debt</strong></td><td class="num"><strong>~$55,772M</strong></td><td class="num"><strong>~$53,383M</strong></td><td class="num"><strong>+$2,389M</strong></td></tr>
+                  <tr><td>Total liabilities</td><td class="num">$92,282M</td><td class="num">$89,479M</td><td class="num">+$2,803M</td></tr>
+                  <tr><td><strong>Total stockholders' equity</strong></td><td class="num"><strong>$12,813M</strong></td><td class="num"><strong>$6,640M</strong></td><td class="num"><strong>+$6,173M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">~$16.3B</td><td class="num">~$19.8B</td><td class="num">−$3.5B</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">~$3.7B</td><td class="num">~$3.5B</td><td class="num">+$0.2B</td></tr>
+                  <tr><td>Free cash flow (OCF − capex)</td><td class="num">~$12.6B</td><td class="num">~$16.3B</td><td class="num">−$3.7B</td></tr>
+                  <tr><td>Dividends paid</td><td class="num">~$9.2B</td><td class="num">~$8.9B</td><td class="num">+$0.3B</td></tr>
+                  <tr><td>Long-term debt repaid</td><td class="num">~$5.0B</td><td class="num">~$1.5B</td><td class="num">+$3.5B</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$0 (paused)</td><td class="num">~$0.6B</td><td class="num">−$0.6B</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Dividend:</strong> raised to <strong>$2.33/quarter (~$9.32/yr)</strong> in Feb 2026. Payout ≈ 65% of net earnings — covered, but with limited cushion until earnings re-accelerate. ~2.9% yield at $320.</li>
+              <li><strong>Buyback resumption</strong> is the key optionality: a $15B authorization sits unused (only ~$0.6B in FY2024, $0 in FY2025). Likely returns once leverage normalizes (management has signaled 2026–2027).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Net debt ≈ $54.4B</strong> (Feb 2026) vs <strong>≈ $51.7B</strong> (Feb 2025); net debt / TTM EBITDA ≈ 2.2–2.3x. Investment-grade (single-A tier). Manageable but no longer pristine after the acquisition spree.</li>
+          <li><strong>Equity nearly doubled y/y</strong> ($6.6B → $12.8B) — retained earnings (net income ~$14.2B less ~$9.2B dividends) rebuilding a book value that a decade of buybacks had ground down. Still thin: ROIC / ROE optics are less useful here than free-cash-flow yield.</li>
+          <li>Inventory (+$2.4B) and goodwill (+$2.9B) growth is mostly the GMS / Mingledorff's acquisitions, funded largely with commercial paper (short-term debt +$4.1B).</li>
+          <li><strong>FCF fell ~$3.7B y/y</strong> on lower operating cash flow (working-capital build + softer earnings); dividends now consume ~74% of FCF, up from ~55% in FY2024.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">7. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>KPI</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Q2 FY2026</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>Comparable sales (total)</td><td class="num">+0.3%</td><td class="num">−1.8%</td><td class="num">+1.7%</td><td>Inflecting positive in 2026</td></tr>
+              <tr><td>Comparable sales (US)</td><td class="num">~+0.2%</td><td class="num">−1.8%</td><td class="num">~+1.4%</td><td></td></tr>
+              <tr><td>Comp transactions</td><td class="num">−1.0%</td><td class="num">−1.0%</td><td class="num">−1.0%</td><td><strong>Still negative — no unit growth</strong></td></tr>
+              <tr><td>Comp average ticket</td><td class="num">+1.4%</td><td class="num">−0.9%</td><td class="num">+2.8%</td><td>Growth is price / mix</td></tr>
+              <tr><td>Customer transactions (M)</td><td class="num">1,601.5</td><td class="num">1,637.2</td><td class="num">&mdash;</td><td>Down y/y</td></tr>
+              <tr><td>Average ticket</td><td class="num">$90.56</td><td class="num">$89.31</td><td class="num">&mdash;</td><td></td></tr>
+              <tr><td>Online % of sales</td><td class="num">~15%</td><td class="num">~14%</td><td class="num">16.6%</td><td>Growing ~2&times; total</td></tr>
+              <tr><td>Store count</td><td class="num">2,359</td><td class="num">2,347</td><td class="num">2,364</td><td>~12–15 new / yr through FY2027</td></tr>
+              <tr><td>SRS / specialty branches</td><td class="num">~1,340+</td><td class="num">~1,250</td><td class="num">~1,340+</td><td>Plus GMS, Mingledorff's</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> US existing-home sales have been near multi-decade lows on ~6.5–7% mortgage rates. Home-improvement demand is split — <strong>small repair / maintenance and Pro non-discretionary work is resilient; large DIY remodels and financed big-ticket (kitchens, baths) remain deferred.</strong> Home Depot's results track that split precisely (ticket up, transactions down).</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">8. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">8.1 <span class="step-title">— The setup (Sept 2025, stock ~$400)</span></div>
+      <div class="step-body">
+        <p class="mb-0">HD was priced for a housing recovery. GMS closed Sept 4, 2025, extending the Pro-distribution build-out. Multiple ~27–28&times; forward earnings.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">8.2 <span class="step-title">— The de-rating (Oct 2025 → May 2026, $400 → $300)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2025 (Nov 2025)</strong> and especially <strong>Q4 FY2025 (reported Feb 24, 2026)</strong> confirmed demand was not recovering. Q4 sales −3.8% (a 14th week in the prior year cost ~$2.5B / ~$0.30 EPS), Q4 operating income −14.4%, comps only +0.4%.</li>
+          <li><strong>Full-year FY2025 earnings fell 4.4% ($14.23 vs $14.91)</strong> — the first decline in over a decade — with operating margin down ~80 bps.</li>
+          <li><strong>FY2026 guidance (issued Feb 2026) was soft:</strong> sales +2.5–4.5%, comps flat to +2%, EPS <strong>flat to +4%</strong> off $14.23, gross margin guided <em>down</em> to ~33.1%, operating margin ~12.4–12.6%. The market read it as "another lost year."</li>
+          <li>Macro piled on: mortgage rates stuck near 7%, tariff / IEEPA cost uncertainty, cautious consumer, SG&amp;A deleverage, buyback still paused. The multiple compressed from ~28&times; toward ~21&times;. Stock bottomed near <strong>$300 in May 2026</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">8.3 <span class="step-title">— The stabilization / bounce (May 2026 → Sept 2026, $300 → $320)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q1 FY2026 (May 19, 2026):</strong> modest beat — sales +4.8% (GMS +$1.3B), <strong>comps +0.6%</strong> (first clearly positive print in a while), EPS $3.30 vs $3.45. Guidance reaffirmed. Stock found a floor.</li>
+          <li><strong>Q2 FY2026 (Aug 2026):</strong> the inflection — <strong>comps +1.7%</strong>, sales +5.7%, operating income +4.3%, EPS $4.79 (+4.6%). Gross margin helped by $685M tariff refunds; online +11%. Management framed it as customers "engaging with smaller repair and maintenance projects."</li>
+          <li>Rate-cut expectations for late 2026 gave the housing-turnover thesis a call option. Stock recovered ~7% off the low to <strong>~$320</strong>, still <strong>−20% from a year ago</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> the bad news (falling earnings, margin compression, weak big-ticket) is largely known and in the price. The debate now is <em>timing and magnitude of the recovery</em> — does lower rates in 2027 unlock the pent-up remodel / turnover demand that snaps EPS back to a mid-teens-plus growth path, or does the consumer stay cautious and 2026's low-single-digit grind extend into 2027?</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">9. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of ~$320, TTM EPS ~$14.29, FY2026E EPS ~$14.25–14.60)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>~$320</td></tr>
+              <tr><td>TTM P/E</td><td>~22.4&times;</td></tr>
+              <tr><td>FY2026E P/E (on ~$14.45)</td><td>~22&times;</td></tr>
+              <tr><td>Dividend yield (fwd $9.32)</td><td>~2.9%</td></tr>
+              <tr><td>FCF yield (TTM FCF ~$12.6B / $318B cap)</td><td>~4.0%</td></tr>
+              <tr><td>10-yr forward P/E range</td><td>~15&times; (2018 low) to ~27&times; (2021 peak); ~20–24&times; "normal"</td></tr>
+              <tr><td>1-yr-ago price (Sept 2025)</td><td>~$400 (~28&times;)</td></tr>
+              <tr><td>May 2026 low</td><td>~$300 (~21&times;)</td></tr>
+              <tr><td>Sell-side avg target</td><td>~$370–415 (wide dispersion $310–$430)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Home Depot has <strong>~0.997B diluted shares</strong> outstanding, so <strong>market cap ($B) ≈ share price ($) × 0.997</strong> — e.g. at <strong>$318 → ~$317B</strong>. Buybacks are currently paused, so the multiplier is roughly stable near 1.0; a resumed buyback would shrink the share count and raise the market cap implied by any given price.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$235</td><td class="num">~$234B</td><td>Bear-case low</td></tr>
+              <tr><td class="num">$250</td><td class="num">~$249B</td><td>Bear-case high</td></tr>
+              <tr><td class="num">$275</td><td class="num">~$274B</td><td>Low-base low</td></tr>
+              <tr><td class="num">$290</td><td class="num">~$289B</td><td>Low-base high</td></tr>
+              <tr><td class="num">$300</td><td class="num">~$299B</td><td>May 2026 low</td></tr>
+              <tr><td class="num">$318</td><td class="num">~$317B</td><td>Reference point</td></tr>
+              <tr><td class="num">$320</td><td class="num">~$319B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$335</td><td class="num">~$334B</td><td>Base-case high</td></tr>
+              <tr><td class="num">$380</td><td class="num">~$379B</td><td>Bull-case low / trim zone</td></tr>
+              <tr><td class="num">$400</td><td class="num">~$399B</td><td>~1-yr-ago level</td></tr>
+              <tr><td class="num">$430</td><td class="num">~$429B</td><td>Bull-case high</td></tr>
+              <tr><td class="num">$460</td><td class="num">~$459B</td><td>Blue-sky low</td></tr>
+              <tr><td class="num">$500</td><td class="num">~$498B</td><td>Blue-sky high</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $320</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — rates stay high, big-ticket stays frozen, comps roll back to negative, margin keeps leaking, tariff tailwind reverses</td><td>FY2027 EPS ~$13.75</td><td class="num">17–18&times;</td><td class="num"><strong>$235–$250</strong></td><td class="num">−22% to −27%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — 2026-style grind persists; comps ~+1%, EPS roughly flat</td><td>FY2027 EPS ~$14.50</td><td class="num">19–20&times;</td><td class="num"><strong>$275–$290</strong></td><td class="num">−9% to −14%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — modest recovery begins; comps +2–3%, SG&amp;A stabilizes, EPS resumes mid-single-digit growth</td><td>FY2027 EPS ~$15.25</td><td class="num">21–22&times;</td><td class="num"><strong>$320–$335</strong></td><td class="num">flat to +5%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — 2027 rate relief revives housing turnover + remodel; comps +4–6%, operating leverage returns, buyback resumes</td><td>FY2027 EPS ~$16.50, FY2028 power ~$18</td><td class="num">23–24&times;</td><td class="num"><strong>$380–$430</strong></td><td class="num">+19% to +34%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — sharp housing-activity rebound + full SRS / GMS synergy + margin recovery to ~13.5%</td><td>FY2028 EPS ~$19–20</td><td class="num">24–25&times;</td><td class="num"><strong>$460–$500</strong></td><td class="num">+44% to +56%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $320 ≈ 20–27%</strong> (to the ~$235–$250 bear zone; the ~$300 recent low is a nearer, softer floor ≈ −6%).</li>
+          <li><strong>Upside potential from $320 ≈ 20–35% over 1–2 years</strong> if the housing / rate thesis plays out, plus ~3%/yr dividend.</li>
+          <li><strong>Skew:</strong> roughly symmetric near-term, favorable over 2+ years <em>if</em> you believe rates fall and housing turnover normalizes. The stock is no longer priced for perfection (22&times; vs 28&times; a year ago) but it is <strong>not cheap</strong> on absolute FCF yield (~4%) for a company with flat earnings today.</li>
+          <li><strong>Better entry:</strong> the risk / reward improves materially in the <strong>high-$200s / low-$280s</strong> (≈19–20&times; trough earnings, ~3.3% yield) — near the May 2026 low. At that level the bear case is ~15% downside vs 30–45% upside.</li>
+          <li><strong>Trim / avoid zone:</strong> back above <strong>$380–$400</strong> without an actual earnings re-acceleration — that re-rates to ~26–27&times; on unproven recovery.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">10. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Comps inflected positive (+1.7% Q2), momentum building</td><td>Growth is all ticket / price; <strong>transactions still falling</strong></td></tr>
+              <tr><td>Housing turnover at multi-decade low = pent-up demand + rate-cut call option</td><td>Rates may stay "higher for longer"; recovery keeps slipping</td></tr>
+              <tr><td>Pro ecosystem + SRS / GMS / Mingledorff's = share gains, ~$50B+ Pro TAM</td><td>Acquisitions dilute margin; integration + goodwill risk ($22B)</td></tr>
+              <tr><td>~$12–13B FCF, ~2.9% yield, $15B buyback ready to restart</td><td>Payout ~74% of FCF; buyback still paused; equity thin</td></tr>
+              <tr><td>Best-in-class operator, 25% ROIC, scale / supply-chain moat</td><td>Operating margin down ~200 bps from FY2023 peak; SG&amp;A won't stop growing</td></tr>
+              <tr><td>Multiple already de-rated from 28&times; → 22&times;</td><td>Still ~22&times; / 4% FCF yield with 0% earnings growth — not a value price</td></tr>
+              <tr><td>Tariff refunds ($685M in Q2) aided margin</td><td>That tailwind is non-recurring; tariffs net a cost headwind</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">11. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Quarterly comps</strong> — need transactions to turn positive to confirm real demand recovery (next prints: Q3 FY2026 ~Nov 2026, Q4 ~Feb 2027).</li>
+          <li><strong>Mortgage rates / existing-home sales</strong> — the single biggest external driver of big-ticket and Pro remodel demand.</li>
+          <li><strong>Operating margin trajectory</strong> — watch SG&amp;A growth vs sales; FY2026 guide is ~12.4–12.6%. Stabilization = thesis working.</li>
+          <li><strong>Buyback resumption</strong> — signal that leverage is normalized and management sees the balance sheet as safe; meaningful EPS tailwind.</li>
+          <li><strong>SRS / GMS / Mingledorff's</strong> — organic growth and margin of the distribution segment; synergy realization.</li>
+          <li><strong>Tariff / IEEPA developments</strong> — refunds vs new cost pressure; sourcing exposure (China, Mexico).</li>
+          <li><strong>FY2027 guidance (Feb 2027)</strong> — the market's real referendum on whether the recovery is here.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">12. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/354950/000162828026058715/hd-20260802.htm">10-Q Q2 FY2026</a> — period ended Aug 2, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm">10-K FY2025</a> — period ended Feb 1, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/354950/000035495025000085/hd-20250202.htm">10-K FY2024</a> — period ended Feb 2, 2025</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/354950/000035495026000026/hd_exhibit991x02012026.htm">Q4 &amp; FY2025 earnings release</a> (Feb 24, 2026)</li>
+          <li><a href="https://ir.homedepot.com/news-releases/2026/05-19-2026-110111934">Q1 FY2026 earnings release</a> (May 19, 2026)</li>
+          <li><a href="https://ir.homedepot.com/">Home Depot Investor Relations</a></li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000354950&type=10-K">SEC EDGAR — all HD filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Home Depot SEC filings and earnings releases; fiscal year ends the Sunday nearest Jan 31 (FY2025 ended Feb 1, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

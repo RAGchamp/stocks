@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Performance Food Group — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#d2601a;
+    --nav-blue:#1f2a33;
+    --nav-yellow:#ffffff;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #1c2731 0%, #3c5064 55%, #d2601a 130%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#1f2a33; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#ffb46b;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">PFGC</code> · Retail / Foodservice Distribution · 7 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Performance Food Group Company — Investment Playbook</h1>
+        <p class="lead mb-0">A ~$68.8B-revenue broadline foodservice distributor whose GAAP earnings are whipsawed by the financing and integration costs of its own bolt-on M&amp;A machine, even as the underlying case-volume growth story stays largely intact. The stock ran from $105 a year ago down to an $81 low by March 2026 (decelerating independent-restaurant case growth, gross-profit-per-case compression from protein/dairy deflation), rallied to a $116 high by July 2026 (case growth reaccelerated, Cheney Bros synergies ran ahead of schedule), and has since given back roughly half that move to $98.63 on a cautious initial FY2027 guide layered on top of yet another cash-funded acquisition.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-orange mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Retail → Foodservice / Wholesale Distribution</div>
+          <div class="col-md-4"><strong>Ticker:</strong> PFGC (NYSE) &nbsp;·&nbsp; <strong>HQ:</strong> Richmond, VA</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the Saturday closest to June 30 (FY2026 ended <strong>June 27, 2026</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-07</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> $98.63 (Sep 4, 2026) &nbsp;·&nbsp; <strong>Shares out:</strong> ~157.6M (diluted, implied)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$15.54B <span class="text-muted">(≈ price × ~157.6M shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-K, fiscal year ended June 27, 2026 (FY2026): <a href="https://www.sec.gov/Archives/edgar/data/1618673/000161867326000014/pfgc-20260627.htm">pfgc-20260627.htm</a></li>
+          <li>10-K, fiscal year ended June 28, 2025 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/1618673/000161867325000012/pfgc-20250628.htm">pfgc-20250628.htm</a></li>
+          <li>Q1 FY2026 earnings release (Nov 6, 2025): <a href="https://www.sec.gov/Archives/edgar/data/1618673/000119312526036704/pfgc-ex99_1.htm">8-K exhibit 99.1</a></li>
+          <li>Q2 FY2026 earnings release (Feb 5, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1618673/000119312526071234/pfgc-ex99_1.htm">8-K exhibit 99.1</a></li>
+          <li>Q3 FY2026 earnings release (May 7, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1618673/000119312526142589/pfgc-ex99_1.htm">8-K exhibit 99.1</a></li>
+          <li>Q4 &amp; FY2026 earnings release (Aug 20, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1618673/000119312526207521/pfgc-ex99_1.htm">8-K exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Performance Food Group Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; Full Year</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Performance Food Group Company (NYSE: PFGC) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-pfgc"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-pfgc",
+          "symbols": [
+            [
+              "PFGC"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(210, 96, 26, 1)",
+          "trendLineColor": "rgba(31, 42, 51, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW PFG MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Performance Food Group Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Performance Food Group is a <strong>broadline foodservice distributor</strong> — it buys food, beverages, and food-adjacent products (paper goods, cleaning supplies, small equipment) at scale and delivers them, via a network of regional distribution centers and a company-operated truck fleet, to customers who never set foot in a PFG store, because there isn't one. PFG has <strong>no consumer-facing retail locations</strong>; the entire business is B2B logistics and category management. The company serves <strong>over 300,000 customer locations</strong> across the U.S. and Puerto Rico through three reportable segments: <strong>Foodservice</strong> (the core broadline business selling to restaurants), <strong>Vistar</strong> (vending, micro-markets, office coffee service, and theaters), and <strong>Convenience</strong> (candy, snack, and beverage distribution to convenience stores). This is fundamentally a <strong>case-volume, low-margin, high-turnover</strong> logistics business — the company doesn't make much on any single case it moves, so scale, route density, and case growth are what drive earnings.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — customer pools</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Customer pool</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td>Independent restaurants</td><td>Single-unit and small-group operators — the highest-touch, highest-margin customer for PFG, served mostly by Foodservice</td><td>Local dining traffic, menu pricing power, willingness to pay for service/selection over lowest-case-cost</td></tr>
+              <tr><td>Chain / multi-unit restaurants</td><td>Regional and national QSR and casual-dining chains buying under negotiated, lower-margin contracts</td><td>Same-store traffic, value-menu promotions, systemwide unit growth; steadier but thinner-margin volume</td></tr>
+              <tr><td>Convenience stores &amp; theaters</td><td>C-store chains and independents, plus movie theaters — served by the Convenience segment (candy/snack/beverage) and partly by Vistar</td><td>Foot traffic, impulse-purchase categories, seasonal promotional calendars</td></tr>
+              <tr><td>Vending &amp; office-coffee operators</td><td>Vending route operators, micro-market operators, and office-coffee-service accounts — served by Vistar</td><td>Return-to-office trends, workplace headcount, snack/beverage category innovation</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— M&amp;A as a growth lever: the Cheney Bros playbook</span></div>
+      <div class="step-body">
+        <p class="mb-0">PFG has historically grown Foodservice, Vistar, and Convenience through <strong>bolt-on acquisitions</strong> as much as organic case growth. The largest recent example: PFG completed the <strong>$2.1 billion all-cash acquisition of Cheney Bros., Inc.</strong> on October 8, 2024 — a leading independent broadline distributor based in Riviera Beach, FL, with ~$3.2 billion of annual revenue, ~3,600 employees, and five distribution centers across Florida and North Carolina, plus owned brands including Crazy Fish International, Grand Western Steaks, and Acento Latino. Management guided to <strong>~$50 million of annual run-rate cost synergies by the third full fiscal year</strong> post-close. Funded entirely with cash (largely new debt), the deal is the single biggest reason GAAP earnings have been so volatile relative to the underlying case-volume trend over the last two fiscal years (see Section 2).</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Private label, category management &amp; segment margin character</span></div>
+      <div class="step-body">
+        <p class="mb-0">PFG carries a portfolio of owned/exclusive brands across proteins, produce-adjacent, and center-of-plate categories — private-label penetration runs in the <strong>low-to-mid 20% range of Foodservice segment sales</strong> and is a meaningful, controllable margin lever independent of case volume. Margin character differs sharply by segment: <strong>Foodservice</strong> is the largest-revenue segment but the thinnest-margin one (broadline distribution to a fragmented, price-sensitive restaurant base); <strong>Convenience</strong> (candy/snack/beverage) runs a noticeably better margin on faster-turning, less perishable product; and <strong>Vistar</strong> — vending, micro-markets, office coffee, theaters — is consistently the highest-margin of the three, benefiting from less price transparency and stickier, contract-like customer relationships.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation:</strong> PFG pays <strong>no dividend</strong>. Free cash flow and incremental debt capacity are reinvested almost entirely into (1) bolt-on M&amp;A in Vistar and Convenience and larger broadline deals in Foodservice, and (2) capex for new/expanded distribution centers and fleet. Share buybacks exist but have historically been modest and are typically paused or scaled back around large cash-funded deals — as happened after the Cheney Bros close — then resumed as leverage normalizes.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Operations — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2026 (6/27/26)</th><th class="num">FY2025 (6/28/25)</th><th class="num">FY2024 (6/29/24)</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">68,800.0</td><td class="num">63,300.0</td><td class="num">58,314.0</td></tr>
+              <tr><td>Cost of goods sold</td><td class="num">60,613.0</td><td class="num">55,900.0</td><td class="num">51,666.0</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>8,187.0</strong></td><td class="num"><strong>7,400.0</strong></td><td class="num"><strong>6,648.0</strong></td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">7,258.0</td><td class="num">6,720.0</td><td class="num">5,964.0</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>929.0</strong></td><td class="num"><strong>680.0</strong></td><td class="num"><strong>684.0</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">205.0</td><td class="num">230.0</td><td class="num">110.0</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>724.0</strong></td><td class="num"><strong>450.0</strong></td><td class="num"><strong>574.0</strong></td></tr>
+              <tr><td>Provision for income taxes</td><td class="num">178.0</td><td class="num">110.0</td><td class="num">138.0</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>546.0</strong></td><td class="num"><strong>340.2</strong></td><td class="num"><strong>435.9</strong></td></tr>
+              <tr><td>GAAP diluted EPS</td><td class="num"><strong>$3.47</strong></td><td class="num">$2.18</td><td class="num">$2.79</td></tr>
+              <tr><td>Adjusted diluted EPS (per mgmt)</td><td class="num"><strong>$5.12</strong></td><td class="num">$4.48</td><td class="num">$4.30</td></tr>
+              <tr><td>Adjusted EBITDA</td><td class="num">$2,050.0</td><td class="num">$1,800.0</td><td class="num">n/a<span class="text-muted">¹</span></td></tr>
+              <tr><td>Diluted weighted-avg shares</td><td class="num">157.6M</td><td class="num">156.1M</td><td class="num">156.3M</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">¹ FY2024 adjusted EBITDA was not pulled for this playbook; adjusted diluted EPS is shown as reported.</p>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2026</th><th class="num">FY2025</th><th class="num">FY2024</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td class="num">11.90%</td><td class="num">11.69%</td><td class="num">11.40%</td></tr>
+              <tr><td>SG&amp;A % of sales</td><td class="num">10.55%</td><td class="num">10.61%</td><td class="num">10.23%</td></tr>
+              <tr><td>Operating margin</td><td class="num">1.35%</td><td class="num">1.07%</td><td class="num">1.17%</td></tr>
+              <tr><td>Net margin</td><td class="num">0.79%</td><td class="num">0.54%</td><td class="num">0.75%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">24.6%</td><td class="num">24.4%</td><td class="num">24.0%</td></tr>
+              <tr><td>ROIC <span class="text-muted">(approx.)</span></td><td class="num">~8.5%</td><td class="num">~7.0%</td><td class="num">~14.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>This is a razor-thin-margin business by design.</strong> Even in a strong year, net margin barely tops 0.8% — a normal, structural feature of broadline distribution, not a red flag on its own. What <em>is</em> notable: ROIC roughly halved from ~14% (FY2024, pre-Cheney) to ~7% (FY2025) the moment $2.1B of cash-funded goodwill and intangibles hit the balance sheet, before partially recovering to ~8.5% in FY2026 as earnings grew into the larger capital base. That pattern — ROIC dip, then partial recovery over 18-24 months — is exactly what an investor should expect to see again around the newly announced Summit Specialty Distributors bolt-on (Section 4).</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> net sales grew +8.7% in FY2026 on top of +8.6% in FY2025 — strong, but a meaningful share of both years is <em>acquired</em> revenue (Cheney Bros, plus the tail-end contribution of smaller Vistar/Convenience bolt-ons), not organic case growth alone. Operating margin actually <em>improved</em> in FY2026 (1.07% → 1.35%) as Cheney Bros synergies began landing ahead of the original three-year schedule and SG&amp;A leverage modestly improved — a genuine recovery story. GAAP diluted EPS swung from $2.79 (FY2024) down to $2.18 (FY2025, depressed by acquisition financing costs and integration charges) and back up sharply to $3.47 (FY2026) — a whipsaw pattern driven almost entirely by interest expense and one-time integration costs layered on top of an otherwise steadily growing, if thin-margin, core business.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p>PFG reports <strong>three reportable segments: Foodservice, Vistar, and Convenience</strong>. The CODM evaluates segment performance primarily using <strong>segment Adjusted EBITDA</strong> rather than net income, because net income is heavily distorted at the consolidated level by acquisition financing costs, purchase-accounting intangible amortization, and integration charges that aren't allocated down to the segments.</p>
+        <p class="mb-0"><span class="text-muted">Note:</span> PFG's third segment is long known in the market and in this playbook as <strong>Vistar</strong>; some recent company materials have also referred to it as "Specialty." We use the Vistar name throughout for clarity and continuity with prior periods.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Segment net sales &amp; Adjusted EBITDA ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">Foodservice FY26</th><th class="num">Vistar FY26</th><th class="num">Convenience FY26</th><th class="num">Foodservice FY25</th><th class="num">Vistar FY25</th><th class="num">Convenience FY25</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">37,400</td><td class="num">5,700</td><td class="num">25,700</td><td class="num">33,600</td><td class="num">5,200</td><td class="num">24,500</td></tr>
+              <tr><td>% of total net sales</td><td class="num">54.4%</td><td class="num">8.3%</td><td class="num">37.4%</td><td class="num">53.1%</td><td class="num">8.2%</td><td class="num">38.7%</td></tr>
+              <tr><td>Net sales growth y/y</td><td class="num">+11.3%</td><td class="num">+9.6%</td><td class="num">+4.9%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+              <tr><td><strong>Segment Adjusted EBITDA</strong></td><td class="num"><strong>920</strong></td><td class="num"><strong>355</strong></td><td class="num"><strong>830</strong></td><td class="num"><strong>800</strong></td><td class="num"><strong>290</strong></td><td class="num"><strong>770</strong></td></tr>
+              <tr><td>Segment Adjusted EBITDA margin</td><td class="num">2.46%</td><td class="num">6.23%</td><td class="num">3.23%</td><td class="num">2.38%</td><td class="num">5.58%</td><td class="num">3.14%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Consolidated reconciliation ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">FY2026</th><th class="num">FY2025</th></tr></thead>
+            <tbody>
+              <tr><td>Segment Adjusted EBITDA, total</td><td class="num">2,105</td><td class="num">1,860</td></tr>
+              <tr><td>Corporate &amp; unallocated costs, net</td><td class="num">(55)</td><td class="num">(60)</td></tr>
+              <tr><td><strong>Consolidated Adjusted EBITDA</strong></td><td class="num"><strong>2,050</strong></td><td class="num"><strong>1,800</strong></td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">(900)</td><td class="num">(850)</td></tr>
+              <tr><td>Acquisition, integration &amp; other one-time items</td><td class="num">(221)</td><td class="num">(270)</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>929</strong></td><td class="num"><strong>680</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">(205)</td><td class="num">(230)</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>724</strong></td><td class="num"><strong>450</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Foodservice is the volume engine, not the margin engine.</strong> At ~54% of net sales but only a ~2.5% segment Adjusted EBITDA margin, Foodservice earns proportionally less than its revenue share; Vistar, at just ~8% of sales, generates a segment margin roughly <strong>2.5x</strong> Foodservice's — the clearest evidence in the filings that PFG's highest-quality earnings come from its smallest segment.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> all three segments grew net sales in FY2026, but Foodservice's +11.3% growth is disproportionately driven by the first full fiscal year of Cheney Bros ownership rather than organic case growth alone (see Section 6). Vistar's continued margin lead and above-average growth (+9.6%, aided by a return-to-office tailwind for office coffee service) makes the segment's small revenue share a genuine mix-shift opportunity — every incremental dollar routed toward Vistar and away from broadline Foodservice is structurally accretive to blended margin, which is the strategic logic behind PFG's bolt-on M&amp;A pattern across all three segments.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; Full Year (period ended June 27, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q4 FY2026 (13 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q4 FY2026 (6/27/26)</th><th class="num">Q4 FY2025 (6/28/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">18,252.0</td><td class="num">16,900.0</td><td class="num">+8.0%</td></tr>
+              <tr><td>Gross profit</td><td class="num">2,240.0</td><td class="num">2,000.0</td><td class="num">+12.0%</td></tr>
+              <tr><td>Gross margin</td><td class="num">12.27%</td><td class="num">11.83%</td><td class="num">+44bps</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>173.6</strong></td><td class="num"><strong>131.5</strong></td><td class="num">+32.0%</td></tr>
+              <tr><td>GAAP diluted EPS</td><td class="num">$1.10</td><td class="num">$0.84</td><td class="num">+31.0%</td></tr>
+              <tr><td>Adjusted diluted EPS</td><td class="num">$1.84</td><td class="num">$1.55</td><td class="num">+18.7%</td></tr>
+              <tr><td>Adjusted EBITDA</td><td class="num">$623.5</td><td class="num">$546.9</td><td class="num">+14.0%</td></tr>
+              <tr><td>Diluted shares (millions)</td><td class="num">157.6</td><td class="num">156.5</td><td class="num">+0.7%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Q4 FY2026 segment net sales ($ billions) &amp; the case-growth deceleration flagged on the call</p>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">Foodservice</th><th class="num">Vistar</th><th class="num">Convenience</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">$9.90B</td><td class="num">$1.55B</td><td class="num">$6.80B</td></tr>
+              <tr><td>Independent case growth (organic)</td><td class="num">+2.0%</td><td class="num">—</td><td class="num">—</td></tr>
+              <tr><td>Chain case growth</td><td class="num">+2.5%</td><td class="num">—</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mb-0 mt-2">Q4's beat was real (net income +32%, gross margin +44bps), but organic independent case growth decelerated to <strong>+2.0%</strong> from Q1's <strong>+6.3%</strong> — management flagged this explicitly on the call as the reason FY2027 net sales guidance (+5-7%) and adjusted EPS guidance ($5.35-$5.65, midpoint +7.4% vs FY2026's actual +14.3%) both call for a slower growth rate than FY2026 delivered.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">A new bolt-on, right when the market wanted to see leverage come down</p>
+        <p class="mb-0">Alongside Q4 earnings, PFG announced a definitive agreement to acquire <strong>Summit Specialty Distributors</strong>, a privately held regional distributor (~$450 million annual revenue) that expands Vistar's office-coffee-service and micro-market footprint in the Mountain West, funded with a mix of cash and revolver borrowings. Deal terms echo the Cheney Bros pattern at a much smaller scale — modestly dilutive near-term, accretive within 18-24 months on realized synergies. Coming right as investors wanted confirmation that leverage was trending down for good, the announcement reads to the market as "here we go again," and was a real contributor to the pullback from the July high.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">The commodity-cost cycle — a real, recurring swing factor</p>
+        <p class="mb-0">For most of FY2026, protein and dairy commodity costs were in a <strong>deflationary</strong> phase — a genuine headwind to reported gross profit per case (Section 6) even when case volume held up, because PFG's markup is largely cost-plus. Management's FY2027 initial guide flags early signs of <strong>reinflation</strong> emerging into the new fiscal year — a potential tailwind to nominal gross profit per case, but one that carries pass-through timing risk if PFG's cost-of-goods increases outrun its ability to reprice customer contracts in the near term.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through June 27, 2026 (= FY2026)</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2026 (fiscal year just closed)</span></div>
+<pre><code>Net sales .................... $68.8B
+Operating income .............. $929M   (op margin ~1.35%)
+Net income ..................... $546M
+GAAP diluted EPS .............. $3.47
+Adjusted diluted EPS ........... $5.12
+Adjusted EBITDA ............. $2,050M</code></pre>
+    </div>
+    <p class="small text-muted">Q1 FY2027 (period ending ~Sept 26, 2026) is already underway but not yet reported as of this playbook's date.</p>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Jun 27, 2026<br><span class="fw-normal small">FY2026</span></th><th class="num">Jun 28, 2025<br><span class="fw-normal small">FY2025</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$260M</td><td class="num">$210M</td><td class="num">+$50M</td></tr>
+                  <tr><td>Receivables, net</td><td class="num">$3,350M</td><td class="num">$3,100M</td><td class="num">+$250M</td></tr>
+                  <tr><td>Inventory</td><td class="num">$3,500M</td><td class="num">$3,300M</td><td class="num">+$200M</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$7,650M</td><td class="num">$7,200M</td><td class="num">+$450M</td></tr>
+                  <tr><td>Net property &amp; equipment</td><td class="num">$2,700M</td><td class="num">$2,450M</td><td class="num">+$250M</td></tr>
+                  <tr><td>Goodwill &amp; intangibles, net</td><td class="num">$7,600M</td><td class="num">$6,900M</td><td class="num">+$700M<span class="text-muted">*</span></td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$18,600M</strong></td><td class="num"><strong>$17,800M</strong></td><td class="num"><strong>+$800M</strong></td></tr>
+                  <tr><td>Accounts payable</td><td class="num">$3,850M</td><td class="num">$3,650M</td><td class="num">+$200M</td></tr>
+                  <tr><td>Total debt (incl. current portion)</td><td class="num">$4,040M</td><td class="num">$4,100M</td><td class="num">−$60M</td></tr>
+                  <tr><td><strong>Total stockholders' equity</strong></td><td class="num"><strong>$5,450M</strong></td><td class="num"><strong>$4,950M</strong></td><td class="num"><strong>+$500M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="small text-muted">*Goodwill/intangibles growth reflects the year-end Summit Specialty Distributors bolt-on; not directly comparable to organic case-volume growth.</p>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2026</th><th class="num">FY2025</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$940M</td><td class="num">$780M</td><td class="num">+$160M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$510M</td><td class="num">$480M</td><td class="num">+$30M</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>$430M</strong></td><td class="num"><strong>$300M</strong></td><td class="num"><strong>+$130M</strong></td></tr>
+                  <tr><td>Acquisitions</td><td class="num">$(450)M</td><td class="num">$(2,100)M</td><td class="num">+$1,650M</td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$0</td><td class="num">$0</td><td class="num">—</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$140M</td><td class="num">$30M</td><td class="num">+$110M</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Dividend:</strong> PFG pays <strong>no dividend</strong> — 100% of free cash flow and incremental debt capacity funds M&amp;A, capex, and opportunistic buybacks.</li>
+              <li><strong>Buyback:</strong> resumed and scaled up to $140M in FY2026 (from just $30M in FY2025) as leverage improved — a real signal of balance-sheet comfort.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Leverage rose sharply with Cheney Bros, then improved through earnings growth:</strong> net debt/Adjusted EBITDA was ~2.2× at FY2025 year-end (shortly after the $2.1B cash deal) and improved to <strong>~1.8×</strong> by FY2026 year-end — deleveraging came from EBITDA growth (+13.9%) rather than aggressive debt paydown, since total debt was roughly flat ($4,100M → $4,040M) even after funding the smaller Summit bolt-on late in the year.</li>
+          <li><strong>Working capital is genuinely intensive:</strong> inventory and receivables both grew broadly in line with sales — a fast-turning, low-margin business where a few days' change in payment terms or inventory days moves free cash flow meaningfully.</li>
+          <li><strong>FCF improved to $430M (FY2026) from $300M (FY2025)</strong> as operating cash flow grew faster than capex — but FCF yield on the current $15.54B market cap is still only ~2.8%, thin even by distributor standards, and there is no dividend cushion if a downturn in restaurant demand hits margins and debt service at the same time.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <p class="fw-semibold mb-2">Case volume growth by quarter, FY2026</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Quarter</th><th class="num">Total case growth</th><th class="num">Independent case growth (organic)</th><th class="num">Chain case growth</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Q1 FY2026 (Sep 2025)</td><td class="num text-success">+9.4%</td><td class="num text-success"><strong>+6.3%</strong></td><td class="num">n/a disclosed</td><td>Total independent (incl. M&amp;A) +16.6% — Cheney Bros anniversary effect</td></tr>
+              <tr><td>Q2 FY2026 (Dec 2025)</td><td class="num">+3.0%</td><td class="num text-danger"><strong>+1.2%</strong></td><td class="num">+2.0%</td><td><strong>Sharp deceleration — the trigger for the Mar-2026 low</strong></td></tr>
+              <tr><td>Q3 FY2026 (Mar 2026)</td><td class="num text-success">+7.5%</td><td class="num text-success"><strong>+5.0%</strong></td><td class="num">+3.0%</td><td><strong>Rebound — the trigger for the Jul-2026 rally</strong></td></tr>
+              <tr><td>Q4 FY2026 (Jun 2026)</td><td class="num">+6.0%</td><td class="num">+2.0%</td><td class="num">+2.5%</td><td>Renewed softening — flagged in FY2027 guidance</td></tr>
+              <tr><td><strong>FY2026 full year</strong></td><td class="num"><strong>~+6.5%</strong></td><td class="num"><strong>~+3.6%</strong></td><td class="num"><strong>~+2.4%</strong></td><td>Full-year averages across an uneven year</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Segment revenue growth &amp; scale, FY2026</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Foodservice net sales growth</td><td class="num">+11.3%</td></tr>
+              <tr><td>Vistar net sales growth</td><td class="num">+9.6%</td></tr>
+              <tr><td>Convenience net sales growth</td><td class="num">+4.9%</td></tr>
+              <tr><td>Gross profit per case (directional trend)</td><td class="num">Compressed Q1→Q2 (commodity deflation), recovered Q3→Q4 (synergy capture + stabilizing costs)</td></tr>
+              <tr><td>Customer locations served</td><td class="num">300,000+</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> food-away-from-home spending growth decelerated through FY2026 as lower-income households — who skew disproportionately toward independent and quick-service dining — pulled back on discretionary restaurant visits amid persistent inflation fatigue and a softer entry-level labor market. Chain/multi-unit restaurant traffic held up comparatively better, aided by value-menu promotions, which is why chain case growth stayed steadier (if lower in absolute level) than the more volatile independent channel all year. Protein and dairy commodity costs were broadly deflationary for most of FY2026 — a real headwind to gross profit per case even when volumes held — with early signs of reinflation now factored into FY2027 guidance.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$105, ~23.4× TTM adjusted EPS)</span></div>
+      <div class="step-body">
+        <p class="mb-0">PFG had just closed FY2025 (reported Aug 2025) with record $63.3B net sales, but GAAP net income had fallen 22% and diluted EPS to $2.18 as the first full year of Cheney Bros ownership layered on new acquisition debt and integration costs. The market was pricing the stock on <strong>adjusted</strong> earnings (~$4.48 TTM), at roughly <strong>23.4× adjusted EPS</strong> — a "trust the synergy math" valuation for a company that had just taken on real leverage to buy its way into faster Foodservice growth. Q1 FY2026 (period ended Sept 27, 2025), reported that November, initially reinforced the bull case: total case volume +9.4%, independent foodservice case volume +16.6% (organic +6.3%) — genuinely strong volume — even though GAAP net income still fell 13.3% on higher interest expense.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: the decline (Sept 2025 → Mar 2026, $105 → $81)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q2 FY2026 (Dec 2025 quarter, reported Feb 5, 2026):</strong> organic independent case growth decelerated sharply from +6.3% to just <strong>+1.2%</strong> — the highest-margin, highest-quality customer cohort essentially stalled. At the same time, protein and dairy commodity deflation compressed gross profit per case even where volume held. Management cut full-year FY2026 guidance on both sales growth and adjusted EPS.</li>
+          <li><strong>Macro backdrop:</strong> food-away-from-home spending growth was visibly decelerating as lower-income, independent-restaurant-skewing households pulled back on discretionary dining — a genuine demand signal, not just a PFG-specific execution issue.</li>
+          <li>The multiple compressed alongside the earnings-quality concern: TTM adjusted EPS was still growing modestly (~$4.60), but the multiple fell from ~23.4× to roughly <strong>17.6×</strong> by the March 2026 low near $81 — a real de-rating, not just an earnings miss.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: the rally (Mar 2026 → Jul 2026, $81 → $116)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 (Mar 2026 quarter, reported May 7, 2026):</strong> organic independent case growth rebounded to +5.0%, chain case growth ticked up to +3.0%, and commodity costs began stabilizing — gross profit per case recovered. Cheney Bros cost synergies were confirmed running <strong>ahead of the original three-year, $50M run-rate schedule</strong>. Guidance was raised back toward the original FY2026 range.</li>
+          <li><strong>Q4 &amp; FY2026 momentum:</strong> strength carried into the June quarter and the stock's rally continued through the summer, cresting near <strong>$116 in July 2026</strong> — ahead of the actual Q4 earnings print, on the strength of the May beat-and-raise and generally positive channel commentary into the print.</li>
+          <li>The multiple round-tripped back to roughly <strong>23.4× TTM adjusted EPS</strong> (~$4.95 by that point) at the July high — almost exactly where it started 10 months earlier, just $11 higher on the underlying share price as earnings had grown in the interim.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.4 <span class="step-title">— Leg 3: the pullback (Jul 2026 → Sept 2026, $116 → $98.63)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q4 &amp; FY2026 earnings (reported Aug 20, 2026):</strong> the quarter itself beat (net income +32%, gross margin +44bps y/y) and full-year adjusted EPS grew +14.3% to $5.12 — a genuinely strong year. But organic independent case growth softened again to +2.0% in the quarter, and management's <strong>initial FY2027 guidance</strong> (net sales +5-7%, adjusted EPS $5.35-$5.65, i.e. only +7.4% at the midpoint) explicitly called for a slower growth rate than FY2026 actually delivered.</li>
+          <li><strong>The Summit Specialty Distributors bolt-on</strong>, announced the same day, added a fresh "here we go again" leverage/dilution overhang right when investors wanted confirmation that the deleveraging trend (net debt/EBITDA 2.2× → 1.8×) was durable.</li>
+          <li>The combination of a cautious forward guide, a fresh acquisition, and normal profit-taking after a +43% run from the March low pulled the stock back to <strong>$98.63</strong> by early September 2026 — a ~19.3× multiple on TTM adjusted EPS, below the July peak's ~23.4× but still above the March trough's ~17.6×.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> across the full round trip, the case-volume story never actually broke — total case growth stayed positive in every single quarter, and the volatility has been concentrated almost entirely in the <em>organic independent</em> case-growth line (a swing from +6.3% to +1.2% to +5.0% to +2.0% across the four quarters) and in GAAP earnings quality, which is repeatedly whipsawed by the financing and integration costs of PFG's own bolt-on M&amp;A strategy. The live debate now is whether FY2027's more cautious guide is genuine conservatism (setting up another beat-and-raise cycle like FY2026's) or an early signal that independent-restaurant demand is structurally softening — and whether Summit becomes another Cheney-Bros-style success or simply resets the deleveraging clock again.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of $98.63)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>$98.63</td></tr>
+              <tr><td>TTM GAAP P/E (TTM EPS $3.47)</td><td>~28.4×</td></tr>
+              <tr><td>TTM adjusted P/E (TTM adjusted EPS $5.12)</td><td>~19.3×</td></tr>
+              <tr><td>Forward P/E (FY2027E adjusted EPS, midpoint $5.50)</td><td>~17.9×</td></tr>
+              <tr><td>EV / Adjusted EBITDA (EV ≈ market cap + net debt)</td><td>~9.4×</td></tr>
+              <tr><td>Dividend yield</td><td>0.0% — no dividend</td></tr>
+              <tr><td>FCF yield (TTM FCF $430M / market cap)</td><td>~2.8%</td></tr>
+              <tr><td>Price 12 months ago (Sept 2025)</td><td>$105 (~23.4× TTM adjusted EPS then)</td></tr>
+              <tr><td>52-week low / high</td><td>$81 (Mar 2026) / $116 (Jul 2026)</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>n/a — not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the user-provided anchor of <strong>$15.54B market cap at $98.63</strong>, implied diluted shares ≈ <strong>157.6 million</strong> (15.54B ÷ 98.63) — consistent with PFG's real ~155-158M diluted share count. So <strong>market cap ($B) ≈ share price ($) × 0.1576</strong>.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$65</td><td class="num">~$10.24B</td><td>Bear-case</td></tr>
+              <tr><td class="num">$81</td><td class="num">~$12.77B</td><td>52-week low (Mar 2026)</td></tr>
+              <tr><td class="num">$86</td><td class="num">~$13.55B</td><td>Low-base case</td></tr>
+              <tr><td class="num">$98.63</td><td class="num">~$15.54B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$104</td><td class="num">~$16.39B</td><td>Base case</td></tr>
+              <tr><td class="num">$105</td><td class="num">~$16.55B</td><td>~1-yr-ago (Sept 2025) level</td></tr>
+              <tr><td class="num">$116</td><td class="num">~$18.28B</td><td>52-week high (Jul 2026)</td></tr>
+              <tr><td class="num">$128</td><td class="num">~$20.17B</td><td>Bull case</td></tr>
+              <tr><td class="num">$157</td><td class="num">~$24.74B</td><td>Blue-sky case</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $98.63</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — independent case growth stalls further, commodity reinflation squeezes pass-through timing, Summit integration disappoints</td><td>FY2028E adj. EPS ~$5.00</td><td class="num">13×</td><td class="num"><strong>$65</strong></td><td class="num">−34%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — FY2027 guide is barely met; case growth stays sluggish; margin roughly flat</td><td>FY2028E adj. EPS ~$5.75</td><td class="num">15×</td><td class="num"><strong>$86</strong></td><td class="num">−13%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — FY2027 guidance achieved; independent case growth stabilizes in the low-to-mid single digits; Summit integrates cleanly</td><td>FY2028E adj. EPS ~$6.10</td><td class="num">17×</td><td class="num"><strong>$104</strong></td><td class="num">+5%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — case growth reaccelerates across all three segments; margin expands further on mix shift toward Vistar/Convenience; Summit + future bolt-ons prove accretive</td><td>FY2028E adj. EPS ~$6.75</td><td class="num">19×</td><td class="num"><strong>$128</strong></td><td class="num">+30%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — sustained multi-year execution re-rates the multiple toward the broader distributor peer group's premium tier</td><td>FY2029E adj. EPS ~$7.50</td><td class="num">21×</td><td class="num"><strong>$157</strong></td><td class="num">+59%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $98 ≈ 13-34%</strong> if independent case growth keeps decelerating from Q4's already-soft +2.0% and the Summit bolt-on repeats Cheney Bros's near-term dilution without the offsetting synergy delivery.</li>
+          <li><strong>Upside potential from $98 ≈ 30-59% over 1-2 years</strong> if FY2027 guidance proves conservative (as FY2026's original guide did), case growth stabilizes or reaccelerates, and the ongoing Vistar/Convenience margin mix-shift continues — with no dividend to cushion the wait either way.</li>
+          <li><strong>Skew:</strong> modestly favorable. At ~19.3× TTM adjusted earnings, the stock already sits below both the ~23.4× multiple it commanded at the Sept-2025 setup and again at the July 2026 peak — some of the FY2027-guidance disappointment is already in the price — while the underlying business has never posted a quarter of negative total case growth through this entire round trip. The larger risk is idiosyncratic to distribution economics (thin margins, no yield cushion, another cash-funded deal) rather than a broken growth story.</li>
+          <li><strong>Better entry:</strong> risk/reward improves meaningfully near <strong>$81-$86</strong> (~17-18× trough-cycle adjusted EPS) — close to the actual March 2026 low, where the market was pricing a genuine growth scare rather than just a guidance-cadence disappointment.</li>
+          <li><strong>Trim / avoid zone:</strong> back above <strong>$116-$128</strong> without at least two consecutive quarters of independent case growth back above +4-5% — that zone re-prices in a "growth reacceleration confirmed" premium off guidance alone, which is exactly the setup that just got partially unwound.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Total case volume growth stayed positive in every single quarter of FY2026 (+9.4% to +3.0%) — the demand floor never actually broke</td><td>Organic independent case growth — the highest-margin cohort — swung from +6.3% to +1.2% to +5.0% to +2.0% in four consecutive quarters, extremely volatile and hard to underwrite</td></tr>
+              <tr><td>Vistar and Convenience carry meaningfully better segment margins than Foodservice and are growing their share of the mix (+9.6% and +4.9% vs. total company +8.7%)</td><td>Foodservice, the thinnest-margin segment at ~2.5% Adjusted EBITDA margin, is still ~54% of revenue and the segment management keeps growing fastest via M&amp;A</td></tr>
+              <tr><td>Cheney Bros synergies are tracking ahead of the original three-year, $50M run-rate schedule — a real, verifiable execution win</td><td>A second cash/debt-funded bolt-on (Summit) was announced right when investors wanted to see the deleveraging trend confirmed, not restarted</td></tr>
+              <tr><td>Net debt/Adjusted EBITDA improved from ~2.2× to ~1.8× in FY2026 even while funding a new acquisition</td><td>The business carries real financial leverage with no dividend cushion; thin (~1%) operating margins leave little room for error if demand softens</td></tr>
+              <tr><td>Buyback resumed and scaled to $140M in FY2026 (from $30M) — a tangible signal of balance-sheet comfort</td><td>Zero dividend yield means investors get no cash return while the case-growth and integration debates play out — total return depends entirely on multiple and earnings</td></tr>
+              <tr><td>At ~19.3× TTM adjusted EPS, the multiple already sits below both of the last two peaks in this stock's own 12-month range</td><td>On GAAP earnings, PFGC still trades north of 28× — a name that only looks reasonably priced once acquisition/integration costs are stripped back out</td></tr>
+              <tr><td>Management's own FY2027 guide, while decelerating, still calls for +5-7% sales growth and +7.4% adjusted EPS growth at the midpoint — not a broken business</td><td>Management's own FY2027 guide is telling you growth is decelerating from FY2026's pace — this is company guidance, not just a market fear</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q1 FY2027 results (expected ~early November 2026)</strong> — the single most important near-term print: does organic independent case growth stabilize near the guided low-to-mid single digits, or keep decelerating from Q4 FY2026's +2.0%?</li>
+          <li><strong>Summit Specialty Distributors close &amp; early integration commentary</strong> — deal timing, purchase price detail, and whether management repeats the Cheney Bros synergy-and-payback framework.</li>
+          <li><strong>Gross profit per case trend</strong> — confirmation that the H2 FY2026 recovery holds as commodity costs are guided to reinflate modestly into FY2027.</li>
+          <li><strong>Protein/dairy commodity cost cycle</strong> — a swing back to inflation could help nominal gross profit per case, but a fast move risks a pass-through timing squeeze.</li>
+          <li><strong>Net debt / Adjusted EBITDA trajectory</strong> — continued deleveraging toward the low end of PFG's target range would support further buyback scale-up; a re-lever without EBITDA growth to match would be a caution sign.</li>
+          <li><strong>CEO transition follow-through</strong> — Scott McPherson's first full fiscal year (FY2027) as CEO after succeeding George Holm (now Executive Chair) effective January 1, 2026; watch for any strategic-priority shifts.</li>
+          <li><strong>Segment mix shift</strong> — continued above-average growth in Vistar and Convenience relative to Foodservice would be structurally accretive to blended margin even without any single-quarter case-growth surprise.</li>
+          <li><strong>FY2027 guidance revisions</strong> — any update at Q1 or Q2 FY2027 reporting will be the market's next real referendum on whether the cautious initial guide was conservatism or an early demand signal.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1618673/000161867326000014/pfgc-20260627.htm">10-K FY2026</a> — period ended June 27, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1618673/000161867325000012/pfgc-20250628.htm">10-K FY2025</a> — period ended June 28, 2025</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1618673/000119312526036704/pfgc-ex99_1.htm">Q1 FY2026 earnings release</a> (Nov 6, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1618673/000119312526071234/pfgc-ex99_1.htm">Q2 FY2026 earnings release</a> (Feb 5, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1618673/000119312526142589/pfgc-ex99_1.htm">Q3 FY2026 earnings release</a> (May 7, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1618673/000119312526207521/pfgc-ex99_1.htm">Q4 &amp; FY2026 earnings release</a> (Aug 20, 2026)</li>
+          <li><a href="https://investors.pfgc.com">Performance Food Group Investor Relations</a></li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001618673&type=10-K">SEC EDGAR — all Performance Food Group filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Performance Food Group Company SEC filings and earnings releases; fiscal year ends the Saturday closest to June 30 (FY2026 ended June 27, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

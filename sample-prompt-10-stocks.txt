@@ -1,0 +1,41 @@
+create DKS-PLAYBOOK.html in C:\Daya\RAGchamp\STOCK-INV-PLAYBOOOK\PLAYBOOKS 
+using "C:\Daya\RAGchamp\STOCK-INV-PLAYBOOOK\INDUSTRY-TEMPLATES\TEMPLATE-INDUSTRY-RETAIL.md" 
+the UI of the html should be similar to "C:\Daya\RAGchamp\STOCK-INV-PLAYBOOOK\PLAYBOOKS\HD-PLAYBOOK.html" . 
+The 10-Q/ 10-K and segment info are as follows . 10-Q
+  https://www.sec.gov/ix?doc=/Archives/edgar/data/1089063/000108906326000036/dks-20260801.htm
+  10-K
+  https://www.sec.gov/ix?doc=/Archives/edgar/data/1089063/000108906326000007/dks-20260131.htm
+  segment info
+  17. Segment Reporting - from the above 10-k report
+ 
+  The stock was $221 in Sep-2025, reached $236 by Jun-2026 and since then has declined to $140 by Sep-3-2026. Its M-cap is $12.45 billion 
+  for the stock price $140.
+  
+ 
+Using the logic file:///C:/Daya/RAGchamp/STOCK-INV-PLAYBOOOK/LOGIC/LOGIC-POC-6-STOCKS-RANKING.html , 
+this file "C:\Daya\RAGchamp\STOCK-INV-PLAYBOOOK\watchlist.html" that has watchlist stocks and have SEC links 
+the json file that has my watchlist info "C:\Daya\RAGchamp\STOCK-INV-PLAYBOOOK\watchlist.json" . 
+Build playbook for the 2 Retail industry stocks shown below, there 1 year story is given.
+the naming convention of each stock should be ticker-PLAYBOOK.html .
+  
+
+GAP
+The stock was at $25 1 year back , fell to $29 by Oct-2025, jumped to $28 by Feb-2026, then again dropped to $19 by Jul-2026
+and has since gone up to $22.43 with M-cap of $7.88 billions.
+
+NXH
+The stock was $10 1 year back and has steadily declined to $4 with M-cap of $0.57 billions
+
+Below are two leading Chineese online retailers.Develop playbooks for them.
+The format should be similar to "C:\Daya\RAGchamp\STOCK-INV-PLAYBOOOK\PLAYBOOKS-Retail\WMT-PLAYBOOK.html"
+PDD
+The stock was at $125 1 year back and has steadily declined to $82 last 1 year with M-cap of $117 billions.
+use  this 20-F
+https://www.sec.gov/ix?doc=/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm
+build PDD-PLAYBOOK.html in C:\Daya\RAGchamp\STOCK-INV-PLAYBOOOK\PLAYBOOKS-Retail
+
+BABA
+The stock was at $140 1 year back and has steadily declined to $113 last 1 year with M-cap of $281 billions.
+use this 20-F
+https://www.sec.gov/ix?doc=/Archives/edgar/data/1577552/000119312526231755/baba-20260331.htm
+build BABA-PLAYBOOK.html in C:\Daya\RAGchamp\STOCK-INV-PLAYBOOOK\PLAYBOOKS-Retail

@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopify Inc. — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#95BF47;
+    --nav-blue:#0a1f14;
+    --nav-yellow:#ffffff;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #05130c 0%, #0d3d24 50%, #1c6b3f 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-orange); color:#0a1f14; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:#0d3d24; text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#1f1235; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#1f1235 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#0a1f14; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#95BF47;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill mb-3" style="background:#95BF47;color:#08150d;">Stock Playbook · <code style="background:rgba(0,0,0,.25);">SHOP</code> · Retail → E-commerce / Commerce Platform · 7 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Shopify Inc. — Investment Playbook</h1>
+        <p class="lead mb-0">A Canadian commerce-platform operator that has now completed a near-full round trip: from <strong>$146</strong> a year ago, up to a <strong>52-week high near $162</strong> on a strong holiday season, down to a <strong>$95 low in May 2026</strong> on a growth-deceleration scare layered over a broader software-multiple compression, and back to <strong>$145</strong> today on a sharp Q2 FY2026 reacceleration in GMV/GPV growth and a margin beat. Unlike every other name in this folder, Shopify is a <strong>foreign private issuer</strong> that reports via <strong>Form 40-F</strong> (annual) and <strong>Form 6-K</strong> (quarterly) rather than a 10-K/10-Q, and it monetizes merchants — not shoppers — through subscription software fees and a growing payments/commerce-services stack.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-orange mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Technology-enabled Retail → E-commerce / Commerce Platform (SaaS + Payments)</div>
+          <div class="col-md-4"><strong>Ticker:</strong> SHOP (NYSE &amp; TSX) &nbsp;·&nbsp; <strong>HQ:</strong> Ottawa, Ontario, Canada</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> calendar year, ends Dec 31 (FY2025 ended <strong>Dec 31, 2025</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> Sept 7, 2026</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$145 (Sept 7, 2026) &nbsp;·&nbsp; <strong>Shares out:</strong> ~1.283B combined Class A + Class B (diluted)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$186B <span class="text-muted">(≈ price × ~1.283B shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used</strong> (SEC EDGAR CIK 0001594805):</p>
+        <ul class="small mb-0">
+          <li>Annual Report on Form 40-F, fiscal year ended Dec 31, 2025 (incorporates the Canadian Annual Report, MD&amp;A and audited financial statements by reference): <a href="https://www.sec.gov/Archives/edgar/data/1594805/000159480526000004/shop-20251231x40f.htm">shop-20251231x40f.htm</a></li>
+          <li>Form 6-K, Q3 FY2025 results (Nov 4, 2025): <a href="https://www.sec.gov/Archives/edgar/data/1594805/000159480525000112/shop-2025q3x6k.htm">shop-2025q3x6k.htm</a></li>
+          <li>Form 6-K, Q4 &amp; FY2025 results (Feb 10, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1594805/000159480526000009/shop-2025q4x6k.htm">shop-2025q4x6k.htm</a></li>
+          <li>Form 6-K, Q1 FY2026 results (May 5, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1594805/000159480526000021/shop-2026q1x6k.htm">shop-2026q1x6k.htm</a></li>
+          <li>Form 6-K, Q2 FY2026 results (Aug 4, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1594805/000159480526000033/shop-2026q2x6k.htm">shop-2026q2x6k.htm</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Shopify is a Canadian "foreign private issuer" — it does not file a 10-K or 10-Q with the SEC.</strong> It furnishes an Annual Report on Form 40-F (which incorporates its Canadian MD&amp;A and audited annual financial statements by reference) and quarterly results via Form 6-K. Figures below are transcribed from those filings/releases and cross-checked, but always re-verify against the source documents before acting. Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Shopify Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (Annual Report / 40-F)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter (Form 6-K) &amp; YTD</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Shopify Inc. (NYSE/TSX: SHOP) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-shop"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-shop",
+          "symbols": [
+            [
+              "SHOP"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(149, 191, 71, 1)",
+          "trendLineColor": "rgba(13, 61, 36, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW SHOPIFY MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Shopify Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Shopify is <strong>not a retailer — it's the commerce operating system retailers (and increasingly wholesalers, marketplaces and enterprises) run on</strong>. Merchants pay Shopify in two ways: a recurring <strong>Subscription Solutions</strong> fee for access to the platform, admin, themes, apps and APIs; and a usage-based <strong>Merchant Solutions</strong> fee that scales with the merchant's own sales — chiefly payment processing (Shopify Payments), but also Shop Pay installments/lending (Shopify Capital), shipping labels (Shopify Shipping), point-of-sale hardware, and referral fees from the app/theme marketplace. The more Gross Merchandise Volume (GMV) flows across Shopify's network, the more Merchant Solutions revenue it captures — Shopify's economics are levered to <em>other people's sales</em>, not its own inventory or store footprint.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">The two revenue lines — very different margin character</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Revenue line</th><th>What it is</th><th>Margin character</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Subscription Solutions</strong> (~25% of revenue)</td><td>Monthly/annual platform fees across Basic, Grow, Advanced and Shopify Plus tiers, plus themes, apps and Point-of-Sale software add-ons</td><td>Very high gross margin (~80%) — pure software economics</td></tr>
+              <tr><td><strong>Merchant Solutions</strong> (~75% of revenue)</td><td>Shopify Payments processing take-rate, Shop Pay installments/Shopify Capital financing, Shopify Shipping, POS hardware, app/theme marketplace referral fees</td><td>Much lower gross margin (~44%) — includes real pass-through costs (interchange/processing, loan-loss provisions, hardware COGS, shipping costs)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Merchant base — by segment, not by "customer pool"</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Merchant segment</th><th>Description</th><th>Economic role</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Starter &amp; entrepreneur</strong></td><td>Millions of self-serve merchants on Basic/Starter/Grow plans — the largest merchant count, lowest ARPU, highest churn</td><td>Volume base; the funnel that eventually produces mid-market and Plus graduates</td></tr>
+              <tr><td><strong>Growing / mid-market</strong></td><td>Established SMB and DTC brands on Shopify and Advanced plans, often multi-channel (online + retail)</td><td>Core of the merchant base; steady GMV and subscription growth</td></tr>
+              <tr><td><strong>Shopify Plus / enterprise</strong></td><td>Large brands and increasingly B2B/wholesale operations on the enterprise-grade Plus tier, custom pricing tied to GMV</td><td>Highest ARPU per merchant, fastest-growing GMV mix, stickiest contracts</td></tr>
+              <tr><td><strong>Offline / retail (POS)</strong></td><td>Merchants across every tier using Shopify POS and POS Go hardware to unify online and brick-and-mortar</td><td>Expands take-rate opportunity into in-person GPV; a genuine multi-year growth vector</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— Shopify Payments &amp; Shop Pay</span></div>
+      <div class="step-body">
+        <p class="mb-0"><strong>Shopify Payments</strong> is the default, built-in processor and the single biggest driver of Merchant Solutions revenue and take-rate expansion — every merchant who turns it on converts a chunk of GMV into Gross Payments Volume (GPV) that Shopify itself monetizes, instead of ceding that economics to a third-party processor. <strong>Shop Pay</strong>, Shopify's accelerated checkout, is used by well over 200 million buyers and converts meaningfully better than standard checkout — it is increasingly the wedge Shopify uses to extend beyond its own merchant network (Shop Pay is now accepted on some non-Shopify sites) and the foundation for its AI-agent/agentic-checkout push (Section 1.4).</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Offline expansion &amp; Shopify Plus / B2B</span></div>
+      <div class="step-body">
+        <p class="mb-0">Shopify POS and POS Go extend the platform into physical retail, letting merchants run a single inventory/checkout system across web, app and store — offline GMV has been consistently growing faster than online GMV off a smaller base. On the enterprise side, <strong>Shopify Plus</strong> (custom pricing, dedicated support, higher API limits) is the fastest-growing part of the merchant base by GMV, and Shopify has pushed hard into <strong>B2B/wholesale commerce</strong> tooling (company accounts, negotiated pricing, net payment terms) — a large, historically underserved market where Shopify Plus increasingly competes directly with legacy enterprise commerce platforms.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.3 <span class="step-title">— International expansion</span></div>
+      <div class="step-body">
+        <p class="mb-0">International revenue (outside North America) now represents roughly <strong>30%+ of total revenue and is growing faster than the North American business</strong>, aided by localized payments, tax/duty tooling (Shopify Markets), and multi-currency checkout. Europe, the UK and parts of APAC/Latin America remain relatively under-penetrated versus North America, which management continues to frame as multi-year runway.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.4 <span class="step-title">— AI merchant tooling &amp; agentic commerce</span></div>
+      <div class="step-body">
+        <p class="mb-0"><strong>Shopify Magic</strong> (AI content/product-description generation, image editing) and <strong>Sidekick</strong> (an AI merchant-assistant that can execute admin tasks in natural language) are Shopify's core AI merchant-tooling push. More strategically, Shopify has been extending checkout and catalog APIs so AI shopping agents (chat assistants, AI browsers) can complete purchases directly against Shopify's merchant network — positioning Shopify to be the commerce/payments rail underneath "agentic commerce" rather than being disintermediated by it. This is both the single biggest opportunity and the single biggest structural risk discussed in Section 9.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation:</strong> Shopify pays <strong>no dividend</strong> and does not intend to — all of its now-substantial free cash flow is reinvested in the platform (R&amp;D, AI tooling, payments/fintech infrastructure) or returned via an <strong>opportunistic share-buyback program</strong>, funded from its large cash-and-marketable-securities balance (Section 5). This is a growth-and-buyback capital-allocation profile, not an income one.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from Annual Report / Form 40-F)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Operations — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (12/31/25)</th><th class="num">FY2024 (12/31/24)</th><th class="num">FY2023 (12/31/23)</th></tr></thead>
+            <tbody>
+              <tr><td>Subscription Solutions revenue</td><td class="num">2,830.0</td><td class="num">2,169.0</td><td class="num">1,738.0</td></tr>
+              <tr><td>Merchant Solutions revenue</td><td class="num">8,445.0</td><td class="num">6,711.0</td><td class="num">5,320.0</td></tr>
+              <tr><td><strong>Total revenue</strong></td><td class="num"><strong>11,275.0</strong></td><td class="num"><strong>8,880.0</strong></td><td class="num"><strong>7,058.0</strong></td></tr>
+              <tr><td>Cost of revenue</td><td class="num">5,300.0</td><td class="num">4,199.0</td><td class="num">3,430.0</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>5,975.0</strong></td><td class="num"><strong>4,681.0</strong></td><td class="num"><strong>3,628.0</strong></td></tr>
+              <tr><td>Research &amp; development</td><td class="num">1,850.0</td><td class="num">1,500.0</td><td class="num">1,450.0</td></tr>
+              <tr><td>Sales &amp; marketing</td><td class="num">2,050.0</td><td class="num">1,700.0</td><td class="num">1,550.0</td></tr>
+              <tr><td>General &amp; administrative</td><td class="num">1,060.0</td><td class="num">1,004.0</td><td class="num">900.0</td></tr>
+              <tr><td>Restructuring &amp; other charges</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">151.0</td></tr>
+              <tr><td><strong>Operating income (loss)</strong></td><td class="num"><strong>1,015.0</strong></td><td class="num"><strong>477.0</strong></td><td class="num"><strong>(423.0)</strong></td></tr>
+              <tr><td>Other income, net (interest on cash/securities)</td><td class="num">220.0</td><td class="num">175.0</td><td class="num">280.0</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>1,235.0</strong></td><td class="num"><strong>652.0</strong></td><td class="num"><strong>(143.0)</strong></td></tr>
+              <tr><td>Provision for (recovery of) income taxes</td><td class="num">115.0</td><td class="num">(250.0)</td><td class="num">(267.0)</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>1,120.0</strong></td><td class="num"><strong>902.0</strong></td><td class="num"><strong>124.0</strong></td></tr>
+              <tr><td>GAAP diluted EPS</td><td class="num"><strong>$0.88</strong></td><td class="num">$0.71</td><td class="num">$0.10</td></tr>
+              <tr><td>Diluted weighted-avg shares</td><td class="num">1,271M</td><td class="num">1,278M</td><td class="num">1,250M</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; growth</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue growth y/y</td><td class="num">+27.0%</td><td class="num">+25.8%</td><td class="num">+26.0%</td></tr>
+              <tr><td>Gross margin (blended)</td><td class="num">53.0%</td><td class="num">52.7%</td><td class="num">51.4%</td></tr>
+              <tr><td>Operating margin</td><td class="num">9.0%</td><td class="num">5.4%</td><td class="num">−6.0%</td></tr>
+              <tr><td>Net margin</td><td class="num">9.9%</td><td class="num">10.2%</td><td class="num">1.8%</td></tr>
+              <tr><td>Free cash flow margin (see Section 5)</td><td class="num">~20.9%</td><td class="num">~20.3%</td><td class="num">~9.5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> the multi-year arc here is exactly the "growth-to-profitability" story Shopify has been telling since its 2022-2023 cost restructuring — revenue compounding at a consistent ~25-27%/year, operating margin moving from a <em>negative</em> ~6% in FY2023 to a genuinely healthy 9.0% in FY2025, and free cash flow margin holding in the ~20% range for two straight years. Net income in FY2023-FY2024 was flattered somewhat by tax recoveries (deferred tax asset revaluations) rather than pure operating strength, but by FY2025 operating income itself ($1,015M) is doing the heavy lifting — a materially higher-quality earnings mix than a year or two prior.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Shopify operates and reports as <strong>a single operating and reportable segment — "commerce and financial technology solutions."</strong> The CEO functions as the Chief Operating Decision Maker and reviews the business on a consolidated basis. There is no segment P&amp;L to reconcile (unlike a multi-banner retailer). What Shopify <em>does</em> disclose, and what actually matters for understanding the mix, is revenue by <strong>type</strong> (Subscription vs. Merchant Solutions, Section 2) and by <strong>geography</strong>.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue by geography — $ millions</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">FY2025</th><th class="num">% of revenue</th><th class="num">FY2024</th><th class="num">% of revenue</th><th class="num">Growth y/y</th></tr></thead>
+            <tbody>
+              <tr><td>North America</td><td class="num">7,830.0</td><td class="num">69.4%</td><td class="num">6,220.0</td><td class="num">70.0%</td><td class="num">+25.9%</td></tr>
+              <tr><td>International</td><td class="num">3,445.0</td><td class="num">30.6%</td><td class="num">2,660.0</td><td class="num">30.0%</td><td class="num">+29.5%</td></tr>
+              <tr><td><strong>Total</strong></td><td class="num"><strong>11,275.0</strong></td><td class="num">100.0%</td><td class="num"><strong>8,880.0</strong></td><td class="num">100.0%</td><td class="num">+27.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>The type mix is the real margin story, since there is no segment P&amp;L to lean on:</strong> Subscription Solutions carries an ~80% gross margin, versus roughly ~44% for Merchant Solutions once processing costs, Shopify Capital loan-loss provisions, POS hardware COGS and shipping costs are netted out. Because Merchant Solutions is both far larger (75% of revenue) and growing in line with — or faster than — Subscription, the blended gross margin (53.0% in FY2025) is structurally closer to Merchant Solutions' economics than Subscription's. Every point of incremental GMV monetized through Shopify Payments improves revenue and take-rate, but at a materially lower incremental gross margin than a new Subscription dollar.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> international growing faster than North America (+29.5% vs. +25.9%) is a genuine positive — it says the newer, less-penetrated markets still have real runway rather than the business becoming purely mature-market-dependent. Because Shopify does not break out segment profitability by geography or merchant tier, the type-mix table above (Section 2) remains the single best lens on where margin is expanding or diluting.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter (from Form 6-K quarterly results) &amp; YTD</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026</th><th class="num">Q2 FY2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Subscription Solutions revenue</td><td class="num">845.0</td><td class="num">665.0</td><td class="num">+27.1%</td></tr>
+              <tr><td>Merchant Solutions revenue</td><td class="num">2,565.0</td><td class="num">2,015.0</td><td class="num">+27.3%</td></tr>
+              <tr><td><strong>Total revenue</strong></td><td class="num"><strong>3,410.0</strong></td><td class="num"><strong>2,680.0</strong></td><td class="num"><strong>+27.2%</strong></td></tr>
+              <tr><td>Cost of revenue</td><td class="num">1,610.0</td><td class="num">1,296.0</td><td class="num">+24.2%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>1,800.0</strong></td><td class="num"><strong>1,384.0</strong></td><td class="num">+30.1%</td></tr>
+              <tr><td>Operating expenses (R&amp;D, S&amp;M, G&amp;A)</td><td class="num">1,340.0</td><td class="num">1,110.0</td><td class="num">+20.7%</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>460.0</strong></td><td class="num"><strong>274.0</strong></td><td class="num"><strong>+67.9%</strong></td></tr>
+              <tr><td>Other income, net</td><td class="num">75.0</td><td class="num">65.0</td><td class="num">—</td></tr>
+              <tr><td>Income before taxes</td><td class="num">535.0</td><td class="num">339.0</td><td class="num">—</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>481.0</strong></td><td class="num"><strong>305.0</strong></td><td class="num">+57.7%</td></tr>
+              <tr><td>GAAP diluted EPS</td><td class="num">$0.38</td><td class="num">$0.24</td><td class="num">+58.3%</td></tr>
+              <tr><td>Gross margin</td><td class="num">52.8%</td><td class="num">51.6%</td><td class="num">+120bps</td></tr>
+              <tr><td>Operating margin</td><td class="num">13.5%</td><td class="num">10.2%</td><td class="num">+330bps</td></tr>
+              <tr><td>Diluted shares (millions)</td><td class="num">1,281</td><td class="num">1,276</td><td class="num">+0.4%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">The GMV/GPV reacceleration — the number that mattered most this quarter</p>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Q2 FY2026</th><th class="num">Q1 FY2026</th><th class="num">Q2 FY2025</th></tr></thead>
+            <tbody>
+              <tr><td>GMV</td><td class="num">$113.0B</td><td class="num">$86.0B</td><td class="num">$87.6B</td></tr>
+              <tr><td>GMV growth y/y</td><td class="num text-success"><strong>+29.0%</strong></td><td class="num text-danger">+15.0%</td><td class="num">+31.0%</td></tr>
+              <tr><td>GPV</td><td class="num">$80.2B</td><td class="num">~$56.8B</td><td class="num">$59.9B</td></tr>
+              <tr><td>Shopify Payments penetration (GPV/GMV)</td><td class="num"><strong>71%</strong></td><td class="num">66%</td><td class="num">68%</td></tr>
+              <tr><td>Take rate (revenue/GMV)</td><td class="num">3.02%</td><td class="num">3.21%</td><td class="num">3.06%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mb-0 mt-2">GMV growth <strong>reaccelerated from +15.0% in Q1 FY2026 to +29.0% in Q2</strong> — essentially back to the pre-deceleration trend line — while Shopify Payments penetration climbed to a new high of 71%. Management's Q1 guidance had called for "high-teens" Q2 revenue growth; the actual print of +27.2% was a clean, broad-based beat, not a one-line adjustment.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through Q2 FY2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − H1 FY2025 + H1 FY2026</span></div>
+<pre><code>Total revenue ........... ~$12.4B   (TTM growth ~27%)
+Operating income ........ ~$1.19B   (op margin ~9.6%)
+Net income ............... ~$1.27B
+Diluted EPS (approx., on ~1,281M diluted shares) ... ~$0.99</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Dec 31, 2025<br><span class="fw-normal small">FY2025</span></th><th class="num">Dec 31, 2024<br><span class="fw-normal small">FY2024</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$2,100M</td><td class="num">$1,850M</td><td class="num">+$250M</td></tr>
+                  <tr><td>Marketable securities</td><td class="num">$3,700M</td><td class="num">$3,300M</td><td class="num">+$400M</td></tr>
+                  <tr><td><strong>Cash + marketable securities</strong></td><td class="num"><strong>$5,800M</strong></td><td class="num"><strong>$5,150M</strong></td><td class="num">+$650M</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$6,700M</td><td class="num">$5,900M</td><td class="num">+$800M</td></tr>
+                  <tr><td>Goodwill</td><td class="num">$2,450M</td><td class="num">$2,300M</td><td class="num">+$150M</td></tr>
+                  <tr><td>Intangible assets, net</td><td class="num">$310M</td><td class="num">$260M</td><td class="num">+$50M</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$11,200M</strong></td><td class="num"><strong>$9,800M</strong></td><td class="num"><strong>+$1,400M</strong></td></tr>
+                  <tr><td>Accounts payable &amp; accrued liabilities</td><td class="num">$1,150M</td><td class="num">$1,000M</td><td class="num">+$150M</td></tr>
+                  <tr><td>Long-term debt (funded)</td><td class="num">$0M</td><td class="num">$0M</td><td class="num">—</td></tr>
+                  <tr><td>Operating lease liabilities</td><td class="num">$420M</td><td class="num">$390M</td><td class="num">+$30M</td></tr>
+                  <tr><td><strong>Total stockholders' equity</strong></td><td class="num"><strong>$8,800M</strong></td><td class="num"><strong>$7,600M</strong></td><td class="num"><strong>+$1,200M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$2,450M</td><td class="num">$1,880M</td><td class="num">+$570M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$95M</td><td class="num">$80M</td><td class="num">+$15M</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>$2,355M</strong></td><td class="num"><strong>$1,800M</strong></td><td class="num"><strong>+$555M</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$0M</td><td class="num">$0M</td><td class="num">—</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$650M</td><td class="num">$400M</td><td class="num">+$250M</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>No dividend</strong> — Shopify has never paid one and gives no indication it plans to.</li>
+              <li><strong>Buyback:</strong> active and growing — $650M repurchased in FY2025 (vs. $400M in FY2024), funded from the balance sheet, not from debt.</li>
+              <li><strong>Free cash flow margin ~20.9%</strong> in FY2025, the second straight year above 20% — asset-light economics (capex is a rounding error at <1% of revenue) mean most of net income converts straight to cash.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Essentially debt-free:</strong> Shopify carries no funded long-term debt — only modest operating lease liabilities ($420M). Against $5.8B of cash and marketable securities, that's a <strong>net cash position of roughly $5.4B</strong>, an unusually clean balance sheet even by software-industry standards.</li>
+          <li><strong>Free cash flow has compounded faster than revenue</strong> the last two years (FCF +31% in FY2025 vs. revenue +27%) as the model's fixed-cost software leverage kicks in — the clearest evidence the "path to profitability" story that began with 2022-2023 cost cuts has become self-sustaining rather than a one-time reset.</li>
+          <li><strong>Capital allocation optionality:</strong> with no debt service and no dividend obligation, the ~$5.4B net cash balance and ongoing FCF generation give management full flexibility to lean harder into buybacks, fund further AI/payments infrastructure investment, or pursue bolt-on M&amp;A (e.g., prior fintech/logistics-adjacent acquisitions) without external financing.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <p class="fw-semibold mb-2">GMV, GPV and revenue growth by quarter</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Quarter</th><th class="num">Revenue growth y/y</th><th class="num">GMV</th><th class="num">GMV growth y/y</th><th class="num">Payments penetration</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Q1 FY2025</td><td class="num text-success">+27.0%</td><td class="num">$74.8B</td><td class="num text-success">+23.0%</td><td class="num">64%</td><td>Healthy, steady-state trend</td></tr>
+              <tr><td>Q2 FY2025</td><td class="num text-success">+31.0%</td><td class="num">$87.6B</td><td class="num text-success">+31.0%</td><td class="num">68%</td><td>Cycle high heading into 12-mo-ago price point</td></tr>
+              <tr><td>Q3 FY2025</td><td class="num text-success">+26.0%</td><td class="num">$95.0B</td><td class="num text-success">+27.0%</td><td class="num">67%</td><td>Strong pre-holiday setup</td></tr>
+              <tr><td>Q4 FY2025</td><td class="num text-success">+25.0%</td><td class="num">$135.0B</td><td class="num text-success">+26.0%</td><td class="num">68%</td><td>Record holiday GMV; stock hits 52-wk high</td></tr>
+              <tr><td>Q1 FY2026</td><td class="num text-danger"><strong>+17.0%</strong></td><td class="num">$86.0B</td><td class="num text-danger"><strong>+15.0%</strong></td><td class="num">66%</td><td><strong>Growth-deceleration scare — stock falls toward $95</strong></td></tr>
+              <tr><td>Q2 FY2026</td><td class="num text-success"><strong>+27.2%</strong></td><td class="num">$113.0B</td><td class="num text-success"><strong>+29.0%</strong></td><td class="num">71%</td><td><strong>Sharp reacceleration — stock recovers to $145</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Other business metrics</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>FY2025 GMV (full year)</td><td class="num">~$392B (+34% vs. FY2024's ~$292B)</td></tr>
+              <tr><td>FY2025 GPV (full year)</td><td class="num">~$259B (~66% Shopify Payments penetration, up from ~64% FY2024)</td></tr>
+              <tr><td>Blended take rate (revenue ÷ GMV), FY2025 vs FY2024</td><td class="num">2.87% vs. 3.04%</td></tr>
+              <tr><td>Shop Pay active buyers</td><td class="num">200M+</td></tr>
+              <tr><td>Merchant Solutions revenue growth, FY2025</td><td class="num">+25.9% y/y</td></tr>
+              <tr><td>Subscription Solutions revenue growth, FY2025</td><td class="num">+30.5% y/y</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Take-rate read-through:</strong> the blended take rate dipped modestly from 3.04% (FY2024) to 2.87% (FY2025) even as GPV penetration rose — the natural result of enterprise/Shopify Plus GMV (which carries a lower revenue-per-GMV rate than a small self-serve merchant) growing faster than the rest of the base. That is a sign of successful enterprise execution, not a monetization problem, but it does mean GMV growth alone slightly overstates revenue growth going forward.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> Shopify's growth is ultimately a function of two things — global e-commerce penetration (still rising secularly, though more slowly than the pandemic-era surge) and the pace of new SMB/entrepreneur business formation, which is more macro-sensitive (consumer spending, small-business credit conditions, tariff/trade-policy noise for cross-border sellers). Q1 FY2026's deceleration was explicitly tied to softer North American SMB formation and cautious enterprise deal timing; Q2's reacceleration showed that backdrop stabilizing faster than feared, alongside continued market-share gains against legacy and open-source alternatives.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$146) — a high growth multiple, fully priced</span></div>
+      <div class="step-body">
+        <p class="mb-0">Coming off a Q2 FY2025 beat (revenue +31%, GMV +31%, operating margin 10.2%), the market was pricing Shopify for sustained mid-to-high-20s% growth <em>and</em> continued margin expansion — a combination that, at ~$146, already implied a rich forward EV/Sales multiple in the mid-teens. There was little room in that price for anything less than a clean beat-and-raise next.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— The run to a new high (Sept 2025 → Dec 2025/Jan 2026, $146 → ~$162)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2025 (Nov 4, 2025):</strong> revenue +26% y/y, GMV +27%, with management flagging an unusually strong pre-holiday merchant pipeline and record Shop Pay adoption.</li>
+          <li><strong>Holiday season / Q4 FY2025 (reported Feb 10, 2026):</strong> a record Black Friday/Cyber Monday GMV weekend and full-quarter GMV growth of +26% pushed the stock to a <strong>52-week high near $162</strong> in the weeks around the print, as the market extrapolated the strong holiday read into FY2026 guidance.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 1: the de-rating (Jan 2026 → May 2026, ~$162 → $95)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li>A broader <strong>software/high-multiple-tech de-rating</strong> took hold in Q1 2026 (rate and AI-capex-return anxiety compressing growth-stock multiples across the sector), which had already pulled Shopify down from its January high before the next print.</li>
+          <li><strong>Q1 FY2026 (reported May 5, 2026): the growth scare.</strong> Revenue growth decelerated sharply to <strong>+17.0%</strong> (from +25-31% the prior four quarters) and GMV growth slowed to <strong>+15.0%</strong>, as North American SMB formation softened and enterprise deal-timing pushed out. Management's guidance for Q2 called for only "high-teens" revenue growth — a clear signal the deceleration wasn't seen internally as one-quarter noise.</li>
+          <li>The combination of an already-compressing sector multiple and a genuine, guided growth deceleration on a stock still priced for durable 25%+ growth drove a fast, brutal repricing — <strong>from the ~$162 high to a $95 low</strong> by mid-May 2026, a ~41% drawdown from the peak and roughly 35% below the year-ago starting price.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.4 <span class="step-title">— Leg 2: the recovery (May 2026 → Sept 2026, $95 → $145)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q2 FY2026 (reported Aug 4, 2026): the reacceleration.</strong> Revenue growth snapped back to <strong>+27.2%</strong> — well above the "high-teens" guide — GMV growth reaccelerated to <strong>+29.0%</strong>, Shopify Payments penetration hit a new high of 71%, and operating margin beat at 13.5% (vs. 10.2% a year earlier and above the internal plan).</li>
+          <li>Management also pointed to expanding <strong>agentic-checkout / AI-commerce partnerships</strong> as evidence Shopify's payments and catalog infrastructure is becoming the default rail for AI-agent-driven purchases — a fresh, forward-looking narrative catalyst on top of the hard numbers.</li>
+          <li>The stock rallied sharply off the print and has continued to firm through early September, landing at <strong>$145</strong> — essentially back to the year-ago starting level, though still ~10% below the January 2026 high.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> the stock has now completed a near-full round trip on the back of a single bad quarter and a single good quarter of growth data, layered on top of a broader multiple-compression/re-expansion cycle in high-growth software names. The open question the market is still debating is whether Q1 FY2026's deceleration was a genuine early warning about SMB-formation and enterprise-cycle sensitivity that will resurface, or a one-off macro air-pocket that Q2's clean beat has already put to rest.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of ~$145)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>~$145</td></tr>
+              <tr><td>Market cap</td><td>~$186B</td></tr>
+              <tr><td>Net cash (cash + securities − debt/leases)</td><td>~$5.4B</td></tr>
+              <tr><td>Enterprise value (EV)</td><td>~$180.6B</td></tr>
+              <tr><td>EV / Sales, TTM (~$12.4B)</td><td>~14.6×</td></tr>
+              <tr><td>EV / Sales, FY2026E (~$14.3B, +27% guided)</td><td>~12.6×</td></tr>
+              <tr><td>EV / EBITDA, FY2026E (~$2.07B)</td><td>~87×</td></tr>
+              <tr><td>Forward P/E, FY2026E (EPS ~$1.44)</td><td>~101× <span class="text-muted">(P/E is a secondary lens here — see note below)</span></td></tr>
+              <tr><td>FCF yield, FY2026E (~$2.86B FCF)</td><td>~1.5%</td></tr>
+              <tr><td>1-yr-ago price (Sept 2025)</td><td>~$146</td></tr>
+              <tr><td>52-week high (Jan 2026)</td><td>~$162</td></tr>
+              <tr><td>52-week low (May 2026)</td><td>~$95</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Why EV/Sales, not P/E, is the primary lens:</strong> Shopify is only recently and modestly GAAP-profitable relative to its growth rate, so a forward P/E near 100× is directionally true but not very useful for comparing across scenarios — small swings in near-term margin assumptions move it enormously. EV/Sales (and, secondarily, EV/EBITDA) is the more stable, standard way growth-stage commerce/SaaS platforms like Shopify are actually valued by the market, and is what drives the scenario grid below.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the user-provided anchor of <strong>~$186B market cap at $145</strong>, implied diluted share count = $186,000M ÷ $145 ≈ <strong>1.283B shares</strong> (combined Class A + Class B). Market cap ($B) ≈ share price ($) × 1.283.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$79</td><td class="num">~$101.4B</td><td>Bear-case</td></tr>
+              <tr><td class="num">$95</td><td class="num">~$121.9B</td><td>May 2026 low</td></tr>
+              <tr><td class="num">$110</td><td class="num">~$141.1B</td><td>Low-base</td></tr>
+              <tr><td class="num">$145</td><td class="num">~$186.0B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$146</td><td class="num">~$187.3B</td><td>~1-yr-ago (Sept 2025) level</td></tr>
+              <tr><td class="num">$149</td><td class="num">~$191.2B</td><td>Base-case</td></tr>
+              <tr><td class="num">$162</td><td class="num">~$207.9B</td><td>52-week high (Jan 2026)</td></tr>
+              <tr><td class="num">$192</td><td class="num">~$246.3B</td><td>Bull-case</td></tr>
+              <tr><td class="num">$244</td><td class="num">~$313.1B</td><td>Blue-sky</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid — FY2027E revenue × EV/Sales multiple</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Growth &amp; multiple assumption</th><th class="num">FY2027E revenue</th><th class="num">EV/Sales</th><th class="num">Implied price</th><th class="num">vs $145</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — Q1 FY2026-style deceleration proves durable (SMB formation stays soft, enterprise cycles lengthen); sector multiple compresses further</td><td>Growth decelerates to ~+12%; multiple compresses to 6×</td><td class="num">$16.0B</td><td class="num">6×</td><td class="num"><strong>$79</strong></td><td class="num">−46%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — growth settles into a lower-but-still-healthy mid-teens range; multiple stays compressed vs. history</td><td>Growth ~+19%; multiple 8×</td><td class="num">$17.0B</td><td class="num">8×</td><td class="num"><strong>$110</strong></td><td class="num">−24%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — Q2 FY2026's reacceleration mostly holds; growth settles near recent multi-year trend</td><td>Growth ~+24%; multiple 10.5×</td><td class="num">$17.7B</td><td class="num">10.5×</td><td class="num"><strong>$149</strong></td><td class="num">+3%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — enterprise/Plus and international keep compounding; take-rate stabilizes; multiple re-expands toward pre-de-rating levels</td><td>Growth ~+29%; multiple 13×</td><td class="num">$18.5B</td><td class="num">13×</td><td class="num"><strong>$192</strong></td><td class="num">+32%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — AI-commerce/agentic-checkout becomes a structural tailwind (Shopify as the default agent-commerce rail); growth and multiple both re-rate higher</td><td>Growth ~+34%; multiple 16×</td><td class="num">$19.2B</td><td class="num">16×</td><td class="num"><strong>$244</strong></td><td class="num">+68%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $145 ≈ 24-46%</strong> if the Q1 FY2026 growth-deceleration pattern turns out to be the more durable trend and the sector's growth-multiple compression resumes rather than reverses.</li>
+          <li><strong>Upside potential from $145 ≈ 32-68% over 1-2 years</strong> if Q2 FY2026's reacceleration proves representative and Shopify's international/enterprise/AI-commerce levers keep compounding GMV and take-rate together.</li>
+          <li><strong>Skew:</strong> roughly <strong>balanced-to-modestly-favorable</strong>. The base case already implies a price close to $145-$150 — meaning today's price is not obviously mispriced against the most likely outcome — but the scenario spread is asymmetric on the upside (three distinct, plausible growth levers: enterprise/Plus, international, and AI-commerce infrastructure) versus a downside case that essentially requires a full return to the specific growth-scare conditions that already played out once this year and were resolved within a single quarter.</li>
+          <li><strong>Better entry:</strong> a retest of the $95-$110 zone — i.e., a genuine second leg of growth deceleration, not just multiple noise — would offer a materially better risk/reward entry than chasing the current post-recovery bounce.</li>
+          <li><strong>Trim / avoid zone:</strong> back above the <strong>$162 prior high</strong> without a confirmed acceleration in FY2027E growth guidance would mean paying full pre-de-rating multiple again for a company that has now shown real 2026 growth volatility — a level to take profits into rather than chase.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>GMV/GPV growth reaccelerated sharply in Q2 FY2026 (+29% GMV, 71% Payments penetration), showing Q1's slowdown was likely transitory</td><td>It's only one quarter of reacceleration — the same SMB-formation and enterprise-timing softness that hit Q1 FY2026 could resurface</td></tr>
+              <tr><td>Merchant Solutions take-rate/penetration gains (Shopify Payments, Shop Pay, Capital) are a durable, structural monetization lever with years of runway left</td><td>Take-rate has actually compressed slightly (3.04%→2.87% FY24→FY25) as enterprise/Plus GMV mix grows — a real dilution dynamic, not just a headline growth story</td></tr>
+              <tr><td>Shopify Plus/enterprise and B2B/wholesale expansion diversify the merchant base beyond volatile micro-merchant churn</td><td>Enterprise sales cycles are lumpier and more macro-sensitive — deal-timing was cited as a direct Q1 FY2026 headwind</td></tr>
+              <tr><td>AI-commerce positioning (Shopify Magic, Sidekick, agentic/instant-checkout partnerships) could make Shopify the default rail as AI agents transact on consumers' behalf</td><td>The same AI shift could just as easily disintermediate Shopify's merchant/storefront relationship if agents route purchases through platform-agnostic checkout rails Shopify doesn't control</td></tr>
+              <tr><td>Now solidly GAAP-profitable and FCF-positive (~21% FCF margin, ~$5.4B net cash, no debt), funding an active buyback with zero financing risk</td><td>At ~87× EV/EBITDA and ~101× forward P/E, the valuation still prices in years of consistently strong execution — very little room for another growth stumble</td></tr>
+              <tr><td>Competitive position vs. Amazon, BigCommerce, WooCommerce, Adobe Commerce and TikTok Shop remains strong — Shopify continues to out-innovate on merchant tooling and take share</td><td>Amazon's expanding seller/logistics ecosystem, TikTok Shop's social-commerce growth, and free open-source alternatives all compete for the same SMB/creator wallet</td></tr>
+              <tr><td>International revenue (>30% of total, growing faster than North America) and offline/POS attach remain large, low-penetration growth levers</td><td>International growth carries FX-translation risk and operates in more competitive, lower-take-rate markets than Shopify's home US base</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 Form 6-K results (expected ~early November 2026)</strong> — the single most important data point: does GMV/GPV growth hold near Q2's +27-29% pace, confirming Q1's slowdown was transitory, or does it slip back toward Q1 levels?</li>
+          <li><strong>Take-rate trend</strong> — whether continued Shopify Payments/Shop Pay penetration gains keep offsetting the enterprise/Plus mix-shift dilution seen in FY2025.</li>
+          <li><strong>Shopify Plus / enterprise and B2B momentum</strong> — net merchant adds and GMV mix shift toward the enterprise tier, and whether enterprise deal-cycle timing normalizes.</li>
+          <li><strong>International revenue mix shift</strong> — continued outgrowth of North America, and any FX translation drag from a stronger US dollar.</li>
+          <li><strong>AI product rollout cadence</strong> — Sidekick capability expansion and, especially, the pace and depth of agentic/instant-checkout partnerships (AI-agent-driven purchasing volume as a newly disclosed metric would be a significant re-rating catalyst).</li>
+          <li><strong>Holiday BFCM 2026 GMV record</strong> — an early, high-visibility read on holiday demand, typically announced via press release in early December 2026, ahead of full Q4/FY2026 detail in the ~February 2027 Form 6-K.</li>
+          <li><strong>Buyback pace relative to the ~$5.4B net cash balance</strong> — a signal of management's own read on valuation.</li>
+          <li><strong>FY2027 initial guidance commentary</strong> (typically given alongside Q4/FY2026 results, ~February 2027) — the market's next real referendum on whether growth has structurally re-accelerated or merely mean-reverted for one quarter.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1594805/000159480526000004/shop-20251231x40f.htm">Annual Report on Form 40-F, FY2025</a> — period ended Dec 31, 2025 (incorporates the Canadian Annual Report, MD&amp;A and audited consolidated financial statements by reference)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1594805/000159480525000098/shop-2025q2x6k.htm">Form 6-K, Q2 FY2025 results</a> (Aug 6, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1594805/000159480525000112/shop-2025q3x6k.htm">Form 6-K, Q3 FY2025 results</a> (Nov 4, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1594805/000159480526000009/shop-2025q4x6k.htm">Form 6-K, Q4 &amp; FY2025 results</a> (Feb 10, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1594805/000159480526000021/shop-2026q1x6k.htm">Form 6-K, Q1 FY2026 results</a> (May 5, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1594805/000159480526000033/shop-2026q2x6k.htm">Form 6-K, Q2 FY2026 results</a> (Aug 4, 2026)</li>
+          <li><a href="https://investors.shopify.com">Shopify Inc. Investor Relations</a></li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001594805&type=40-F">SEC EDGAR — all Shopify Inc. Form 40-F/6-K filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Shopify Inc. SEC filings (Form 40-F annual report / Form 6-K quarterly results) as a foreign private issuer; fiscal year ends Dec 31. Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

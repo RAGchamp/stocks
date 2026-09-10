@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ross Stores, Inc. — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#b8862b;
+    --nav-blue:#3a0d24;
+    --nav-yellow:#f4e1b8;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #3a0d24 0%, #7a1f3d 50%, #1c2b4a 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:var(--nav-blue); border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:var(--nav-blue) !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:var(--nav-blue); color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#e8c468;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">ROST</code> · Retail / Off-Price Apparel &amp; Home · 5 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Ross Stores, Inc. — Investment Playbook</h1>
+        <p class="lead mb-0">A genuinely steady climb, not a single dramatic event: the stock has gone from ~$150 to ~$230 over the past year (+52%) as comparable-store sales accelerated for five straight quarters — +2% (Q2 FY2025) → +7% (Q3) → +9% (Q4) → +17% (Q1 FY2026) → +10% (Q2 FY2026) — with full-year guidance raised three releases running (Mar, May and Aug 2026). Part of the latest quarter's margin jump is a one-time $253 million IEEPA tariff refund (~$0.60/share, ~405 bps of operating margin); this playbook separates that from the real, filed acceleration in traffic-driven demand underneath it.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-orange mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Retail → Off-Price Apparel / Home</div>
+          <div class="col-md-4"><strong>Ticker:</strong> ROST (Nasdaq) &nbsp;·&nbsp; <strong>SEC CIK:</strong> 745732 &nbsp;·&nbsp; <strong>HQ:</strong> Dublin, CA</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the Saturday closest to Jan 31 (FY2025 ended <strong>Jan 31, 2026</strong>; FY2023 was a 53-week year ended Feb 3, 2024)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-05</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$230 &nbsp;·&nbsp; <strong>Shares out:</strong> ~319.5M (per 10-Q cover page, Aug 14, 2026)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$73B <span class="text-muted">(as given; ≈$73.5B using the filed share count × $230 — reconciles within rounding)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended Aug 1, 2026 (Q2 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/745732/000074573226000041/rost-20260801.htm">rost-20260801.htm</a></li>
+          <li>10-K, fiscal year ended Jan 31, 2026 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/745732/000074573226000006/rost-20260131.htm">rost-20260131.htm</a> — segment detail from Note "Segment Reporting"</li>
+          <li>10-Q, quarter ended May 2, 2026 (Q1 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/745732/000074573226000032/rost-20260502.htm">rost-20260502.htm</a></li>
+          <li>Q2 FY2025 earnings release (Aug 21, 2025): <a href="https://www.sec.gov/Archives/edgar/data/745732/000074573225000047/q225exhibit991.htm">8-K exhibit 99.1</a></li>
+          <li>Q3 FY2025 earnings release (Nov 20, 2025): <a href="https://www.sec.gov/Archives/edgar/data/745732/000074573225000055/q325exhibit991.htm">8-K exhibit 99.1</a></li>
+          <li>Q4 &amp; FY2025 earnings release (Mar 3, 2026): <a href="https://www.sec.gov/Archives/edgar/data/745732/000074573226000003/q4fy25exhibit991.htm">8-K exhibit 99.1</a></li>
+          <li>Q1 FY2026 earnings release (May 21, 2026): <a href="https://www.sec.gov/Archives/edgar/data/745732/000074573226000025/q126exhibit991.htm">8-K exhibit 99.1</a></li>
+          <li>Q2 FY2026 earnings release (Aug 20, 2026): <a href="https://www.sec.gov/Archives/edgar/data/745732/000074573226000038/q226exhibit991.htm">8-K exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Ross Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; YTD (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Ross Stores, Inc. (Nasdaq: ROST) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-rost"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-rost",
+          "symbols": [
+            [
+              "ROST"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(184, 134, 43, 1)",
+          "trendLineColor": "rgba(122, 31, 61, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW ROSS MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Ross Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Ross Stores is an <strong>off-price</strong> retailer of brand-name and designer apparel, accessories, and home fashions, operating two banners — <strong>Ross Dress for Less</strong> (1,904 stores in 44 states, DC, Guam and Puerto Rico as of Jan 31, 2026) and <strong>dd's DISCOUNTS</strong> (363 stores in 22 states) — for 2,267 total stores at fiscal 2025 year-end, growing to <strong>2,328 stores</strong> (1,952 Ross + 376 dd's) by Aug 1, 2026. Unlike a department or specialty store, Ross buys later in the merchandise cycle — after manufacturers have overproduced, orders have been canceled, or a season is closing out — letting it sell brand-name goods at "20% to 60% off" (Ross) or "20% to 70% off" (dd's) regular department/specialty-store prices. The company employs a combined 800+ merchants across buying offices in New York City, Los Angeles, and Boston to source this opportunistic inventory. <strong>Ross has no e-commerce channel</strong> — the 10-K states plainly that "our business is exclusively in brick-and-mortar stores," a deliberate structural choice that keeps the cost base lean but also means there is no digital growth lever if in-store traffic ever slows.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — customer pools</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Customer</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td>Ross Dress for Less shopper</td><td>Middle-income households</td><td>Brand-name "treasure hunt" discovery; frequent, fast-turning shipments create urgency</td></tr>
+              <tr><td>dd's DISCOUNTS shopper</td><td>Lower-to-moderate income households</td><td>Deeper discounts (20-70% off) on a more value-tier assortment than Ross Dress for Less</td></tr>
+              <tr><td>Trade-down shopper (both banners)</td><td>Middle/upper-middle income consumers pulling back from full-price retail as tariff-driven price inflation hits department and specialty stores</td><td>Perceived value gap widens the more expensive full-price retail becomes — the core bull thesis behind the last five quarters (Section 7)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue lines</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th>What it is</th><th>~% of FY2025 revenue</th><th>Margin character</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales — Ross Dress for Less</td><td>Majority-format banner, ~84% of stores</td><td>Not separately disclosed by banner in $ — only store counts are broken out</td><td>Core off-price margin</td></tr>
+              <tr><td>Net sales — dd's DISCOUNTS</td><td>Smaller, faster-growing banner (~16% of stores, growing store count faster than Ross)</td><td>Not separately disclosed by banner in $</td><td>Similar off-price model, lower average ticket</td></tr>
+              <tr><td>Membership / loyalty fees</td><td>None — Ross runs no paid loyalty program</td><td>0%</td><td>n/a</td></tr>
+              <tr><td>Advertising / retail media</td><td>None disclosed</td><td>0%</td><td>n/a</td></tr>
+              <tr><td>Wholesale / distribution / B2B</td><td>None — single retail operating model</td><td>0%</td><td>n/a</td></tr>
+              <tr><td>E-commerce</td><td>None — stores only (see above)</td><td>0%</td><td>n/a</td></tr>
+              <tr><td>Interest income, net</td><td>Income on cash/short-term investments; reported below operating income, not part of net sales</td><td>n/a ($135M in FY2025)</td><td>Non-operating</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— The off-price buying model &amp; "packaway" inventory</span></div>
+      <div class="step-body">
+        <p>Ross buys opportunistically: manufacturer overruns, canceled orders, in-season overstock, and off-price-specific production. Because buys are made close to (or after) the point of sale rather than months in advance, Ross avoids the forecasting risk that drives full-price retailers to heavy promotional markdowns. A portion of inventory is bought as <strong>"packaway"</strong> — held in distribution centers and released later when a category needs freshening rather than sold immediately — a hallmark of the model that shows up directly in the numbers: Q2 FY2026's 100-bps favorable swing in distribution costs was driven partly by "timing of packaway inventory carrying costs" (Section 4).</p>
+        <p class="mb-0">The net sales mix by merchandise category (from the 10-K's revenue-disaggregation disclosure, FY2025): Home Accents &amp; Bed and Bath 26%, Ladies 22%, Men's 15%, Accessories/Lingerie/Fine Jewelry/Cosmetics 15%, Shoes 13%, Children's 9% — a broad, stable mix (Section 3), not a business concentrated in one category.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Two banners, one reportable segment</span></div>
+      <div class="step-body">
+        <p class="mb-0">Ross Dress for Less and dd's DISCOUNTS are legally distinct operating segments in the 10-K but are aggregated into a single reportable segment because they "share similar economic and other qualitative characteristics" (Section 3). Both use the same single-floor "racetrack aisle" store layout in community/neighborhood shopping centers; dd's skews to a lower-income, more price-sensitive customer with even deeper discounts. Store real estate is predominantly leased — operating lease assets of $3.52B sit on the FY2025 balance sheet (Section 5); the fiscal 2025 10-K does not disclose average store size or sales-per-square-foot.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.3 <span class="step-title">— No e-commerce, by design</span></div>
+      <div class="step-body">
+        <p class="mb-0">Ross explicitly frames its brick-and-mortar-only model as a deliberate strategic choice, even while acknowledging in the 10-K's risk factors that "consumer e-commerce spending continues to increase" as a competitive pressure. The advantage: no digital fulfillment cost drag on gross margin (a real dilution factor for peers like Target/Walmart), and a lower cost structure that lets Ross pass more of its buying-cost advantage straight through as price. The risk: there is no digital growth channel, and Ross competes for the same trade-down consumer that off-price e-commerce disruptors (resale, flash-sale apps) also chase.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation:</strong> stated priority is reinvestment in new stores/distribution capacity, then a growing dividend, then share buybacks. The quarterly dividend was raised ~9.9% in March 2026 to <strong>$0.445/share</strong> (~$1.78/yr annualized; publicly reported as an annual-increase streak spanning three decades-plus, not independently re-verified year-by-year against every historical 10-K for this playbook). In March 2026 the board approved a new <strong>$2.55 billion, two-year buyback authorization</strong> (through Jan 29, 2028) — a 21% increase over the prior $2.1B program, which was fully utilized by fiscal 2025 year-end. As of Aug 1, 2026, ~$1.9B of the new authorization remained, with the buyback <strong>active</strong> (not paused) — Ross repurchased ~$1.05B of stock in FY2025 alone and ~$638M in the first half of FY2026, shrinking diluted shares from 337.4M (FY2023) to 319.5M (Aug 2026), a cumulative ~5.3% reduction in under three years.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Earnings — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (1/31/26)</th><th class="num">FY2024 (2/1/25)</th><th class="num">FY2023 (2/3/24)*</th></tr></thead>
+            <tbody>
+              <tr><td>Sales</td><td class="num">22,751</td><td class="num">21,129</td><td class="num">20,377</td></tr>
+              <tr><td>Cost of goods sold</td><td class="num">16,447</td><td class="num">15,261</td><td class="num">14,802</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>6,303</strong></td><td class="num"><strong>5,869</strong></td><td class="num"><strong>5,575</strong></td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">3,596</td><td class="num">3,283</td><td class="num">3,268</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>2,707</strong></td><td class="num"><strong>2,586</strong></td><td class="num"><strong>2,308</strong></td></tr>
+              <tr><td>Interest income, net</td><td class="num">135</td><td class="num">172</td><td class="num">164</td></tr>
+              <tr><td><strong>Earnings before taxes</strong></td><td class="num"><strong>2,842</strong></td><td class="num"><strong>2,757</strong></td><td class="num"><strong>2,472</strong></td></tr>
+              <tr><td>Provision for taxes</td><td class="num">697</td><td class="num">666</td><td class="num">597</td></tr>
+              <tr><td><strong>Net earnings</strong></td><td class="num"><strong>2,145</strong></td><td class="num"><strong>2,091</strong></td><td class="num"><strong>1,875</strong></td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$6.61</strong></td><td class="num">$6.32</td><td class="num">$5.56</td></tr>
+              <tr><td>Diluted weighted-avg shares (M)</td><td class="num">324.4</td><td class="num">331.0</td><td class="num">337.4</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">*FY2023 was a 53-week fiscal year (ended Feb 3, 2024) vs. 52 weeks for FY2024 and FY2025 — a modest distorting factor when comparing raw $ growth across FY2023→FY2024. Ross has no debt-funded acquisitions and reports "Interest income, net" (not interest expense) because it sits in a net-cash position (Section 5).</p>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin %</td><td class="num">27.7%</td><td class="num">27.8%</td><td class="num">27.4%</td></tr>
+              <tr><td>SG&amp;A % of sales</td><td class="num">15.8%</td><td class="num">15.5%</td><td class="num">16.0%</td></tr>
+              <tr><td>Operating margin %</td><td class="num">11.9%</td><td class="num">12.2%</td><td class="num">11.3%</td></tr>
+              <tr><td>Net margin %</td><td class="num">9.4%</td><td class="num">9.9%</td><td class="num">9.2%</td></tr>
+              <tr><td>ROIC <span class="text-muted">(NOPAT ÷ (debt+equity−cash), excl. op. leases)¹</span></td><td class="num">~66%</td><td class="num">~66%</td><td class="num">n/a²</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">24.5%</td><td class="num">24.2%</td><td class="num">24.2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">¹ Ross's very high ROIC reflects an asset-light, low-debt, high-cash model — invested capital (debt + equity − cash) is small relative to earnings. Lease-adjusting the denominator (adding operating lease liabilities, a fairer comparison to peers that own more real estate) brings ROIC down to a still-excellent ~30% for both years. ² FY2022 balance-sheet detail was not pulled for this playbook, so FY2023 ROIC is not shown.</p>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> all growth here is organic — new stores plus comps, no acquisitions or wholesale/distribution dilution. Margin did not move in a straight line: FY2023's 11.3% operating margin recovered to 12.2% in FY2024 (a genuine post-supply-chain-snarl improvement year) before giving back ~34 bps to 11.9% in FY2025 as SG&amp;A (occupancy, store payroll) grew slightly faster than the gross-margin gain even on 8% sales growth. Diluted EPS nonetheless compounded nicely across all three years ($5.56 → $6.32 → $6.61, +13.7% then +4.6%), helped meaningfully by a ~2%/yr shrinking share count from the buyback. The real re-acceleration — the +52% stock move this playbook is about — begins in fiscal 2026, after this 10-K's fiscal year closed (Sections 4, 6, 7).</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K, "Segment Reporting")</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p>Ross identifies <strong>two operating segments — Ross Dress for Less and dd's DISCOUNTS</strong> — both off-price retailers across U.S. locations, but discloses that they "share similar economic and other qualitative characteristics and are therefore aggregated into <strong>one reportable segment</strong>." The <strong>Chief Executive Officer is the CODM</strong> and manages performance using <strong>operating income (defined as earnings before interest and taxes)</strong> for budgeting, operating decisions, competitive positioning, and resource allocation. No revenue, operating income, or asset figures are broken out by banner in dollars — only store counts (Section 1/6) are disclosed separately.</p>
+        <p class="mb-0">Because there is only one reportable segment, the ASC 280 "significant expense categories" disclosure (below) is the most granular P&amp;L breakdown the 10-K provides — usefully separating true merchandise cost from occupancy and store-operating cost:</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Significant segment expense categories — 3 fiscal years ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Sales</td><td class="num">22,751</td><td class="num">21,129</td><td class="num">20,377</td></tr>
+              <tr><td>Cost of goods sold, excl. occupancy</td><td class="num">15,087</td><td class="num">13,983</td><td class="num">13,613</td></tr>
+              <tr><td>Occupancy costs</td><td class="num">1,361</td><td class="num">1,277</td><td class="num">1,189</td></tr>
+              <tr><td>Store-related costs</td><td class="num">3,042</td><td class="num">2,860</td><td class="num">2,762</td></tr>
+              <tr><td>Other segment items</td><td class="num">554</td><td class="num">423</td><td class="num">505</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>2,707</strong></td><td class="num"><strong>2,586</strong></td><td class="num"><strong>2,308</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Net sales by merchandise category (% of total net sales)</p>
+    <div class="card shadow-sm accent-yellow mb-3">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Category</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Home Accents and Bed and Bath</td><td class="num">26%</td><td class="num">26%</td><td class="num">26%</td></tr>
+              <tr><td>Ladies</td><td class="num">22%</td><td class="num">22%</td><td class="num">23%</td></tr>
+              <tr><td>Men's</td><td class="num">15%</td><td class="num">16%</td><td class="num">15%</td></tr>
+              <tr><td>Accessories, Lingerie, Fine Jewelry, and Cosmetics</td><td class="num">15%</td><td class="num">15%</td><td class="num">15%</td></tr>
+              <tr><td>Shoes</td><td class="num">13%</td><td class="num">12%</td><td class="num">13%</td></tr>
+              <tr><td>Children's</td><td class="num">9%</td><td class="num">9%</td><td class="num">8%</td></tr>
+              <tr><td><strong>Total net sales</strong></td><td class="num"><strong>100%</strong></td><td class="num"><strong>100%</strong></td><td class="num"><strong>100%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">Ross discloses this breakdown only in whole percentage points, not in dollars — the 1-point period moves shown (e.g. Ladies 23%→22%, Shoes 12%→13%) sit close to the edge of rounding noise and should not be over-read as decisive category shifts.</p>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> Ross reports a single reportable segment with no further banner-level or geographic disaggregation — this is a genuinely simple, single-business-model story compared to a diversified general merchandiser. The category mix is broad and stable across three fiscal years (no category above 26% of sales, none collapsing or spiking), which is itself informative: the fiscal-2026 comp acceleration (Section 6/7) is <strong>broad-based across the merchandise assortment</strong>, not a story about one hot category — consistent with a macro/trade-down demand driver rather than a single merchandising win.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; YTD (10-Q, period ended Aug 1, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 (13 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026 (8/1/26)</th><th class="num">Q2 FY2025 (8/2/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Sales</td><td class="num">6,265</td><td class="num">5,529</td><td class="num">+13.3%</td></tr>
+              <tr><td>Cost of goods sold</td><td class="num">4,145</td><td class="num">4,002</td><td class="num">+3.6%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>2,120</strong></td><td class="num"><strong>1,527</strong></td><td class="num"><strong>+38.8%</strong></td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">1,016</td><td class="num">889</td><td class="num">+14.3%</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>1,104</strong></td><td class="num"><strong>638</strong></td><td class="num"><strong>+72.9%</strong></td></tr>
+              <tr><td>Interest income, net</td><td class="num">31</td><td class="num">32</td><td class="num">—</td></tr>
+              <tr><td>Earnings before taxes</td><td class="num">1,135</td><td class="num">671</td><td class="num">+69.2%</td></tr>
+              <tr><td>Tax provision</td><td class="num">284</td><td class="num">163</td><td class="num">+74.7%</td></tr>
+              <tr><td><strong>Net earnings</strong></td><td class="num"><strong>851</strong></td><td class="num"><strong>508</strong></td><td class="num">+67.6%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$2.66</strong></td><td class="num">$1.56</td><td class="num">+70.5%</td></tr>
+              <tr><td>Diluted shares (M)</td><td class="num">319.5</td><td class="num">324.8</td><td class="num">−1.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">YTD (26 weeks)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">H1 FY2026</th><th class="num">H1 FY2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Sales</td><td class="num">12,275</td><td class="num">10,514</td><td class="num">+16.8%</td></tr>
+              <tr><td>Gross profit</td><td class="num">3,900</td><td class="num">2,931</td><td class="num">+33.1%</td></tr>
+              <tr><td>Operating income</td><td class="num">1,908</td><td class="num">1,245</td><td class="num">+53.3%</td></tr>
+              <tr><td>Net earnings</td><td class="num">1,501</td><td class="num">987</td><td class="num">+52.1%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$4.69</td><td class="num">$3.03</td><td class="num">+54.8%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">The headline number is inflated by a one-time item — here's the clean version</p>
+        <p>Following IEEPA-tariff-refund activity in 2026 (the same mechanism behind similar refunds at other large importers), Ross recognized approximately <strong>$253 million of tariff refunds</strong> in Q2 FY2026, reducing cost of goods sold. Management quantifies the effect directly: <strong>~405 basis points</strong> of the quarter's reported operating-margin improvement and <strong>~$0.60 per share</strong> of the $2.66 diluted EPS.</p>
+        <ul class="mb-0">
+          <li><strong>Ex-tariff-refund Q2 FY2026 operating margin improvement was still ~205 bps</strong> (610 bps total less 405 bps tariff) — a real, healthy gain, just far short of the reported figure.</li>
+          <li><strong>Ex-tariff-refund diluted EPS was roughly $2.06</strong> (vs. $1.56 a year ago) — still ~32% EPS growth on a clean basis, a very strong quarter even after stripping the refund.</li>
+          <li>The FY2026 full-year EPS guidance of <strong>$8.61-$8.77</strong> explicitly "includes" this ~$0.60/share benefit — the clean run-rate implied by guidance is closer to <strong>~$8.01-$8.17</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Quarterly commentary (management, 10-Q MD&amp;A and Q2 FY2026 release)</p>
+        <ul class="mb-0">
+          <li><strong>Comparable store sales +10%</strong> (13 weeks) — approximately <strong>+7% traffic, +3% basket</strong>. YTD (26 weeks): <strong>+13%</strong> comp — approximately <strong>+9% traffic, +4% basket</strong>. <strong>Traffic-led, high-quality growth</strong> in both the quarter and year-to-date.</li>
+          <li><strong>Merchandise margin improved 110 basis points</strong> in the quarter.</li>
+          <li>Distribution costs leveraged ~100 bps on "timing of packaway inventory carrying costs, higher productivity, and [a weaker] tariff-related processing cost" comparison base (Q2 FY2025 had carried higher tariff-processing costs).</li>
+          <li>Occupancy costs leveraged 25 bps, partially offset by higher domestic freight (10 bps) and buying costs (5 bps).</li>
+          <li>CEO Jim Conroy: growth was "primarily driven by customer traffic," calling it a "stellar" quarter across the business.</li>
+          <li>Guidance: Q3 FY2026 comp +6% to +7%; Q4 FY2026 comp +4% to +5%; capex ~$1.1B for FY2026; new-store plan raised to ~115 stores (~90 Ross, ~25 dd's).</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through Aug 1, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − H1 FY2025 + H1 FY2026</span></div>
+<pre><code>Sales ................... ~$24.51B
+Operating income ........ ~$3.37B   (op margin ~13.7%, includes ~$253M / ~405bps one-time
+                                     IEEPA tariff refund recognized in Q2 FY2026)
+Net earnings ............ ~$2.66B
+Diluted EPS (GAAP, incl. tariff refund) ... ~$8.27
+Diluted EPS (ex-tariff-refund, approx.) ... ~$7.67</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Jan 31, 2026<br><span class="fw-normal small">FY2025</span></th><th class="num">Feb 1, 2025<br><span class="fw-normal small">FY2024</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">4,594</td><td class="num">4,731</td><td class="num">−2.9%</td></tr>
+                  <tr><td>Merchandise inventory</td><td class="num">2,631</td><td class="num">2,445</td><td class="num">+7.6%</td></tr>
+                  <tr><td>Total current assets</td><td class="num">7,640</td><td class="num">7,539</td><td class="num">+1.3%</td></tr>
+                  <tr><td>Property &amp; equipment, net</td><td class="num">4,089</td><td class="num">3,792</td><td class="num">+7.8%</td></tr>
+                  <tr><td>Operating lease assets</td><td class="num">3,520</td><td class="num">3,295</td><td class="num">+6.8%</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>15,549</strong></td><td class="num"><strong>14,905</strong></td><td class="num"><strong>+4.3%</strong></td></tr>
+                  <tr><td>Accounts payable</td><td class="num">2,386</td><td class="num">2,126</td><td class="num">+12.2%</td></tr>
+                  <tr><td>Current portion of long-term debt</td><td class="num">500</td><td class="num">700</td><td class="num">−28.6%</td></tr>
+                  <tr><td>Long-term debt</td><td class="num">1,018</td><td class="num">1,515</td><td class="num">−32.8%</td></tr>
+                  <tr><td><strong>Total debt</strong></td><td class="num"><strong>1,518</strong></td><td class="num"><strong>2,215</strong></td><td class="num"><strong>−31.5%</strong></td></tr>
+                  <tr><td>Operating lease liabilities (curr.+LT)</td><td class="num">3,695</td><td class="num">3,468</td><td class="num">+6.5%</td></tr>
+                  <tr><td><strong>Total stockholders' equity</strong></td><td class="num"><strong>6,187</strong></td><td class="num"><strong>5,509</strong></td><td class="num"><strong>+12.3%</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">3,027</td><td class="num">2,357</td><td class="num">+28.4%</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">819</td><td class="num">720</td><td class="num">+13.8%</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>2,208</strong></td><td class="num"><strong>1,637</strong></td><td class="num"><strong>+34.9%</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">528</td><td class="num">489</td><td class="num">+8.0%</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">1,050</td><td class="num">1,050</td><td class="num">≈flat</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Dividend:</strong> $0.445/quarter (~$1.78/yr annualized). Yield at $230 ≈ <strong>0.8%</strong>.</li>
+              <li><strong>Buyback:</strong> $2.55B two-year authorization from Mar 2026; ~$1.9B remaining as of Aug 1, 2026 and <strong>active</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Leverage: Ross carries essentially none.</strong> Total debt fell to ≈<strong>$1.52B</strong> (Jan 2026) from ≈$2.21B (Jan 2025), while cash sits at ≈$4.59B — a <strong>net cash position of roughly −$3.1B (Jan 2026)</strong> vs. −$2.5B (Jan 2025). Net debt / EBITDA is not a meaningful metric here (there is no net debt to measure). Credit rating: not sourced from primary filings for this playbook.</li>
+          <li><strong>Equity grew $678M (+12.3%)</strong> to $6.19B on retained-earnings build ($2.15B net income), even after absorbing ~$1.13B of buybacks and $528M of dividends — a genuinely strengthening balance sheet despite aggressive capital return.</li>
+          <li><strong>Working capital is clean:</strong> inventory grew +7.6% (FY2025) essentially in line with sales growth (+7.7%) — no markdown-risk buildup. Inventory turns were ~6.48x (FY2025) vs. ~6.58x (FY2024) — a very fast turn by any retail standard, though modestly slower than a year earlier as the business scaled.</li>
+          <li><strong>FCF rose $571M (+34.9%)</strong> to $2.21B in FY2025 on operating cash flow that grew faster (+28.4%) than a still-modest capex increase (+13.8%). Dividends consumed a lower share of FCF in FY2025 (~23.9%) than FY2024 (~29.8%) — FCF is growing faster than the payout.</li>
+          <li><strong>Buyback is active, not paused</strong> — unlike some large-cap retail peers currently sitting out repurchases, Ross has bought back roughly $1.0-1.1B/year for several years running and is on pace to use most of the new $2.55B authorization by early 2028. This matters for Section 8's market-cap math: the share count (and the price-to-market-cap multiplier) should keep drifting down, not stay flat.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Period</th><th class="num">Comp sales</th><th class="num">Traffic</th><th class="num">Basket</th><th class="num">Diluted EPS</th></tr></thead>
+            <tbody>
+              <tr><td>Q2 FY2025 (Aug 2025)</td><td class="num text-success">+2%</td><td class="num text-muted">n/d*</td><td class="num text-muted">n/d*</td><td>$1.56</td></tr>
+              <tr><td>Q3 FY2025 (Nov 2025)</td><td class="num text-success">+7%</td><td class="num text-muted">n/d*</td><td class="num text-muted">n/d*</td><td>$1.58</td></tr>
+              <tr><td>Q4 FY2025 (Jan 2026)</td><td class="num text-success">+9%</td><td class="num text-muted">n/d*</td><td class="num text-muted">n/d*</td><td>$2.00</td></tr>
+              <tr><td><strong>FY2025 full year</strong></td><td class="num text-success"><strong>+5%</strong> (vs +3% FY2024)</td><td class="num text-muted">n/d*</td><td class="num text-muted">n/d*</td><td><strong>$6.61</strong></td></tr>
+              <tr><td>Q1 FY2026 (May 2026)</td><td class="num text-success"><strong>+17%</strong></td><td class="num">+11%</td><td class="num">+6%</td><td>$2.02</td></tr>
+              <tr><td>Q2 FY2026 (Aug 2026)</td><td class="num text-success">+10%</td><td class="num">+7%</td><td class="num">+3%</td><td>$2.66<span class="text-muted">†</span></td></tr>
+              <tr><td>YTD FY2026 (26 wk)</td><td class="num text-success"><strong>+13%</strong></td><td class="num">+9%</td><td class="num">+4%</td><td>$4.69</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">*Ross's press releases and 10-Ks for these quarters disclosed only the total comp % — a traffic/basket split was not sourced for this playbook prior to the Q1 FY2026 10-Q (the first filing reviewed here that quantifies the split). †Q2 FY2026 EPS includes the ~$0.60/share one-time tariff-refund benefit (Section 4); ex-refund EPS was ~$2.06.</p>
+
+    <p class="fw-semibold mb-2">Footprint &amp; inventory efficiency</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2024 (2/1/25)</th><th class="num">FY2025 (1/31/26)</th><th class="num">Latest (Q2 FY26, 8/1/26)</th></tr></thead>
+            <tbody>
+              <tr><td>Total stores</td><td class="num">2,186</td><td class="num">2,267 (1,904 Ross + 363 dd's)</td><td class="num">2,328 (1,952 Ross + 376 dd's)</td></tr>
+              <tr><td>Net new stores (vs. prior year-end)</td><td class="num">—</td><td class="num">+81</td><td class="num">+61 (6 months into FY2026, on pace for the ~115-store full-year plan)</td></tr>
+              <tr><td>Merchandise inventory ($M)</td><td class="num">2,445</td><td class="num">2,631</td><td class="num">3,087</td></tr>
+              <tr><td>Inventory turns (COGS ÷ avg. inventory)</td><td class="num">~6.58x</td><td class="num">~6.48x</td><td class="num">n/a (quarterly turns not computed)</td></tr>
+              <tr><td>Average ticket ($) / transaction counts</td><td class="num" colspan="3">Not disclosed — Ross reports only the comp-sales traffic/basket % components, not absolute average-ticket dollars or transaction counts</td></tr>
+              <tr><td>E-commerce % of sales</td><td class="num" colspan="3">0% — no e-commerce channel (Section 1)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Why turns matter specifically here:</strong> the off-price model's economics depend on buying opportunistically and selling through fast — a ~6.5x annual inventory turn (vs. 3-4x typical for full-price apparel/department retail) is what lets Ross avoid the markdown cadence that erodes margin elsewhere. A widening gap between inventory growth and sales growth would be the first sign the model is straining (buying more than it can move); FY2025's inventory growth (+7.6%) tracking almost exactly with sales growth (+7.7%) is a clean read, and the modest turns deceleration (6.58x→6.48x) is worth watching but not yet a red flag.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> the comp trajectory is a documented, accelerating run — five consecutive positive-and-rising comp quarters (+2% → +7% → +9% → +17% → +10%), with the two most recent quarters explicitly <strong>traffic-led</strong> (+11% and +7% traffic vs. +6% and +3% basket) — the highest-quality signal an off-price retailer can show, consistent with a value-seeking consumer trading down from full-price retail as tariff-driven price inflation bites elsewhere. The magnitude of the Q1 FY2026 print (+17% comp) is unusually high for a ~$23B-revenue chain and is itself a data point the bear case leans on (Section 9): comps this strong rarely persist indefinitely, and the year-ago comparison base gets progressively harder through FY2026.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (~Sept 2025, stock ~$150, ~24x TTM EPS)</span></div>
+      <div class="step-body">
+        <p class="mb-0">Just before this window opens, Ross had reported <strong>Q2 FY2025 (Aug 21, 2025): comp sales +2%, diluted EPS $1.56, operating margin 11.5% (down 95 bps y/y)</strong> — a soft-but-positive quarter overshadowed by a guided <strong>~$0.22-0.25/share full-year tariff cost headwind</strong>, with CEO Jim Conroy noting sales trends were choppy month to month ("strong May," "June softening," a "sharp rebound in July") and warning that "macro and geopolitical uncertainty" would likely persist. At a TTM EPS of roughly $6.30, $150 implied a P/E near 24x — not a distressed multiple, but a cautious one, with no acceleration yet priced in.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: the acceleration begins (Q3-Q4 FY2025, Nov 2025-Mar 2026)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2025 (Nov 20, 2025):</strong> comp sales jumped to <strong>+7%</strong>, EPS $1.58, operating margin 11.6% ("much stronger than expected," per Conroy). FY2025 guidance was raised to $6.38-$6.46 diluted EPS (from $6.08-$6.21 guided in August).</li>
+          <li><strong>Q4 &amp; FY2025 (Mar 3, 2026):</strong> comp accelerated again to <strong>+9%</strong>, EPS $2.00, full fiscal-2025 comp landed at <strong>+5%</strong> (vs. +3% in FY2024) with diluted EPS of $6.61. Management raised the dividend 10% and expanded the buyback authorization to $2.55B — a confidence signal alongside the numbers. Initial FY2026 guidance called for a further step-down to a "normal" +3-4% comp — the market had not yet been told to expect what came next.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: the acceleration compounds (Q1-Q2 FY2026, May-Aug 2026)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q1 FY2026 (May 21, 2026): the surprise.</strong> Comp sales came in at <strong>+17%</strong> — traffic +11%, basket +6% — far above the initial +3-4% full-year guide. Operating margin hit 13.4% vs. a planned 11.8-12.1%. Diluted EPS of $2.02 was up 37% y/y. Full-year guidance was raised sharply to comp +6-7% and diluted EPS $7.50-$7.74.</li>
+          <li><strong>Q2 FY2026 (Aug 20, 2026):</strong> comp sales +10% (traffic +7%, basket +3%), sales +13% to $6.26B. Reported operating margin jumped 610 bps, but ~405 bps of that was the one-time $253M IEEPA tariff refund (Section 4) — the clean, ex-refund improvement was still a healthy ~205 bps. Guidance was raised a third consecutive time, to full-year diluted EPS $8.61-$8.77 (including the tariff benefit). Stock reached ~$230.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> this is genuinely a "steady growth" story in the sense the user described — not one dramatic quarter, but three consecutive beat-and-raise cycles across five straight quarters of accelerating, increasingly traffic-led comps, with the stock re-rating from ~24x to ~28x TTM EPS (~30x on a clean, ex-tariff-refund basis) as each print confirmed the prior one rather than reversed it. The live debate is whether +10-17% comps — genuinely unusual for a mature off-price chain of this size — represent a durable structural share-gain from trade-down consumers (the bull case), or a post-tariff, pull-forward-driven spike against an increasingly easy comparison base that will mean-revert toward Ross's more typical mid-single-digit comp cadence once the base normalizes (the bear case). Section 8 sizes both.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of ~$230)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>~$230</td></tr>
+              <tr><td>TTM P/E (GAAP, incl. $253M tariff refund)</td><td>~27.8×</td></tr>
+              <tr><td>TTM P/E (ex-tariff-refund, cleaner)</td><td>~30.0×</td></tr>
+              <tr><td>FY2026E P/E (guided EPS $8.61-$8.77, midpoint $8.69, incl. tariff refund)</td><td>~26.5×</td></tr>
+              <tr><td>FY2026E P/E (ex-tariff-refund, approx. $8.01-$8.17 midpoint $8.09)</td><td>~28.4×</td></tr>
+              <tr><td>Dividend yield ($1.78/yr)</td><td>~0.8%</td></tr>
+              <tr><td>FCF yield (TTM FCF ~$2.79B / ~$73.5B cap)</td><td>~3.8%</td></tr>
+              <tr><td>Approximate 10-yr forward-P/E range for the off-price sector (ROST/TJX-type multiple; general knowledge, not filing-sourced)</td><td>~15× (downturn/margin-miss trough) to ~28-30× (current); "normal" ~20-22×</td></tr>
+              <tr><td>Price ~12 months ago (~Sept 2025)</td><td>~$150 (~24× TTM EPS then ~$6.30)</td></tr>
+              <tr><td>52-week range (per the given steady-climb path)</td><td>~$150 / ~$230 (approximate; not independently verified against real-time market data for this playbook)</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>n/a — not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Ross has <strong>~319.5M diluted shares</strong> (10-Q cover page, Aug 14, 2026), so <strong>market cap ($B) ≈ share price ($) × 0.3195</strong> — e.g. at $230 → ~$73.5B, which reconciles closely with the user-provided ~$73B. Unlike a peer with a paused buyback, Ross's $2.55B repurchase program is <strong>active</strong> (Section 5) — expect this multiplier to drift down slightly, not stay fixed, as shares outstanding keep shrinking through the two-year authorization window.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$114</td><td class="num">~$36B</td><td>Bear-case low</td></tr>
+              <tr><td class="num">$122</td><td class="num">~$39B</td><td>Bear-case high</td></tr>
+              <tr><td class="num">$148</td><td class="num">~$47B</td><td>Low-base low</td></tr>
+              <tr><td class="num">$156</td><td class="num">~$50B</td><td>Low-base high</td></tr>
+              <tr><td class="num">$150</td><td class="num">~$48B</td><td>~1-yr-ago (Sept 2025) level</td></tr>
+              <tr><td class="num">$214</td><td class="num">~$68B</td><td>Base-case low</td></tr>
+              <tr><td class="num">$223</td><td class="num">~$71B</td><td>Base-case high</td></tr>
+              <tr><td class="num">$230</td><td class="num">~$73.5B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$259</td><td class="num">~$83B</td><td>Bull-case low</td></tr>
+              <tr><td class="num">$269</td><td class="num">~$86B</td><td>Bull-case high</td></tr>
+              <tr><td class="num">$313</td><td class="num">~$100B</td><td>Blue-sky low</td></tr>
+              <tr><td class="num">$324</td><td class="num">~$104B</td><td>Blue-sky high</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption (clean, ex-tariff basis)</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $230</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — the +10-17% comp run proves to be a post-tariff/trade-down spike; comps mean-revert toward flat-to-low-single-digit as the comparison base normalizes, merchandise margin gives back its recent gains, no further one-time tailwinds</td><td>FY2027E clean EPS ~$7.60</td><td class="num">15-16×</td><td class="num"><strong>$114–$122</strong></td><td class="num">−47% to −50%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — growth decelerates hard but stays positive (+1-2% comps); the multiple compresses toward the off-price sector's more typical mid-teens-to-high-teens range as the market re-prices a "one-time surge, not a new trend" outcome</td><td>FY2027E clean EPS ~$8.20</td><td class="num">18-19×</td><td class="num"><strong>$148–$156</strong></td><td class="num">−32% to −36%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — comps normalize to a still-healthy +3-4% (roughly Ross's own recent historical average, and close to initial FY2026 guidance before the beats), margin holds near FY2026's clean run-rate</td><td>FY2027E clean EPS ~$8.90</td><td class="num">24-25×</td><td class="num"><strong>$214–$223</strong></td><td class="num">−3% to −7%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — traffic-led mid-to-high-single-digit comps prove durable as trade-down persists, new-store growth (~115/yr) compounds on top, margin keeps expanding on operating leverage</td><td>FY2027E clean EPS ~$9.60</td><td class="num">27-28×</td><td class="num"><strong>$259–$269</strong></td><td class="num">+13% to +17%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — off-price keeps taking structural share from full-price retail multiple years running; double-digit-adjacent comps persist into FY2028 and the multiple holds near today's cycle-high level</td><td>FY2028E clean EPS ~$10.80</td><td class="num">29-30×</td><td class="num"><strong>$313–$324</strong></td><td class="num">+36% to +41%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $230 ≈ 32–50%</strong> if the recent comp surge proves to be a post-tariff pull-forward rather than a durable trend (bear/low-base zone $114–$156) — a more probable near-term air-pocket sits at the base-case zone $214–$223 (−3% to −7%) if growth simply normalizes without an outright miss.</li>
+          <li><strong>Upside potential from $230 ≈ 13–41% over 1–2 years</strong> if the traffic-led comp trend proves durable and the multiple holds near today's cycle-high level, plus a modest ~0.8%/yr dividend (income is not the reason to own this stock).</li>
+          <li><strong>Skew:</strong> unfavorable-to-neutral near-term. The stock already prices in a continuation of historically unusual comp strength (+17%, +10%) at a cycle-high clean multiple (~30x TTM, ~28x on clean forward guidance) — even the base case, which assumes comps merely normalize to a healthy +3-4% rather than collapse, implies mid-single-digit downside from here. The skew only turns favorable over a 2+ year horizon if the trade-down/off-price share-gain thesis is structural rather than a tariff-cycle blip.</li>
+          <li><strong>Better entry:</strong> risk/reward improves near <strong>$148–$156</strong> (low-base zone, ~18-19× a normalized clean EPS, dividend yield ~1.1-1.2%) — a level that would likely require an actual growth scare (a negative or flat comp print) to reach.</li>
+          <li><strong>Trim / avoid zone:</strong> above <strong>$259–$269</strong> without confirmation of durable double-digit-adjacent comps beyond two quarters — that level implies bull-case multiple expansion on a short data set, layered on top of a base of comps that are already unusually strong.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Five straight quarters of accelerating comps (+2%→+7%→+9%→+17%→+10%), with the two most recent quarters explicitly <strong>traffic-led</strong> — the highest-quality demand signal an off-price retailer can show</td><td>+17% and +10% comps are historically unusual for a mature, ~$23-24B-revenue chain — a reversion toward Ross's more typical low-to-mid-single-digit cadence (as recently as FY2023-24) is a real risk as the comparison base gets harder</td></tr>
+              <tr><td>Off-price is a natural beneficiary of a value-seeking consumer as tariff-driven inflation pushes regular retail prices higher — the discount gap widens exactly when it matters most to shoppers</td><td>Roughly $0.60/share (and ~405 bps of Q2 margin) came from a one-time $253M tariff refund that will not repeat — reported EPS growth overstates the clean run-rate</td></tr>
+              <tr><td>Guidance raised three releases running (Mar, May, Aug 2026) — management has consistently under-promised, not chased a stretch target</td><td>The stock has already re-rated to ~28-30× clean TTM earnings, near the high end of the off-price sector's historical multiple range — a lot of good news is priced in</td></tr>
+              <tr><td>Asset-light, high-turn model: ~6.5x inventory turns fund ~$2.8B of TTM FCF on only ~$870M of TTM capex — very little capital is needed to grow</td><td>No e-commerce channel is a structural ceiling if in-store traffic ever slows — unlike diversified peers, there is no digital lever to pull</td></tr>
+              <tr><td>Aggressive, active (not paused) capital return: a $2.55B two-year buyback (up 21% from the prior program) plus a dividend raised ~10% again, funded from a net-cash balance sheet</td><td>Off-price buying depends on plentiful closeout/opportunistic inventory; a healthier full-price retail environment (less overproduction, fewer canceled orders) would tighten the very supply the model needs</td></tr>
+              <tr><td>Real new-store runway remains: ~115 net new stores planned for FY2026 (~90 Ross + ~25 dd's) against 2,328 total — genuine square-footage growth layered on top of comps</td><td>Dividend yield is minimal (~0.8%) — there is no income ballast; the entire thesis rests on the comp/EPS trend continuing uninterrupted</td></tr>
+              <tr><td>Broad-based growth across the merchandise mix (no single category driving it, Section 3) — consistent with a durable macro/trade-down driver, not a single merchandising fluke</td><td>Even the base case here (comps normalize to a healthy +3-4%, historical-average multiple) implies mid-single-digit downside from $230 — the market needs the bull case, not just an in-line quarter, to be proven right</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 comps (report expected ~mid-November 2026)</strong> — guided +6% to +7%; a print at or below the low end would be the first sign the acceleration is fading, and the market has now had three straight raises to calibrate against.</li>
+          <li><strong>Q4 FY2026 holiday comps (report ~March 2027)</strong> — guided +4% to +5%; Ross's biggest inventory sell-through window and the real test of whether the trade-down consumer sticks around through peak season.</li>
+          <li><strong>Whether the beat-and-raise cadence continues or breaks</strong> — three consecutive guidance raises is unusual; the market will react hard to the first "in-line" (not beat-and-raise) quarter.</li>
+          <li><strong>Clean (ex-tariff-refund) merchandise margin and operating-margin trend</strong> — needs to keep expanding on its own (the Q2 FY2026 clean ~205 bps gain, not the reported 610 bps) for the quality-of-earnings story to hold.</li>
+          <li><strong>New-store cadence</strong> — confirmation of the ~115-store FY2026 plan (~90 Ross / ~25 dd's) executing on schedule, and whether the split between banners shifts.</li>
+          <li><strong>Inventory vs. sales growth</strong> — inventory reached $3.09B at Aug 2026; a widening gap versus sales growth, or a further slide in turns below ~6.4-6.5x, would be the first markdown-risk signal given the packaway/opportunistic buying model.</li>
+          <li><strong>Buyback pace</strong> — ~$1.9B remaining under the active $2.55B program (through Jan 2028); continued heavy repurchase is both an EPS tailwind and a balance-sheet-comfort signal.</li>
+          <li><strong>Further tariff/trade-policy activity</strong> — additional IEEPA-related refunds or new tariff actions could again swing reported margins in either direction; treat any tariff-linked line item as non-recurring when judging the underlying trend.</li>
+          <li><strong>FY2027 initial guidance (~March 2027)</strong> — the market's real referendum on whether elevated comps are becoming the new normal or a post-2025-2026 catch-up that fades.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/745732/000074573226000041/rost-20260801.htm">10-Q, Q2 FY2026</a> — period ended Aug 1, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/745732/000074573226000032/rost-20260502.htm">10-Q, Q1 FY2026</a> — period ended May 2, 2026 (source of the traffic/basket comp split)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/745732/000074573226000006/rost-20260131.htm">10-K, FY2025</a> — period ended Jan 31, 2026 (segment detail: Note "Segment Reporting"; revenue disaggregation by merchandise category)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/745732/000074573225000010/0000745732-25-000010-index.htm">10-K, FY2024</a> — period ended Feb 1, 2025 (used for the FY2023 balance-sheet comparison figures)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/745732/000074573225000047/q225exhibit991.htm">Q2 FY2025 earnings release</a> (Aug 21, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/745732/000074573225000055/q325exhibit991.htm">Q3 FY2025 earnings release</a> (Nov 20, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/745732/000074573226000003/q4fy25exhibit991.htm">Q4 &amp; FY2025 earnings release</a> (Mar 3, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/745732/000074573226000025/q126exhibit991.htm">Q1 FY2026 earnings release</a> (May 21, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/745732/000074573226000038/q226exhibit991.htm">Q2 FY2026 earnings release</a> (Aug 20, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/745732/000074573225000058/balmuth-9912.htm">8-K, Board Chair succession</a> (filed Nov 24, 2025) — Michael Balmuth stepping down as Executive Chairman effective Jan 31, 2026</li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000745732&type=10-K">SEC EDGAR — all Ross Stores filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Ross Stores, Inc. SEC filings and earnings releases; fiscal year ends the Saturday closest to Jan 31 (FY2025 ended Jan 31, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

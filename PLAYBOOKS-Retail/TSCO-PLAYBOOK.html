@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tractor Supply Company — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-tsco:#7a1f1f;
+    --biz-tsco-tan:#c9a366;
+    --nav-red:#341010;
+    --nav-tan:#eecf94;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-red);
+    color:var(--nav-tan);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-tan);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #2a0a0a 0%, #7a1f1f 45%, #b5793f 78%, #c9a366 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-tsco{ border-left:5px solid var(--biz-tsco); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-tsco);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-tsco); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + tan / cream stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#f1e2c8 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#faf3e6 !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#4a1414; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#4a1414 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:var(--nav-red); color:var(--nav-tan); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#efe6d5;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-red);
+    color:#f5d67c;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-red); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">TSCO</code> · Retail / Rural Lifestyle Specialty · 6 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Tractor Supply Company — Investment Playbook</h1>
+        <p class="lead mb-0">The largest rural lifestyle retailer in the US just delivered its first negative comp in nearly two years and slashed FY2026 guidance after a single soft month. Q2 FY2026 comparable sales fell 1.5%, EPS dropped 15%, and management cut adjusted EPS guidance to $1.90–$2.00 (from $2.13–$2.23) while announcing the closure of ~75 of 209 Petsense stores. The stock has slid steadily from ~$60 a year ago to ~$35 today, a decline of ~42%, now trading near 18× TTM earnings — its cheapest multiple in years for a business that still generates a mid-single-digit dividend-growth story.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-tsco mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Retail → Rural Lifestyle / Farm &amp; Ranch Specialty</div>
+          <div class="col-md-4"><strong>Ticker:</strong> TSCO (NASDAQ) &nbsp;·&nbsp; <strong>SEC CIK:</strong> 0000916365 &nbsp;·&nbsp; <strong>HQ:</strong> Brentwood, TN</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the last Saturday of December (FY2025 ended <strong>Dec 27, 2025</strong>, 52 weeks)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-06</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$35 &nbsp;·&nbsp; <strong>Shares out:</strong> ~521.0M diluted</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$18.2B <span class="text-muted">(≈ $35 × 521.04M shares outstanding as of Jul 25, 2026 — reconciles to the ~$18.23B quoted)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended Jun 27, 2026 (Q2 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/916365/000091636526000059/tsco-20260627.htm">tsco-20260627.htm</a></li>
+          <li>10-K, fiscal year ended Dec 27, 2025 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/916365/000091636526000014/tsco-20251227.htm">tsco-20251227.htm</a></li>
+          <li>Q2 FY2026 earnings release (Aug 6, 2026, 8-K item 8.01/9.01): <a href="https://www.sec.gov/Archives/edgar/data/916365/000091636526000052/ex991-q22026earningsrelease.htm">ex991-q22026earningsrelease.htm</a></li>
+          <li>Q4 &amp; FY2025 earnings release (Jan 29, 2026): <a href="https://www.sec.gov/Archives/edgar/data/916365/000091636526000005/ex991-q42025earningsrelease.htm">ex991-q42025earningsrelease.htm</a></li>
+          <li>Q1 FY2026 (Apr 21, 2026) &amp; Q3 FY2025 (Oct 23, 2025) earnings releases — see Sources.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and analyst targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Tractor Supply Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K Note)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; YTD (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Tractor Supply Company (NASDAQ: TSCO) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-tsco"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-tsco",
+          "symbols": [
+            [
+              "TSCO"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(201, 163, 102, 1)",
+          "trendLineColor": "rgba(122, 31, 31, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW TSC MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Tractor Supply Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Tractor Supply calls itself <strong>"the largest rural lifestyle retailer in the United States,"</strong> serving the <strong>"Out Here" lifestyle</strong> — recreational farmers, ranchers, and everyone who lives that way even without owning acreage. As of Dec 27, 2025 it operated <strong>2,602 stores in 49 states</strong> under two banners: <strong>2,395 Tractor Supply Company</strong> stores (15,000–20,000 sq ft of inside selling space plus outdoor space, ~97% leased) and <strong>207 Petsense by Tractor Supply</strong> stores (~5,500 sq ft, small-box pet specialty). Each Tractor Supply store carries ~17,000–25,000 SKUs, with 300,000+ available online. The core customer profile skews toward "above-average income, below-average cost of living," concentrated in towns near cities and in rural communities — not primarily commercial farmers, but weekend/hobby-farm and homeowner customers with acreage, horses, chickens or pets.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — customer pools</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Customer</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Recreational farmer / rancher</strong> — the core "Out Here" customer</td><td>Owns a few acres, keeps livestock/poultry/horses as a lifestyle choice, not a commercial operation</td><td>Feed, fencing, tool and truck-bed needs, home & land maintenance — <strong>largely need-based and recurring</strong></td></tr>
+              <tr><td><strong>Pet owner</strong> — Tractor Supply Companion Animal aisle + Petsense banner + Allivet online pharmacy</td><td>Dog/cat/backyard-poultry owners buying food, supplies, and now pet Rx</td><td>Pet food/health spend is sticky but trades down in weak months; Petsense skews more discretionary/urban-adjacent</td></tr>
+              <tr><td><strong>Seasonal / project shopper</strong></td><td>Homeowners doing spring lawn &amp; garden, fencing, or winter heating/prep projects</td><td>Weather, timing of first/last frost, storm activity, and discretionary big-ticket willingness (riding mowers, generators, heaters)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— Merchandising: five categories, and the C.U.E. engine</span></div>
+      <div class="step-body">
+        <p>Tractor Supply discloses net sales in <strong>five product categories</strong> (FY2025 mix): <strong>Livestock, Equine &amp; Agriculture (27%)</strong>, <strong>Companion Animal (24%)</strong>, <strong>Seasonal &amp; Recreation (24%)</strong>, <strong>Truck, Tool &amp; Hardware (15%)</strong>, and <strong>Clothing, Gift &amp; Décor (10%)</strong>. Management's own framing is the <strong>"C.U.E." (consumable, usable, edible)</strong> basket — livestock feed and bedding, pet food, bird seed, lubricants, propane, fertilizer, weed/pest control, mulch, twine — which is need-based, recurring, and the steadiest part of the business through a soft consumer stretch. The more discretionary, weather-sensitive counterpart is big-ticket seasonal (riding mowers, generators, outdoor power equipment).</p>
+        <p class="mb-0"><strong>Owned/exclusive brands</strong> (4health®, Paws &amp; Claws®, Producer's Pride®, American Farmworks®, Red Shed®) were <strong>~30% of total sales in FY2025</strong> (29% in FY2024 and FY2023) — a modest, gradually rising margin lever.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Neighbor's Club loyalty &amp; the Petsense / Allivet subsidiaries</span></div>
+      <div class="step-body">
+        <p><strong>Neighbor's Club</strong>, the company's loyalty program, is management's most-cited engagement metric on earnings calls: membership was reported at <strong>&gt;41 million members as of Q2 FY2025, &gt;80% of total company sales</strong> (company earnings-call disclosure — not broken out in the 10-K itself). It is central to personalization, targeted promotions, and the "reward the best customer" strategy under the "Life Out Here" plan.</p>
+        <p><strong>Petsense by Tractor Supply</strong> is a small-box pet-specialty subsidiary (207 stores, ~5,500 sq ft) meant to extend reach into more urban/suburban trade areas that can't support a full Tractor Supply box. In <strong>Q2 FY2026 the company announced it will close ~75 of its ~209 Petsense stores</strong> — over a third of the banner — after a downward revision to Petsense's forecast, booking a <strong>$62.7M impairment/restructuring charge</strong> (goodwill &amp; intangible impairment $33.2M, other long-lived-asset impairment/restructuring $32.6M, inventory impairment $5.9M). Tractor Supply also owns <strong>Allivet</strong>, an online pet pharmacy acquired for <strong>$135.0M in December 2024</strong>, licensed in all 50 states with three distribution centers, cross-sold through TractorSupply.com and Allivet.com.</p>
+        <p class="mb-0">The company operates <strong>distribution facilities in 10 states totaling ~7.8M sq ft</strong> plus third-party space; a new <strong>865,000 sq ft distribution center in Nampa, Idaho</strong> is expected to open in Q4 2026. Headcount: ~26,000 full-time and ~26,000 part-time team members (plus seasonal hires).</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation (stated priority):</strong> reinvest in new stores/supply chain, grow the dividend, and repurchase stock. Dividend is <strong>$0.24/quarter (~$0.96/yr annualized)</strong>, raised in Feb 2026 for the <strong>17th consecutive year</strong>. The board increased the cumulative share-repurchase authorization by $1.0B in Feb 2025 to <strong>$7.5B since the program's 2007 inception</strong> ($6.03B repurchased through Dec 28, 2024); FY2025 repurchases were $361.3M and H1 FY2026 repurchases were $253.6M, implying roughly <strong>~$0.86B of authorization remained as of Jun 27, 2026</strong> (derived from cumulative disclosure + cash-flow activity — exact remaining balance not separately restated each quarter in the filings reviewed).</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Income — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (12/27/25)</th><th class="num">FY2024 (12/28/24)</th><th class="num">FY2023 (12/30/23)</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">15,524.0</td><td class="num">14,883.2</td><td class="num">14,555.7</td></tr>
+              <tr><td>Cost of merchandise sold</td><td class="num">9,869.5</td><td class="num">9,486.7</td><td class="num">9,327.5</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>5,654.5</strong></td><td class="num"><strong>5,396.6</strong></td><td class="num"><strong>5,228.2</strong></td></tr>
+              <tr><td>Selling, general &amp; administrative</td><td class="num">3,693.1</td><td class="num">3,481.9</td><td class="num">3,356.3</td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">494.0</td><td class="num">447.2</td><td class="num">393.0</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>1,467.4</strong></td><td class="num"><strong>1,467.5</strong></td><td class="num"><strong>1,478.9</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">69.1</td><td class="num">54.6</td><td class="num">46.5</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>1,398.2</strong></td><td class="num"><strong>1,412.9</strong></td><td class="num"><strong>1,432.4</strong></td></tr>
+              <tr><td>Income tax expense</td><td class="num">302.2</td><td class="num">311.7</td><td class="num">325.2</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>1,096.1</strong></td><td class="num"><strong>1,101.2</strong></td><td class="num"><strong>1,107.2</strong></td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$2.06</strong></td><td class="num">$2.04</td><td class="num">$2.02</td></tr>
+              <tr><td>Diluted weighted-avg shares (M)</td><td class="num">532.2</td><td class="num">539.7</td><td class="num">548.7</td></tr>
+              <tr><td>Dividends declared per share</td><td class="num">$0.92</td><td class="num">$0.88</td><td class="num">$0.82</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted">All share and per-share figures reflect the <strong>five-for-one stock split effective December 20, 2024</strong>; prior-period amounts above are restated on a post-split basis as reported in the FY2025 10-K.</p>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td class="num">36.4%</td><td class="num">36.3%</td><td class="num">35.9%</td></tr>
+              <tr><td>SG&amp;A % of sales (excl. D&amp;A)</td><td class="num">23.8%</td><td class="num">23.4%</td><td class="num">23.1%</td></tr>
+              <tr><td>Operating margin</td><td class="num">9.45%</td><td class="num">9.86%</td><td class="num">10.16%</td></tr>
+              <tr><td>Net margin</td><td class="num">7.06%</td><td class="num">7.40%</td><td class="num">7.61%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">21.6%</td><td class="num">22.1%</td><td class="num">22.7%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> revenue growth is real and organic — no acquisitions materially move these totals (Allivet closed Dec 2024 at $135M, immaterial to a $15.5B revenue base) — but the three-year trend is a slow bleed, not a growth story. Net sales grew (+4.3% FY25, +2.3% FY24) while <strong>operating margin fell every year</strong> (10.16% → 9.86% → 9.45%) as gross-margin gains (mix toward higher-margin C.U.E. and owned brands) were more than offset by SG&amp;A deleverage as comps decelerated. <strong>Net income has actually been flat-to-down in absolute dollars for three straight years</strong> ($1,107.2M → $1,101.2M → $1,096.1M) even as sales rose ~7% cumulatively — the only reason diluted EPS still crept up ($2.02 → $2.04 → $2.06) is a ~3% reduction in diluted share count from buybacks. This is exactly the picture behind the stock's decline: margin compression masked by financial engineering, now compounding into a real earnings cut in FY2026 (see §4, §7).</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K)</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Tractor Supply reports <strong>one reportable segment</strong>: "the retail sale of products that support the rural lifestyle." The <strong>CODM is the President &amp; CEO</strong>, who reviews <strong>net income</strong> from the consolidated statements of income on a monthly basis to assess performance and allocate resources — there is no "Other" or acquired-distribution bucket to disaggregate (unlike some big-box peers). Under the current (ASC 280, post-2024 update) segment-expense disclosure, the note reconciles net sales straight to net income via major expense categories rather than an intermediate segment operating-income line.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Single reportable segment — major expense categories ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">15,524.0</td><td class="num">14,883.2</td><td class="num">14,555.7</td></tr>
+              <tr><td>Cost of merchandise sold</td><td class="num">9,869.5</td><td class="num">9,486.7</td><td class="num">9,327.5</td></tr>
+              <tr><td>Personnel expense</td><td class="num">2,061.2</td><td class="num">1,939.5</td><td class="num">1,883.7</td></tr>
+              <tr><td>Other segment expenses</td><td class="num">1,631.9</td><td class="num">1,542.4</td><td class="num">1,472.5</td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">494.0</td><td class="num">447.2</td><td class="num">393.0</td></tr>
+              <tr><td><strong>Segment / operating income</strong></td><td class="num"><strong>1,467.4</strong></td><td class="num"><strong>1,467.5</strong></td><td class="num"><strong>1,478.9</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">69.1</td><td class="num">54.6</td><td class="num">46.5</td></tr>
+              <tr><td>Income tax expense</td><td class="num">302.2</td><td class="num">311.7</td><td class="num">325.2</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>1,096.1</strong></td><td class="num"><strong>1,101.2</strong></td><td class="num"><strong>1,107.2</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Net sales by product category — % of net sales, with derived $ estimate ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Category</th><th class="num">FY2025 %</th><th class="num">FY2025 $ (est.)</th><th class="num">FY2024 %</th><th class="num">FY2023 %</th></tr></thead>
+            <tbody>
+              <tr><td>Livestock, Equine &amp; Agriculture</td><td class="num">27%</td><td class="num">~4,191</td><td class="num">26%</td><td class="num">27%</td></tr>
+              <tr><td>Companion Animal</td><td class="num">24%</td><td class="num">~3,726</td><td class="num">24%</td><td class="num">25%</td></tr>
+              <tr><td>Seasonal &amp; Recreation</td><td class="num">24%</td><td class="num">~3,726</td><td class="num">24%</td><td class="num">22%</td></tr>
+              <tr><td>Truck, Tool &amp; Hardware</td><td class="num">15%</td><td class="num">~2,329</td><td class="num">16%</td><td class="num">16%</td></tr>
+              <tr><td>Clothing, Gift &amp; Décor</td><td class="num">10%</td><td class="num">~1,552</td><td class="num">10%</td><td class="num">10%</td></tr>
+              <tr><td><strong>Total net sales</strong></td><td class="num"><strong>100%</strong></td><td class="num"><strong>15,524</strong></td><td class="num"><strong>100%</strong></td><td class="num"><strong>100%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted">The 10-K discloses only percentages of net sales by category (not absolute dollars); the "$ (est.)" column is this playbook's arithmetic derivation (% × total net sales), not a company-reported figure. Percentages reflect the current five-category presentation; the note states "prior periods have been reclassified to conform to the current year presentation."</p>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> the category mix has shifted modestly toward <strong>Seasonal &amp; Recreation</strong> (22%→24%→24%) and away from <strong>Companion Animal</strong> (25%→24%→24%) and <strong>Truck, Tool &amp; Hardware</strong> (16%→16%→15%) over FY2023–FY2025 — consistent with management's own commentary that Companion Animal has "trailed the Company average" on softer demand and category mix shifts (Q1 FY2026 release), while big-ticket Seasonal categories are the ones now flagged as weak in 2026 (see §4, §7). With a single reportable segment and no acquired/distribution "Other" bucket, TSC's margin story is a clean, organic one: it is comp-sales and SG&amp;A leverage that move the P&amp;L, not portfolio mix from M&amp;A.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; YTD (10-Q, period ended Jun 27, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 — 13 weeks — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026 (6/27/26)</th><th class="num">Q2 FY2025 (6/28/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">4,541.3</td><td class="num">4,439.7</td><td class="num">+2.3%</td></tr>
+              <tr><td>Cost of merchandise sold</td><td class="num">2,858.7</td><td class="num">2,799.8</td><td class="num">+2.1%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>1,682.6</strong></td><td class="num"><strong>1,640.0</strong></td><td class="num">+2.6%</td></tr>
+              <tr><td>SG&amp;A</td><td class="num">1,021.9</td><td class="num">940.1</td><td class="num">+8.7%</td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">130.8</td><td class="num">122.1</td><td class="num">+7.2%</td></tr>
+              <tr><td>Impairment expense (Petsense)</td><td class="num">62.7</td><td class="num">—</td><td class="num">new</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>467.1</strong></td><td class="num"><strong>577.8</strong></td><td class="num">−19.2%</td></tr>
+              <tr><td>Interest expense, net</td><td class="num">17.1</td><td class="num">18.0</td><td class="num">−5.0%</td></tr>
+              <tr><td><strong>Income before taxes</strong></td><td class="num"><strong>450.0</strong></td><td class="num"><strong>559.8</strong></td><td class="num">−19.6%</td></tr>
+              <tr><td>Income tax expense</td><td class="num">89.3</td><td class="num">129.8</td><td class="num">−31.2%</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>360.7</strong></td><td class="num"><strong>430.0</strong></td><td class="num">−16.1%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$0.69</strong></td><td class="num">$0.81</td><td class="num">−14.8%</td></tr>
+              <tr><td>Diluted shares (M)</td><td class="num">524.6</td><td class="num">532.2</td><td class="num">−1.4%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">H1 FY2026 (26 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">H1 FY2026</th><th class="num">H1 FY2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">8,133.4</td><td class="num">7,906.7</td><td class="num">+2.9%</td></tr>
+              <tr><td>Gross profit</td><td class="num">2,983.8</td><td class="num">2,895.4</td><td class="num">+3.1%</td></tr>
+              <tr><td>Operating income</td><td class="num">700.5</td><td class="num">826.9</td><td class="num">−15.3%</td></tr>
+              <tr><td>Net income</td><td class="num">525.2</td><td class="num">609.4</td><td class="num">−13.8%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$1.00</td><td class="num">$1.14</td><td class="num">−12.3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Quarterly commentary (management, Q2 FY2026 release &amp; 10-Q MD&amp;A)</p>
+        <ul class="mb-0">
+          <li><strong>Comparable store sales −1.5%</strong> (vs. +1.5% prior-year Q2) — <strong>transactions −1.7%, ticket +0.2%</strong>: the decline is a traffic problem, not a pricing/mix issue. CEO Hal Lawton: "Positive comparable store sales in April and June were more than offset by unusually adverse conditions in May" — later attributed in press coverage to "high fuel prices and droughts" pressuring rural markets. May softness hit "seasonal categories, including big-ticket items, as well as lower spending in discretionary categories."</li>
+          <li><strong>Companion Animal continued to perform below the company average</strong>, though trends improved through the quarter; C.U.E. categories and digital sales continued to grow and partially offset the weakness.</li>
+          <li><strong>Gross margin held up</strong> (37.1% vs 36.9% PY) — merchandise-margin/mix was not the problem.</li>
+          <li><strong>SG&amp;A deleveraged sharply</strong>: excluding the $62.7M Petsense impairment, adjusted operating margin still fell to ~11.7% from 13.0% PY. Management attributed the deleverage to "lower comparable store sales, as well as higher medical claims and legal settlement expenses."</li>
+          <li><strong>Petsense restructuring</strong>: ~75 of ~209 Petsense stores to be closed after a downward revision to the banner's outlook — $33.2M goodwill/intangible impairment, $32.6M other long-lived-asset impairment/restructuring, $5.9M inventory impairment.</li>
+          <li><strong>FY2026 guidance cut materially</strong> — see the box below.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">FY2026 guidance: issued vs. cut</p>
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th>Issued Jan 29, 2026 (Q4/FY25 release)</th><th>Reaffirmed Apr 21, 2026 (Q1 release)</th><th>Cut Aug 6, 2026 (Q2 release)</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales growth</td><td>+4% to +6%</td><td>+4% to +6%</td><td><strong>~+2.5% to +3.5%</strong> ($15.91B–$16.07B)</td></tr>
+              <tr><td>Comparable store sales</td><td>+1% to +3%</td><td>+1% to +3%</td><td><strong>−1% to flat</strong></td></tr>
+              <tr><td>Operating margin</td><td>9.3% to 9.6%</td><td>9.3% to 9.6%</td><td><strong>8.0% to 8.3%</strong> GAAP (8.5–8.8% adjusted)</td></tr>
+              <tr><td>Diluted EPS</td><td>$2.13 to $2.23 (GAAP)</td><td>$2.13 to $2.23 (GAAP)</td><td><strong>$1.90 to $2.00</strong> (adjusted)</td></tr>
+              <tr><td>Capex</td><td>$675M–$725M</td><td>unchanged</td><td>not re-guided in the sections reviewed</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through Jun 27, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − H1 FY2025 + H1 FY2026</span></div>
+<pre><code>Net sales .............. ~$15.75B
+Operating income ....... ~$1.34B   (op margin ~8.5%)
+Net income .............. ~$1.01B
+Diluted EPS ............. ~$1.92</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Dec 27, 2025<br><span class="fw-normal small">FY2025</span></th><th class="num">Dec 28, 2024<br><span class="fw-normal small">FY2024</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">194.1</td><td class="num">251.5</td><td class="num">−57.4</td></tr>
+                  <tr><td>Inventories</td><td class="num">3,084.1</td><td class="num">2,840.2</td><td class="num">+243.9</td></tr>
+                  <tr><td>Total current assets</td><td class="num">3,507.8</td><td class="num">3,309.9</td><td class="num">+197.9</td></tr>
+                  <tr><td>Property &amp; equipment, net</td><td class="num">3,026.5</td><td class="num">2,727.4</td><td class="num">+299.1</td></tr>
+                  <tr><td>Operating lease right-of-use assets</td><td class="num">3,938.4</td><td class="num">3,415.4</td><td class="num">+523.0</td></tr>
+                  <tr><td>Goodwill &amp; other intangibles</td><td class="num">398.8</td><td class="num">269.5</td><td class="num">+129.3</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>10,933.7</strong></td><td class="num"><strong>9,805.5</strong></td><td class="num"><strong>+1,128.2</strong></td></tr>
+                  <tr><td>Accounts payable</td><td class="num">1,390.8</td><td class="num">1,236.2</td><td class="num">+154.6</td></tr>
+                  <tr><td>Total current liabilities</td><td class="num">2,614.4</td><td class="num">2,319.2</td><td class="num">+295.2</td></tr>
+                  <tr><td>Long-term debt</td><td class="num">1,765.0</td><td class="num">1,832.0</td><td class="num">−67.0</td></tr>
+                  <tr><td><strong>Total debt (incl. finance leases)</strong></td><td class="num"><strong>1,801.1</strong></td><td class="num"><strong>1,863.3</strong></td><td class="num"><strong>−62.2</strong></td></tr>
+                  <tr><td>Operating lease liabilities (curr. + non-curr.)</td><td class="num">4,141.7</td><td class="num">3,561.2</td><td class="num">+580.5</td></tr>
+                  <tr><td>Total liabilities</td><td class="num">8,352.4</td><td class="num">7,535.2</td><td class="num">+817.2</td></tr>
+                  <tr><td><strong>Total stockholders' equity</strong></td><td class="num"><strong>2,581.3</strong></td><td class="num"><strong>2,270.3</strong></td><td class="num"><strong>+311.0</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">1,635.3</td><td class="num">1,420.8</td><td class="num">+214.4</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">894.8</td><td class="num">784.0</td><td class="num">+110.7</td></tr>
+                  <tr><td>Free cash flow (OCF − capex)</td><td class="num">740.5</td><td class="num">636.8</td><td class="num">+103.7</td></tr>
+                  <tr><td>Dividends paid</td><td class="num">487.7</td><td class="num">472.5</td><td class="num">+15.2</td></tr>
+                  <tr><td>Common stock repurchases</td><td class="num">361.3</td><td class="num">560.6</td><td class="num">−199.4</td></tr>
+                  <tr><td>Allivet acquisition, net</td><td class="num">139.9</td><td class="num">—</td><td class="num">+139.9</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Dividend:</strong> $0.24/quarter (~$0.96/yr); ~2.7% yield at $35; payout ≈ 50% of TTM diluted EPS. 17 consecutive years of increases (raised Feb 2026).</li>
+              <li><strong>Buyback:</strong> $7.5B cumulative authorization (2007 inception, +$1.0B increase Feb 2025); ~$0.86B estimated remaining as of Jun 27, 2026.</li>
+              <li><strong>Credit rating:</strong> S&amp;P BBB / Moody's Baa1, both stable outlook — solid investment grade.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Leverage is low but rising.</strong> Net debt was just <strong>~$1.61B at FY2025-end</strong> (total debt $1.80B − cash $0.19B) against FY2025 EBITDA of ~$1.96B — <strong>net debt / EBITDA ≈ 0.8×</strong> (~2.3× lease-adjusted, capitalizing the $4.14B of operating lease liabilities). By <strong>Jun 27, 2026</strong>, net debt had risen to <strong>~$1.98B</strong> (a $620M revolver draw funded buybacks and inventory), against TTM EBITDA of ~$1.85B — <strong>≈1.1× net debt/TTM EBITDA</strong>, still comfortably investment-grade but moving the wrong direction while earnings shrink.</li>
+          <li><strong>Equity is healthy and growing</strong> ($2.58B FY2025-end, up from $2.27B) — unlike leveraged-buyback retailers, TSC has not run its equity negative; retained earnings ($7.52B) comfortably exceed treasury stock's drag.</li>
+          <li><strong>Inventory is flashing a markdown-risk signal.</strong> Inventory grew <strong>+8.6% at FY2025-end</strong> (Dec25 vs Dec24) against sales growth of only <strong>+4.3%</strong> — a ~2× multiple. It's worse at the latest quarter: inventory was <strong>+13.9% y/y at Jun 27, 2026</strong> ($3,518.5M vs $3,090.3M) against H1 FY2026 sales growth of only <strong>+2.9%</strong>, even as comps turned negative. This is the classic pre-markdown setup the retail template flags — watch gross margin and promotional cadence into H2 FY2026 and holiday.</li>
+          <li><strong>TTM free cash flow has collapsed to ~$307M</strong> (TTM OCF ~$1.29B − TTM capex ~$0.98B) from a clean $740.5M in FY2025 — driven by elevated capex (new-store cadence, the Nampa, ID distribution center) and a large unfavorable income-tax working-capital swing (income taxes used $177.3M of cash in H1 FY2026 vs. providing $160.3M in H1 FY2025, a ~$337M swing). On this depressed TTM base, dividends alone (~$495M TTM) exceed TTM FCF — a real but likely <strong>temporary, capex/timing-driven</strong> condition rather than a structural payout problem; FY2025's clean FCF covered the dividend ~1.5×.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>KPI</th><th class="num">FY2024</th><th class="num">FY2025</th><th class="num">Q2 FY2026</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Comparable store sales (total)</td><td class="num">+0.2%</td><td class="num">+1.2%</td><td class="num">−1.5%</td><td>First negative print in this window</td></tr>
+              <tr><td>Comp transactions (traffic)</td><td class="num">n/a<sup>†</sup></td><td class="num">+1.4%</td><td class="num">−1.7%</td><td><strong>Traffic, not ticket, is the swing factor</strong></td></tr>
+              <tr><td>Comp average ticket</td><td class="num">n/a<sup>†</sup></td><td class="num">−0.2%</td><td class="num">+0.2%</td><td>Roughly flat throughout — no pricing-driven "growth"</td></tr>
+              <tr><td>Store count — Tractor Supply</td><td class="num">~2,296</td><td class="num">2,395</td><td class="num">2,463</td><td>~+99 net FY2025; still opening ~store/week pace</td></tr>
+              <tr><td>Store count — Petsense</td><td class="num">~206</td><td class="num">207</td><td class="num">209</td><td>~75 of 209 slated for closure (announced Q2 FY2026)</td></tr>
+              <tr><td>Total stores</td><td class="num">~2,502</td><td class="num">2,602</td><td class="num">2,672</td><td></td></tr>
+              <tr><td>Neighbor's Club members</td><td class="num">&gt;38M (Q4'24)</td><td class="num">&gt;41M (Q2'25 call)</td><td class="num">n/a<sup>†</sup></td><td>~80%+ of sales; earnings-call disclosure, not in 10-K</td></tr>
+              <tr><td>Inventory turns (COGS / avg. inventory)</td><td class="num">~3.2×</td><td class="num">~3.3×</td><td class="num">n/a<sup>†</sup></td><td>Turns roughly stable even as $ inventory outgrows sales — see §5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted">† Not separately disclosed in the specific filings/releases reviewed for this playbook.</p>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> Tractor Supply's basket skews toward a rural, hobby-farm and homeowner consumer whose spend is sensitive to <strong>fuel prices, drought/weather, and discretionary big-ticket willingness</strong> rather than housing turnover or urban wage growth. Management's own language has shifted from "ongoing share gains, agile execution through an extended summer season" (Q3 FY2025, strong comps) to "essential categories remaining resilient while discretionary demand moderated" (Q4 FY2025) to explicit blame on "high fuel prices and droughts" and "unusually adverse conditions in May" (Q2 FY2026). The needs-based C.U.E. categories are holding up; big-ticket Seasonal &amp; Recreation and Companion Animal are the soft spots.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$60, near its 52-week high of $60.87)</span></div>
+      <div class="step-body">
+        <p class="mb-0">TSCO was riding a strong Q3 FY2025 setup: comps had reaccelerated to +3.9% (from −0.2% the prior year) with transactions up 2.7% and ticket up 1.2% — real, traffic-led demand. EPS grew 8.6% and management narrowed FY2025 guidance <em>upward</em> (net sales +4.6% to +5.6%, from +4% to +8%; EPS $2.06–$2.13, from $2.00–$2.18) on Oct 23, 2025, citing "ongoing share gains" and "continued momentum in core categories, especially C.U.E." The market was pricing a steady, high-teens-multiple compounder.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: deceleration begins (Oct 2025 → Apr 2026)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q4 &amp; FY2025 (Jan 29, 2026):</strong> comps decelerated hard to +0.3% in Q4 (FY2025 total +1.2%), Q4 EPS fell 2.7%, and management flagged "lack of emergency-response-related demand" and "ongoing pressure in discretionary categories." Initial FY2026 guidance (EPS $2.13–$2.23, op margin 9.3–9.6%, comps +1% to +3%) still implied modest growth, but the deceleration trend was now visible in the print, not just guidance.</li>
+          <li><strong>Q1 FY2026 (Apr 21, 2026):</strong> comps a soft +0.5% (transactions −1.0%, ticket +1.6% — traffic already negative here), EPS down 7.2% to $0.31, SG&amp;A +70bps of deleverage, Companion Animal "trailed the Company average." Guidance was reaffirmed, but the stock kept grinding lower through this stretch as each data point came in a little worse than the last — the "steady decline" of the user's own framing.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: the guidance cut and Petsense retrenchment (Aug 2026, → ~$35)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q2 FY2026 (Aug 6, 2026):</strong> comps turned outright <strong>negative (−1.5%)</strong> for the first time in nearly two years, transactions −1.7%, GAAP EPS fell 14.8% to $0.69 (adjusted $0.81, missing the ~$0.85 Street estimate), and management booked a $62.7M impairment tied to closing ~75 of 209 Petsense stores.</li>
+          <li><strong>The guidance cut was the real catalyst:</strong> FY2026 comp guidance flipped from +1%/+3% to <strong>−1%/flat</strong>; operating margin guidance cut ~110–160bps to 8.0–8.3% GAAP; adjusted EPS guidance cut to <strong>$1.90–$2.00</strong> from an effective $2.13–$2.23 — an ~11% cut at the midpoint, on top of a quarter that had already missed.</li>
+          <li>Shares were already down sharply into the print (trading near the 52-week low of $28.36 in the days around the release) and drifted back up modestly to ~$35 by early September as the worst-case fears (a full guide-down-to-flat-or-negative-EPS scenario) did not fully materialize and the dividend/valuation floor attracted buyers — but the multiple re-rated from the low-to-mid-20s× (Sept 2025) to <strong>~18× TTM earnings</strong> today.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> this is a demand-normalization and self-inflicted-execution story, not a balance-sheet or accounting problem — TSC is still solidly profitable, investment-grade, and raising its dividend. The live debate is whether the rural consumer pullback (fuel, drought, discretionary pullback) is macro-driven and temporary, or whether TSC's own post-pandemic growth (new stores, Petsense expansion, discretionary big-ticket mix) simply overbuilt into a normalizing base — in which case the Petsense closures are the first of more cuts, not the last. At ~18× TTM EPS and a ~2.7% and growing dividend, a lot of the disappointment is already in the price; confirmation requires comps to stop deteriorating, not just decelerate less badly.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (at ~$35, TTM diluted EPS ~$1.92, FY2026E adjusted EPS ~$1.90–$2.00)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>~$35</td></tr>
+              <tr><td>TTM P/E (TTM diluted EPS ~$1.92)</td><td>~18.2×</td></tr>
+              <tr><td>Forward P/E (FY2026E adj. EPS midpoint ~$1.95)</td><td>~17.9×</td></tr>
+              <tr><td>Dividend yield (fwd $0.96/yr)</td><td>~2.7%</td></tr>
+              <tr><td>FCF yield — TTM (depressed by capex/tax timing, TTM FCF ~$307M)</td><td>~1.7%</td></tr>
+              <tr><td>FCF yield — normalized on clean FY2025 FCF ($740.5M)</td><td>~4.1%</td></tr>
+              <tr><td>10-yr forward P/E range (author estimate, not a filed disclosure)</td><td>~15× (current trough) to ~28× (2021 peak growth years); ~20–22× "normal"</td></tr>
+              <tr><td>Price 12 months ago (Sept 2025)</td><td>~$60 (user-supplied anchor; ~29× then-TTM EPS)</td></tr>
+              <tr><td>52-week range</td><td>~$28.36 – ~$60.87</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>~$35.5 ($28–$46, 30 analysts)</td></tr>
+              <tr><td>Credit rating</td><td>S&amp;P BBB / Moody's Baa1 (stable)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Tractor Supply has <strong>~521.0M diluted shares</strong> outstanding (as of Jul 25, 2026), so <strong>market cap ($B) ≈ share price ($) × 0.521</strong> — e.g. at <strong>$35 → ~$18.2B</strong>, which reconciles closely to the ~$18.23B market cap quoted for this playbook. The buyback is active but modest relative to float, so the multiplier is roughly stable near 0.52; continued repurchases would gradually shrink the share count and raise the market cap implied by any given price.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$25</td><td class="num">~$13.0B</td><td>Bear-case low</td></tr>
+              <tr><td class="num">$28</td><td class="num">~$14.6B</td><td>52-week low / bear-case high</td></tr>
+              <tr><td class="num">$35</td><td class="num">~$18.2B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$40</td><td class="num">~$20.8B</td><td>Low-base / base range</td></tr>
+              <tr><td class="num">$46</td><td class="num">~$24.0B</td><td>Base-high / sell-side high target</td></tr>
+              <tr><td class="num">$50</td><td class="num">~$26.1B</td><td>Bull-case range</td></tr>
+              <tr><td class="num">$60</td><td class="num">~$31.3B</td><td>Blue-sky / ~1-yr-ago level</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption <span class="small">(author estimate)</span></th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $35</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — comps stay negative, Petsense restructuring drags further, rural consumer stays pressured, another guidance cut</td><td>FY2027 EPS ~$1.75</td><td class="num">14–15×</td><td class="num"><strong>$24.50–$26.25</strong></td><td class="num">−30% to −25%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — 2026-style grind persists; comps roughly flat, margin stabilizes near guided 8.0–8.3%</td><td>FY2027 EPS ~$1.95</td><td class="num">15–16×</td><td class="num"><strong>$29.25–$31.20</strong></td><td class="num">−16% to −11%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — modest recovery; comps +1–2%, Petsense restructuring completed and stops being a drag, SG&amp;A leverage returns</td><td>FY2027 EPS ~$2.15</td><td class="num">17–18×</td><td class="num"><strong>$36.55–$38.70</strong></td><td class="num">+4% to +11%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — rural consumer normalizes, traffic turns positive, buyback continues, margin recovers toward FY2024 levels</td><td>FY2027 EPS ~$2.35, FY2028 power ~$2.60</td><td class="num">19–20×</td><td class="num"><strong>$44.65–$47.00</strong></td><td class="num">+28% to +34%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — full demand reacceleration, C.U.E. share gains, margin recovery to ~9.5%+ operating margin</td><td>FY2028 EPS ~$2.80–$3.00</td><td class="num">20–21×</td><td class="num"><strong>$56–$63</strong></td><td class="num">+60% to +80%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted">EPS assumptions and multiples in the scenario grid beyond FY2026 (company-guided) are this playbook's own estimates for illustration, not company guidance or analyst consensus — label and re-verify before relying on them.</p>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $35 ≈ 11–30%</strong> spanning the low-base zone (~$29.25–$31.20) to the bear zone (~$24.50–$26.25); a nearer soft floor sits at the 52-week low ≈ $28.36 (≈ −19%). <span class="text-muted">(Corrected 2026-09; previously stated as the bear row alone, 25-30% — restated here on the same low-base-to-bear basis used elsewhere in this playbook series, e.g. DKS's and DLTR's downside figures.)</span></li>
+          <li><strong>Upside potential from $35 ≈ 28–80%</strong> over 1–2 years spanning bull to blue-sky outcomes, plus ~2.7%/yr and growing dividend (17 consecutive years of increases). <span class="text-muted">(Corrected 2026-09; previously stated as base-to-bull, 4-34% — restated here on the same bull-to-blue-sky basis used elsewhere in this playbook series, e.g. DKS's 35-94% and DLTR's 38-92%.)</span></li>
+          <li><strong>Skew:</strong> on a like-for-like basis with this series' other playbooks, this is a genuinely favorable spread (11-30% down vs 28-80% up) — but unlike DLTR's largely sentiment/multiple-driven round trip, TSCO's bull and blue-sky cases require real, not-yet-delivered fundamental improvement: comps actually flipping back to positive, and Petsense's closures actually being the last cut rather than the first of more. The multiple has already compressed from the high-20s× to ~18×, the balance sheet is investment-grade with low leverage, and the dividend keeps growing even through this downturn — but near-term still fragile: comps just turned negative, guidance was just cut, and inventory is outgrowing sales (markdown risk). This is not yet a confirmed bottom, so treat the favorable spread as a real but more binary/earnings-dependent case than names whose upside rests on multiple re-rating alone.</li>
+          <li><strong>Better entry:</strong> risk/reward improves near <strong>$28–$30</strong> (~14–15× a plausible trough EPS, ~3.2–3.4% yield) — around the 52-week low / post-Q2-print level.</li>
+          <li><strong>Trim / avoid zone:</strong> above <strong>$46–$50</strong> without an actual comp/traffic reacceleration confirmed in a reported quarter — that level re-rates the stock back toward ~20× on hope rather than delivered results.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Multiple already compressed to ~18× TTM EPS from ~29× a year ago — a lot of bad news priced in</td><td>Comp <strong>transactions</strong> turned negative (−1.7% Q2 FY2026) — this is a traffic problem, not just tough comps</td></tr>
+              <tr><td>Single reportable segment, no acquired-distribution dilution, needs-based C.U.E. categories (feed, pet food, propane) remain resilient</td><td>FY2026 guidance was cut materially just two quarters into the year (EPS midpoint down ~11%, comps flipped negative)</td></tr>
+              <tr><td>Investment-grade balance sheet (BBB/Baa1), net debt/EBITDA only ~1.1×, positive and growing equity</td><td>Inventory growing 2–5× faster than sales (+13.9% y/y at Q2 FY2026 vs +2.9% sales growth) — real markdown risk into H2</td></tr>
+              <tr><td>17 consecutive years of dividend increases; ~2.7% yield still growing through the downturn</td><td>Petsense restructuring (~75 of 209 stores closing, $62.7M impairment) signals a real overbuild, not just a soft quarter</td></tr>
+              <tr><td>Management proactively cutting the underperforming Petsense banner rather than propping it up</td><td>TTM free cash flow has fallen to ~$307M — dividends currently exceed TTM FCF (even if likely temporary/capex-driven)</td></tr>
+              <tr><td>Still opening ~100 net new Tractor Supply stores/year — the core banner keeps growing its footprint</td><td>Net income has been flat-to-down in absolute dollars for three straight fiscal years despite rising sales — EPS growth was buyback-driven, not earnings-driven</td></tr>
+              <tr><td>Sell-side average target (~$35.5) sits roughly at the current price — not calling for further downside on average</td><td>Macro drivers (fuel prices, drought, discretionary pullback) are outside management's control and could persist or worsen</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Quarterly comps</strong> — need <strong>transactions</strong> to turn positive again to confirm a demand bottom, not just a "less negative" comp. Next prints: Q3 FY2026 ~late Oct 2026, Q4/FY2026 ~late Jan 2027.</li>
+          <li><strong>Rural-consumer macro drivers</strong> — fuel prices, drought/weather conditions, and discretionary big-ticket willingness (riding mowers, generators, outdoor power equipment).</li>
+          <li><strong>Petsense restructuring execution</strong> — pace and cost of the ~75-store closure program, and whether the remaining ~134 stores stabilize or face further cuts.</li>
+          <li><strong>Operating margin trajectory</strong> vs. the cut FY2026 guide of 8.0–8.3% GAAP (8.5–8.8% adjusted); further deleverage would signal the cut wasn't conservative enough.</li>
+          <li><strong>Inventory vs. sales growth</strong> — the current ~2–5× divergence needs to narrow through H2/holiday, or markdowns will pressure gross margin.</li>
+          <li><strong>Medical-claims and legal-settlement cost items</strong> called out in Q2 FY2026 — are these one-time or a new run-rate SG&amp;A cost?</li>
+          <li><strong>Buyback pace</strong> and remaining authorization — continued repurchases at a depressed multiple would be a signal of balance-sheet/board confidence.</li>
+          <li><strong>Dividend decision (Feb 2027)</strong> — would an 18th consecutive annual increase, even a small one, signal management's confidence the earnings cut is a trough, not a new trend.</li>
+          <li><strong>Nampa, ID distribution center opening (Q4 2026)</strong> — supply-chain capacity add; watch capex normalization afterward.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/916365/000091636526000059/tsco-20260627.htm">10-Q, quarter ended Jun 27, 2026 (Q2 FY2026)</a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/916365/000091636526000014/tsco-20251227.htm">10-K, fiscal year ended Dec 27, 2025 (FY2025)</a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/916365/000091636526000052/ex991-q22026earningsrelease.htm">Q2 FY2026 earnings release</a> (8-K, filed Aug 6, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/916365/000091636526000020/ex991-q12026earningsrelease.htm">Q1 FY2026 earnings release</a> (8-K, filed Apr 21, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/916365/000091636526000005/ex991-q42025earningsrelease.htm">Q4 &amp; FY2025 earnings release</a> (8-K, filed Jan 29, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/916365/000091636525000157/ex991-q32025earningsrelease.htm">Q3 FY2025 earnings release</a> (8-K, filed Oct 23, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/916365/000091636525000050/a2132025tsco-ex991.htm">Dividend increase &amp; $1.0B repurchase-authorization increase announcement</a> (8-K, filed Feb 13, 2025)</li>
+          <li>Neighbor's Club membership figures: company earnings-call commentary (Q3 FY2024, Q4 FY2024, Q2 FY2025), not separately disclosed in the 10-K.</li>
+          <li>Credit ratings: S&amp;P Global Ratings and Moody's Investors Service published rating actions (BBB / Baa1, stable).</li>
+          <li>Analyst price targets and recent 52-week trading range: third-party market-data aggregation as of early September 2026.</li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=916365&type=10-K">SEC EDGAR — all Tractor Supply Company filings (CIK 0000916365)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Tractor Supply Company SEC filings and earnings releases; fiscal year ends the last Saturday of December (FY2025 ended Dec 27, 2025). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

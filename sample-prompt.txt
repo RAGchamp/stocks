@@ -1,0 +1,67 @@
+create DKS-PLAYBOOK.html in C:\Daya\RAGchamp\STOCK-INV-PLAYBOOOK\PLAYBOOKS 
+using "C:\Daya\RAGchamp\STOCK-INV-PLAYBOOOK\INDUSTRY-TEMPLATES\TEMPLATE-INDUSTRY-RETAIL.md" 
+the UI of the html should be similar to "C:\Daya\RAGchamp\STOCK-INV-PLAYBOOOK\PLAYBOOKS\HD-PLAYBOOK.html" . 
+The 10-Q/ 10-K and segment info are as follows . 10-Q
+  https://www.sec.gov/ix?doc=/Archives/edgar/data/1089063/000108906326000036/dks-20260801.htm
+  10-K
+  https://www.sec.gov/ix?doc=/Archives/edgar/data/1089063/000108906326000007/dks-20260131.htm
+  segment info
+  17. Segment Reporting - from the above 10-k report
+ 
+  The stock was $221 in Sep-2025, reached $236 by Jun-2026 and since then has declined to $140 by Sep-3-2026. Its M-cap is $12.45 billion 
+  for the stock price $140.
+  
+ 
+Using the logic file:///C:/Daya/RAGchamp/STOCK-INV-PLAYBOOOK/LOGIC/LOGIC-POC-6-STOCKS-RANKING.html , 
+this file "C:\Daya\RAGchamp\STOCK-INV-PLAYBOOOK\watchlist.html" that has watchlist stocks and have SEC links 
+the json file that has my watchlist info "C:\Daya\RAGchamp\STOCK-INV-PLAYBOOOK\watchlist.json" . 
+Build playbook for all the 10 Retail industry stocks shown below, there 1 year story is given.
+the naming convention of each stock should be ticker-PLAYBOOK.html .
+ 
+ BJS- 
+ Current price - $93 / $11.77 bn M-cap
+ 1 Year story - Its been flat, 1 year back was $97
+ 
+ ULTA
+  Current price - $564 / $24,12 bn M-cap
+ 1 Year story - 1 year back was $514, reached $683 by Feb-2026, dropped to $460 by Jul-2026 and has bounced back to $564 since then.
+ 
+ ROST
+  Current price - $230 / $73 billion M-cap
+ 1 Year story - Steady growth story , has grown 52% last 1 year. It was $150 1 year back.
+ 
+ 
+ TSCO
+  Current price - $35 / $18.23 billion M-cap
+ 1 Year story - Steady decline. Was $60 1 year back, has since declined 42%.
+ 
+ DLTR
+  Current price - $131 / $24.66 billion M-cap
+ 1 Year story - 1 year back was at $100., drooped to $85 by Oct-2025, reached $140 by Jan-2026, reached $86 by May-2026, since then has bounced back to $131
+  
+ DG 
+  Current price - $133 / $29.39 billion M-cap
+ 1 Year story - It was $110 1 year back, dropped to $100 by Nov-2025, bounced to $156 by Feb-2026, dropped to $100 by May-2026, since then has bounced back to $133
+ 
+ 
+ 
+  WSM
+  Current price - $227 / $26.79 bn - May-2026
+ 1 Year story - It was $202 1 year back , reached $177 by Nov-2025, bounced to $220 by Feb-2026, 
+                dropped to $168 by May-2026, reached $250 by Aug-7 and since then has dropped to $227
+ 
+ 
+ KSS
+  Current price - $19.44 / $2.20 bn - M-cap
+ 1 Year story - 1 year back was on $17, from Nov-19 thru Nov-25 in 2025 it shot up to $24, dropped to $12 by May-2026
+                since then has shot up to $19.
+ 
+ BBWI
+  Current price - $19.51 / $3.93 bn - M-cap
+ 1 Year story - 1 year back stock was at $29.41 since then has gradually fallen to $19.51 , a 33% fall in 1 year.
+ 
+ VSCO
+  Current price - $75 / $6 billion - M-cap
+ 1 Year story - A block buster stock story, it has more than trippled last 1 year. It was $25 1 year back , reached $100 by Aug-7, 
+               has since pulled back to $75.
+ 

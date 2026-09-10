@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Levi Strauss &amp; Co. — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#2e4a6b;
+    --biz-blue-light:#7391b3;
+    --biz-blue-dark:#16273b;
+    --biz-yellow:#e8b74b;
+    --biz-red:#c41230;
+    --biz-green:#1e7145;
+    --biz-purple:#6f42c1;
+    --biz-pink:#a5273f;
+    --nav-blue:#16273b;
+    --nav-yellow:#f2c744;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #16273b 0%, #2e4a6b 55%, #c41230 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-pink{ border-left:5px solid var(--biz-pink); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-red);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-red); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: gold header + denim-blue stripes */
+  main table.table thead th{ background:#f0d9a6 !important; color:#212529; border-color:#d8b96e; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#dbe4f0 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef2f8 !important; }
+
+  /* Scenario grid: gold header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#f0d9a6 !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f6d3d9 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#faeccb !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#cfe6da !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:var(--biz-blue-dark); border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:var(--biz-blue-dark) !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:var(--nav-blue); color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">LEVI</code> · Retail / Apparel — Denim · 6 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Levi Strauss &amp; Co. — Investment Playbook</h1>
+        <p class="lead mb-0">A 173-year-old denim maker that has spent the past year quietly re-engineering itself into a "DTC-first, head-to-toe denim lifestyle" company — selling Dockers, winding down Denizen, growing Beyond Yoga, and pushing direct-to-consumer past half of revenue — while beating and raising guidance in three straight quarterly prints. Yet the stock is roughly flat over that same year, ~$18.32 twelve months ago to ~$17.39 today, after round-tripping through a 52-week high near $25.70 — a name whose fundamentals have re-accelerated while its multiple has not.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-red mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Retail → Apparel — Denim / Branded Wholesale &amp; Direct-to-Consumer</div>
+          <div class="col-md-4"><strong>Ticker:</strong> LEVI (NYSE) &nbsp;·&nbsp; <strong>SEC CIK:</strong> 94845 &nbsp;·&nbsp; <strong>HQ:</strong> San Francisco, CA</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> 52/53-week year ending the Sunday closest to Nov 30 (FY2025 ended <strong>Nov 30, 2025</strong>) — <em>not</em> the Jan-end calendar most retailers in this project use</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-06</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$17.39 &nbsp;·&nbsp; <strong>Shares out:</strong> ~384.9M (100,456,337 Class A + 284,394,225 Class B, per Q2 FY2026 10-Q cover page as of Jul 1, 2026)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$6.69B <span class="text-muted">(≈ price × ~384.9M shares — see reconciliation note below)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended May 31, 2026 (Q2 FY2026), filed Jul 8, 2026: <a href="https://www.sec.gov/Archives/edgar/data/94845/000009484526000037/lvis-20260531.htm">lvis-20260531.htm</a></li>
+          <li>10-K, fiscal year ended Nov 30, 2025 (FY2025), filed Jan 28, 2026: <a href="https://www.sec.gov/Archives/edgar/data/94845/000009484526000008/lvis-20251130.htm">lvis-20251130.htm</a></li>
+          <li>Q3 FY2025 earnings release (8-K, filed Oct 9, 2025): <a href="https://www.sec.gov/Archives/edgar/data/94845/000009484525000051/exhibit991-3q2025pressrele.htm">Exhibit 99.1</a></li>
+          <li>Q4 &amp; FY2025 earnings release (8-K, filed Jan 28, 2026): <a href="https://www.sec.gov/Archives/edgar/data/94845/000009484526000009/exhibit991-4q2025pressrele.htm">Exhibit 99.1</a></li>
+          <li>Q1 FY2026 earnings release (8-K, filed Apr 7, 2026): <a href="https://www.sec.gov/Archives/edgar/data/94845/000009484526000021/exhibit991-1q2026pressrele.htm">Exhibit 99.1</a></li>
+          <li>Q2 FY2026 earnings release (8-K, filed Jul 8, 2026): <a href="https://www.sec.gov/Archives/edgar/data/94845/000009484526000038/exhibit991-2q2026pressrele.htm">Exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above (cross-checked against the segment-reconciliation math, which ties out exactly) — always re-verify against the source documents before acting.</strong> One material correction versus this playbook's initial brief: the brief's suggested market cap of ~$2.91B implied only ~167.3M diluted shares. The actual Q2 FY2026 10-Q cover page shows <strong>384,850,562</strong> Class A + Class B shares outstanding (Jul 1, 2026) and diluted weighted-average shares of ~389.6M for the quarter — roughly <strong>2.3× higher</strong> than the assumed count. At $17.39 that implies a market cap of <strong>~$6.69B, not ~$2.91B</strong>. This playbook uses the SEC-sourced share count throughout; treat the original $2.91B figure as superseded. Separately, the 10-yr forward P/E range, 52-week high/low, and sell-side price targets in Section 8 are pulled from secondary market-data aggregators (not primary SEC filings) because live market/analyst data isn't in EDGAR — those figures are flagged individually and should be re-verified against a live data terminal. Price, multiples and analyst targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-pink);"></span>Deep red — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Levi Strauss Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Levi Strauss &amp; Co. (NYSE: LEVI) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-levi"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-levi",
+          "symbols": [
+            [
+              "LEVI"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(232, 183, 75, 1)",
+          "trendLineColor": "rgba(196, 18, 48, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW LEVI MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Levi Strauss Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Levi Strauss &amp; Co. designs, markets and sells denim-centric apparel — jeans, casual/dress pants, tops, jackets, footwear and accessories — under the <strong>Levi's®</strong> brand (the vast majority of revenue) and the smaller <strong>Beyond Yoga®</strong> premium-athleisure brand (~2% of net revenues, body-positive positioning up to size 4X). Products are sold in more than 100 countries through <strong>1,231 company-operated stores in 38 countries</strong> as of Nov 30, 2025 (1,217 Levi's + 14 Beyond Yoga: 473 Americas, 300 Europe, 444 Asia for Levi's), the company's own e-commerce sites, and a global network of wholesale customers (department stores, specialty chains, and mass/off-price retailers). FY2025 net revenues were <strong>$6,282.0 million</strong>, up 4% reported / 7% organic (organic strips out FX and divestitures) versus FY2024.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — customer pools</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Customer</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td>DTC — company stores</td><td>Full-price and outlet shoppers buying directly from Levi's/Beyond Yoga stores</td><td>New product launches, fit innovation (e.g. 501®, Wellthread), in-store experience, tourism traffic</td></tr>
+              <tr><td>DTC — e-commerce</td><td>Digital-first shoppers on levi.com and owned app/sites</td><td>Digital marketing spend, personalization, fastest-growing channel (+19% reported in Q2 FY2026)</td></tr>
+              <tr><td>Wholesale</td><td>Department stores, specialty apparel chains, mass/off-price (top 10 wholesale customers = ~24% of net revenue)</td><td>Sell-through at the retailer, order timing/inventory discipline, promotional cadence — lower margin, more volatile</td></tr>
+              <tr><td>International licensees/franchise partners</td><td>Local operators in markets Levi's doesn't run directly</td><td>Royalty income, brand licensing economics — small but capital-light</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue lines</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th>What it is</th><th class="num">~% of FY2025 revenue</th><th>Margin character</th></tr></thead>
+            <tbody>
+              <tr><td>DTC — company stores</td><td>Levi's + Beyond Yoga owned retail</td><td class="num">~33%</td><td>Highest margin channel; full retail price capture</td></tr>
+              <tr><td>DTC — e-commerce</td><td>Owned digital sites</td><td class="num">~11%</td><td>High margin; fastest growing (+17-22% organic in recent quarters)</td></tr>
+              <tr><td>Wholesale</td><td>Department stores, specialty, mass</td><td class="num">~51%</td><td>Lower gross margin; still the majority of revenue but a shrinking share of mix</td></tr>
+              <tr><td>Beyond Yoga</td><td>Separately run athleisure brand, mostly DTC</td><td class="num">~2%</td><td>Sub-scale — still operating-loss-making (~$(13.6)M FY2025)</td></tr>
+              <tr><td>Discontinued brands (Dockers, Denizen)</td><td>Sold (Dockers, closed Q1 FY2026) / wound down (Denizen, complete Mar 2025)</td><td class="num">&lt;1% and falling to 0%</td><td>Reported in discontinued operations, not continuing-ops revenue</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Product &amp; customer mix (FY2025 10-K disclosure)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Mix cut</th><th>FY2025</th><th>FY2024</th><th>FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Pants (jeans, casual, dress, activewear) — % of units sold</td><td class="num">67%</td><td class="num">66%</td><td class="num">67%</td></tr>
+              <tr><td>Tops (shirts, sweaters, jackets, dresses) — % of units sold</td><td class="num">29%</td><td class="num">28%</td><td class="num">27%</td></tr>
+              <tr><td>Men's — % of net revenue</td><td class="num">60%</td><td class="num">62%</td><td class="num">63%</td></tr>
+              <tr><td>Women's — % of net revenue</td><td class="num">39%</td><td class="num">37%</td><td class="num">36%</td></tr>
+              <tr><td>Non-denim products — % of net revenue</td><td class="num">36%</td><td class="num">35%</td><td class="num">35%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— The strategic pivot: shedding sub-scale brands to fund a "DTC-first, denim lifestyle" bet</span></div>
+      <div class="step-body">
+        <p class="mb-0">Over the past 18 months management has actively narrowed the portfolio: the <strong>Denizen®</strong> value-denim brand was wound down (substantially complete Mar 2, 2025, was &lt;1% of revenue), and the <strong>Dockers®</strong> khaki brand was sold in two tranches — U.S./Canada operations for $194.7 million gross proceeds on July 31, 2025, with the remaining international operations closing Feb 27, 2026. Both are now reported as discontinued operations. In their place, capital and marketing focus is shifting to core Levi's DTC expansion and to <strong>Beyond Yoga</strong> (+16% organic revenue growth in Q2 FY2026), which management is scaling as the second leg of a "head-to-toe denim lifestyle" positioning. CEO Michelle Gass has described this as evolution "into a DTC-first, denim lifestyle company — with a much larger addressable market."</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Channel mix: DTC has crossed 50% of revenue</span></div>
+      <div class="step-body">
+        <p class="mb-0">Direct-to-consumer (stores + e-commerce) revenue was <strong>~46% of net revenue in Q3 FY2025, ~49% for full FY2025, then 52% in Q1 FY2026 and 51% in Q2 FY2026</strong> — a multi-year structural shift away from wholesale, which still generates the majority-minus of revenue but carries materially lower gross margin and is more exposed to order-timing volatility and retailer inventory discipline. DTC comparable sales grew high-single digits in Q3 FY2025, 7% in Q1 FY2026, and 6% in Q2 FY2026 — a real, demand-driven (not just price/mix) growth engine.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <p class="mb-0"><strong>Seasonality &amp; capital allocation:</strong> like most apparel names, Q4 (holiday) and back-to-school (Q3) are the seasonally heavier quarters. Capital allocation priority is stated as reinvestment in DTC/digital, a growing dividend (quarterly rate raised 14% to $0.16/share with Q2 FY2026 results — the second increase in the trailing year), and successive $200 million accelerated share repurchase (ASR) tranches (one settled in Q1 FY2026, retiring ~8 million shares; a second announced with Q2 FY2026 results, expected to settle in Q3 FY2026, with $240 million remaining under the total authorization per that release — exact cumulative authorization language should be re-verified in the 10-Q's stockholders'-equity note).</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Income — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (ended 11/30/25)</th><th class="num">FY2024 (ended 12/1/24)</th><th class="num">FY2023 (ended 11/26/23)</th></tr></thead>
+            <tbody>
+              <tr><td>Net revenues</td><td class="num">6,282.0</td><td class="num">6,032.0</td><td class="num">5,842.1</td></tr>
+              <tr><td>Cost of goods sold</td><td class="num">2,404.2</td><td class="num">2,374.9</td><td class="num">2,481.4</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>3,877.8</strong></td><td class="num"><strong>3,657.1</strong></td><td class="num"><strong>3,360.7</strong></td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">3,173.2</td><td class="num">3,091.9</td><td class="num">2,895.8</td></tr>
+              <tr><td>Restructuring charges, net</td><td class="num">24.5</td><td class="num">185.6</td><td class="num">20.3</td></tr>
+              <tr><td>Goodwill &amp; intangible impairment charges</td><td class="num">2.5</td><td class="num">116.9</td><td class="num">90.2</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>677.6</strong></td><td class="num"><strong>262.7</strong></td><td class="num"><strong>354.4</strong></td></tr>
+              <tr><td>Interest expense</td><td class="num">(48.6)</td><td class="num">(41.8)</td><td class="num">(45.9)</td></tr>
+              <tr><td>Other income (expense), net</td><td class="num">5.0</td><td class="num">(3.3)</td><td class="num">(42.2)</td></tr>
+              <tr><td><strong>Income from continuing ops before taxes</strong></td><td class="num"><strong>634.0</strong></td><td class="num"><strong>217.6</strong></td><td class="num"><strong>266.3</strong></td></tr>
+              <tr><td>Income tax expense</td><td class="num">132.0</td><td class="num">7.2</td><td class="num">15.7</td></tr>
+              <tr><td>Net income from continuing operations</td><td class="num">502.0</td><td class="num">210.4</td><td class="num">250.6</td></tr>
+              <tr><td>Net income (loss) from discontinued ops (Dockers/Denizen), net of tax</td><td class="num">76.1</td><td class="num">0.2</td><td class="num">(1.0)</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>578.1</strong></td><td class="num"><strong>210.6</strong></td><td class="num"><strong>249.6</strong></td></tr>
+              <tr><td>Diluted EPS — continuing operations</td><td class="num">$1.26</td><td class="num">$0.52</td><td class="num">$0.62</td></tr>
+              <tr><td>Diluted EPS — total</td><td class="num">$1.45</td><td class="num">$0.52</td><td class="num">$0.62</td></tr>
+              <tr><td>Diluted weighted-avg shares (M)</td><td class="num">399.7</td><td class="num">402.4</td><td class="num">401.7</td></tr>
+              <tr><td>Adjusted diluted EPS (non-GAAP, per mgmt press release)</td><td class="num">$1.34</td><td class="num">n/a — not sourced for this playbook</td><td class="num">n/a</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Net revenue growth (reported)</td><td class="num">+4.1%</td><td class="num">+3.2%</td><td class="num">n/a</td></tr>
+              <tr><td>Gross margin</td><td class="num">61.7%</td><td class="num">60.6%</td><td class="num">57.5%</td></tr>
+              <tr><td>SG&amp;A % of sales</td><td class="num">50.5%</td><td class="num">51.3%</td><td class="num">49.6%</td></tr>
+              <tr><td>Operating margin</td><td class="num">10.8%</td><td class="num">4.4%</td><td class="num">6.1%</td></tr>
+              <tr><td>Net margin</td><td class="num">9.2%</td><td class="num">3.5%</td><td class="num">4.3%</td></tr>
+              <tr><td>Effective tax rate (continuing ops)</td><td class="num">20.8%</td><td class="num">3.3%</td><td class="num">5.9%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> FY2025 revenue growth (+4.1% reported, +7% organic) was genuinely organic — DTC and Beyond Yoga growth, not acquisitions — and margin expanded sharply: gross margin +110bps to 61.7% (favorable DTC/channel mix and pricing, partly offset by tariffs) while operating margin more than doubled to 10.8% from 4.4%, mostly because FY2024's operating income was depressed by one-time items ($185.6M restructuring + $116.9M impairment that year vs. only $24.5M + $2.5M in FY2025). Strip those one-timers out and the underlying trend is still clearly improving: adjusted (non-GAAP) diluted EPS rose from $1.34 (FY2025) on a base being rebuilt after a soft FY2024, and guidance for FY2026 (adjusted EPS $1.46-$1.52, per the Q2 FY2026 release) implies continued double-digit EPS growth. The effective tax rate normalized upward in FY2025 (20.8%, vs. unusually low 3.3%/5.9% in FY2024/FY2023 driven by discrete tax benefits) — a real headwind to net-income growth that revenue and operating-margin gains are outrunning.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K Note — Business Segment Information)</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Levi's reports <strong>three geographic reportable segments — Americas, Europe, and Asia</strong> — plus a non-reportable <strong>"Other" operating segment</strong> that today consists of Beyond Yoga (and, historically, held Dockers and Denizen while the company still owned them; both are now excluded from continuing operations). The CODM (Chief Executive Officer) evaluates segment performance principally on net revenues and operating income; unallocated corporate costs, restructuring charges, and impairment charges sit outside the segment totals in a "Corporate nonsegment" reconciling line. The segment math below ties out exactly to consolidated operating income in all three years, cross-checked against the reconciliation.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Reportable segments — Net revenues &amp; operating income ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Segment</th><th class="num">FY2025 net rev.</th><th class="num">FY2025 op. inc.</th><th class="num">FY2025 op. margin</th><th class="num">FY2024 net rev.</th><th class="num">FY2024 op. inc.</th><th class="num">FY2023 net rev.</th><th class="num">FY2023 op. inc.</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Americas</strong></td><td class="num">3,297.0</td><td class="num">722.9</td><td class="num">21.9%</td><td class="num">3,200.6</td><td class="num">697.0</td><td class="num">3,086.9</td><td class="num">535.3</td></tr>
+              <tr><td><strong>Europe</strong></td><td class="num">1,699.3</td><td class="num">366.7</td><td class="num">21.6%</td><td class="num">1,617.9</td><td class="num">319.6</td><td class="num">1,579.5</td><td class="num">305.0</td></tr>
+              <tr><td><strong>Asia</strong></td><td class="num">1,134.4</td><td class="num">148.6</td><td class="num">13.1%</td><td class="num">1,082.4</td><td class="num">134.9</td><td class="num">1,059.7</td><td class="num">147.2</td></tr>
+              <tr><td><strong>Operating segments total</strong></td><td class="num"><strong>6,130.7</strong></td><td class="num"><strong>1,238.2</strong></td><td class="num">20.2%</td><td class="num"><strong>5,900.9</strong></td><td class="num"><strong>1,151.5</strong></td><td class="num"><strong>5,726.1</strong></td><td class="num"><strong>987.5</strong></td></tr>
+              <tr><td>"Other" (Beyond Yoga)</td><td class="num">151.3</td><td class="num">(13.6)</td><td class="num">n/m</td><td class="num">131.1</td><td class="num">(20.0)</td><td class="num">116.0</td><td class="num">1.0</td></tr>
+              <tr><td>Corporate nonsegment costs</td><td class="num">—</td><td class="num">(520.0)</td><td class="num">—</td><td class="num">—</td><td class="num">(566.3)</td><td class="num">—</td><td class="num">(523.6)</td></tr>
+              <tr><td>Restructuring + impairment charges</td><td class="num">—</td><td class="num">(27.0)</td><td class="num">—</td><td class="num">—</td><td class="num">(302.5)</td><td class="num">—</td><td class="num">(110.5)</td></tr>
+              <tr><td><strong>Total consolidated</strong></td><td class="num"><strong>6,282.0</strong></td><td class="num"><strong>677.6</strong></td><td class="num">10.8%</td><td class="num"><strong>6,032.0</strong></td><td class="num"><strong>262.7</strong></td><td class="num"><strong>5,842.1</strong></td><td class="num"><strong>354.4</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="small text-muted mb-4">Note: consolidated net revenue ($6,282.0M) exceeds the sum of the three reportable segments plus Other ($6,130.7M + $151.3M = $6,282.0M) exactly, confirming no unallocated revenue. On operating income, working the reconciliation through — $1,238.2M (segments) − $13.6M (Other Brands loss) − $520.0M (corporate) − $24.5M (restructuring) − $2.5M (impairment) — ties to $677.6M consolidated FY2025 operating income; the same arithmetic ties for FY2024 and FY2023.</p>
+
+    <p class="fw-semibold mb-2">Margin-dilution check</p>
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0">The "Other" segment (Beyond Yoga) is <strong>still operating-loss-making</strong>: −$13.6M on $151.3M of revenue in FY2025 (roughly −9% margin), an improvement from −$20.0M on $131.1M in FY2024 but still a drag versus Asia's 13.1% and Americas/Europe's ~22% margins. Corporate nonsegment costs ($520.0M in FY2025) are the single largest reconciling item — down from $566.3M in FY2024, a real source of the year's operating-margin expansion alongside lower restructuring/impairment charges.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Net revenue by channel &amp; category</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Channel</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>DTC — company-operated stores</td><td class="num">33%</td><td class="num">32%</td><td class="num">30%</td></tr>
+              <tr><td>DTC — e-commerce</td><td class="num">11%</td><td class="num">10%</td><td class="num">9%</td></tr>
+              <tr><td>Wholesale (top 10 customers)</td><td class="num">24%</td><td class="num">25%</td><td class="num">27%</td></tr>
+              <tr><td>Total DTC per earnings-release definition (full-year actual)</td><td class="num">~49%</td><td class="num">not sourced for this playbook</td><td class="num">not sourced</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">The 10-K's "company-operated stores" (33%) + "e-commerce" (11%) = 44% differs slightly from management's earnings-release "DTC = 49% of FY2025 revenue" figure — likely a definitional difference (e.g., inclusion of certain concession/managed doors); flagged for re-verification rather than reconciled here.</p>
+
+    <p class="fw-semibold mb-2">Net revenue by geography ($ millions) &amp; long-lived assets</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th></th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Net revenue — United States</td><td class="num">2,674.1</td><td class="num">2,631.7</td><td class="num">2,533.4</td></tr>
+              <tr><td>Net revenue — Foreign countries</td><td class="num">3,607.9</td><td class="num">3,400.3</td><td class="num">3,308.7</td></tr>
+              <tr><td>Long-lived assets — Total</td><td class="num">722.4</td><td class="num">732.1</td><td class="num">n/a</td></tr>
+              <tr><td>Long-lived assets — United States (domestic)</td><td class="num">422.0</td><td class="num">442.0</td><td class="num">n/a</td></tr>
+              <tr><td>Long-lived assets — Foreign</td><td class="num">300.4</td><td class="num">290.1</td><td class="num">n/a</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> all three geographic segments grew revenue and operating income in FY2025 — this is broad-based, not a single-region story. Americas remains the largest (52% of segment revenue) and highest-margin-dollar segment; Europe is the highest-margin-% segment (21.6%); Asia is smallest and lowest-margin (13.1%) but growing fastest in percentage terms in recent quarters. The clearest ongoing drag is Beyond Yoga, still sub-scale and loss-making — worth watching whether its 16% organic growth (Q2 FY2026) is enough to reach segment-level profitability, or whether it becomes a second divestiture candidate if the DTC-first Levi's core keeps outperforming it.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; YTD (from 10-Q, period ended May 31, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 (13 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026 (5/31/26)</th><th class="num">Q2 FY2025 (6/1/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net revenues</td><td class="num">1,562.0</td><td class="num">1,446.0</td><td class="num text-success">+8.0%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>979.1</strong></td><td class="num"><strong>905.8</strong></td><td class="num text-success">+8.1%</td></tr>
+              <tr><td>Gross margin</td><td class="num">62.7%</td><td class="num">62.6%</td><td class="num text-success">+10bps</td></tr>
+              <tr><td>SG&amp;A</td><td class="num">843.4</td><td class="num">791.0</td><td class="num">+6.6%</td></tr>
+              <tr><td>Restructuring charges, net</td><td class="num">13.5</td><td class="num">6.8</td><td class="num">—</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>122.2</strong></td><td class="num"><strong>108.0</strong></td><td class="num text-success">+13.1%</td></tr>
+              <tr><td>Interest expense</td><td class="num">(12.9)</td><td class="num">(11.8)</td><td class="num">—</td></tr>
+              <tr><td>Other income, net</td><td class="num">12.9</td><td class="num">6.3</td><td class="num">—</td></tr>
+              <tr><td>Income tax expense</td><td class="num">27.4</td><td class="num">22.9</td><td class="num">—</td></tr>
+              <tr><td>Net income from continuing ops</td><td class="num">94.8</td><td class="num">79.6</td><td class="num text-success">+19.1%</td></tr>
+              <tr><td>Net loss from discontinued ops (Dockers wind-down)</td><td class="num">(7.5)</td><td class="num">(12.6)</td><td class="num">—</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>87.3</strong></td><td class="num"><strong>67.0</strong></td><td class="num text-success">+30.3%</td></tr>
+              <tr><td>Diluted EPS — continuing operations</td><td class="num">$0.24</td><td class="num">$0.20</td><td class="num text-success">+20.0%</td></tr>
+              <tr><td>Diluted EPS — total</td><td class="num">$0.22</td><td class="num">$0.17</td><td class="num text-success">+29.4%</td></tr>
+              <tr><td>Adjusted diluted EPS (non-GAAP)</td><td class="num">$0.28</td><td class="num">$0.22 (implied)</td><td class="num text-success">+27%</td></tr>
+              <tr><td>Diluted weighted-avg shares (M)</td><td class="num">389.6</td><td class="num">399.0</td><td class="num">−2.4%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Year-to-date (26 weeks ended May 31, 2026) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">YTD FY2026</th><th class="num">YTD FY2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net revenues</td><td class="num">3,304.5</td><td class="num">2,972.8</td><td class="num text-success">+11.2%</td></tr>
+              <tr><td>Gross profit</td><td class="num">2,057.4</td><td class="num">1,853.4</td><td class="num text-success">+11.0%</td></tr>
+              <tr><td>Gross margin</td><td class="num">62.3%</td><td class="num">62.3%</td><td class="num">flat</td></tr>
+              <tr><td>SG&amp;A</td><td class="num">1,715.1</td><td class="num">1,540.3</td><td class="num">+11.3%</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>320.9</strong></td><td class="num"><strong>299.6</strong></td><td class="num text-success">+7.1%</td></tr>
+              <tr><td>Net income from continuing ops</td><td class="num">271.9</td><td class="num">219.8</td><td class="num text-success">+23.7%</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>263.1</strong></td><td class="num"><strong>202.0</strong></td><td class="num text-success">+30.2%</td></tr>
+              <tr><td>Diluted EPS — continuing operations</td><td class="num">$0.69</td><td class="num">$0.55</td><td class="num text-success">+25.5%</td></tr>
+              <tr><td>Diluted EPS — total</td><td class="num">$0.67</td><td class="num">$0.51</td><td class="num text-success">+31.4%</td></tr>
+              <tr><td>Diluted weighted-avg shares (M)</td><td class="num">392.3</td><td class="num">400.1</td><td class="num">−2.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Quarterly commentary (from Q2 FY2026 MD&amp;A / earnings release)</p>
+        <ul class="mb-0">
+          <li><strong>DTC comparable sales:</strong> +6% (Q2 FY2026); DTC revenue +11% reported / +8% organic, now <strong>51% of total net revenue</strong>. E-commerce +19% reported / +17% organic.</li>
+          <li><strong>Wholesale:</strong> +5% reported / +3% organic — growing, but slower than DTC, continuing the multi-year mix shift.</li>
+          <li><strong>Segment growth:</strong> Americas +9% reported (+7% organic); Europe +4% reported but −1% organic (prior-year distribution-center transition effects flatter the organic comparison); Asia +10% reported (+12% organic); Beyond Yoga +16% both bases.</li>
+          <li><strong>Gross margin bridge:</strong> +10bps to 62.7%, from lower product costs and pricing actions, <em>partly offset by tariffs and unfavorable FX</em> — tariffs are a real, ongoing headwind being priced/cost-managed against, not a one-time item.</li>
+          <li><strong>Guidance raised (second time in FY2026):</strong> FY2026 reported revenue growth raised to <strong>7.0%-7.5%</strong> (from 5.5%-6.5%), organic growth to <strong>5.5%-6.0%</strong>, and adjusted diluted EPS to <strong>$1.46-$1.52</strong> (from $1.42-$1.48); adjusted EBIT margin guided to ~12% (+60bps). Guidance assumes 30% U.S. tariffs on China imports and 20% on rest-of-world.</li>
+          <li><strong>Capital return:</strong> quarterly dividend raised 14% to $0.16/share; a second $200M accelerated share repurchase program announced, expected to settle Q3 FY2026, with $240M remaining under the total authorization.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through May 31, 2026 — derived: FY2025 − YTD FY2025 + YTD FY2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM (continuing operations) = FY2025 − YTD(6mo) FY2025 + YTD(6mo) FY2026</span></div>
+<pre><code>Net revenues ................. $6,613.7M   (6,282.0 - 2,972.8 + 3,304.5)
+Operating income .............. $698.9M    (677.6 - 299.6 + 320.9), op margin ~10.6%
+Net income (continuing ops) ... $554.1M    (502.0 - 219.8 + 271.9)
+Diluted EPS (continuing, GAAP)  $1.40      (1.26 - 0.55 + 0.69)
+Diluted EPS (total, GAAP, incl. disc. ops) $1.61  (1.45 - 0.51 + 0.67)
+Diluted EPS (adjusted, approx.) ~$1.44     (1.34 FY25 adj. - ~0.60 YTD25 adj. + 0.70 YTD26 adj.)</code></pre>
+    </div>
+    <p class="small text-muted">The adjusted-EPS TTM figure is a derived approximation built from the quarterly adjusted-EPS figures disclosed across the FY2025/FY2026 earnings releases (Q3 FY2025 nine-month adjusted EPS $0.94 less Q3-alone $0.34 implies H1 FY2025 adjusted EPS ≈ $0.60; Q1+Q2 FY2026 adjusted EPS = $0.42 + $0.28 = $0.70) — re-verify against each release's full non-GAAP reconciliation table before using precisely.</p>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">May 31, 2026</th><th class="num">Nov 30, 2025<br><span class="fw-normal small">(FY2025 year-end)</span></th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">849.3</td><td class="num">757.9</td></tr>
+                  <tr><td>Short-term investments</td><td class="num">128.5</td><td class="num">90.9</td></tr>
+                  <tr><td>Trade receivables, net</td><td class="num">586.2</td><td class="num">774.7</td></tr>
+                  <tr><td>Inventories</td><td class="num">1,157.6</td><td class="num">1,237.7</td></tr>
+                  <tr><td><strong>Total current assets</strong></td><td class="num"><strong>2,966.9</strong></td><td class="num"><strong>3,153.7</strong></td></tr>
+                  <tr><td>Property, plant &amp; equipment, net</td><td class="num">659.8</td><td class="num">681.8</td></tr>
+                  <tr><td>Operating lease right-of-use assets, net</td><td class="num">1,141.3</td><td class="num">1,148.2</td></tr>
+                  <tr><td>Goodwill + intangibles</td><td class="num">474.8</td><td class="num">475.0</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>6,627.5</strong></td><td class="num"><strong>6,848.8</strong></td></tr>
+                  <tr><td>Accounts payable</td><td class="num">598.5</td><td class="num">597.6</td></tr>
+                  <tr><td>Long-term debt</td><td class="num">1,043.0</td><td class="num">1,039.2</td></tr>
+                  <tr><td>Operating lease liabilities (current + LT)</td><td class="num">1,252.6</td><td class="num">1,266.3</td></tr>
+                  <tr><td><strong>Total liabilities</strong></td><td class="num"><strong>4,355.1</strong></td><td class="num"><strong>4,570.2</strong></td></tr>
+                  <tr><td><strong>Total stockholders' equity</strong></td><td class="num"><strong>2,272.4</strong></td><td class="num"><strong>2,278.6</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow — YTD 26 weeks, $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2026</th><th class="num">FY2025</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">482.3</td><td class="num">238.0</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">(99.3)</td><td class="num">(106.1)</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>383.0</strong></td><td class="num"><strong>131.9</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">(107.7)</td><td class="num">(102.8)</td></tr>
+                  <tr><td>Accelerated share repurchase</td><td class="num">(201.0)</td><td class="num">(30.5)</td></tr>
+                  <tr><td>Proceeds from business sale (Dockers)</td><td class="num">96.3</td><td class="num">0.0</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>TTM free cash flow ≈ $559M</strong> (FY2025 FCF $521.9M off OCF $529.6M/capex $221.4M − YTD25 FCF $131.9M + YTD26 FCF $383.0M) against a ~$6.7B market cap → <strong>FCF yield ≈ 8.4%</strong>.</li>
+              <li><strong>Net cash position, not net debt:</strong> cash + short-term investments ($977.8M) exceed total debt ($1,043.0M) by only ~$65M net debt as of May 31, 2026 — a very lightly levered balance sheet.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Leverage is minimal:</strong> long-term debt of $1,043.0M consists of three senior notes — 3.375% due 2027, 4.000% due 2030, and 3.50% due 2031 (principal amounts not itemized in the excerpts reviewed for this playbook; re-verify in the 10-K's debt note) — against cash + short-term investments of $977.8M, for net debt of only ~$65M. Net debt / TTM operating income (continuing ops, ~$698.9M) ≈ <strong>0.1×</strong> — this is about as clean a balance sheet as this comparison set contains. Credit rating not sourced for this playbook; re-verify with a ratings-agency lookup.</li>
+          <li><strong>Working capital:</strong> inventory fell to $1,157.6M (May 2026) from $1,237.7M (Nov 2025) even as revenue grew double digits YTD — inventory discipline, not a markdown-risk signal.</li>
+          <li><strong>FCF nearly tripled YTD</strong> ($131.9M → $383.0M) on the combination of revenue growth, margin expansion, and working-capital timing (receivables declined as DTC mix — which collects faster than wholesale — grew).</li>
+          <li><strong>Dividend:</strong> quarterly rate raised to $0.16/share (annualized $0.64) — a yield of <strong>~3.7%</strong> at $17.39; FY2025 dividends paid totaled $212.9M against FY2025 net income of $578.1M (~37% payout) or against adjusted EPS-based earnings power, comfortably covered.</li>
+          <li><strong>Buyback:</strong> $201.0M of accelerated share repurchase settled YTD FY2026 (retiring ~8M shares in Q1, per the Q1 release), with a second $200M ASR program announced alongside Q2 results (expected to settle Q3 FY2026) and $240M remaining under the total authorization as of that release — an active, not paused, buyback, funded easily by FCF and the net-cash balance sheet.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Quarter</th><th class="num">Net revenue growth (reported / organic)</th><th class="num">DTC % of revenue</th><th class="num">DTC comp sales</th><th class="num">Adjusted diluted EPS</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Q3 FY2025 (Oct 2025)</td><td class="num text-success">+7% / +7%</td><td class="num">46%</td><td class="num text-success">High-single-digit</td><td class="num">$0.34</td><td>Stock ~$18-23 around this time; guidance raised</td></tr>
+              <tr><td>Q4 &amp; FY2025 (Jan 2026)</td><td class="num text-success">+1% / +5% (Q4)</td><td class="num">49% (FY)</td><td class="num text-success">n/a — not broken out for Q4</td><td class="num">$0.41 (Q4) / $1.34 (FY)</td><td>Dockers sale substantially complete; Denizen wind-down done</td></tr>
+              <tr><td>Q1 FY2026 (Apr 2026)</td><td class="num text-success">+14% / +9%</td><td class="num">52%</td><td class="num text-success">+7%</td><td class="num">$0.42</td><td>Guidance raised; $200M ASR retires ~8M shares</td></tr>
+              <tr><td>Q2 FY2026 (Jul 2026)</td><td class="num text-success">+8% / +6%</td><td class="num">51%</td><td class="num text-success">+6%</td><td class="num">$0.28</td><td>Guidance raised again; dividend +14%; second $200M ASR announced</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scale &amp; mix</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Company-operated stores (total)</td><td class="num">1,231 in 38 countries (Nov 30, 2025): 1,217 Levi's (473 Americas / 300 Europe / 444 Asia) + 14 Beyond Yoga</td></tr>
+              <tr><td>FY2025 store activity</td><td class="num">+110 opened / −70 closed (net +40)</td></tr>
+              <tr><td>Wholesale customer concentration</td><td class="num">Top 10 wholesale customers ≈ 24% of net revenue (FY2025), down from 27% (FY2023) as DTC grows</td></tr>
+              <tr><td>Units sold — pants</td><td class="num">67% of total units (FY2025)</td></tr>
+              <tr><td>Non-denim % of net revenue</td><td class="num">36% (FY2025) — Levi's is still primarily a denim business but diversifying</td></tr>
+              <tr><td>Employees</td><td class="num">not disclosed in the excerpts reviewed for this playbook — re-verify in the 10-K's Item 1 "Human Capital" section</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> unlike many discretionary apparel peers, Levi's has posted <em>accelerating</em> organic growth and margin expansion through a period most retailers describe as "cautious" — DTC comparable sales positive every quarter shown above, e-commerce growing high-teens to low-20s%, and management raising both revenue and EPS guidance in three consecutive releases (Oct 2025, Apr 2026, Jul 2026). The company explicitly frames tariffs (30% China / 20% rest-of-world assumed in guidance) as an ongoing cost headwind being managed via pricing and sourcing rather than a demand problem — the KPI trend here reads as a genuine execution/mix story (DTC-led) more than a macro-tailwind story.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ The user-supplied price path for this stock is: <strong>~$18.32 one year ago, roughly flat since, ~$17.39 now</strong>. Only these two endpoints are treated as ground truth. The interim levels below (the ~$25.70 mid-2026 high and ~$17.72 Mar-2026 low) are sourced from secondary market-data aggregators, not SEC filings, and are flagged as approximate/re-verify — but they are consistent with a stock that round-tripped rather than moving in a straight line, which does not contradict a "flat start-to-finish" framing.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (~Sept 2025, stock ~$18.32)</span></div>
+      <div class="step-body">
+        <p class="mb-0">A year ago the market was pricing a denim company mid-turnaround: Denizen had just been wound down, the Dockers U.S./Canada sale had just closed (Jul 31, 2025) for $194.7 million, and the "DTC-first" pivot was still unproven at scale. The stock actually pushed to a 52-week high near <strong>$22.93 around Sept 17, 2025</strong> (per secondary market data) just ahead of the next print — early optimism about the simplified portfolio.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: three straight beat-and-raise quarters (Oct 2025 – Apr 2026)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2025 (Oct 9, 2025):</strong> reported +7% / organic +7% revenue growth, DTC 46% of revenue with high-single-digit comps, gross margin +110bps to 61.7%. Management raised full-year guidance a second time that year (organic growth guide to ~6%, adjusted EPS to $1.27-$1.32) and CFO Harmit Singh cited "four consecutive quarters of high-single-digit growth."</li>
+          <li><strong>Q4 &amp; FY2025 (Jan 28, 2026):</strong> FY2025 organic revenue +7%, adjusted EPS $1.34, DTC 49% of revenue; Dockers wind-down substantially complete; a new $200M accelerated buyback authorized alongside a $0.14/share dividend declaration.</li>
+          <li><strong>Q1 FY2026 (Apr 7, 2026):</strong> reported revenue +14% / organic +9%, DTC 52% of revenue with 7% comps — guidance raised a third consecutive time (adjusted EPS to $1.42-$1.48). This is the strongest single quarter in the window and likely drove the stock toward its cycle high.</li>
+          <li>By this point the fundamental momentum (accelerating organic growth, expanding DTC mix, three straight guidance raises) was about as strong a "story working" signal as this playbook set shows for any name — yet the multiple was already compressing even as the stock price rose, because EPS/guidance was rising faster than price.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: a fourth guidance raise but a round-trip in price (Jul 2026 – Sept 2026)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q2 FY2026 (Jul 8, 2026):</strong> reported revenue +8% / organic +6%, DTC 51% with 6% comps, adjusted diluted EPS +27% y/y to $0.28, dividend raised 14% to $0.16/share, a second $200M ASR announced. Guidance was raised a <em>fourth</em> consecutive time (adjusted EPS to $1.46-$1.52). Per secondary market data the stock reached a 52-week high near <strong>$25.70 around this release (late Jul 2026)</strong>.</li>
+          <li><strong>Since then:</strong> the stock has given back essentially all of that gain, falling back to ~$17.39 by early Sept 2026 — a >30% pullback from the post-earnings high despite no negative fundamental print in between. Plausible explanations (not directly evidenced in the filings reviewed): profit-taking after a strong run, tariff/macro risk-off sentiment hitting consumer-discretionary names broadly, or the market reassessing whether mid-single-digit-to-double-digit growth can keep translating into proportionate EPS growth once tariff costs fully phase in (echoing the "fair valuation, 2026 EPS uncertainty" theme in some sell-side commentary found via web search).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> LEVI is the rare name in this playbook set where the operating story has <em>improved</em> essentially every quarter over the past year (accelerating organic growth, DTC crossing 50% of revenue, four consecutive guidance raises, a growing dividend, an active buyback, and a near-net-cash balance sheet) while the stock is flat to down over the same period and now trades near its cyclical-trough earnings multiple (see Section 8). The live debate is whether this is a genuine mispricing — the market underappreciating a structural DTC-mix shift and margin story — or whether the ~30% round-trip decline off the July 2026 high is the market correctly pricing in tariff-driven margin risk and a ceiling on how much further the DTC re-mix can carry EPS growth once easy comparisons (against the depressed FY2024 base) roll off.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (at ~$17.39)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>$17.39</td></tr>
+              <tr><td>TTM P/E (GAAP continuing-ops TTM EPS $1.40)</td><td>~12.4×</td></tr>
+              <tr><td>TTM P/E (adjusted TTM EPS ~$1.44, approximation)</td><td>~12.1×</td></tr>
+              <tr><td>Forward P/E (FY2026E adjusted EPS $1.46-$1.52, midpoint $1.49)</td><td>~11.7×</td></tr>
+              <tr><td>EV / EBIT, ex-lease (EV ≈ mkt cap $6.69B + net debt $65M)</td><td>~9.7×</td></tr>
+              <tr><td>EV / EBIT, lease-adjusted (+ $1.25B operating lease liabilities)</td><td>~11.5×</td></tr>
+              <tr><td>Dividend yield (quarterly $0.16, annualized $0.64)</td><td>~3.7%</td></tr>
+              <tr><td>FCF yield (TTM FCF ~$559M / $6.69B market cap)</td><td>~8.4%</td></tr>
+              <tr><td>10-yr-ish trading multiple range <span class="text-muted">(secondary source: fullratio.com/macrotrends, not a primary filing — re-verify)</span></td><td>~11.3× trough (Nov 2022) to distorted highs during near-zero-earnings COVID quarters; 3-yr avg ~29.6×, 5-yr avg ~25.4×, FY2024 year-end ~31.9×</td></tr>
+              <tr><td>Price 12 months ago (user-supplied)</td><td>~$18.32</td></tr>
+              <tr><td>52-week high / low <span class="text-muted">(secondary source, re-verify)</span></td><td>~$25.70 (Jul 2026) / ~$17.72 (Mar 2026)</td></tr>
+              <tr><td>Sell-side avg / range target <span class="text-muted">(secondary source, likely predates the pullback to $17.39 — re-verify)</span></td><td>~$27-28 avg ($20-$34 range)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Levi Strauss has <strong>~384.9M shares outstanding</strong> (100,456,337 Class A + 284,394,225 Class B, per the Q2 FY2026 10-Q cover page as of Jul 1, 2026), so <strong>market cap ($M) ≈ share price ($) × 384.9</strong> — e.g. at $17.39 → ~$6,692M ≈ $6.69B. This corrects the ~$2.91B / ~167.3M-share figure assumed in this playbook's original brief (see the disclaimer card in Section 0/Snapshot). The multiplier is currently shrinking modestly as successive $200M ASR tranches retire shares (a real, if small, EPS/market-cap tailwind), partly offset by ongoing dilution from equity compensation.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$11.25</td><td class="num">~$4.33B</td><td>Bear-case</td></tr>
+              <tr><td class="num">$15.95</td><td class="num">~$6.14B</td><td>Low-base</td></tr>
+              <tr><td class="num">$17.39</td><td class="num">~$6.69B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$17.72</td><td class="num">~$6.82B</td><td>Recent low / support (secondary source, Mar 2026)</td></tr>
+              <tr><td class="num">$18.32</td><td class="num">~$7.05B</td><td>~1-yr-ago level (user-supplied)</td></tr>
+              <tr><td class="num">$21.45</td><td class="num">~$8.26B</td><td>Base-case</td></tr>
+              <tr><td class="num">$25.70</td><td class="num">~$9.89B</td><td>52-week high (secondary source, Jul 2026)</td></tr>
+              <tr><td class="num">$27.75</td><td class="num">~$10.68B</td><td>Bull-case</td></tr>
+              <tr><td class="num">$35.70</td><td class="num">~$13.74B</td><td>Blue-sky</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-pink mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $17.39</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — organic growth stalls as easy FY2024 comparisons roll off, tariffs fully bite margin, DTC investment spend doesn't convert to leverage, multiple compresses below even the 2022 trough on macro risk-off</td><td>FY2027E adj. EPS ~$1.25</td><td class="num">9×</td><td class="num"><strong>$11.25</strong></td><td class="num">−35%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — growth decelerates to low-single-digit organic, DTC mix gains stall, margin roughly flat</td><td>FY2027E adj. EPS ~$1.45</td><td class="num">11×</td><td class="num"><strong>$15.95</strong></td><td class="num">−8%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — FY2026 guidance ($1.46-$1.52) is met and mid-single-digit organic growth / modest margin expansion continues into FY2027</td><td>FY2027E adj. EPS ~$1.65</td><td class="num">13×</td><td class="num"><strong>$21.45</strong></td><td class="num">+23%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — DTC mix keeps climbing past 55%, Beyond Yoga reaches segment profitability, buyback continues, multiple re-rates modestly toward the 5-yr-average zone</td><td>FY2027E adj. EPS ~$1.85</td><td class="num">15×</td><td class="num"><strong>$27.75</strong></td><td class="num">+60%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — "DTC-first, denim lifestyle" thesis fully proven, tariff overhang resolves favorably, multiple re-rates toward the historical 5-yr average (~25×'s neighborhood, still conservative vs. the 3-yr/7-yr averages)</td><td>FY2028E adj. EPS ~$2.10</td><td class="num">17×</td><td class="num"><strong>$35.70</strong></td><td class="num">+105%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $17.39 ≈ 8-35%</strong> (to the bear/low-base zone $11.25-$15.95) if organic growth decelerates sharply and tariffs compress margin faster than pricing/sourcing actions can offset.</li>
+          <li><strong>Upside potential from $17.39 ≈ 60-105% over 1-2 years</strong> if the DTC-first mix shift keeps compounding and the multiple re-rates even partway back toward this stock's own 5-year average (~25×) — still well below the 7-year mean (~37×, distorted by COVID-era near-zero earnings) — plus ~3.7%/yr in dividends.</li>
+          <li><strong>Skew:</strong> <strong>favorable</strong>. At ~12× TTM/forward adjusted EPS, LEVI is trading near its own 2022 trough multiple despite fundamentals that are unambiguously stronger today — accelerating organic growth, DTC past 50% of revenue, four consecutive guidance raises, a growing dividend, an active buyback, and a near-net-cash balance sheet (net debt/TTM EBIT ≈ 0.1×). The stock has simply not re-rated with the business — precisely the "flat despite improving fundamentals" pattern the user's price story describes. That skew could still be wrong if tariffs prove more structural than management's guidance assumes, or if DTC comp growth decelerates as the easy FY2024 comparisons roll off.</li>
+          <li><strong>Better entry:</strong> risk/reward is already reasonably attractive near current levels (~12× forward guided EPS, ~3.7% yield, ~8% FCF yield); a dip toward the Mar-2026 low (~$17.72, i.e., essentially here) or the Low-base zone (~$16) would offer a cleaner margin of safety without requiring any fundamental deterioration.</li>
+          <li><strong>Trim / avoid zone:</strong> back above <strong>$25-$27</strong> (the Jul-2026 high / Bull-case zone) without a fifth consecutive guidance raise — that level already re-prices in continued acceleration, and gave back its entire gain once before in this same 12-month window.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-pink">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>DTC comparable sales positive every quarter shown (6-9%) — real, demand-driven growth, not just price/mix</td><td>DTC comp growth has decelerated slightly quarter over quarter (7% → 6%) even as the base gets easier, worth watching for further deceleration</td></tr>
+              <tr><td>DTC now 51-52% of revenue, up from 46% a year ago — a structural, higher-margin mix shift with room to keep running (wholesale still ~half of revenue)</td><td>Wholesale remains roughly half of revenue and grew organically only +3% in Q2 FY2026 — the legacy, lower-margin, more cyclical piece of the business is not shrinking painlessly</td></tr>
+              <tr><td>Four consecutive quarterly guidance raises (Oct 2025 through Jul 2026) — a genuine, repeated beat-and-raise pattern, not a one-quarter fluke</td><td>Tariffs (30% China / 20% RoW assumed) are an acknowledged, ongoing margin headwind that has not gone away across any of those four releases</td></tr>
+              <tr><td>Near-net-cash balance sheet (net debt ≈ $65M, net debt/TTM EBIT ≈ 0.1×) — ample capacity to keep funding buybacks and dividend growth from internally generated cash</td><td>Portfolio simplification (Dockers sold, Denizen wound down) removes revenue diversification — Levi's brand concentration risk is now higher, not lower</td></tr>
+              <tr><td>~12× TTM/forward adjusted EPS is near this stock's own 2022 cyclical-trough multiple despite objectively stronger fundamentals today — a valuation disconnect</td><td>The stock already round-tripped from ~$25.70 back to ~$17.39 in this same 12-month window after a similarly strong setup — the market has shown it will de-rate this name even on good news</td></tr>
+              <tr><td>Growing dividend (+14% in the trailing year) plus ~8% FCF yield — real, growing cash returns to shareholders</td><td>Beyond Yoga remains sub-scale and loss-making (−$13.6M FY2025 operating loss) — a second brand-execution risk if it doesn't reach profitability</td></tr>
+              <tr><td>Sell-side consensus target (~$27-28, secondary source) implies substantial upside from $17.39, if still accurate post-pullback</td><td>That same consensus target may simply be stale (pre-dating the pullback) — re-verify before treating it as a live anchor</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 report (expected ~early-mid October 2026)</strong> — does DTC comp growth hold at 6%+ or continue decelerating? A fifth consecutive guidance raise would directly challenge the "flat stock, improving fundamentals" disconnect described in Section 7.</li>
+          <li><strong>Tariff policy and cost pass-through</strong> — guidance assumes 30% China / 20% rest-of-world tariffs; any escalation (or relief) moves gross margin directly, and management's ability to keep offsetting via pricing/sourcing is the key swing factor in the scenario grid.</li>
+          <li><strong>DTC mix trajectory</strong> — needs to keep climbing (currently 51-52%) for the margin-expansion and "DTC-first" thesis to keep compounding; a stall below 50% would support the bear case.</li>
+          <li><strong>Beyond Yoga path to profitability</strong> — still loss-making at −$13.6M FY2025; watch whether 16%+ organic growth converts to positive segment operating income, or whether it becomes a divestiture candidate like Dockers/Denizen.</li>
+          <li><strong>Second $200M ASR settlement (expected Q3 FY2026)</strong> — confirms continued share-count reduction; watch for a third tranche as a signal of management's confidence and the net-cash balance sheet's capacity.</li>
+          <li><strong>Wholesale channel trend</strong> — needs to at least hold its recent +3% organic pace; a reversal there would offset DTC strength in blended results.</li>
+          <li><strong>Whether the ~$25.70 → ~$17.39 round-trip repeats</strong> — if the stock rallies again on a strong print and gives it back a second time, that pattern itself becomes informative about how the market is (mis)pricing this name.</li>
+          <li><strong>Next full-year guidance (~late Jan 2027, with Q4/FY2026 results)</strong> — the cleanest read on whether FY2026's acceleration continues into FY2027 or was partly a comparison-driven bounce off the depressed FY2024 base.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/94845/000009484526000037/lvis-20260531.htm">10-Q Q2 FY2026</a> — period ended May 31, 2026, filed Jul 8, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/94845/000009484526000008/lvis-20251130.htm">10-K FY2025</a> — period ended Nov 30, 2025, filed Jan 28, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/94845/000009484525000051/exhibit991-3q2025pressrele.htm">Q3 FY2025 earnings release</a> (filed Oct 9, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/94845/000009484526000009/exhibit991-4q2025pressrele.htm">Q4 &amp; FY2025 earnings release</a> (filed Jan 28, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/94845/000009484526000021/exhibit991-1q2026pressrele.htm">Q1 FY2026 earnings release</a> (filed Apr 7, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/94845/000009484526000038/exhibit991-2q2026pressrele.htm">Q2 FY2026 earnings release</a> (filed Jul 8, 2026)</li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000094845&type=10-K">SEC EDGAR — all Levi Strauss &amp; Co. filings</a></li>
+          <li>Secondary market-data (52-week range, historical P/E range, sell-side price targets — not primary filings, re-verify): fullratio.com, macrotrends.net, stockanalysis.com aggregated quote data as surfaced via web search in early Sept 2026.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Levi Strauss &amp; Co. SEC filings and earnings releases; fiscal year is a 52/53-week year ending the Sunday closest to Nov 30 (FY2025 ended Nov 30, 2025) — note this differs from the Jan-end fiscal calendar used by most other retailers in this project. Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

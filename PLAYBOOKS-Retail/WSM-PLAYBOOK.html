@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Williams-Sonoma — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-copper:#b56a35;
+    --nav-blue:#3f2314;
+    --nav-yellow:#f3e2c7;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #3f2314 0%, #8a4a24 55%, #b56a35 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-copper{ border-left:5px solid var(--biz-copper); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-copper);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-copper); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#3f2314; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#ffcf8a;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">WSM</code> · Retail / Home Furnishings Specialty · 6 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Williams-Sonoma, Inc. — Investment Playbook</h1>
+        <p class="lead mb-0">A debt-free, nine-brand home-furnishings compounder whose stock has round-tripped twice in twelve months on the same underlying issue: strong, broad-based comp growth (every brand positive in the last two quarters) fighting a persistent tariff-cost headwind that keeps clipping the multiple every time it shows up in the margin line. The stock ran from $202 to a $177 low (Nov 2025), rallied to $220 (Feb 2026), fell to a fresh $168 low (May 2026), spiked to a $250 high (Aug 7, 2026) — then gave back some of that on the very earnings beat that was supposed to confirm the recovery, settling near $227.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-copper mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Discretionary → Retail → Home Furnishings / Specialty</div>
+          <div class="col-md-4"><strong>Ticker:</strong> WSM (NYSE) &nbsp;·&nbsp; <strong>HQ:</strong> San Francisco, CA</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the Saturday nearest Jan 31 (FY2025 ended <strong>Feb 1, 2026</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-06</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$227 &nbsp;·&nbsp; <strong>Shares out:</strong> ~118.9M diluted (per Q2 FY2026 10-Q)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$26.79B <span class="text-muted">(≈ price × ~118.0M shares — matches the 10-Q's diluted share count almost exactly)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended Aug 2, 2026 (Q2 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/719955/000071995526000208/wsm-20260802.htm">wsm-20260802.htm</a></li>
+          <li>10-K, fiscal year ended Feb 1, 2026 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/719955/000071995526000059/wsm-20260201.htm">wsm-20260201.htm</a> — segment/brand detail from the "Segment Reporting" note</li>
+          <li>Q3 FY2025 earnings release (Nov 19, 2025): <a href="https://www.sec.gov/Archives/edgar/data/719955/000071995525000043/exhibit991fy2025q3earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q4 &amp; FY2025 earnings release (Mar 18, 2026): <a href="https://www.sec.gov/Archives/edgar/data/719955/000071995526000030/exhibit991fy2025q4earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q1 FY2026 earnings release (May 21, 2026): <a href="https://www.sec.gov/Archives/edgar/data/719955/000071995526000126/exhibit991fy2026q1earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q2 FY2026 earnings release (Aug 26, 2026): <a href="https://www.sec.gov/Archives/edgar/data/719955/000071995526000203/exhibit991fy2026q2earnings.htm">8-K exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Historical trailing P/E multiples at each price point are estimated from trailing-twelve-month EPS approximations (not filed figures) since Williams-Sonoma's own 10-yr P/E range is not disclosed in any filing. Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Williams-Sonoma Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; Half (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Williams-Sonoma, Inc. (NYSE: WSM) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-wsm"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-wsm",
+          "symbols": [
+            [
+              "WSM"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(243, 226, 199, 1)",
+          "trendLineColor": "rgba(181, 106, 53, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW WSM MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Williams-Sonoma Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Williams-Sonoma is a portfolio of <strong>nine home-furnishings brands</strong> — Williams Sonoma (cookware/kitchen), Pottery Barn, Pottery Barn Kids, Pottery Barn Teen, West Elm, Williams Sonoma Home, Rejuvenation, Mark and Graham, and GreenRow — sold through a small, high-productivity store fleet plus an unusually large e-commerce operation. As of Feb 1, 2026 the company operated <strong>506 stores</strong> (473 in the U.S./territories, 18 in Canada, 13 in Australia, 2 in the U.K.) plus <strong>90 franchised international locations</strong>. A business-to-business division sells to commercial, hospitality and trade customers across the brand portfolio.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— The nine-brand, single-segment model</span></div>
+      <div class="step-body">
+        <p class="mb-0">Williams-Sonoma reports as <strong>one operating and reportable segment</strong> — management (the CODM) reviews the business on a consolidated basis — but voluntarily discloses net revenue by brand. Pottery Barn is the largest brand at ~38% of FY2025 revenue, followed by West Elm (~24%), Williams Sonoma (~17%), Pottery Barn Kids &amp; Teen (~15%), and a fast-growing "Other" bucket (~6%, Rejuvenation/Mark and Graham/GreenRow/B2B) — see Section 3.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— E-commerce leadership</span></div>
+      <div class="step-body">
+        <p class="mb-0">E-commerce generated <strong>approximately 65% of FY2025 net revenues</strong>, with physical stores contributing the remaining 35% — an unusually digital-heavy mix for a furniture/home retailer, and a structural reason the store fleet can stay small (506 stores) relative to a ~$7.8B revenue base. In-quarter, e-commerce comps have recently run slightly ahead of retail-channel comps (Q2 FY2026: e-comm +6.5% vs retail +5.5%).</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation:</strong> Williams-Sonoma carries <strong>no long-term debt</strong> — the only material liability beyond working capital is operating lease liabilities (~$1.53B combined current + long-term). Free cash flow funds a growing dividend ($316.5M paid FY2025) and an aggressive buyback ($854.0M FY2025, $807.5M FY2024) that has cut diluted share count from ~130.5M (FY2023) to ~123.2M (FY2025 average) to ~118.9M (latest quarter) — a ~9% reduction in under two years.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Earnings — $ thousands except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (2/1/26)</th><th class="num">FY2024 (2/2/25)</th><th class="num">FY2023 (1/28/24)</th></tr></thead>
+            <tbody>
+              <tr><td>Net revenues</td><td class="num">7,806,816</td><td class="num">7,711,541</td><td class="num">7,750,652</td></tr>
+              <tr><td>Cost of goods sold</td><td class="num">4,203,765</td><td class="num">4,129,242</td><td class="num">4,447,051</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>3,603,051</strong></td><td class="num"><strong>3,582,299</strong></td><td class="num"><strong>3,303,601</strong></td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">2,187,329</td><td class="num">2,152,115</td><td class="num">2,059,408</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>1,415,722</strong></td><td class="num"><strong>1,430,184</strong></td><td class="num"><strong>1,244,193</strong></td></tr>
+              <tr><td>Interest income, net</td><td class="num">(36,838)</td><td class="num">(55,548)</td><td class="num">(29,162)</td></tr>
+              <tr><td><strong>Earnings before income taxes</strong></td><td class="num"><strong>1,452,560</strong></td><td class="num"><strong>1,485,732</strong></td><td class="num"><strong>1,273,355</strong></td></tr>
+              <tr><td>Income taxes</td><td class="num">364,123</td><td class="num">360,481</td><td class="num">323,593</td></tr>
+              <tr><td><strong>Net earnings</strong></td><td class="num"><strong>1,088,437</strong></td><td class="num"><strong>1,125,251</strong></td><td class="num"><strong>949,762</strong></td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$8.84</strong></td><td class="num">$8.79</td><td class="num">$7.28</td></tr>
+              <tr><td>Diluted weighted-avg shares (thousands)</td><td class="num">123,153</td><td class="num">128,041</td><td class="num">130,543</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td class="num">46.2%</td><td class="num">46.4%</td><td class="num">42.6%</td></tr>
+              <tr><td>SG&amp;A % of sales</td><td class="num">28.0%</td><td class="num">27.9%</td><td class="num">26.6%</td></tr>
+              <tr><td>Operating margin</td><td class="num">18.1%</td><td class="num">18.5%</td><td class="num">16.1%</td></tr>
+              <tr><td>Net margin</td><td class="num">13.9%</td><td class="num">14.6%</td><td class="num">12.3%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">25.1%</td><td class="num">24.3%</td><td class="num">25.4%</td></tr>
+              <tr><td>Return on equity <span class="text-muted">(net earnings ÷ avg. equity, approx.)</span></td><td class="num">~51.5%</td><td class="num">n/a<span class="text-muted">¹</span></td><td class="num">n/a<span class="text-muted">¹</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">¹ FY2022 closing equity was not pulled for this playbook, so a comparable average-equity ROE could not be computed for FY2024. With effectively zero long-term debt, a traditional ROIC calculation is less informative here than ROE / FCF yield.</p>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Net income actually fell 3.3% in FY2025</strong> (to $1,088.4M from $1,125.3M) on tariff-pressured gross margin (46.2% vs 46.4%) and continued SG&amp;A growth (+1.6%) outpacing a modest 1.2% revenue gain — yet <strong>diluted EPS still rose to a record $8.84</strong> because diluted share count fell even faster (−3.8%, to 123.2M from 128.0M). The buyback, not operating leverage, is currently doing the work of growing EPS.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> revenue growth has been essentially flat for two years (FY2024 actually declined 0.5% vs FY2023; FY2025 grew only 1.2%) — this is a comp-driven, not unit-growth or acquisition-driven, business (store count is stable near 500). Gross margin expanded sharply from FY2023 to FY2024 (freight/supply-chain normalization) but has since given back ~20-30bps a year to tariff costs. The FY2025 operating-margin dip (18.5%→18.1%) is entirely consistent with management's own commentary that tariff costs are "front-loaded" and were only partly offset by merchandise-margin and supply-chain gains.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K, "Segment Reporting" note)</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Williams-Sonoma discloses <strong>a single reportable operating segment</strong> — the CODM manages and evaluates performance on a consolidated basis. The 10-K nonetheless voluntarily disaggregates net revenue by brand (below), which functions as the closest thing to segment detail for this company, plus a separate disclosure of net revenues generated outside the U.S.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Net revenues by brand ($ thousands)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Brand</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Pottery Barn</td><td class="num">2,999,332</td><td class="num">3,039,939</td><td class="num">3,206,167</td></tr>
+              <tr><td>West Elm</td><td class="num">1,859,501</td><td class="num">1,840,582</td><td class="num">1,854,811</td></tr>
+              <tr><td>Williams Sonoma</td><td class="num">1,362,308</td><td class="num">1,302,821</td><td class="num">1,260,045</td></tr>
+              <tr><td>Pottery Barn Kids &amp; Teen</td><td class="num">1,138,051</td><td class="num">1,107,057</td><td class="num">1,060,470</td></tr>
+              <tr><td>Other <span class="text-muted">(Rejuvenation, Mark and Graham, GreenRow, B2B)</span></td><td class="num">447,624</td><td class="num">421,142</td><td class="num">369,159</td></tr>
+              <tr><td><strong>Total net revenues</strong></td><td class="num"><strong>7,806,816</strong></td><td class="num"><strong>7,711,541</strong></td><td class="num"><strong>7,750,652</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">Net revenues attributable to operations outside the U.S. were $321.3M (FY2025), $336.3M (FY2024) and $328.9M (FY2023) — roughly 4% of the total, reflecting the still-small owned international footprint (20 stores) alongside 90 franchised locations.</p>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <p class="mb-0"><strong>Pottery Barn — the largest brand — has now declined two years running</strong> (down from $3,206.2M in FY2023 to $2,999.3M in FY2025, a cumulative −6.5%), consistent with a soft housing/big-ticket-furniture cycle. <strong>Williams Sonoma (the cookware brand)</strong> is the standout, growing every year shown (+3.4% FY2024, +4.6% FY2025) and now the strongest brand in the Q2 FY2026 comp table (Section 6). West Elm and Pottery Barn Kids &amp; Teen are steady mid-single-digit growers; "Other" (B2B plus the newer/smaller brands) is growing fastest off a small base (+14.1% FY2024, +6.3% FY2025).</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; Half (10-Q, period ended Aug 2, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 (13 weeks) — $ thousands except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026 (8/2/26)</th><th class="num">Q2 FY2025 (8/3/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net revenues</td><td class="num">1,959,757</td><td class="num">1,836,760</td><td class="num">+6.7%</td></tr>
+              <tr><td>Cost of goods sold</td><td class="num">947,809</td><td class="num">972,137</td><td class="num">−2.5%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>1,011,948</strong></td><td class="num"><strong>864,623</strong></td><td class="num">+17.0%</td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">563,153</td><td class="num">536,564</td><td class="num">+5.0%</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>448,795</strong></td><td class="num"><strong>328,059</strong></td><td class="num"><strong>+36.8%</strong></td></tr>
+              <tr><td>Earnings before taxes</td><td class="num">461,207</td><td class="num">337,139</td><td class="num">+36.8%</td></tr>
+              <tr><td><strong>Net earnings</strong></td><td class="num"><strong>338,109</strong></td><td class="num"><strong>247,562</strong></td><td class="num">+36.6%</td></tr>
+              <tr><td>Diluted EPS (GAAP)</td><td class="num">$2.84</td><td class="num">$2.00</td><td class="num">+42.0%</td></tr>
+              <tr><td>Diluted EPS (non-GAAP, per mgmt)</td><td class="num">$2.10</td><td class="num">n/a</td><td class="num">—</td></tr>
+              <tr><td>Gross margin</td><td class="num">51.6%</td><td class="num">47.1%</td><td class="num">+450bps<span class="text-muted">*</span></td></tr>
+              <tr><td>Diluted shares (thousands)</td><td class="num">118,892</td><td class="num">123,595</td><td class="num">−3.8%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">*GAAP gross margin was flattered by a one-time $167.8M IEEPA tariff-refund credit landing in cost of goods sold; management's own non-GAAP operating margin (which excludes it) was actually down ~60bps y/y — see the callout below.</p>
+
+    <p class="fw-semibold mb-2">6 months ended Aug 2, 2026 — $ thousands except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">H1 FY2026</th><th class="num">H1 FY2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net revenues</td><td class="num">3,765,213</td><td class="num">3,566,873</td><td class="num">+5.6%</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>740,483</strong></td><td class="num"><strong>618,772</strong></td><td class="num">+19.7%</td></tr>
+              <tr><td><strong>Net earnings</strong></td><td class="num"><strong>569,471</strong></td><td class="num"><strong>478,825</strong></td><td class="num">+18.9%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$4.77</td><td class="num">$3.86</td><td class="num">+23.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Comparable brand revenue growth — Q2 FY2026</p>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Brand</th><th class="num">Q2 (13-wk) comp</th><th class="num">H1 (26-wk) comp</th></tr></thead>
+            <tbody>
+              <tr><td>Williams Sonoma</td><td class="num text-success">+7.6%</td><td class="num">+6.3%</td></tr>
+              <tr><td>West Elm</td><td class="num text-success">+6.4%</td><td class="num">+7.4%</td></tr>
+              <tr><td>Pottery Barn</td><td class="num text-success">+5.1%</td><td class="num">+3.1%</td></tr>
+              <tr><td>Pottery Barn Kids &amp; Teen</td><td class="num text-success">+3.5%</td><td class="num">+4.0%</td></tr>
+              <tr><td><strong>Total company</strong></td><td class="num text-success"><strong>+6.2%</strong></td><td class="num"><strong>+5.5%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mb-0 mt-2">Every brand posted a positive comp in both the quarter and the half — E-commerce comp (+6.5% Q2) modestly outran retail-channel comp (+5.5% Q2). Merchandise margin was pressured <strong>−230bps by tariff costs</strong> in the quarter, offset in the GAAP numbers by <strong>$167.8M of IEEPA tariff refunds</strong> received in Q2 — a real cash benefit, but explicitly non-recurring and excluded from management's own forward guidance.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through Aug 2, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − H1 FY2025 + H1 FY2026</span></div>
+<pre><code>Net revenues ............ ~$8.01B
+Operating income ......... ~$1.537B   (op margin ~19.2%, GAAP-flattered by the tariff refund)
+Net earnings ............. ~$1.179B
+Diluted EPS (approx., on latest ~118.9M diluted shares) ... ~$9.92</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ thousands</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Aug 2, 2026</th><th class="num">Feb 1, 2026<br><span class="fw-normal small">(FY2025 year-end)</span></th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$1,028.9M</td><td class="num">$1,019.8M</td></tr>
+                  <tr><td>Merchandise inventories, net</td><td class="num">$1,447.4M</td><td class="num">$1,462.8M</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$2,746.5M</td><td class="num">$2,713.2M</td></tr>
+                  <tr><td>Property &amp; equipment, net</td><td class="num">$1,121.7M</td><td class="num">$1,095.2M</td></tr>
+                  <tr><td>Operating lease right-of-use assets</td><td class="num">$1,322.6M</td><td class="num">$1,270.3M</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$5,506.3M</strong></td><td class="num"><strong>$5,411.9M</strong></td></tr>
+                  <tr><td>Accounts payable</td><td class="num">$703.8M</td><td class="num">$638.0M</td></tr>
+                  <tr><td>Long-term debt</td><td class="num text-success">$0</td><td class="num text-success">$0</td></tr>
+                  <tr><td>Operating lease liabilities (current + LT)</td><td class="num">$1,527.9M</td><td class="num">$1,456.9M</td></tr>
+                  <tr><td>Total liabilities</td><td class="num">$3,365.4M</td><td class="num">$3,329.4M</td></tr>
+                  <tr><td><strong>Total stockholders' equity</strong></td><td class="num"><strong>$2,140.9M</strong></td><td class="num"><strong>$2,082.6M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow — $ thousands</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$1,314.9M</td><td class="num">$1,360.2M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$259.4M</td><td class="num">$221.6M</td></tr>
+                  <tr><td><strong>Free cash flow</strong></td><td class="num"><strong>$1,055.5M</strong></td><td class="num"><strong>$1,138.7M</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$316.5M</td><td class="num">$280.1M</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$854.0M</td><td class="num">$807.5M</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>H1 FY2026 FCF nearly doubled y/y:</strong> ~$579.4M vs ~$291.4M in H1 FY2025, on a 73% jump in operating cash flow.</li>
+              <li><strong>Dividend + buyback ($1.17B combined, FY2025)</strong> slightly exceeded FY2025 FCF ($1.055B) — funded from the cash balance, which fell modestly y/y.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Effectively debt-free:</strong> zero long-term debt on the balance sheet, both period-ends. The only lease-adjusted obligation is ~$1.53B of operating-lease liability — any EV-based multiple should add this back.</li>
+          <li><strong>Net cash position:</strong> ~$1.03B cash against no funded debt — an exceptionally clean balance sheet that gives management full flexibility to keep buying back stock through the current tariff-cost cycle.</li>
+          <li><strong>Buyback-led capital return:</strong> diluted share count has fallen from 130.5M (FY2023) to 118.9M (latest quarter) — a cumulative ~9% reduction — the primary reason EPS has kept growing even as net income growth has been inconsistent.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2024</th><th class="num">FY2025</th><th class="num">Q2 FY2026</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Comparable brand revenue growth (total)</td><td class="num">n/a<span class="text-muted">*</span></td><td class="num">+3.5%</td><td class="num text-success"><strong>+6.2%</strong></td><td>Accelerating through FY2026</td></tr>
+              <tr><td>E-commerce % of net revenues</td><td class="num">n/a<span class="text-muted">*</span></td><td class="num">~65%</td><td class="num">—</td><td>Unusually high for a retailer</td></tr>
+              <tr><td>E-commerce comp (Q2 FY2026)</td><td class="num">—</td><td class="num">—</td><td class="num text-success">+6.5%</td><td>Slightly ahead of retail channel</td></tr>
+              <tr><td>Retail-channel comp (Q2 FY2026)</td><td class="num">—</td><td class="num">—</td><td class="num text-success">+5.5%</td><td></td></tr>
+              <tr><td>Store count (year-end)</td><td class="num">~500</td><td class="num">506</td><td class="num">—</td><td>473 US + 33 international-owned</td></tr>
+              <tr><td>Franchised international locations</td><td class="num">—</td><td class="num">90</td><td class="num">—</td><td>Asset-light international growth</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">*Not separately pulled for this playbook; see Section 11 to source directly if needed.</p>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> housing turnover and mortgage rates are the key macro driver for a furniture-heavy retailer like this — management explicitly frames recent strength as outperformance <strong>"despite cyclical swings of the housing market,"</strong> and Pottery Barn's two-year revenue decline (Section 3) is consistent with a still-soft big-ticket-furniture housing cycle, even as the smaller/higher-growth Williams Sonoma cookware brand and the "Other" bucket show the consumer is still spending on lower-ticket, higher-frequency home categories.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (~Sept 2025, stock ~$202 / ~23x trailing EPS)</span></div>
+      <div class="step-body">
+        <p class="mb-0">Going into fall 2025, WSM traded near $202, roughly 23x the FY2024 diluted EPS of $8.79 (Q2 FY2025 had just been reported Aug 27, 2025). The market was pricing a steady, high-margin, debt-free compounder — the main live risks being newly-imposed Section 232 furniture tariffs, China tariffs (20%), and steel/aluminum tariffs (50%) that management had begun flagging as a FY2026 cost headwind.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: de-rating on tariff fear despite a beat (Sept → Nov 2025, $202 → $177)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2025 (Nov 19, 2025):</strong> comp +4.0%, diluted EPS $1.96 (+4.8% y/y), operating margin 17.0% (+10bps), and full-year guidance was actually <em>raised</em> (comp +2.0% to +5.0%, operating margin 17.8%-18.1%).</li>
+          <li>Despite the beat-and-raise, the stock fell to a <strong>~$177 low</strong> — the print itself flagged "substantial tariff exposure" (Section 232 furniture tariffs, 20% China tariffs, 50% steel/aluminum tariffs) and SG&amp;A growth (+7.0%) from incentive comp and advertising, which appears to have outweighed the headline beat as the market started pricing FY2026 tariff-cost risk ahead of specific guidance. Multiple compressed to roughly <strong>~20x</strong> trailing EPS.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: a rate/rotation bounce, then a soft initial FY2026 guide (Nov 2025 → Feb 2026, $177 → $220; Mar 2026 print)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li>The rally to <strong>~$220 by Feb 2026</strong> pre-dated the next earnings print — consistent with a broader market/rate-driven re-rating of consumer discretionary names into a still-unconfirmed holiday quarter, not a WSM-specific catalyst.</li>
+          <li><strong>Q4 &amp; FY2025 (Mar 18, 2026):</strong> Q4 comp +3.2%, full-year comp +3.5%, record FY2025 diluted EPS $8.84, operating margin 18.1%. But <strong>initial FY2026 guidance</strong> (operating margin 17.5%-18.1%) came in <em>below</em> the raised FY2025 outlook, with management explicit that ~$80M of incremental tariff costs were already embedded in Q4 inventory and that the impact would be "front-loaded" in H1 FY2026.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.4 <span class="step-title">— Leg 3: sliding into the tariff-cost front-load (Mar → May 2026, $220 → $168)</span></div>
+      <div class="step-body">
+        <p class="mb-0">The stock slid to a fresh <strong>~$168 low by May 2026</strong> (~19x FY2025's record $8.84 EPS) as the market priced in the guided front-loaded tariff hit. <strong>Q1 FY2026 (May 21, 2026)</strong> itself was actually solid — comp +4.8%, diluted EPS $1.93 (+4.3%), "every brand delivered a positive comp," guidance reiterated (not cut) — but inventories were up 9.0% y/y including ~$60M of incremental tariff costs, and the reiterated (not raised) guidance wasn't enough to immediately reverse the de-rating that had built into the print.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.5 <span class="step-title">— Leg 4: a sharp rally, then "sell the news" (May → Sept 2026, $168 → $250 → $227)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li>The stock rallied hard to a <strong>~$250 high by Aug 7, 2026</strong> (~25x TTM EPS) — again pre-dating the next print, consistent with anticipation of continued comp acceleration and/or hopes for tariff relief (the IEEPA tariff-refund litigation was live through this period).</li>
+          <li><strong>Q2 FY2026 (Aug 26, 2026):</strong> comp accelerated to +6.2% (every brand positive), net revenue +6.7%, and full-year guidance was <em>raised</em> again (revenue growth +4.7% to +7.2%, comp +4.0% to +6.5%, non-GAAP operating margin 17.8%-18.2%). On the surface, an unambiguous beat-and-raise.</li>
+          <li>But the underlying quality was mixed: GAAP EPS of $2.84 was flattered by a one-time <strong>$167.8M IEEPA tariff refund</strong>; management's own <strong>non-GAAP operating margin actually fell ~60bps y/y</strong> as tariff costs pressured merchandise margin by <strong>−230bps</strong>. The stock pulled back from $250 to <strong>~$227</strong> — a "sell the news" reaction to a report whose clean, tariff-refund-free margin trend was softer than the headline suggested.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> comp growth has now accelerated for two straight quarters with every brand positive — the demand side of the thesis is arguably the strongest it's been all year. The entire round trip in the stock has instead been a repeated re-pricing of one variable: how much tariff costs will structurally clip Williams-Sonoma's best-in-class margin, and whether a given quarter's headline number is being helped by a non-recurring item (refunds) or hurt by a real one (cost pass-through). The live debate is whether the raised FY2026 guidance (non-GAAP operating margin 17.8%-18.2%, essentially back near FY2025's actual 18.1%) proves durable once the tariff refund anniversarial and cost front-loading normalize.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of ~$227)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>~$227</td></tr>
+              <tr><td>TTM P/E (approx., TTM EPS ~$9.92)</td><td>~22.9×</td></tr>
+              <tr><td>FY2025 (actual) P/E, for reference (EPS $8.84)</td><td>~25.7×</td></tr>
+              <tr><td>Dividend</td><td>~1.2%/yr, per current run-rate</td></tr>
+              <tr><td>FCF yield (FY2025 FCF $1.055B / $26.79B market cap)</td><td>~3.9%</td></tr>
+              <tr><td>Long-term debt</td><td>$0 — effectively debt-free</td></tr>
+              <tr><td>Price 1 year ago (~Sept 2025)</td><td>~$202 (~23x then-TTM EPS)</td></tr>
+              <tr><td>12-month low / high</td><td>~$168 (May 2026) / ~$250 (Aug 7, 2026)</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>n/a — not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the user-provided anchor of <strong>~$26.79B market cap at $227</strong> (implied ~118.0M shares — matching the ~118.9M diluted shares reported in the 10-Q almost exactly), <strong>market cap ($B) ≈ share price ($) × 0.118</strong>.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$133</td><td class="num">~$15.7B</td><td>Bear-case</td></tr>
+              <tr><td class="num">$166</td><td class="num">~$19.6B</td><td>Low-base</td></tr>
+              <tr><td class="num">$168</td><td class="num">~$19.8B</td><td>12-month low (May 2026)</td></tr>
+              <tr><td class="num">$202</td><td class="num">~$23.8B</td><td>~1-yr-ago level</td></tr>
+              <tr><td class="num">$227</td><td class="num">~$26.79B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$230</td><td class="num">~$27.1B</td><td>Base-case</td></tr>
+              <tr><td class="num">$250</td><td class="num">~$29.5B</td><td>12-month high (Aug 7, 2026)</td></tr>
+              <tr><td class="num">$277</td><td class="num">~$32.7B</td><td>Bull-case</td></tr>
+              <tr><td class="num">$329</td><td class="num">~$38.8B</td><td>Blue-sky</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $227</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — housing cycle stays soft, tariff costs are not offset by further refunds/mix, Pottery Barn declines continue, comps decelerate toward flat</td><td>FY2026E EPS ~$8.30</td><td class="num">~16×</td><td class="num"><strong>$133</strong></td><td class="num">−41%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — low end of guidance achieved (comp ~+4%, op margin ~17.5%), tariff drag persists at current levels</td><td>FY2026E EPS ~$9.20</td><td class="num">~18×</td><td class="num"><strong>$166</strong></td><td class="num">−27%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — guidance midpoint achieved (comp ~+5%, non-GAAP op margin ~18.0%), tariff refunds fully roll off as guided</td><td>FY2026E EPS ~$9.85</td><td class="num">~23×</td><td class="num"><strong>$230</strong></td><td class="num">+1%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — high end of guidance (comp accelerates further, some tariff relief), buyback keeps compounding EPS</td><td>FY2026E EPS ~$10.65</td><td class="num">~26×</td><td class="num"><strong>$277</strong></td><td class="num">+22%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — multi-year compounding: Pottery Barn stabilizes/recovers, tariff costs structurally resolved, margin re-expands toward FY2024 highs</td><td>FY2027E EPS ~$11.75</td><td class="num">~28×</td><td class="num"><strong>$329</strong></td><td class="num">+45%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">EPS estimates above are this playbook's own bottom-up approximations (revenue-guidance range × margin-guidance range × current buyback-adjusted share count), not sell-side consensus or company EPS guidance — Williams-Sonoma does not issue formal EPS guidance. Multiples are estimated from the stock's own recent trading range (Section 7), not a disclosed historical P/E band.</p>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $227 ≈ 27-41%</strong> if the housing cycle stays weak, Pottery Barn's decline deepens, and tariff costs keep clipping margin faster than comps and refunds can offset.</li>
+          <li><strong>Upside potential from $227 ≈ 22-45% over 1-2 years</strong> if the just-raised FY2026 guidance holds and the tariff-cost drag genuinely fades — plus a modest ~1.2%/yr dividend, with the aggressive buyback continuing to compound per-share value regardless of the top-line outcome.</li>
+          <li><strong>Skew:</strong> roughly symmetric to modestly favorable — comp momentum (every brand positive, accelerating) is genuinely strong, the balance sheet is debt-free, and the buyback is a real per-share tailwind independent of the macro debate; but the stock has already re-rated and de-rated on this same tariff-cost question four separate times in twelve months, so a fifth repeat of that pattern is a real near-term risk, not a resolved one.</li>
+          <li><strong>Better entry:</strong> risk/reward improves back near <strong>$168-$180</strong> (~17-19× trailing EPS), close to the actual May 2026 low, where the market was already pricing a meaningful tariff-cost hit.</li>
+          <li><strong>Trim / avoid zone:</strong> above <strong>$250-$260</strong> without a clean (non-tariff-refund-boosted) margin print confirming the raised guidance — that is almost exactly the level the market already rejected once, on Aug 7, 2026.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Comp growth accelerating for two straight quarters (+4.8% Q1, +6.2% Q2 FY2026), every brand positive</td><td>Pottery Barn, the largest brand (~38% of revenue), has declined two years running — the "recovery" is unevenly distributed</td></tr>
+              <tr><td>Debt-free balance sheet with ~$1.03B net cash — full flexibility to keep buying back stock through any macro turbulence</td><td>Tariff costs (Section 232 furniture, 20% China, 50% steel/aluminum) have driven four separate stock re-ratings in twelve months, with no clean resolution yet</td></tr>
+              <tr><td>Buyback has cut diluted shares ~9% in under two years — a durable EPS tailwind independent of the operating story</td><td>Net income actually fell in FY2025 (−3.3%) — EPS growth is currently a financial-engineering story, not an earnings-growth one</td></tr>
+              <tr><td>FY2026 guidance raised twice in a row (Q4 print, then Q2 print) — management is not signaling deterioration</td><td>Q2 FY2026's headline beat leaned on a $167.8M one-time tariff refund; the clean non-GAAP operating margin was actually down ~60bps y/y</td></tr>
+              <tr><td>E-commerce mix (~65% of revenue) gives an unusually asset-light, high-margin channel skew for a home-furnishings retailer</td><td>SG&amp;A has grown faster than revenue in recent periods (incentive comp, advertising) — limited operating leverage so far</td></tr>
+              <tr><td>Stock already de-rated twice from cycle highs (from $236-equivalent-type levels) — some tariff pessimism plausibly priced in</td><td>At ~23x TTM EPS the stock is not obviously cheap for a company with flat-to-low-single-digit multi-year revenue growth</td></tr>
+              <tr><td>~90 franchised international locations offer asset-light growth optionality beyond the mature 506-store domestic base</td><td>Housing-market cyclicality (mortgage rates, existing-home turnover) is a macro variable entirely outside management's control</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 earnings (expected ~mid-to-late November 2026)</strong> — the first print since the Aug 2026 pullback; a clean (non-refund-boosted) margin number confirming the raised guidance would be the single most important near-term catalyst.</li>
+          <li><strong>Pottery Barn's trajectory</strong> — needs to stop declining, not just decelerate its decline, for the largest brand to stop being a drag on the whole portfolio's growth rate.</li>
+          <li><strong>Tariff policy / IEEPA refund litigation outcome</strong> — further refunds would be a real (if likely one-time) cash and reported-margin tailwind; an adverse ruling or new tariffs would be the opposite.</li>
+          <li><strong>Non-GAAP operating margin trend</strong> — guided at 17.8%-18.2% for FY2026; sustained execution at or above the high end would support further re-rating.</li>
+          <li><strong>Buyback pace vs. free cash flow</strong> — FY2025 cash returns slightly exceeded FCF; a widening gap funded from the cash balance is fine near-term but worth monitoring.</li>
+          <li><strong>Housing-market signals</strong> — mortgage rates and existing-home sales/turnover, given Pottery Barn's big-ticket, housing-linked mix.</li>
+          <li><strong>Holiday-quarter (Q4 FY2026) execution</strong> — the profit quarter for this business; watch for any tariff-driven promotional intensity that could pressure gross margin further.</li>
+          <li><strong>International franchise expansion</strong> — pace of growth beyond the current 90 franchised locations as an incremental, asset-light growth lever.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/719955/000071995526000208/wsm-20260802.htm">10-Q Q2 FY2026</a> — period ended Aug 2, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/719955/000071995526000059/wsm-20260201.htm">10-K FY2025</a> — period ended Feb 1, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/719955/000071995525000006/0000719955-25-000006-index.htm">Q2 FY2025 earnings release (8-K)</a> — Aug 27, 2025</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/719955/000071995525000043/exhibit991fy2025q3earnings.htm">Q3 FY2025 earnings release</a> — Nov 19, 2025</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/719955/000071995526000030/exhibit991fy2025q4earnings.htm">Q4 &amp; FY2025 earnings release</a> — Mar 18, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/719955/000071995526000126/exhibit991fy2026q1earnings.htm">Q1 FY2026 earnings release</a> — May 21, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/719955/000071995526000203/exhibit991fy2026q2earnings.htm">Q2 FY2026 earnings release</a> — Aug 26, 2026</li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000719955&type=10-K">SEC EDGAR — all Williams-Sonoma filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Williams-Sonoma, Inc. SEC filings and earnings releases; fiscal year ends the Saturday nearest Jan 31 (FY2025 ended Feb 1, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

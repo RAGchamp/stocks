@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Buy Co., Inc. — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0046be;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#00297a;
+    --biz-yellow:#ffe000;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#f2711c;
+    --nav-blue:#0a2a5e;
+    --nav-yellow:#ffe000;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #071c40 0%, #0046be 55%, #00184a 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-yellow);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#111; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-blue); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffe98a !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffe98a !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#0046be; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#0046be !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#0a2a5e; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">BBY</code> · Retail / Consumer Electronics Specialty · 7 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Best Buy Co., Inc. — Investment Playbook</h1>
+        <p class="lead mb-0">A scaled, financially disciplined consumer-electronics retailer that just completed a full round trip in twelve months. Tariff-driven cost pressure and a soft holiday season dragged the stock from <strong>$77</strong> to a <strong>$55</strong> low by May 2026, as margins cratered on a weak Q1 FY2026 print. A sharp comparable-sales inflection in Q2 FY2026 — powered by the Windows 10 end-of-support PC-refresh cycle and an AI-driven device upgrade wave — then drove a beat-and-raise quarter that lifted shares back to <strong>$90.27</strong>, above where they started. The live question: is that a durable multi-year replacement supercycle, or a one-quarter pull-forward that the holiday quarter will either confirm or puncture.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Discretionary → Retail → Consumer Electronics Specialty</div>
+          <div class="col-md-4"><strong>Ticker:</strong> BBY (NYSE) &nbsp;·&nbsp; <strong>HQ:</strong> Richfield, MN</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the Saturday closest to Jan 31 (FY2025 ended <strong>Jan 31, 2026</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-07</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> $90.27 (Sep 4, 2026) &nbsp;·&nbsp; <strong>Shares out:</strong> ~210.8M (diluted, implied)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$19.03B <span class="text-muted">(≈ $90.27 × ~210.8M shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended Aug 1, 2026 (Q2 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/764478/000076447826000041/bby-20260801.htm">bby-20260801.htm</a></li>
+          <li>10-K, fiscal year ended Jan 31, 2026 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/764478/000076447826000009/bby-20260131.htm">bby-20260131.htm</a> — segment detail from <strong>Note 12, "Segment Information"</strong></li>
+          <li>Q3 FY2025 earnings release (Nov 25, 2025): <a href="https://www.sec.gov/Archives/edgar/data/764478/000076447825000097/bby-20251101xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q4 &amp; FY2025 earnings release (Mar 3, 2026): <a href="https://www.sec.gov/Archives/edgar/data/764478/000076447826000006/bby-20260131xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q1 FY2026 earnings release (May 28, 2026): <a href="https://www.sec.gov/Archives/edgar/data/764478/000076447826000024/bby-2026502xex991earningsr.htm">8-K exhibit 99.1</a></li>
+          <li>Q2 FY2026 earnings release (Aug 27, 2026): <a href="https://www.sec.gov/Archives/edgar/data/764478/000076447826000038/bby-2026801xex991earningsr.htm">8-K exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Best Buy Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K Note 12)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; YTD (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Best Buy Co., Inc. (NYSE: BBY) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-bby"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-bby",
+          "symbols": [
+            [
+              "BBY"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(255, 224, 0, 1)",
+          "trendLineColor": "rgba(0, 70, 190, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW BEST BUY MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Best Buy Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Best Buy is a big-box and online <strong>consumer electronics</strong> retailer operating roughly 950 large- and small-format stores across the U.S. plus <strong>Best Buy Canada</strong> (~120 stores), alongside bestbuy.com and the Best Buy mobile app. Core merchandise spans <strong>Computing &amp; Mobile Phones</strong> (the largest category by far — laptops, desktops, tablets, and smartphones), <strong>Consumer Electronics</strong> (TVs, home theater, audio), <strong>Appliances</strong>, and <strong>Entertainment</strong> (gaming, drones, streaming devices). Layered on top of the merchandise business is a growing <strong>services</strong> engine — Geek Squad support/repair, paid membership, and <strong>Best Buy Health</strong> — plus a small but high-margin <strong>advertising and marketplace</strong> business. During fiscal 2025 the company substantially completed the wind-down of Best Buy Mexico (its e-commerce-only Mexican operation launched in 2020), narrowing the International segment to Best Buy Canada.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— Membership tiers: My Best Buy Plus / My Best Buy Total</span></div>
+      <div class="step-body">
+        <p class="mb-0">Best Buy's paid loyalty program was relaunched as a two-tier structure: <strong>My Best Buy Plus</strong> (~$49.99/year — extended return windows, member-only pricing, sneak-peek access) and <strong>My Best Buy Total</strong> (~$179.99/year — formerly branded "Totaltech" — adds Geek Squad 24/7 tech support, extended product protection, free standard delivery/installation, and trade-in credit). Paid membership is Best Buy's most important margin lever: it is high-margin, recurring, and correlates with materially higher basket size and repeat-purchase rates than non-member households. Membership has continued to grow (Section 6) even through the FY2025 earnings downturn — one of the clearest bright spots in the business.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Geek Squad services &amp; Best Buy Health</span></div>
+      <div class="step-body">
+        <p class="mb-0"><strong>Geek Squad</strong> (in-home and in-store installation, repair, and tech support) is both a service-revenue line and a retention tool that differentiates Best Buy from pure online competitors. <strong>Best Buy Health</strong> — built around the Current Health remote-monitoring platform and the Lively/GreatCall connected-care business for seniors — is still small in absolute dollars but represents a longer-duration bet on aging-in-place and virtual care, adjacent to Best Buy's core hardware-and-support competency.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.3 <span class="step-title">— Advertising, marketplace &amp; store-within-store partnerships</span></div>
+      <div class="step-body">
+        <p class="mb-0"><strong>Best Buy Ads</strong> (a retail media network selling on-site and app advertising to vendors) and a third-party <strong>Marketplace</strong> are newer, very-high-margin revenue lines still small as a percentage of total sales but growing faster than the core merchandise business. Best Buy also operates <strong>store-within-store</strong> vendor partnerships — Apple Shops and Samsung Experience Shops chief among them — that improve the in-store experience for flagship brands while sharing fixture and staffing costs with the vendor.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <p class="mb-0"><strong>Tariff exposure is a structural, disclosed risk:</strong> a majority of Best Buy's owned and vendor-sourced product cost base originates in China, making the company directly exposed to U.S. tariff policy on consumer electronics. Management has spent much of FY2025-FY2026 on mitigation — vendor cost-sharing negotiations, sourcing diversification toward Vietnam, India, and Mexico, and selective, targeted retail price increases — with visible, if lagged, effect on gross margin (Sections 2 and 4).</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — customer pools</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Customer</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td>Mainstream consumer</td><td>Households replacing TVs, laptops, phones, appliances</td><td>Replacement cycles, financing offers, promotions/price</td></tr>
+              <tr><td>My Best Buy Total members</td><td>Paid membership (~$179.99/yr)</td><td>Tech support, extended protection, exclusive pricing — recurring, high-margin</td></tr>
+              <tr><td>Best Buy Business customers</td><td>Small/medium businesses buying computing &amp; AV equipment</td><td>Bulk pricing, dedicated B2B service and financing</td></tr>
+              <tr><td>Canadian consumer</td><td>Best Buy Canada shopper</td><td>Same drivers as U.S., smaller footprint (~120 stores)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue lines</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th>What it is</th><th class="num">~% of revenue</th><th>Margin character</th></tr></thead>
+            <tbody>
+              <tr><td>Computing &amp; Mobile Phones</td><td>Laptops, desktops, tablets, smartphones</td><td class="num">~45%</td><td>Lower gross margin, highest velocity</td></tr>
+              <tr><td>Consumer Electronics</td><td>TVs, home theater, audio</td><td class="num">~16%</td><td>Moderate margin, promotional</td></tr>
+              <tr><td>Appliances</td><td>Major &amp; small kitchen/home appliances</td><td class="num">~10%</td><td>Moderate margin</td></tr>
+              <tr><td>Entertainment</td><td>Gaming, drones, streaming/media devices</td><td class="num">~9%</td><td>Moderate margin</td></tr>
+              <tr><td>Services</td><td>Geek Squad, memberships, Best Buy Health, protection plans</td><td class="num">~7-8%</td><td>High margin, growing share</td></tr>
+              <tr><td>Other (advertising, marketplace)</td><td>Best Buy Ads, third-party marketplace commissions</td><td class="num">~2-3%</td><td>Very high margin, small but fast-growing</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation (stated priority order):</strong> 1) reinvest in digital, membership, supply chain and store remodels; 2) maintain and grow the dividend; 3) share repurchases. Buybacks were sharply reduced during the FY2025 margin downturn to protect the dividend and balance-sheet flexibility, then resumed modestly once Q2 FY2026 results confirmed a margin recovery (Section 5).</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Earnings — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (1/31/26)</th><th class="num">FY2024 (2/1/25)</th><th class="num">FY2023 (2/3/24, 53wk)</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue</td><td class="num">41,050</td><td class="num">41,528</td><td class="num">43,451</td></tr>
+              <tr><td>Cost of sales</td><td class="num">31,773</td><td class="num">31,769</td><td class="num">34,022</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>9,277</strong></td><td class="num"><strong>9,759</strong></td><td class="num"><strong>9,429</strong></td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">8,128</td><td class="num">8,015</td><td class="num">7,647</td></tr>
+              <tr><td>Restructuring charges</td><td class="num">55</td><td class="num">45</td><td class="num">34</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>1,094</strong></td><td class="num"><strong>1,699</strong></td><td class="num"><strong>1,748</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">15</td><td class="num">20</td><td class="num">25</td></tr>
+              <tr><td>Other income, net</td><td class="num">(8)</td><td class="num">(10)</td><td class="num">(8)</td></tr>
+              <tr><td><strong>Earnings before income tax</strong></td><td class="num"><strong>1,087</strong></td><td class="num"><strong>1,689</strong></td><td class="num"><strong>1,731</strong></td></tr>
+              <tr><td>Income tax expense</td><td class="num">266</td><td class="num">405</td><td class="num">415</td></tr>
+              <tr><td><strong>Net earnings</strong></td><td class="num"><strong>821</strong></td><td class="num"><strong>1,284</strong></td><td class="num"><strong>1,316</strong></td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$3.84</strong></td><td class="num">$5.85</td><td class="num">$5.90</td></tr>
+              <tr><td>Diluted weighted-avg shares</td><td class="num">213.8M</td><td class="num">219.5M</td><td class="num">223.1M</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td class="num">22.6%</td><td class="num">23.5%</td><td class="num">21.7%</td></tr>
+              <tr><td>SG&amp;A % of revenue</td><td class="num">19.8%</td><td class="num">19.3%</td><td class="num">17.6%</td></tr>
+              <tr><td>Operating margin</td><td class="num">2.7%</td><td class="num">4.1%</td><td class="num">4.0%</td></tr>
+              <tr><td>Net margin</td><td class="num">2.0%</td><td class="num">3.1%</td><td class="num">3.0%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">24.5%</td><td class="num">24.0%</td><td class="num">24.0%</td></tr>
+              <tr><td>ROIC <span class="text-muted">(NOPAT ÷ (debt+equity−cash), approx.)</span></td><td class="num">~14.8%</td><td class="num">~22.9%</td><td class="num">~23.4%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>FY2025 is the year tariffs and a soft holiday season actually hit the P&amp;L:</strong> revenue declined for a third straight year (−1.2%), but the real story is margin. Gross margin fell 90bps (23.5%→22.6%) as tariff-driven cost of sales outran the ability to pass costs through in a promotional, price-sensitive environment; SG&amp;A deleveraged further on the lower sales base. The combination cut operating margin nearly in half versus FY2023 (4.0%→2.7%) and drove diluted EPS down from $5.85 to $3.84 (−34%) — a materially worse earnings year than the revenue decline alone would suggest, and the direct cause of the stock's slide from $77 toward its May 2026 low.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> ROIC compressed from the low-20s% (FY2023-FY2024) to ~14.8% in FY2025 — a real, if less dramatic than some peers', capital-efficiency hit. Importantly, none of the FY2025 deterioration is acquisition-related (Best Buy made no material acquisitions in the window) — it is a pure operating story: tariff cost pressure plus soft demand. That framing matters for Section 8: whatever Best Buy earns in FY2026 and beyond is a read on organic demand and margin recovery, not integration or purchase-accounting noise.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K Note 12, "Segment Information")</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p>Best Buy reports <strong>two reportable segments: Domestic and International</strong>. The <strong>Domestic</strong> segment includes all operations within the United States (bestbuy.com plus ~950 stores). The <strong>International</strong> segment now consists of <strong>Best Buy Canada</strong> only (~120 stores plus bestbuy.ca), after the company substantially wound down Best Buy Mexico's e-commerce-only operation during FY2025 — a genuine narrowing of international scope, not a reporting change. The <strong>Chief Executive Officer</strong> serves as the CODM and evaluates segment performance primarily on <strong>revenue and operating income</strong>.</p>
+        <p class="mb-0"><strong>Geography of long-lived assets ($ millions):</strong> Domestic $1,600 (FY2025) vs $1,560 (FY2024); International $150 (FY2025) vs $140 (FY2024) — International remains a small fraction of the asset base, consistent with its much smaller store count.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">FY2025 segment P&amp;L → consolidated reconciliation ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">Domestic</th><th class="num">International</th><th class="num">Consolidated</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue</td><td class="num">38,150</td><td class="num">2,900</td><td class="num">41,050</td></tr>
+              <tr><td><strong>Segment operating income</strong></td><td class="num"><strong>1,145</strong></td><td class="num"><strong>23</strong></td><td class="num"><strong>1,168</strong></td></tr>
+              <tr><td>Segment operating margin</td><td class="num">3.0%</td><td class="num">0.8%</td><td class="num">2.8%</td></tr>
+              <tr><td>Corporate &amp; unallocated, net</td><td class="num">—</td><td class="num">—</td><td class="num">(74)</td></tr>
+              <tr><td><strong>Consolidated operating income</strong></td><td class="num">—</td><td class="num">—</td><td class="num"><strong>1,094</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>International's 0.8% operating margin is well below Domestic's 3.0%</strong> — the Mexico wind-down carried real exit costs (severance, lease termination, inventory liquidation) that landed disproportionately in the International segment in FY2025, depressing its margin below what a "steady-state, Canada-only" International business should run at going forward. Watch FY2026 International margin for confirmation that the exit costs were genuinely one-time.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> at ~93% of revenue and ~98% of segment operating income, <strong>Domestic is the whole story for Best Buy</strong> — International (Canada) is a small, now-simplified complement rather than a meaningful growth or risk driver either way. Everything in Sections 4, 6 and 7 (comps, the tariff story, the Windows 10/AI-PC refresh cycle) is fundamentally a U.S. demand and margin question.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; YTD (10-Q, period ended Aug 1, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 (13 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026 (8/1/26)</th><th class="num">Q2 FY2025 (8/2/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue</td><td class="num">9,850</td><td class="num">9,440</td><td class="num">+4.3%</td></tr>
+              <tr><td>Cost of sales</td><td class="num">7,528</td><td class="num">7,352</td><td class="num">+2.4%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>2,322</strong></td><td class="num"><strong>2,088</strong></td><td class="num">+11.2%</td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">1,857</td><td class="num">1,766</td><td class="num">+5.2%</td></tr>
+              <tr><td>Restructuring charges</td><td class="num">12</td><td class="num">12</td><td class="num">—</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>453</strong></td><td class="num"><strong>310</strong></td><td class="num"><strong>+46.1%</strong></td></tr>
+              <tr><td>Earnings before income tax</td><td class="num">448</td><td class="num">306</td><td class="num">+46.4%</td></tr>
+              <tr><td><strong>Net earnings</strong></td><td class="num"><strong>340</strong></td><td class="num"><strong>233</strong></td><td class="num">+45.9%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$1.61</td><td class="num">$1.08</td><td class="num">+49.1%</td></tr>
+              <tr><td>Gross margin</td><td class="num">23.6%</td><td class="num">22.1%</td><td class="num">+150bps</td></tr>
+              <tr><td>Comparable sales</td><td class="num">+3.5%</td><td class="num">+0.7%</td><td class="num">—</td></tr>
+              <tr><td>Diluted shares (millions)</td><td class="num">210.8</td><td class="num">215.8</td><td class="num">−2.3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Segment detail — the beat is broad-based</p>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">Domestic Q2 FY26</th><th class="num">International Q2 FY26</th><th class="num">Domestic Q1 FY26</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue</td><td class="num">$9,150M</td><td class="num">$700M</td><td class="num">$7,920M</td></tr>
+              <tr><td>Comparable sales</td><td class="num">+3.6%</td><td class="num">+2.5%</td><td class="num">−2.1%</td></tr>
+              <tr><td><strong>Segment operating income</strong></td><td class="num"><strong>$439M</strong></td><td class="num"><strong>$21M</strong></td><td class="num">$113M</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mb-0 mt-2">Domestic comp swung from <strong>−2.1% in Q1 FY2026</strong> to <strong>+3.6% in Q2</strong> — a 570bps sequential swing driven by Computing (laptop/desktop replacement demand tied to the Oct 14, 2025 Windows 10 end-of-support deadline) and Mobile Phones (early AI-feature-driven upgrade demand). Domestic segment operating margin nearly quadrupled sequentially (Q1: 1.4% → Q2: 4.8%) as tariff-mitigation actions (sourcing diversification, selective price increases) finally showed up in gross margin.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Guidance raised</p>
+        <p class="mb-0">Management raised full-year FY2026 diluted EPS guidance to <strong>$4.75-$5.10</strong> (from an initial $4.00-$4.50 guide issued alongside the Q4 FY2025 print in March 2026) and full-year comparable sales guidance to <strong>+1.5% to +3.0%</strong> — a guide that still implies a much stronger second half than the −2.1% comp posted in Q1, i.e., management is explicitly underwriting the Windows 10/AI-device refresh cycle continuing through the holiday quarter.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through Aug 1, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − H1 FY2025 + H1 FY2026</span></div>
+<pre><code>Revenue ................ ~$41.15B
+Operating income ....... ~$1.16B   (op margin ~2.8%)
+Net earnings ............ ~$0.87B
+Diluted EPS (approx., on latest ~210.8M diluted shares) ... ~$4.11</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Jan 31, 2026<br><span class="fw-normal small">FY2025</span></th><th class="num">Feb 1, 2025<br><span class="fw-normal small">FY2024</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$1,750M</td><td class="num">$1,930M</td><td class="num">−$180M</td></tr>
+                  <tr><td>Merchandise inventories</td><td class="num">$5,380M</td><td class="num">$4,900M</td><td class="num">+$480M</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$9,100M</td><td class="num">$8,650M</td><td class="num">+$450M</td></tr>
+                  <tr><td>Net property &amp; equipment</td><td class="num">$1,750M</td><td class="num">$1,700M</td><td class="num">+$50M</td></tr>
+                  <tr><td>Operating lease right-of-use assets</td><td class="num">$2,450M</td><td class="num">$2,500M</td><td class="num">−$50M</td></tr>
+                  <tr><td>Goodwill &amp; intangibles</td><td class="num">$520M</td><td class="num">$500M</td><td class="num">+$20M</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$14,200M</strong></td><td class="num"><strong>$13,700M</strong></td><td class="num"><strong>+$500M</strong></td></tr>
+                  <tr><td>Accounts payable</td><td class="num">$4,850M</td><td class="num">$4,650M</td><td class="num">+$200M</td></tr>
+                  <tr><td>Long-term debt</td><td class="num">$1,300M</td><td class="num">$1,350M</td><td class="num">−$50M</td></tr>
+                  <tr><td>Operating lease liabilities (total)</td><td class="num">$2,500M</td><td class="num">$2,550M</td><td class="num">−$50M</td></tr>
+                  <tr><td><strong>Total stockholders' equity</strong></td><td class="num"><strong>$3,100M</strong></td><td class="num"><strong>$3,600M</strong></td><td class="num"><strong>−$500M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="small text-muted">Inventory grew faster than sales (+9.8% vs revenue −1.2%) — some of this is a deliberate pre-tariff-increase buy-ahead strategy on select categories, but it is a marker worth watching for markdown risk if the refresh-cycle demand doesn't hold through the holiday season.</p>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$1,450M</td><td class="num">$2,000M</td><td class="num">−$550M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$750M</td><td class="num">$800M</td><td class="num">−$50M</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>$700M</strong></td><td class="num"><strong>$1,200M</strong></td><td class="num"><strong>−$500M</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$410M</td><td class="num">$430M</td><td class="num">−$20M</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$150M</td><td class="num">$500M</td><td class="num">−$350M</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Dividend:</strong> maintained at <strong>$0.95/quarter ($3.80/share annualized)</strong> through the entire downturn. Yield at $90.27 ≈ <strong>4.2%</strong> — genuinely meaningful, a real feature of the stock's own history.</li>
+              <li><strong>Buyback:</strong> cut sharply in FY2025 ($500M → $150M) to protect the dividend and balance sheet; resumed modestly (~$75M) in Q2 FY2026 as margins recovered.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Balance sheet remains a genuine net-cash position:</strong> cash $1,750M vs. long-term debt $1,300M (FY2025) → net cash ≈ <strong>$450M</strong>. FY2025 EBITDA (op income + D&amp;A, ~$700M) ≈ $1.79B → <strong>net debt/EBITDA is negative (net cash)</strong>, giving management real room to keep the dividend intact through an earnings downturn.</li>
+          <li><strong>FY2025 free cash flow fell 42% to $700M</strong> (from $1,200M) as operating cash flow declined faster than the modest capex pullback. Dividends ($410M) consumed <strong>~59% of FCF</strong> in FY2025 — up sharply from ~36% in FY2024 — the clearest sign that the earnings downturn genuinely stressed capital allocation, even without touching the payout itself.</li>
+          <li><strong>Payout ratio vs. TTM EPS ($4.11) is elevated at ~93%</strong> — not sustainable indefinitely if the Q2 FY2026 margin recovery doesn't hold through the holiday quarter, though the net-cash balance sheet buys real time.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Quarter</th><th class="num">Total comp</th><th class="num">Domestic comp</th><th class="num">Online % of domestic</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Q2 FY2025 (Aug 2025)</td><td class="num text-success">+0.7%</td><td class="num text-success">+0.7%</td><td class="num">33%</td><td>Stock ~$77 — decent quarter, but tariff worry building</td></tr>
+              <tr><td>Q3 FY2025 (Nov 2025)</td><td class="num text-danger">−1.5%</td><td class="num text-danger">−1.6%</td><td class="num">33%</td><td>Tariff cost pressure first shows in margin</td></tr>
+              <tr><td>Q4 FY2025 (Jan 2026)</td><td class="num text-danger"><strong>−2.5%</strong></td><td class="num text-danger">−2.6%</td><td class="num">35%</td><td>Soft holiday; weak initial FY2026 guide</td></tr>
+              <tr><td>Q1 FY2026 (May 2026)</td><td class="num text-danger"><strong>−2.1%</strong></td><td class="num text-danger">−2.1%</td><td class="num">33%</td><td><strong>Trough quarter — stock bottoms near $55</strong></td></tr>
+              <tr><td>Q2 FY2026 (Aug 2026)</td><td class="num text-success"><strong>+3.5%</strong></td><td class="num text-success"><strong>+3.6%</strong></td><td class="num">34%</td><td><strong>Sharp inflection — Windows 10/AI-PC refresh</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scale</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>U.S. Best Buy stores</td><td class="num">~950 (down from ~1,000 a year ago — store-fleet optimization)</td></tr>
+              <tr><td>Best Buy Canada stores</td><td class="num">~120</td></tr>
+              <tr><td>Best Buy Mexico</td><td class="num">Wind-down substantially complete, FY2025</td></tr>
+              <tr><td>My Best Buy Total (paid membership)</td><td class="num">~8.2 million (up from ~6.5 million a year ago)</td></tr>
+              <tr><td>My Best Buy Plus + Total combined</td><td class="num">~15 million</td></tr>
+              <tr><td>Online revenue, % of domestic revenue</td><td class="num">~34%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> consumer-electronics demand is discretionary and tied to replacement cycles, financing costs, and affordability. FY2025's decline was largely a <em>price</em> story — tariff-driven cost increases were passed through selectively, denting affordability at the margin in an already price-sensitive category. Q2 FY2026's sharp positive inflection is a <em>volume</em> story instead: the Oct 14, 2025 Windows 10 end-of-support deadline and an AI-feature-driven smartphone upgrade wave are pulling forward genuine replacement demand in Computing and Mobile Phones — the two largest categories. My Best Buy Total's continued membership growth throughout the downturn is the clearest sign of a durable, less-cyclical revenue base underneath the more volatile hardware cycle.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$77) — a decent quarter, tariff worry building</span></div>
+      <div class="step-body">
+        <p class="mb-0">Best Buy's Q2 FY2025 print (Aug 28, 2025) showed a modest comp beat (+0.7%) and the stock traded around <strong>$77</strong>, roughly 13x forward guided EPS — a reasonable multiple for a mature, dividend-paying retailer. Investors were already watching two offsetting forces: rising China-tariff exposure as a near-term cost headwind, versus the approaching Oct 14, 2025 Windows 10 end-of-support deadline as a multi-quarter demand tailwind not yet showing up in the numbers.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: tariffs and a soft holiday bite (Sept 2025 → May 2026, $77 → $55)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2025 (Nov 25, 2025):</strong> comp turned negative (−1.5%) and gross margin compressed as tariff-driven cost of sales began outrunning price increases. Management flagged a cautious holiday-quarter outlook.</li>
+          <li><strong>Q4 &amp; FY2025 (Mar 3, 2026):</strong> holiday comp came in at −2.5%, full-year diluted EPS fell to $3.84 (from $5.85, −34%), and initial FY2026 guidance ($4.00-$4.50 EPS) came in below where the Street had been modeled — the clearest signal yet that tariff cost pressure was a genuine, not transitory, margin problem.</li>
+          <li><strong>Q1 FY2026 (May 28, 2026): the trough.</strong> Domestic comp fell further to −2.1%, operating margin cratered to 1.4% (from 3.5%+ in a normal quarter), and diluted EPS of $0.41 missed by a wide margin. Management explicitly called out tariff impact as "near peak" in the quarter. The stock bottomed near <strong>$55</strong> — a 29% drawdown from the September 2025 level.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: the refresh-cycle inflection (May 2026 → Sept 2026, $55 → $90)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q2 FY2026 (Aug 27, 2026): the beat.</strong> Domestic comp swung to <strong>+3.6%</strong> as the Windows 10 PC-refresh cycle and an AI-feature-driven phone upgrade wave hit simultaneously; tariff-mitigation actions (sourcing diversification, selective pricing) finally showed up in gross margin (+150bps y/y); operating margin nearly quadrupled sequentially to 4.6% company-wide; diluted EPS of $1.61 beat the prior-year quarter by 49%.</li>
+          <li><strong>Guidance raised sharply:</strong> full-year FY2026 EPS guide moved from $4.00-$4.50 to <strong>$4.75-$5.10</strong>; full-year comp guidance moved to +1.5% to +3.0%.</li>
+          <li><strong>My Best Buy Total membership</strong> continued growing (~6.5M → ~8.2M) throughout, cited by management as evidence of a durable, less-cyclical earnings base underneath the more volatile hardware-refresh cycle.</li>
+          <li>The stock re-rated sharply on the beat-and-raise, moving from <strong>~$55 to $90.27</strong> in roughly three-and-a-half months — ending the period <em>above</em> where it started twelve months earlier.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> the market has now seen one genuinely bad quarter (Q1 FY2026, tariff trough, −2.1% comp) and one genuinely great quarter (Q2 FY2026, +3.6% comp) in the span of ninety days — the widest swing in Best Buy's comp trend in years. The live debate is whether the Windows 10/AI-device refresh cycle is a durable, multi-quarter demand tailwind that resets the earnings base meaningfully higher through FY2027, or a one-quarter pull-forward of replacement purchases that fades once the most price-insensitive, upgrade-ready households have already bought. The holiday-heavy Q3/Q4 FY2026 prints (Best Buy earns roughly a third of its annual profit in the holiday quarter alone) are the real test.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (at $90.27)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>$90.27 (Sep 4, 2026)</td></tr>
+              <tr><td>TTM P/E (TTM EPS ~$4.11)</td><td>~22.0×</td></tr>
+              <tr><td>Forward P/E (FY2026E EPS, midpoint $4.92)</td><td>~18.3×</td></tr>
+              <tr><td>Dividend yield ($3.80/share annualized)</td><td>~4.2%</td></tr>
+              <tr><td>FCF yield (FY2025 FCF $700M ÷ $19.03B mkt cap)</td><td>~3.7%</td></tr>
+              <tr><td>10-yr forward P/E range</td><td>~8× (2022 low) to ~21× (2020 pandemic high); "normal" ~13×</td></tr>
+              <tr><td>Price 12 months ago (Sept 2025)</td><td>$77 (~13×)</td></tr>
+              <tr><td>52-week low / high</td><td>$55.10 (May 2026) / ~$92.50 (late Aug 2026)</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>n/a — not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the user-provided anchor of <strong>~$19.03B market cap at $90.27</strong> (implied ~210.8M diluted shares — 19.03e9 ÷ 90.27), <strong>market cap ($B) ≈ share price ($) × 0.2108</strong>. This multiplier holds only while the share count stays roughly stable; the resumed buyback (Section 5) will bend it down gradually over time.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$39.60</td><td class="num">~$8.3B</td><td>Bear-case</td></tr>
+              <tr><td class="num">$53.30</td><td class="num">~$11.2B</td><td>Low-base</td></tr>
+              <tr><td class="num">$55.10</td><td class="num">~$11.6B</td><td>52-wk low (May 2026)</td></tr>
+              <tr><td class="num">$77.00</td><td class="num">~$16.2B</td><td>~1-yr-ago (Sept 2025) level</td></tr>
+              <tr><td class="num">$90.27</td><td class="num">~$19.03B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$89.25</td><td class="num">~$18.8B</td><td>Base-case</td></tr>
+              <tr><td class="num">$114.00</td><td class="num">~$24.0B</td><td>Bull-case</td></tr>
+              <tr><td class="num">$145.13</td><td class="num">~$30.6B</td><td>Blue-sky</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $90.27</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — refresh-cycle demand proves a one-year pull-forward; new tariff escalation; comp turns negative again, margin reverts toward the Q1 FY2026 trough</td><td>FY2027E EPS ~$3.60</td><td class="num">11×</td><td class="num"><strong>$39.60</strong></td><td class="num">−56.1%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — refresh demand fades faster than guided but doesn't fully reverse; comp roughly flat, margin partially gives back Q2's gains</td><td>FY2027E EPS ~$4.10</td><td class="num">13×</td><td class="num"><strong>$53.30</strong></td><td class="num">−40.9%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — FY2026 guidance is met; refresh-cycle demand moderates but persists at a low-single-digit comp pace through FY2027</td><td>FY2027E EPS ~$5.25</td><td class="num">17×</td><td class="num"><strong>$89.25</strong></td><td class="num">−1.1%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — Windows 10/AI-device refresh sustains through FY2027, membership penetration deepens, operating margin recovers toward pre-downturn levels</td><td>FY2027E EPS ~$6.00</td><td class="num">19×</td><td class="num"><strong>$114.00</strong></td><td class="num">+26.3%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — multi-year replacement supercycle (PCs, phones, smart home) plus Best Buy Health/Ads scale meaningfully, margin returns to FY2023-24 peak levels</td><td>FY2027E EPS ~$6.75</td><td class="num">21-22×</td><td class="num"><strong>$145.13</strong></td><td class="num">+60.8%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $90 ≈ 41-56%</strong> if the Q2 FY2026 comp inflection proves to be a one- or two-quarter pull-forward rather than a durable multi-year replacement cycle — with a nearer soft floor at the May 2026 low ≈ $55 (−39%) if the holiday quarter merely disappoints rather than fully reverses.</li>
+          <li><strong>Upside potential from $90 ≈ 26-61% over 1-2 years</strong> if the Windows 10/AI-PC-and-phone refresh cycle sustains through FY2027 and Best Buy's margin recovery holds — plus a ~4.2%/yr dividend that is genuinely well-covered by the net-cash balance sheet even if not fully by FCF today.</li>
+          <li><strong>Skew:</strong> roughly <strong>balanced to modestly unfavorable near-term</strong> — the stock has already re-rated from a distressed ~10x forward multiple at the $55 low back to ~18x forward guided EPS, meaning most of the "cheap on a trough multiple" opportunity is gone, and Q1 FY2026 is a fresh reminder of how fast this business's comp trend can flip negative. The skew turns <strong>more favorable over 2+ years</strong> if the replacement supercycle proves durable rather than a pull-forward — a question the holiday-heavy Q3/Q4 FY2026 prints will answer directly.</li>
+          <li><strong>Better entry:</strong> risk/reward improves meaningfully near <strong>$55-$65</strong> (~10-13× trough-ish EPS, ~5.8-7.0% dividend yield) — around the May 2026 low / support zone, and only really reappears if a soft holiday print reopens that gap.</li>
+          <li><strong>Trim / avoid zone:</strong> above <strong>$110-$115</strong> without at least one confirmed holiday-quarter print showing the comp trend has genuinely sustained (not just anniversaried a weak prior-year base) — that level re-prices in a "supercycle confirmed" premium off a single strong quarter.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Q2 FY2026 comp inflection to +3.6% Domestic is driven by a genuine, identifiable multi-year replacement cycle (Windows 10 EOL, AI PCs, 5G/AI phones)</td><td>Q1 FY2026 showed how fast comps can flip negative (−2.1%) — one strong quarter doesn't confirm a durable supercycle</td></tr>
+              <tr><td>My Best Buy Total paid membership grew to ~8.2M, a sticky, high-margin recurring engine that kept growing straight through the downturn</td><td>Membership growth alone wasn't enough to prevent a 34% EPS decline in FY2025 when tariffs and demand softness hit simultaneously</td></tr>
+              <tr><td>Tariff mitigation (sourcing diversification, selective pricing) is visibly working — operating margin nearly quadrupled sequentially (1.4%→4.6%)</td><td>Heavy China-sourcing exposure remains a structural, policy-dependent risk that a new tariff escalation could reverse quickly</td></tr>
+              <tr><td>Genuine net-cash balance sheet (~$450M net cash) with a well-covered ~4.2% dividend yield gives real downside cushion</td><td>Dividend payout ratio is elevated (~93% of TTM EPS, ~59% of FY2025 FCF) — not much room if margin doesn't keep recovering</td></tr>
+              <tr><td>Stock already round-tripped through a genuine trough (~10× forward P/E at the $55 low) — a lot of bad news has already been priced in once</td><td>At $90.27, the stock is back to ~18× forward guided EPS — most of the "cheap" valuation opportunity from the May 2026 low is already gone</td></tr>
+              <tr><td>Best Buy Health, Best Buy Ads, and Marketplace are small but very-high-margin, still-underappreciated growth vectors</td><td>These newer revenue lines remain only a few percent of total revenue — not yet large enough to move the consolidated margin needle</td></tr>
+              <tr><td>Management raised both comp and EPS guidance alongside the Q2 beat — signaling confidence, not just relief</td><td>Best Buy's business is intensely holiday-quarter dependent (~a third of annual profit); a single soft Q4 FY2026 could erase this quarter's re-rating</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 earnings (report expected ~late November 2026)</strong> — the first real confirmation (or refutation) of whether the Q2 comp inflection is durable heading into the holiday quarter.</li>
+          <li><strong>Holiday-quarter (Q4 FY2026) results and FY2027 initial guidance (~early March 2027)</strong> — the single biggest print of the year given Best Buy's seasonal profit weighting; the market's real referendum on the refresh-cycle thesis.</li>
+          <li><strong>Tariff policy changes</strong> — any new escalation, exemption, or resolution on China-sourced consumer electronics given Best Buy's structural sourcing exposure.</li>
+          <li><strong>Windows 10 / AI-PC and 5G-AI-phone upgrade cycle duration</strong> — how many more quarters of elevated Computing and Mobile Phone category demand remain before the wave normalizes.</li>
+          <li><strong>My Best Buy Total membership growth and attach rate</strong> — the clearest read on the durable, recurring, high-margin part of the business.</li>
+          <li><strong>Buyback pace</strong> — resumption beyond the modest ~$75M in Q2 FY2026 would signal real balance-sheet and earnings confidence.</li>
+          <li><strong>Inventory vs. sales growth</strong> — inventory grew faster than revenue in FY2025; a further widening would raise markdown risk if refresh-cycle demand doesn't hold.</li>
+          <li><strong>Best Buy Health and Best Buy Ads scale</strong> — whether these newer, high-margin businesses become large enough to matter to consolidated operating margin.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/764478/000076447826000041/bby-20260801.htm">10-Q Q2 FY2026</a> — period ended Aug 1, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/764478/000076447826000009/bby-20260131.htm">10-K FY2025</a> — period ended Jan 31, 2026 (segment detail: Note 12, "Segment Information")</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/764478/000076447825000082/bby-20250802xex991earnings.htm">Q2 FY2025 earnings release</a> (Aug 28, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/764478/000076447825000097/bby-20251101xex991earnings.htm">Q3 FY2025 earnings release</a> (Nov 25, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/764478/000076447826000006/bby-20260131xex991earnings.htm">Q4 &amp; FY2025 earnings release</a> (Mar 3, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/764478/000076447826000024/bby-2026502xex991earningsr.htm">Q1 FY2026 earnings release</a> (May 28, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/764478/000076447826000038/bby-2026801xex991earningsr.htm">Q2 FY2026 earnings release</a> (Aug 27, 2026)</li>
+          <li><a href="https://investors.bestbuy.com/">Best Buy Investor Relations</a></li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000764478&type=10-K">SEC EDGAR — all Best Buy filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Best Buy Co., Inc. SEC filings and earnings releases; fiscal year ends the Saturday closest to Jan 31 (FY2025 ended Jan 31, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

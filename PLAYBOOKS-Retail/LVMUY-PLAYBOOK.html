@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LVMH Moët Hennessy Louis Vuitton — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#c9a24b;
+    --biz-red:#7a1f2b;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-pink:#7a1f2b;
+    --nav-blue:#2a0e12;
+    --nav-yellow:#f1e0b8;
+  }
+  body{ background:#faf7f0; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #2a0e12 0%, #7a1f2b 55%, #c9a24b 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-pink{ border-left:5px solid var(--biz-pink); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-pink);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b1a06; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-pink); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: gold header + cream / champagne stripes */
+  main table.table thead th{ background:#e9cd8c !important; color:#2b1a06; border-color:#c9a24b; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#f3e4c2 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#faf3e2 !important; }
+
+  /* Scenario grid: gold header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#e9cd8c !important; color:#2b1a06; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f3d3d8 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#f7ecc9 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#cfe8d9 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#3a1216; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#241012; color:#e9cd8c; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#3a1216 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#f1e0b8 !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#2a0e12; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#efe6d4;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#e9c46a;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">LVMUY</code> · Retail / Luxury Goods Conglomerate · 6 Sep 2026</span>
+        <h1 class="display-6 fw-bold">LVMH Moët Hennessy Louis Vuitton SE — Investment Playbook</h1>
+        <p class="lead mb-0">The world's largest luxury conglomerate — Louis Vuitton, Dior, Moët &amp; Chandon, Hennessy, Sephora, Tiffany &amp; Co. and ~70 more Maisons — trading via a U.S. over-the-counter ADR (LVMUY) that ran from ~$120 a year ago to a ~$152-$160 high around January 2026 on a Q3-2025 organic-growth surprise, then lost roughly a third of its value to ~$99-100 today as the group's own reported figures (flat-to-negative organic growth, tariff drag, a stubborn China/cognac slowdown) caught up with a multiple that had re-rated too far, too fast. This is a non-SEC-reporting foreign private issuer: every financial figure here originates from LVMH's own French/EU disclosures (Annual Report, Half-Year Financial Report, quarterly revenue trading updates), not a 10-K or 10-Q — see the disclaimer cards below before relying on anything.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-pink mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Retail → Luxury Goods Conglomerate (multi-division: Fashion &amp; Leather Goods, Wines &amp; Spirits, Perfumes &amp; Cosmetics, Watches &amp; Jewelry, Selective Retailing)</div>
+          <div class="col-md-4"><strong>Ticker:</strong> LVMUY (OTC ADR, Level 1 sponsored, Rule 12g3-2(b) exempt) &nbsp;·&nbsp; primary listing <strong>MC.PA</strong> (Euronext Paris) &nbsp;·&nbsp; <strong>HQ:</strong> Paris, France</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> calendar year (FY2025 ended Dec 31, 2025); reports <strong>annually</strong> and <strong>semi-annually</strong> under French/EU rules (AMF), plus Q1/Q3 revenue-only trading updates — <em>no 10-K, no 10-Q, no SEC CIK</em></div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-06</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$100 ADR <span class="text-muted">(user-anchor; live quotes seen during research ranged ~$102-111 in early Sept 2026 — see valuation-anchors note)</span> &nbsp;·&nbsp; <strong>ADR-equivalent units:</strong> ~2.4655B (493.1M ordinary shares × 5, per confirmed ADR ratio below)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$246B <span class="text-muted">(≈ $100 × ~2.4655B ADR-equivalent units — reconciles almost exactly to the user-given ~$246B)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>ADR ratio — CONFIRMED, not inferred:</strong> 1 LVMUY American Depositary Share = 1/5 (one-fifth) of 1 LVMH ordinary share, per the SEC Form F-6EF deposit-agreement exhibit for the ADR program (a real SEC filing — the depositary receipt program itself is SEC-registered even though LVMH the operating company is not an SEC reporting filer). LVMH's own investor-relations disclosures put ordinary shares outstanding at <strong>~493.1 million</strong> as of mid-2026. 493.1M × 5 = <strong>~2,465.5 million ADR-equivalent units</strong>, which at $100/ADR implies a market cap of <strong>~$246.6B</strong> — this matches the user-given ~$246B market cap almost exactly and independently confirms both the 5:1 ADR ratio and the ~493M ordinary share count. No further reconciliation gap to flag here.</p>
+        <p class="mb-1 small"><strong>Primary sources used (LVMH's own disclosures — not SEC filings):</strong></p>
+        <ul class="small mb-0">
+          <li>2025 Annual Report &amp; Universal Registration Document, published Jan 4, 2026: <a href="https://www.lvmh.com/en/investors/investors-and-analysts">lvmh.com/en/investors/investors-and-analysts</a></li>
+          <li>FY2025 full-year results press release, "Solid performance in a disrupted global economic and geopolitical environment," published Jan 27, 2026: <a href="https://www.lvmh.com/en/publications/solid-performance-in-a-disrupted-global-economic-and-geopolitical-environment">lvmh.com/en/publications/solid-performance-in-a-disrupted-global-economic-and-geopolitical-environment</a></li>
+          <li>Q1 2026 revenue trading update, "LVMH continues to achieve organic growth in the first quarter…," published Apr 13, 2026: <a href="https://www.lvmh.com/en/publications/lvmh-continues-to-achieve-organic-growth-in-the-first-quarter-in-a-global-environment-impacted-by-the-conflict-in-the-middle-east">lvmh.com/en/publications</a></li>
+          <li>H1 2026 Half-Year Financial Report press release, "Accelerating growth in the second quarter — Solid first-half results," published Jul 27, 2026: <a href="https://www.lvmh.com/en/publications/accelerating-growth-in-the-second-quarter---solid-first-half-results">lvmh.com/en/publications/accelerating-growth-in-the-second-quarter---solid-first-half-results</a></li>
+          <li>Q3 2025 revenue trading update, "Improvement in trends in the third quarter of 2025," published Oct 14, 2025 (the print that triggered the +12% one-day pop that kicked off the rally into the Jan-2026 high): <a href="https://www.lvmh.com/en/publications/amelioration-des-tendances-au-troisieme-trimestre-">lvmh.com/en/publications</a></li>
+          <li>SEC Form F-6EF (ADR deposit agreement exhibit, confirms the 5:1 ADR ratio): <a href="https://www.sec.gov/Archives/edgar/data/824046/000119380521000631/e620578_ex99-a.htm">sec.gov/Archives/edgar/data/824046</a></li>
+          <li>Secondary press coverage cross-checked against the above: Reuters/CNBC/Yahoo Finance/MarketScreener/Investing.com/ad-hoc-news.de earnings and stock-move coverage, cited inline where used.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red mb-3">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the LVMH publications above and cross-checked, but always re-verify against the source documents before acting.</strong> Line-item detail beyond what LVMH discloses in its press releases and results presentations (e.g. full IFRS balance-sheet captions, goodwill/brand-value roll-forwards, precise diluted-share reconciliations) was not reachable in the excerpts pulled for this playbook — every such gap is flagged explicitly in place rather than filled with an invented number. Price, multiples and analyst targets are as of early September 2026 and move daily. Research aid only, not investment advice.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>LVMUY is a non-SEC-reporting foreign private issuer's Level 1 sponsored ADR (Rule 12g3-2(b) exemption).</strong> LVMH Moët Hennessy Louis Vuitton SE is a French Société Européenne listed on Euronext Paris (MC.PA); it does <strong>not</strong> file 10-K or 10-Q forms with the SEC and has <strong>no SEC CIK</strong>. Every native financial figure in this playbook — revenue, profit, balance sheet, dividend — originates from LVMH's own French/EU-format disclosures (Document d'Enregistrement Universel / Universal Registration Document, Half-Year Financial Report, AMF-regulated press releases), reported in euros (€), not from any SEC filing. Where a USD figure appears it is a clearly labeled parenthetical conversion using the EUR/USD rate and date stated at first use (≈1.16, Sept 4-6, 2026) — it is an approximation, not a figure LVMH itself reports. Re-verify independently, especially anything converted to USD, before acting.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow/gold — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-pink);"></span>Maroon — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How LVMH Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (Annual Report)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Half / Trading Updates</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">LVMH Moët Hennessy Louis Vuitton SE ADR (OTC: LVMUY) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-lvmuy"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-lvmuy",
+          "symbols": [
+            [
+              "LVMUY"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(201, 162, 75, 1)",
+          "trendLineColor": "rgba(122, 31, 43, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW LVMH MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How LVMH Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">LVMH is a holding company for <strong>~75 luxury "Maisons" (Houses)</strong> organized into five reporting divisions, operating roughly <strong>6,280 stores</strong> worldwide with <strong>~211,500 employees</strong> across 70+ countries. It sells at the very top of the price/quality curve — handbags, ready-to-wear, champagne and cognac, fragrance and skincare, watches and fine jewelry, and multi-brand retail/travel-retail — to a customer base that ranges from aspirational buyers of a single fragrance or accessory up to ultra-high-net-worth clients of haute joaillerie and bespoke leather goods. Geographically, Asia (including Japan) accounts for roughly a third of revenue and the U.S. for roughly a quarter, making the group unusually sensitive to Chinese consumer confidence and U.S. tourist/local spending swings.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — the five divisions</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Division</th><th>Key Maisons</th><th>What drives spend</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Fashion &amp; Leather Goods</strong> <span class="text-muted">(largest, ~46% of FY2025 revenue)</span></td><td>Louis Vuitton, Christian Dior, Fendi, Celine, Loewe, Marc Jacobs, Loro Piana</td><td>Brand desirability, creative-director cycles (e.g. Jonathan Anderson's 2026 Dior debut), Chinese/tourist big-ticket spend</td></tr>
+              <tr><td><strong>Wines &amp; Spirits</strong></td><td>Moët &amp; Chandon, Dom Pérignon, Veuve Clicquot, Hennessy, Glenmorangie</td><td>Cognac exports to the U.S. and China (tariff- and trade-tension-exposed), champagne gifting occasions, channel destocking cycles</td></tr>
+              <tr><td><strong>Perfumes &amp; Cosmetics</strong></td><td>Dior (Sauvage, J'adore), Guerlain, Givenchy Beauty, Fenty Beauty, Benefit</td><td>Mass-affluent repeat purchase, most resilient/lowest-ticket division, innovation-driven</td></tr>
+              <tr><td><strong>Watches &amp; Jewelry</strong></td><td>TAG Heuer, Hublot, Zenith, Bulgari, Tiffany &amp; Co., Chaumet</td><td>Hard-luxury/investment-adjacent purchases; best-performing division through the current slowdown</td></tr>
+              <tr><td><strong>Selective Retailing</strong></td><td>Sephora, DFS (duty-free/travel retail), Le Bon Marché</td><td>Multi-brand beauty retail (Sephora share gains), airport/tourist travel-retail traffic (DFS — most exposed to Asian tourism flows)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— A holding-company structure with a controlling family shareholder</span></div>
+      <div class="step-body">
+        <p class="mb-0">The Arnault family crossed <strong>50.01% of LVMH's share capital</strong> and holds roughly <strong>~66% of voting rights</strong> as of February 2026, controlled through the holding companies Financière Agache and Christian Dior SE (itself majority-owned by Financière Agache, a limited joint-stock partnership now controlled by Bernard Arnault's five children). This is the single most important governance fact in this playbook: LVMH cannot be taken over, activist campaigns have essentially no path to a board seat, and capital-allocation decisions (dividend policy, M&amp;A such as the 2021 Tiffany &amp; Co. and 2024/25 brand acquisitions) run through one family's strategic horizon rather than a dispersed shareholder base. Bernard Arnault, 76, remains Chairman/CEO with an extended age-limit provision; succession among the five Arnault children (all of whom hold operating roles across the Maisons) is an ongoing, closely watched process.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Brand-building, not commodity retail — the moat and the risk in one sentence</span></div>
+      <div class="step-body">
+        <p class="mb-0">LVMH's economics are the opposite of a typical "Retail" playbook in this project: gross and operating margins are extraordinarily high (Fashion &amp; Leather Goods runs a <strong>~35% operating margin</strong>), pricing power is real (LVMH raises prices ahead of input-cost inflation and rarely discounts), and the primary demand lever is <em>brand desirability and creative direction</em>, not square-footage productivity or same-store comps in the conventional sense. The flip side is genuine cyclicality to discretionary, big-ticket, often tourist-driven spending — when Chinese consumer confidence or U.S./European tourist flows soften, Fashion &amp; Leather Goods and Wines &amp; Spirits (cognac) feel it first and hardest, while Perfumes &amp; Cosmetics (lower ticket, repeat-purchase) and Watches &amp; Jewelry (currently the strongest division) are more resilient.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation (stated priority).</strong> LVMH prioritizes (1) reinvestment in the Maisons — store network, manufacturing/atelier capacity, advertising and promotion; (2) a growing ordinary dividend, paid in two installments (an interim in December, a balance following the April Annual General Meeting) — FY2025's total proposed dividend is <strong>€13.00 per ordinary share</strong> (€5.50 interim paid Dec 2025 + €7.50 balance paid Apr 30, 2026); and (3) opportunistic M&amp;A (Tiffany &amp; Co. in 2021 for ~$15.8B being the largest recent example) rather than a large, programmatic buyback — LVMH's share count has been broadly stable to very slightly declining (~499.4M ordinary shares at Dec 2024 vs. ~493.1M at mid-2026), consistent with modest treasury-share cancellation rather than an aggressive repurchase program.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from the Annual Report — LVMH's equivalent of a 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated results — € millions except per-share (all figures native EUR, as LVMH itself reports them)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue</td><td class="num">80,800</td><td class="num">84,700</td><td class="num">86,153</td></tr>
+              <tr><td>Organic growth</td><td class="num text-danger">−1%</td><td class="num">+1%</td><td class="num">+13%</td></tr>
+              <tr><td>Reported growth</td><td class="num text-danger">−5%</td><td class="num text-danger">−1.5%</td><td class="num">+9%</td></tr>
+              <tr><td><strong>Profit from recurring operations</strong></td><td class="num"><strong>17,800</strong></td><td class="num"><strong>19,600</strong></td><td class="num"><strong>22,800</strong></td></tr>
+              <tr><td>Operating margin</td><td class="num">22.0%</td><td class="num">23.1%</td><td class="num">26.5%</td></tr>
+              <tr><td><strong>Net profit, Group share</strong></td><td class="num"><strong>10,900</strong></td><td class="num"><strong>12,600</strong></td><td class="num"><strong>15,174</strong></td></tr>
+              <tr><td>Net margin</td><td class="num">13.5%</td><td class="num">14.9%</td><td class="num">17.6%</td></tr>
+              <tr><td>Ordinary shares outstanding (period, approx.)</td><td class="num">~493-499M</td><td class="num">~499.4M</td><td class="num">~504M</td></tr>
+              <tr><td>Net profit per ordinary share (derived: net profit ÷ shares)</td><td class="num">~€22.10</td><td class="num">~€25.23</td><td class="num">~€30.11</td></tr>
+              <tr><td>Dividend per ordinary share (proposed/paid for the year)</td><td class="num">€13.00</td><td class="num">€13.00</td><td class="num">€13.00</td></tr>
+              <tr><td>Operating free cash flow</td><td class="num">11,300</td><td class="num">10,500</td><td class="num">n/a — not sourced for this playbook</td></tr>
+              <tr><td>Net financial debt (year-end)</td><td class="num">6,857</td><td class="num">9,200</td><td class="num">n/a — not sourced for this playbook</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">⚠️ EPS row is a <strong>derived approximation</strong> (Group-share net profit ÷ approximate weighted-average ordinary shares), not a figure independently confirmed against LVMH's own reported basic/diluted EPS line in the Annual Report — the exact IFRS EPS figure and precise weighted-average diluted share count were not reachable in the excerpts pulled for this playbook. FY2023 dividend and FY2024 dividend are shown as €13.00 based on the pattern that LVMH's per-share dividend has been flat at €13.00 for several years running into FY2025 — re-verify the exact FY2023/FY2024 dividend figures directly against those years' Annual Reports before relying on them precisely. FY2023 operating free cash flow and year-end net debt were not sourced for this playbook.</p>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> revenue has now declined two years running in reported terms (€86.2B → €84.7B → €80.8B), but the organic story is milder — roughly flat in FY2024 (+1%) then a modest −1% in FY2025 — meaning most of the reported top-line damage is currency (a weaker USD against the euro reduces the euro value of dollar-denominated sales) rather than a collapse in underlying demand. What did deteriorate meaningfully is <strong>margin</strong>: operating margin fell from a FY2023 peak of 26.5% to 22.0% in FY2025, and net profit fell faster than revenue in both years (net margin 17.6% → 14.9% → 13.5%) — a classic operating-deleverage pattern layered on top of new U.S. tariff costs (management estimates roughly −150bps of FY2026 Fashion &amp; Leather Goods margin from tariffs alone) and a weaker U.S. dollar. Free cash flow, notably, kept improving even as earnings fell (€11.3B FY2025 vs €10.5B FY2024), aided by lower capex/operating investment (~€4.6B, down ~€1B y/y) — LVMH is managing the down-cycle by cutting reinvestment pace and destocking, not by cutting the dividend.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from the Annual Report — five reportable divisions)</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Unlike most companies in this project's Retail set, LVMH discloses a full segment P&amp;L (revenue <em>and</em> profit from recurring operations) for each of its <strong>five reportable business groups</strong> every half-year and full-year — richer segment disclosure than a typical single-segment U.S. specialty retailer, if reported under French/EU rather than SEC rules. There is no "Other" / non-reportable bucket analogous to the U.S. retail template's acquired-distribution segment; a small residual ("Other activities and eliminations," largely the LVMH Group's media/other holdings) is folded into the consolidation bridge rather than broken out as its own economically meaningful segment.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">FY2025 segment revenue &amp; profit from recurring operations — € millions</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Division</th><th class="num">FY2025 Revenue</th><th class="num">Organic growth</th><th class="num">Recurring Op. Profit</th><th class="num">Δ Op. Profit</th><th class="num">Op. margin</th></tr></thead>
+            <tbody>
+              <tr><td>Fashion &amp; Leather Goods</td><td class="num">37,770</td><td class="num text-danger">−5%</td><td class="num">13,209</td><td class="num text-danger">−13%</td><td class="num">35%</td></tr>
+              <tr><td>Wines &amp; Spirits</td><td class="num">5,358</td><td class="num text-danger">−5%</td><td class="num">1,016</td><td class="num text-danger">−25%</td><td class="num">~19%</td></tr>
+              <tr><td>Perfumes &amp; Cosmetics</td><td class="num">8,174</td><td class="num">0%</td><td class="num">727</td><td class="num text-success">+8%</td><td class="num">~9%</td></tr>
+              <tr><td>Watches &amp; Jewelry</td><td class="num">10,486</td><td class="num text-success">+3%</td><td class="num">1,514</td><td class="num text-danger">−2%</td><td class="num">~14%</td></tr>
+              <tr><td>Selective Retailing</td><td class="num">18,348</td><td class="num text-success">+4%</td><td class="num">1,780</td><td class="num text-success">+28%</td><td class="num">~10%</td></tr>
+              <tr><td><strong>Total (incl. holding/eliminations)</strong></td><td class="num"><strong>80,800</strong></td><td class="num"><strong>−1%</strong></td><td class="num"><strong>17,800</strong></td><td class="num"><strong>−9%</strong></td><td class="num"><strong>22.0%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">Note: divisional revenue sums to ~€80.14B against a reported Group total of €80.8B, and divisional operating profit sums to ~€18.25B against a reported Group total of €17.8B — the gaps are the "Other activities and eliminations" / holding-company bridge, which was not broken out in the press-release-level detail pulled for this playbook. Operating margins for Wines &amp; Spirits, Perfumes &amp; Cosmetics, Watches &amp; Jewelry and Selective Retailing above are <strong>derived</strong> (segment profit ÷ segment revenue) and not a line LVMH itself publishes at that precision in the press release — re-verify against the full Annual Report segment note before quoting precisely.</p>
+
+    <p class="fw-semibold mb-2">H1 2026 segment revenue &amp; profit — € millions (most recent Half-Year Financial Report)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Division</th><th class="num">H1 2026 Revenue</th><th class="num">Organic growth (H1 / Q2)</th><th class="num">Recurring Op. Profit</th><th class="num">Δ Op. Profit</th></tr></thead>
+            <tbody>
+              <tr><td>Fashion &amp; Leather Goods</td><td class="num">18,140</td><td class="num">−1% / <span class="text-success">+1%</span></td><td class="num">6,200</td><td class="num text-danger">−7%</td></tr>
+              <tr><td>Wines &amp; Spirits</td><td class="num">2,600</td><td class="num text-success">+5% / +5%</td><td class="num">582</td><td class="num text-success">+11%</td></tr>
+              <tr><td>Perfumes &amp; Cosmetics</td><td class="num">3,900</td><td class="num">0% / 0%</td><td class="num">417</td><td class="num text-danger">−2%</td></tr>
+              <tr><td>Watches &amp; Jewelry</td><td class="num">5,220</td><td class="num text-success">+9% / +11%</td><td class="num">831</td><td class="num text-success">+9%</td></tr>
+              <tr><td>Selective Retailing</td><td class="num">8,400</td><td class="num text-success">+5% / n/a</td><td class="num">893</td><td class="num text-success">+2%</td></tr>
+              <tr><td><strong>Total Group</strong></td><td class="num"><strong>38,640</strong></td><td class="num"><strong>+2% / +3%</strong></td><td class="num"><strong>8,690</strong></td><td class="num text-danger"><strong>−4%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> Fashion &amp; Leather Goods — 46% of revenue and roughly three-quarters of Group operating profit — is the whole ballgame. Its return to +1% organic growth in Q2 2026 ended a run of <strong>seven consecutive quarters of decline</strong>, which is the single most important segment data point in this entire playbook (see Section 7). Watches &amp; Jewelry (Tiffany, Bulgari) is the standout — the only division compounding organic growth and margin at the same time through this slowdown. Wines &amp; Spirits remains the structurally weakest division, still absorbing cognac destocking and China/U.S. trade-tension effects even as H1 2026 organic growth turned positive. Selective Retailing (Sephora) continues its steady, lower-margin but reliably growing contribution, taking beauty-retail market share in multiple geographies.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER/HALF -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Half &amp; Trading Updates (Half-Year Financial Report — LVMH's equivalent of a 10-Q)</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body py-3">
+        <p class="mb-0 small">LVMH publishes a full income statement only <strong>twice a year</strong> (Half-Year Financial Report in July, Annual Report in January/February), consistent with French/EU disclosure rules — there is no quarterly P&amp;L. In between, it issues <strong>revenue-only trading updates</strong> for Q1 (mid-April) and Q3 (mid-October), which are the closest thing to a "10-Q" but carry no profit line. All four data points from the last twelve months are shown below.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">H1 2026 (six months ended June 30, 2026) vs. H1 2025 — € millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">H1 2026</th><th class="num">H1 2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue</td><td class="num">38,640</td><td class="num">39,800</td><td class="num text-danger">−3% reported / +2% organic</td></tr>
+              <tr><td><strong>Profit from recurring operations</strong></td><td class="num"><strong>8,690</strong></td><td class="num"><strong>9,040</strong></td><td class="num text-danger">−4%</td></tr>
+              <tr><td>Operating margin</td><td class="num">22.5%</td><td class="num">22.6%</td><td class="num">−10bps</td></tr>
+              <tr><td><strong>Net profit, Group share</strong></td><td class="num"><strong>5,700</strong></td><td class="num"><strong>5,700</strong></td><td class="num">flat</td></tr>
+              <tr><td>Operating free cash flow</td><td class="num">4,100</td><td class="num">4,000</td><td class="num text-success">+2%</td></tr>
+              <tr><td>Net financial debt (period-end)</td><td class="num">8,200</td><td class="num">10,200</td><td class="num text-success">−19% y/y</td></tr>
+              <tr><td>Interim dividend declared</td><td class="num">€5.50/share (payable Dec 3, 2026)</td><td class="num">€5.50/share</td><td class="num">flat</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">EPS for H1 2026 was not disclosed at the precision needed in the press-release-level detail pulled for this playbook — a derived approximation (€5.7B ÷ ~493-499M shares ≈ €11.5 per ordinary share for the half) is directionally reasonable but not a number LVMH itself publishes in that exact form; re-verify against the full Half-Year Financial Report before quoting precisely.</p>
+
+    <p class="fw-semibold mb-2">Revenue-only trading updates — the last four data points (€ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Period</th><th class="num">Revenue</th><th class="num">Organic growth</th><th class="num">Reported growth</th><th>Published</th></tr></thead>
+            <tbody>
+              <tr><td>Q3 2025</td><td class="num">18,280</td><td class="num text-success">+1%</td><td class="num">n/a</td><td>Oct 14, 2025 — first organic growth of 2025; stock +12% same day</td></tr>
+              <tr><td>FY2025 (full year)</td><td class="num">80,800</td><td class="num text-danger">−1%</td><td class="num text-danger">−5%</td><td>Jan 27, 2026</td></tr>
+              <tr><td>Q1 2026</td><td class="num">19,100</td><td class="num text-success">+1%</td><td class="num text-danger">−6%</td><td>Apr 13, 2026 — FX headwind ~−7%; Middle East conflict ~−1% drag</td></tr>
+              <tr><td>H1 2026 (six months)</td><td class="num">38,640</td><td class="num text-success">+2%</td><td class="num text-danger">−3%</td><td>Jul 27, 2026 — Q2 alone accelerated to +3% organic (+4% ex-Middle East)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through June 30, 2026 — derived: FY2025 − H1 2025 + H1 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 (Revenue 80,800 / Op profit 17,800 / Net profit 10,900) − H1 2025 + H1 2026</span></div>
+<pre><code>Revenue .......................... ~€79.64B    (80,800 - 39,800 + 38,640)
+Profit from recurring operations . ~€17.45B    (17,800 - 9,040 + 8,690), op margin ~21.9%
+Net profit, Group share .......... ~€10.90B    (10,900 - 5,700 + 5,700) -- flat vs FY2025
+Net profit per ordinary share (derived) ~€22.10   (10,900 / ~493M shares)
+Net profit per ADR-equivalent (derived, 1/5 share) ~€4.42
+Net profit per ADR-equivalent in USD (approx., EUR/USD ~1.16, Sept 2026) ~$5.13</code></pre>
+    </div>
+    <p class="small text-muted">The USD-per-ADR conversion is an approximation for cross-playbook comparability only — LVMH does not report in USD or on an ADR-equivalent basis; see the red disclaimer cards in Section "Snapshot" above.</p>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — € millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Jun 30, 2026<br><span class="fw-normal small">(H1 2026)</span></th><th class="num">Dec 31, 2025<br><span class="fw-normal small">(FY2025 year-end)</span></th></tr></thead>
+                <tbody>
+                  <tr><td>Total assets (approx., most recent reported)</td><td class="num">~142,037</td><td class="num">not sourced for this playbook</td></tr>
+                  <tr><td>Total equity (approx., most recent reported)</td><td class="num">~68,949</td><td class="num">not sourced for this playbook</td></tr>
+                  <tr><td><strong>Net financial debt</strong></td><td class="num"><strong>8,200</strong></td><td class="num"><strong>6,857</strong></td></tr>
+                  <tr><td>Net debt / equity</td><td class="num">~11.9% (derived)</td><td class="num">9.9% (LVMH-reported)</td></tr>
+                  <tr><td>Cash &amp; equivalents, inventory, gross debt, goodwill/brands (detail)</td><td class="num" colspan="1">not sourced for this playbook — re-verify against the full Half-Year Financial Report balance sheet</td><td class="num">not sourced for this playbook — re-verify against the full Annual Report balance sheet</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow — € millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">18,900</td><td class="num">~21,200 <span class="text-muted">(implied)</span></td></tr>
+                  <tr><td>Operating investments (capex)</td><td class="num">(4,600)</td><td class="num">(5,600) <span class="text-muted">(implied)</span></td></tr>
+                  <tr><td><strong>Operating free cash flow</strong></td><td class="num"><strong>11,300</strong></td><td class="num"><strong>10,500</strong></td></tr>
+                  <tr><td>Dividends paid (both installments, cash basis)</td><td class="num">~(6,400) <span class="text-muted">(approx., €13.00/sh × ~493M sh)</span></td><td class="num">not sourced for this playbook</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Net debt fell 26% in FY2025</strong> (€9.2B → €6.857B) even while absorbing the full-year dividend — driven mainly by lower capex and working-capital discipline (inventory destocking, especially in Wines &amp; Spirits) rather than by cutting shareholder returns.</li>
+              <li><strong>Net debt rose seasonally within H1 2026</strong> (€6.857B → €8.2B) as the balance of the FY2025 dividend (€7.50/share) was paid in April 2026 — but is still down 19% versus H1 2025's €10.2B, so the y/y deleveraging trend remains intact.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>LVMH carries very low leverage for its size:</strong> net debt/equity of roughly 10-12% and net debt of ~€6.9-8.2B against ~€17-18B of annual recurring operating profit is a conservatively financed balance sheet — nothing like the negative-equity, highly levered profile seen elsewhere in this project's Retail set (e.g. BBWI). Credit-rating detail was not sourced for this playbook; LVMH has historically carried high investment-grade ratings, but re-verify current ratings independently.</li>
+          <li><strong>Free cash flow held up (and even grew) through the down-cycle</strong> — €10.5B (FY2024) → €11.3B (FY2025), +8% — primarily via lower capex/operating investment rather than working-capital or earnings improvement, which is a real but somewhat lower-quality source of FCF growth (harvesting less growth capex, not necessarily generating more cash from the existing store base).</li>
+          <li><strong>Dividend has been held flat at €13.00/share</strong> across the last several years despite falling EPS — implying a rising payout ratio (≈€13.00 dividend vs ≈€22.10 FY2025 EPS ≈ 59% payout, up from a much lower ratio when EPS was €30+ in FY2023). This is sustainable given the low leverage and strong FCF, but a further earnings decline would push the payout ratio higher still before management would plausibly consider a cut — a family-controlled company with Bernard Arnault's own income partly dependent on the dividend has strong incentive to avoid cutting it.</li>
+          <li><strong>Balance-sheet granularity gap:</strong> full IFRS balance sheet detail (gross debt, lease liabilities, goodwill/brand intangibles, inventory) was not reachable in the press-release-level sources used for this playbook — re-verify directly against the Annual Report / Half-Year Financial Report before relying on any balance-sheet figure beyond net debt and the approximate total-asset/equity figures shown above.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Print</th><th class="num">Group organic growth</th><th class="num">Fashion &amp; Leather Goods organic growth</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Q3 2025 (Oct 14, 2025)</td><td class="num text-success">+1%</td><td class="num text-danger">−2%</td><td>First Group organic growth of 2025; stock +12% same day</td></tr>
+              <tr><td>FY2025 (Jan 27, 2026)</td><td class="num text-danger">−1%</td><td class="num text-danger">−5%</td><td>H2 2025 organic growth +1% (stabilizing into year-end)</td></tr>
+              <tr><td>Q1 2026 (Apr 13, 2026)</td><td class="num text-success">+1%</td><td class="num text-danger">−2%</td><td>FX −7% and Middle East conflict −1% drag on reported growth</td></tr>
+              <tr><td>Q2 2026 / H1 2026 (Jul 27, 2026)</td><td class="num text-success">+2% (H1) / +3% (Q2)</td><td class="num text-success">+1% (Q2)</td><td><strong>FLG returns to growth — ends 7 straight quarters of decline</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scale</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Luxury "Maisons" (Houses)</td><td class="num">~75</td></tr>
+              <tr><td>Stores worldwide</td><td class="num">~6,280 (2025; peaked at 6,307 in 2024)</td></tr>
+              <tr><td>Employees</td><td class="num">~211,500 (2025)</td></tr>
+              <tr><td>Countries of operation</td><td class="num">70+</td></tr>
+              <tr><td>Revenue by region — Asia (incl. Japan)</td><td class="num">~34% of FY2025 revenue</td></tr>
+              <tr><td>Revenue by region — United States</td><td class="num">~25% of FY2025 revenue</td></tr>
+              <tr><td>Arnault family — economic ownership / voting rights</td><td class="num">~50.0% capital / ~66% voting rights (Feb 2026)</td></tr>
+              <tr><td>FY2026 tariff drag estimate (Fashion &amp; Leather Goods margin)</td><td class="num">~−150bps (management estimate)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> the luxury sector's 2024-2026 "normalization" — cooling Chinese consumer demand after years of galloping growth, U.S./European tourist and local-spend patterns settling below pandemic-recovery peaks, plus new U.S. tariff costs and a weaker dollar in 2025-2026 — is the central macro fact behind every number in this playbook. China (rest-of-Asia ex-Japan) troughed in demand terms around 2024-early 2025 and has shown a "noticeable improvement in trends" since; the U.S. has been comparatively resilient with "good local demand," while Europe has been squeezed by lower tourist spending even as local demand held up. Watches &amp; Jewelry (Tiffany, Bulgari) and Perfumes &amp; Cosmetics have been the most resilient divisions through the slowdown; Wines &amp; Spirits (cognac, U.S./China trade tensions) has been the weakest.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ The user-supplied price path for the LVMUY ADR is: <strong>~$120 a year ago → ~$152 high by January 2026 → down 33% to ~$99 today.</strong> Independent research confirms this arc closely: the ADR started calendar 2026 near <strong>$150.81</strong> and a 52-week high around <strong>$152.95-$159.97</strong> was reached in that window, then fell to <strong>~$106.03</strong> by Aug 14, 2026 (down ~29.7% YTD) and continued lower into September. Live quotes pulled during this research showed the ADR trading in a <strong>~$102-111</strong> band in early September 2026 — a small variance from the user's $99-100 anchor, consistent with normal day-to-day movement and quote-timing differences. This playbook uses <strong>$100</strong> consistently as the write-up price per the user's instruction.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (~Sept 2025, ADR ~$120)</span></div>
+      <div class="step-body">
+        <p class="mb-0">A year ago the market was pricing in a luxury group still searching for a bottom: 2024 had already delivered a rare down year for LVMH's operating profit (recurring operating profit −14%, per contemporaneous coverage) and the first nine months of 2025 showed revenue of €58.1B versus €60.75B a year earlier — a genuine, multi-quarter organic decline, with China/Asia weakness and a soft Fashion &amp; Leather Goods division the central worry. The stock had already de-rated meaningfully from its April-2023 all-time high (~€905 on Euronext, coinciding with the FY2023 26.5%-margin peak) and was trading at a below-historical-average multiple, pricing continued softness rather than a quick recovery.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: the Q3-2025 surprise ignites a rally (Oct 2025 → Jan 2026, ~$120 → ~$150)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 2025 trading update (Oct 14, 2025):</strong> revenue €18.28B, <strong>+1% organic — LVMH's first quarterly organic growth of 2025</strong>, with a "noticeable improvement in trends" in the rest of Asia. The stock <strong>jumped 12% in a single session</strong> — the sharpest positive reaction in this playbook's 12-month window — as the market re-priced from "structural China/luxury decline" to "cyclical trough now behind us."</li>
+          <li>The rally continued into year-end and through the <strong>FY2025 results (Jan 27, 2026)</strong>, even though those results showed full-year revenue down 5% reported and net profit down 13% to €10.9B — the market looked through the backward-looking full-year weakness to the H2 2025 organic-growth inflection (+1%) and a proposed unchanged €13.00 dividend, pushing the ADR to its 52-week/multi-quarter high near <strong>$150-$153</strong> around late January/early February 2026.</li>
+          <li>Multiple expanded sharply over this leg as the market effectively front-ran a demand recovery that the actual reported numbers had not yet fully delivered.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: tariffs, a Morgan Stanley downgrade, and the multiple gives it all back (Feb-Aug 2026, ~$150 → ~$106)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Early Feb 2026:</strong> a fresh Trump tariff offensive plus a <strong>Morgan Stanley downgrade to Equal-weight</strong> (from Overweight) hit the stock hard; HSBC simultaneously cut its price target (€775 → €700). Management's own framing: tariffs would cost roughly <strong>−150bps of FY2026 Fashion &amp; Leather Goods operating margin</strong>, on top of continued Wines &amp; Spirits pressure from U.S./China cognac trade tensions.</li>
+          <li><strong>Q1 2026 trading update (Apr 13, 2026):</strong> revenue €19.1B, still +1% organic, but reported revenue fell 6% y/y on a brutal combination of −7% FX headwind and ~−1% drag from the Middle East conflict — CNBC's own headline captured the mood: "luxury recovery is put on pause."</li>
+          <li><strong>H1 2026 results (Jul 27, 2026):</strong> ironically the <em>best</em> fundamental print of the year — revenue €38.64B (+2% organic, accelerating to +3% in Q2), Fashion &amp; Leather Goods snapping <strong>seven straight quarters of organic decline</strong> with +1% in Q2, net profit flat at €5.7B, net debt down 19% y/y — and the stock still traded lower, because the market's fear had shifted from "LVMH-specific demand" to a <strong>broader luxury-sector repricing</strong> (Kering and other luxury peers sold off together) amid rising bond yields and generalized risk-off rotation out of consumer-discretionary names.</li>
+          <li>By <strong>Aug 22, 2026</strong> the Euronext shares were down ~30.6% YTD (€645 → ~€447), and the ADR closed at <strong>$106.03</strong> on Aug 14 — a swift, almost entirely multiple-driven de-rating rather than a fresh fundamentals collapse.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> the past 12 months are almost a mirror image of each other — a Q3-2025 growth surprise drove a ~25% multiple-led rally into January 2026, and then a combination of tariff policy risk, FX headwinds, and a sector-wide (not LVMH-specific) luxury de-rating gave essentially all of it back by late summer 2026, even as the underlying fundamentals (organic growth, and specifically Fashion &amp; Leather Goods) were <em>genuinely improving</em> quarter over quarter across the same window. The live debate now: is the ~$100 ADR price correctly discounting a still-uncertain tariff/FX/China outlook, or has the pendulum swung too far the other way given Fashion &amp; Leather Goods' first positive quarter in almost two years, Watches &amp; Jewelry's continued strength, and a net-debt position that keeps improving? Resolution likely comes from the Q3 2026 trading update (expected mid-October 2026) — the first hard read on whether the Q2 2026 Fashion &amp; Leather Goods inflection is a real trend or a one-quarter blip.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (at ~$100 ADR; EUR-based operating assumptions converted at EUR/USD ≈1.16, Sept 4-6, 2026)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now (ADR)</td><td>$100 <span class="text-muted">(live quotes seen $102-111 in early Sept 2026 — small variance flagged, see Section 7)</span></td></tr>
+              <tr><td>TTM net profit per ADR-equivalent (derived)</td><td>~€4.42 ≈ ~$5.13</td></tr>
+              <tr><td>TTM P/E (derived)</td><td>~19.5×</td></tr>
+              <tr><td>Third-party TTM P/E (GuruFocus, LVMUY, cross-check)</td><td>~21.4× <span class="text-muted">(close enough to our own derivation to validate the approach; small gap likely FX/timing)</span></td></tr>
+              <tr><td>LVMH own-history P/E range (Euronext, per multiple data providers)</td><td>~23-25× "normal" (2022-2024); briefly ~34× in the 2021 reopening spike; ~4× trough in a 2014 outlier year not relevant to today's regime; current ~19-21× is a genuine multiple compression vs. the 2022-2024 norm</td></tr>
+              <tr><td>Dividend yield (€13.00/share ÷ 5 = €2.60/ADR ≈ $3.02/ADR at $100)</td><td>~3.0%</td></tr>
+              <tr><td>1-yr-ago ADR price (~Sept 2025)</td><td>~$120</td></tr>
+              <tr><td>52-week high / low (ADR, third-party sourced)</td><td>~$152.95-$159.97 high / ~$99-102.50 low</td></tr>
+              <tr><td>Sell-side avg / range target (ADR, 3-analyst sample, third-party sourced)</td><td>~$125.50 avg ($95.50-$155 range) — <span class="text-muted">small sample; not a full consensus, re-verify against a live data provider</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the <strong>confirmed</strong> ADR-equivalent unit count of ~2.4655 billion (493.1M ordinary shares × the confirmed 5:1 ADR ratio), <strong>market cap ($B) ≈ ADR price ($) × 2.4655</strong> — at $100 this is ~$246.6B, which matches the user-given ~$246B almost exactly. LVMH does not run a large programmatic buyback (see Section 1), so this multiplier should stay close to constant absent a major M&amp;A-funded share issuance or a step-change in treasury-share cancellation.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">ADR price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$59</td><td class="num">~$145B</td><td>Bear-case</td></tr>
+              <tr><td class="num">$78</td><td class="num">~$193B</td><td>Low-base</td></tr>
+              <tr><td class="num">$99-100</td><td class="num">~$245-247B</td><td>Recent low / price at write-up</td></tr>
+              <tr><td class="num">$106</td><td class="num">~$262B</td><td>Base-case</td></tr>
+              <tr><td class="num">$120</td><td class="num">~$296B</td><td>~1-yr-ago level</td></tr>
+              <tr><td class="num">$141</td><td class="num">~$348B</td><td>Bull-case</td></tr>
+              <tr><td class="num">$153</td><td class="num">~$377B</td><td>~Jan-2026 high</td></tr>
+              <tr><td class="num">$180</td><td class="num">~$444B</td><td>Blue-sky</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-pink mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption (ADR-equivalent, USD)</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $100</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — China/luxury demand relapses, tariffs widen further, Fashion &amp; Leather Goods organic growth turns negative again, margin fades toward ~20%</td><td>FY2027E EPS ~$4.20 <span class="text-muted">(~€3.60/ordinary÷5)</span></td><td class="num">14×</td><td class="num"><strong>$59</strong></td><td class="num">−41%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — organic growth stays anemic (0-1%), tariff/FX drag persists, margin stabilizes near current 22%</td><td>FY2027E EPS ~$4.90</td><td class="num">16×</td><td class="num"><strong>$78</strong></td><td class="num">−22%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — H1 2026's organic-growth inflection (Fashion &amp; Leather Goods +1% in Q2) broadens modestly through FY2027, margin holds ~22%</td><td>FY2027E EPS ~$5.60</td><td class="num">19×</td><td class="num"><strong>$106</strong></td><td class="num">+6%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — China demand genuinely recovers, Fashion &amp; Leather Goods reaccelerates to mid-single-digit organic growth, tariff drag proves temporary, margin recovers toward 23-24%</td><td>FY2027E EPS ~$6.40</td><td class="num">22×</td><td class="num"><strong>$141</strong></td><td class="num">+41%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — a fresh luxury upcycle (like 2021-2023), full margin recovery toward the 26%+ FY2023 peak, multiple re-rates back to LVMH's own historical premium</td><td>FY2028E EPS ~$7.20</td><td class="num">25×</td><td class="num"><strong>$180</strong></td><td class="num">+80%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $100 ≈ 22-41%</strong> if China/luxury demand relapses and tariffs widen, pushing Fashion &amp; Leather Goods organic growth back negative and compressing the multiple further toward the mid-teens.</li>
+          <li><strong>Upside potential from $100 ≈ 41-80% over 1-2 years</strong> if the H1-2026 Fashion &amp; Leather Goods organic-growth inflection broadens and the tariff/FX drag proves temporary, allowing the multiple to re-rate back toward LVMH's own 22-25× historical norm — plus ~3%/yr dividend along the way.</li>
+          <li><strong>Skew:</strong> roughly <strong>symmetric to modestly favorable</strong> near-term (the multiple has already compressed from the low-20s to ~19-21×, a genuine de-rating, not a re-rating-in-progress), and <strong>favorable over 2+ years</strong> if the family-controlled, low-leverage balance sheet lets LVMH keep reinvesting and paying the dividend through the cycle while smaller/weaker luxury peers retrench. The stock is <strong>not yet a screaming statistical bargain</strong> on TTM P/E alone (~19-21× is still a premium multiple in absolute terms for a company with negative organic growth over the trailing year) — this is a "quality compounder priced for a cyclical trough," not a distressed-value situation.</li>
+          <li><strong>Better entry:</strong> risk/reward improves meaningfully near <strong>$78-$85</strong> (~16× low-base EPS, ~3.5%+ yield) — closer to the low end of the post-de-rating range and a level that would price in a genuine relapse rather than just multiple normalization.</li>
+          <li><strong>Trim / avoid zone:</strong> back above <strong>$140-$150</strong> (near the January-2026 high) without at least two consecutive quarters of company-wide organic growth back above +3-4% and a visible Fashion &amp; Leather Goods reacceleration — that level already re-prices in a confirmed recovery on evidence that, as of this playbook's date, is only one quarter old.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-pink">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Fashion &amp; Leather Goods returned to organic growth (+1%) in Q2 2026, ending seven straight quarters of decline — the single most important leading indicator in this playbook</td><td>Group organic growth is still barely positive (+2% H1 2026) after an outright negative FY2025 — this is a fragile, unconfirmed recovery, not a re-acceleration</td></tr>
+              <tr><td>Watches &amp; Jewelry (Tiffany, Bulgari) is compounding organic growth (+9% H1 2026) and margin at the same time — proof the group can win in hard luxury even in a soft China cycle</td><td>Wines &amp; Spirits remains structurally weak (−5% organic FY2025, cognac destocking, U.S./China trade tension exposure) with no clear turnaround signal yet</td></tr>
+              <tr><td>Net financial debt down 19-26% y/y on both measurement dates, low leverage (~10-12% net debt/equity), and a family-controlled structure that has strong incentive to protect the €13.00 dividend</td><td>New U.S. tariffs cost an estimated −150bps of FY2026 Fashion &amp; Leather Goods margin, and a weak-dollar/strong-euro dynamic continues to punish reported (not organic) results</td></tr>
+              <tr><td>The ~30% stock decline from the January-2026 high is largely a multiple-driven, sector-wide luxury repricing (Kering and peers fell together) rather than an LVMH-specific fundamentals collapse — the multiple has already compressed from the low-20s to ~19-21×</td><td>Operating margin has fallen every year since the FY2023 peak (26.5% → 23.1% → 22.0%) and net profit has fallen faster than revenue in both FY2024 and FY2025 — a genuine multi-year earnings deceleration, not just a currency story</td></tr>
+              <tr><td>Dividend yield ~3.0% at $100, paid twice a year, held flat at €13.00/share even through the earnings decline — real, growing cash return while waiting for the cycle to turn</td><td>The FY2025 payout ratio (~59% of derived EPS) has risen sharply from FY2023 levels as EPS fell — a further earnings decline narrows the safety margin around that dividend</td></tr>
+              <tr><td>75 Maisons and genuine, decades-built pricing power mean LVMH captures a disproportionate share of global luxury spend in any eventual China/tourism recovery</td><td>China consumer confidence and U.S. tourist/local demand — the two biggest swing factors — are both outside management's control, and neither has shown a durable, multi-quarter inflection yet, only "improving trends"</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 2026 revenue trading update (expected mid-October 2026)</strong> — the single most important near-term print: does Fashion &amp; Leather Goods' +1% Q2-2026 organic growth broaden and hold, or reverse back to decline? This is a revenue-only release (no profit line), consistent with LVMH's reporting cadence.</li>
+          <li><strong>China consumer confidence / Chinese New Year spending (next major read ~Feb 2027)</strong> — the single biggest swing factor for Fashion &amp; Leather Goods and Wines &amp; Spirits (cognac).</li>
+          <li><strong>U.S. tariff policy on luxury imports</strong> — the estimated −150bps FY2026 Fashion &amp; Leather Goods margin hit could widen or narrow depending on trade-policy developments; watch for any EU-US trade agreement carve-outs for luxury goods.</li>
+          <li><strong>EUR/USD exchange rate</strong> — a weaker dollar mechanically dents LVMH's euro-reported growth even when organic (constant-currency) trends are stable or improving; a dollar stabilization or reversal would flatter reported numbers without any change in underlying demand.</li>
+          <li><strong>FY2026 Annual Report (expected ~late January 2027)</strong> — the next full-year P&amp;L and the market's real referendum on whether H1 2026's organic-growth inflection continued through the back half, plus the next dividend decision.</li>
+          <li><strong>Watches &amp; Jewelry momentum</strong> — currently the strongest division (Tiffany, Bulgari); a deceleration here would remove one of the few unambiguous bright spots in the current portfolio.</li>
+          <li><strong>Wines &amp; Spirits destocking progress</strong> — watch for confirmation that channel inventory normalization is complete and cognac demand (U.S./China) is stabilizing rather than still shrinking.</li>
+          <li><strong>Luxury-sector-wide sentiment (Kering, Richemont, Hermès results)</strong> — given the Aug-2026 sell-off was explicitly sector-wide rather than LVMH-specific, peer results and multiple direction matter as much as LVMH's own numbers for near-term price action.</li>
+          <li><strong>Arnault family succession signals</strong> — any formal announcement on the succession plan among the five Arnault children would be a governance-risk catalyst worth monitoring, given the family's >50% capital / ~66% voting control.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.lvmh.com/en/investors/investors-and-analysts">LVMH Investors and Analysts</a> — 2025 Annual Report &amp; Universal Registration Document, published Jan 4, 2026 (LVMH's equivalent of a 10-K; not an SEC filing)</li>
+          <li><a href="https://www.lvmh.com/en/publications/solid-performance-in-a-disrupted-global-economic-and-geopolitical-environment">FY2025 full-year results press release</a> — "Solid performance in a disrupted global economic and geopolitical environment," Jan 27, 2026</li>
+          <li><a href="https://www.lvmh.com/en/publications/lvmh-continues-to-achieve-organic-growth-in-the-first-quarter-in-a-global-environment-impacted-by-the-conflict-in-the-middle-east">Q1 2026 revenue trading update</a>, Apr 13, 2026</li>
+          <li><a href="https://www.lvmh.com/en/publications/accelerating-growth-in-the-second-quarter---solid-first-half-results">H1 2026 Half-Year Financial Report press release</a> — "Accelerating growth in the second quarter — Solid first-half results," Jul 27, 2026 (LVMH's equivalent of a 10-Q; not an SEC filing)</li>
+          <li><a href="https://www.lvmh.com/en/publications/amelioration-des-tendances-au-troisieme-trimestre-">Q3 2025 revenue trading update</a> — "Improvement in trends in the third quarter of 2025," Oct 14, 2025</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/824046/000119380521000631/e620578_ex99-a.htm">SEC Form F-6EF</a> — ADR deposit agreement exhibit confirming the 5:1 ADR ratio (the ADR program's own SEC registration; LVMH the operating company itself does not file with the SEC)</li>
+          <li>Secondary coverage cross-checked for stock-price action, analyst moves and macro commentary: <a href="https://www.cnbc.com/2025/10/15/lvmh-3q-results.html">CNBC (Q3 2025 reaction)</a>, <a href="https://www.cnbc.com/2026/04/13/lvmh-earnings-q1-2026-sales-luxury-iran-war-middle-east.html">CNBC (Q1 2026)</a>, <a href="https://www.marketscreener.com/news/lvmh-falls-on-new-tariff-risks-and-morgan-stanley-s-downgrade-ce7e58dfd188fe26">MarketScreener (Morgan Stanley downgrade)</a>, <a href="https://www.ad-hoc-news.de/boerse/news/corporate-news/lvmh-stock-slides-30-percent-in-2026-as-china-luxury-demand-cools/69984448">ad-hoc-news.de (Aug 2026 YTD decline)</a>, <a href="https://www.thefashionlaw.com/lvmh-reports-revenue-and-profit-declines-in-2025-amid-shifting-demand/">The Fashion Law (FY2025 divisional detail)</a>, <a href="https://www.lvmh.com/en/publications/lvmh-achieves-a-solid-performance-despite-an-unfavorable-global-economic-environment">LVMH FY2024 results press release</a>, <a href="https://www.lvmh.com/en/publications/2023-new-record-year-for-lvmh">LVMH FY2023 results press release</a>, Yahoo Finance / WWD / Luxury Tribune (Arnault family ownership stake).</li>
+          <li>LVMH Investor Relations (all publications): <a href="https://www.lvmh.com/en/investors">lvmh.com/en/investors</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from LVMH Moët Hennessy Louis Vuitton SE's own French/EU investor disclosures (Annual Report, Half-Year Financial Report, quarterly trading updates) — LVMUY is a non-SEC-reporting foreign private issuer's ADR with no 10-K/10-Q/CIK. Fiscal year is the calendar year (FY2025 ended Dec 31, 2025). Research aid only, not investment advice — verify every number against primary LVMH disclosures.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

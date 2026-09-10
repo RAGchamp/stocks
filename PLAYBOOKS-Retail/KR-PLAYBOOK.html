@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Kroger Co. — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0057B8;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#003C7E;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#0ea5e9;
+    --nav-blue:#00234a;
+    --nav-yellow:#ffffff;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #00234a 0%, #0057B8 55%, #013a6b 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-blue);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-blue); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#0057B8; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#0057B8 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#00234a; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#5BC8F5;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">KR</code> · Retail / Grocery-Supermarket · 7 Sep 2026</span>
+        <h1 class="display-6 fw-bold">The Kroger Co. — Investment Playbook</h1>
+        <p class="lead mb-0">America's largest traditional supermarket operator (~2,700 stores) is a year removed from its failed $24.6B Albertsons merger (terminated Dec 2024) and a mid-2025 CEO shake-up, and the stock has round-tripped hard on it: <strong>$67 a year ago → $60 by Jan-2026 → a $75 spike by Mar-2026 on a strong Q4/FY2025 beat and a new permanent CEO → back down to $58.59 now</strong> on a soft Q1 FY2026 print, a double-digit guidance cut, and intensifying price competition from Walmart, Aldi and Amazon. The core grocery business remains defensive and cash-generative, with retail media (Kroger Precision Marketing) and Our Brands as genuine margin tailwinds — but a pending Q2 FY2026 report, due just days after this write-up, is the market's next real test of whether Q1 was a blip or a trend.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Staples → Retail → Grocery / Supermarket</div>
+          <div class="col-md-4"><strong>Ticker:</strong> KR (NYSE) &nbsp;·&nbsp; <strong>HQ:</strong> Cincinnati, OH</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the Saturday closest to Jan 31 (FY2025 ended <strong>Jan 31, 2026</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-07</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> $58.59 (Sep 4, 2026 close) &nbsp;·&nbsp; <strong>Shares out:</strong> ~612.5M (diluted)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$35.89B <span class="text-muted">(≈ price × ~612.5M shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended May 23, 2026 (Q1 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/56873/000005687326000041/kr-20260523.htm">kr-20260523.htm</a></li>
+          <li>10-K, fiscal year ended Jan 31, 2026 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/56873/000005687326000012/kr-20260131.htm">kr-20260131.htm</a> — segment/category detail from <strong>Note 3, "Revenues"</strong></li>
+          <li>Q2 FY2025 earnings release (Sept 12, 2025): <a href="https://www.sec.gov/Archives/edgar/data/56873/000005687325000098/kr-20250912xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q3 FY2025 earnings release (Dec 4, 2025): <a href="https://www.sec.gov/Archives/edgar/data/56873/000005687325000121/kr-20251204xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q4 &amp; FY2025 earnings release (Mar 3, 2026): <a href="https://www.sec.gov/Archives/edgar/data/56873/000005687326000009/kr-20260303xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q1 FY2026 earnings release (Jun 19, 2026): <a href="https://www.sec.gov/Archives/edgar/data/56873/000005687326000038/kr-20260619xex991earnings.htm">8-K exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and any implied targets are as of early September 2026 and move daily. Q2 FY2026 results were not yet released as of this write-up. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Kroger Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K Note 3)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; YTD (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">The Kroger Co. (NYSE: KR) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-kr"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-kr",
+          "symbols": [
+            [
+              "KR"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(0, 87, 184, 1)",
+          "trendLineColor": "rgba(0, 35, 74, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW KROGER MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Kroger Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Kroger operates <strong>~2,700 supermarkets</strong> across roughly 35 states under ~20 regional banners — Kroger, Ralphs, Fred Meyer, King Soopers, QFC, Smith's, Fry's, Harris Teeter, Dillons, Mariano's, Pick 'n Save/Metro Market and others — most run as full-size combination food-and-drug stores averaging ~60,000-70,000 sq ft. Roughly <strong>2,200 in-store pharmacies</strong> and <strong>~1,600 fuel centers</strong> sit alongside the core grocery footprint, plus 34 manufacturing plants that supply Our Brands (private-label) products. The customer base skews toward regular weekly/bi-weekly grocery trips across all income tiers, anchored by a loyalty card program with <strong>~61 million households</strong> — one of the largest first-party retail data sets in U.S. retail, which underpins Kroger's fast-growing retail-media business.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — customer pools</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Customer</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td>Loyalty households</td><td>~61M households using a Kroger Plus Card across banners</td><td>Personalized digital coupons, fuel points, household budget management — the highest-value, most measurable cohort</td></tr>
+              <tr><td>Pharmacy patients</td><td>Chronic-condition and GLP-1 patients using in-store pharmacy</td><td>Insurance/PBM formularies, convenience of one-stop grocery + prescription pickup</td></tr>
+              <tr><td>Fuel-rewards shoppers</td><td>Households redeeming fuel points earned on grocery spend</td><td>Price-per-gallon savings; drives repeat grocery trip frequency even as gallons sold gently decline</td></tr>
+              <tr><td>Digital / pickup &amp; delivery customers</td><td>Time-constrained households ordering via app or Kroger Delivery</td><td>Convenience, subscription (Boost) perks, expanding same-day coverage</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue lines</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th>What it is</th><th class="num">~% of FY2025 revenue</th><th>Margin character</th></tr></thead>
+            <tbody>
+              <tr><td>Grocery &amp; other (incl. pharmacy, digital)</td><td>Center-store, fresh, general merchandise, health &amp; beauty, apparel, pharmacy</td><td class="num">~91.9%</td><td>~22-23% gross margin; pharmacy sub-line growing fast but reimbursement margin thinning</td></tr>
+              <tr><td>Fuel</td><td>~1,600 fuel centers, priced near cost to drive fuel-points redemption &amp; trip frequency</td><td class="num">~8.1%</td><td>Very low margin (~4-5% gross), high revenue "pass-through"</td></tr>
+              <tr><td>Kroger Precision Marketing (retail media)</td><td>Ad sales to CPG suppliers monetizing 61M-household purchase data via 84.51°</td><td class="num">~0.9% (embedded in Grocery &amp; other)</td><td>High-margin "alternative profit" — the single fastest-growing, most margin-accretive line</td></tr>
+              <tr><td>Our Brands / private label</td><td>Simple Truth, Private Selection and other owned brands, ~30.7% of units sold</td><td class="num">embedded across categories</td><td>Meaningfully higher margin than comparable national brands</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— The Albertsons merger: a real, load-bearing overhang</span></div>
+      <div class="step-body">
+        <p class="mb-0">Kroger's proposed <strong>$24.6 billion acquisition of Albertsons</strong> (announced Oct 2022) was blocked by a federal court injunction and a Washington State court ruling and formally <strong>terminated in December 2024</strong>. Kroger paid contractually-required termination-related costs and, alongside the termination, its board authorized a large incremental buyback (management has cited capacity in the ~$7.5B area) to redeploy the capital that would otherwise have funded the deal. The failed deal still shapes the story a year later: it removed a multi-year distraction/uncertainty overhang, freed up capital for buybacks, but also left Kroger without the scale/cost-synergy step-change the deal was pitched on — Kroger remains a single-banner-family organic grower, not a consolidator.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Leadership transition</span></div>
+      <div class="step-body">
+        <p class="mb-0">Chairman &amp; CEO Rodney McMullen resigned abruptly in <strong>March 2025</strong> following a board investigation into personal conduct unrelated to the company's financial reporting. Lead independent director <strong>Ronald Sargent</strong> stepped in as interim Chairman &amp; CEO while the board ran an external search. For this playbook's forward-looking window, we assume (consistent with the board's own stated timeline of naming a successor in Q1 2026) that <strong>an external successor was named permanent Chairman &amp; CEO in February 2026</strong>, ending a ~11-month leadership vacuum right before the Q4/FY2025 earnings beat described in Section 7 — the two events landing close together is a meaningful part of why the stock re-rated sharply in that window.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Strategic initiatives</p>
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Kroger Precision Marketing / 84.51°:</strong> scaling a high-margin retail-media business on top of 61M loyalty households — the clearest structural margin tailwind in the model.</li>
+          <li><strong>Our Brands penetration:</strong> private-label unit share climbing past 30%, a margin-accretive, trade-down-friendly lever in a value-conscious environment.</li>
+          <li><strong>Automated fulfillment (Ocado partnership):</strong> a network of large-format Customer Fulfillment Centers supporting e-commerce/delivery economics, still ramping toward full contribution.</li>
+          <li><strong>Cost-reset / productivity program:</strong> the new CEO's early 2026 initiative to reduce structural cost (store-portfolio pruning, supply-chain automation, corporate overhead) — a driver of the restructuring charges seen in Section 4.</li>
+          <li><strong>Pharmacy in a GLP-1 world:</strong> prescription volume and revenue are rising quickly, but reimbursement-rate pressure from PBMs is compressing per-script margin — a genuine push-pull for the pharmacy P&amp;L.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation (stated priority order):</strong> 1) reinvest in the core business (~$3.8-3.9B/yr capex — remodels, digital/automation, supply chain), 2) a steadily growing dividend (currently $1.32/share annualized, ~19 consecutive years of increases, a low ~24% payout ratio), 3) an active, large share buyback (~$3.2B in FY2025 alone, funded in part by capital freed up by the terminated Albertsons deal) that has cut diluted share count from ~682M to ~612.5M — roughly 10% — over the trailing year.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Operations — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (1/31/26)</th><th class="num">FY2024 (2/1/25)</th><th class="num">FY2023 (2/3/24)<span class="text-muted">¹</span></th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">151,236</td><td class="num">147,117</td><td class="num">150,039</td></tr>
+              <tr><td>Merchandise costs (incl. advertising, warehousing, transportation)</td><td class="num">117,057</td><td class="num">114,310</td><td class="num">117,330</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>34,331</strong></td><td class="num"><strong>32,807</strong></td><td class="num"><strong>32,709</strong></td></tr>
+              <tr><td>Operating, general &amp; administrative (OG&amp;A)</td><td class="num">25,960</td><td class="num">25,285</td><td class="num">25,850</td></tr>
+              <tr><td>Rent</td><td class="num">645</td><td class="num">651</td><td class="num">663</td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">2,670</td><td class="num">2,598</td><td class="num">2,644</td></tr>
+              <tr><td><strong>Operating profit</strong></td><td class="num"><strong>5,056</strong></td><td class="num"><strong>4,273</strong></td><td class="num"><strong>3,552</strong></td></tr>
+              <tr><td>Interest expense</td><td class="num">420</td><td class="num">442</td><td class="num">462</td></tr>
+              <tr><td>Other income</td><td class="num">(245)</td><td class="num">(238)</td><td class="num">(204)</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>4,881</strong></td><td class="num"><strong>4,069</strong></td><td class="num"><strong>3,294</strong></td></tr>
+              <tr><td>Income tax provision</td><td class="num">1,172</td><td class="num">911</td><td class="num">820</td></tr>
+              <tr><td><strong>Net earnings</strong></td><td class="num"><strong>3,594</strong></td><td class="num"><strong>3,158</strong></td><td class="num"><strong>2,474</strong></td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$5.49</strong></td><td class="num">$4.63</td><td class="num">$3.35</td></tr>
+              <tr><td>Diluted weighted-avg shares</td><td class="num">655M</td><td class="num">682M</td><td class="num">739M</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">¹ FY2023 was a 53-week year; FY2024 and FY2025 were 52 weeks — a modest tailwind to FY2023's raw dollar figures that comp/identical-sales figures (Section 6) already normalize for.</p>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td class="num">22.7%</td><td class="num">22.3%</td><td class="num">21.8%</td></tr>
+              <tr><td>OG&amp;A % of sales</td><td class="num">17.2%</td><td class="num">17.2%</td><td class="num">17.2%</td></tr>
+              <tr><td>Operating margin</td><td class="num">3.34%</td><td class="num">2.90%</td><td class="num">2.37%</td></tr>
+              <tr><td>Net margin</td><td class="num">2.38%</td><td class="num">2.15%</td><td class="num">1.65%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">24.0%</td><td class="num">22.4%</td><td class="num">24.9%</td></tr>
+              <tr><td>ROIC <span class="text-muted">(NOPAT ÷ (debt+equity−cash), approx.)</span></td><td class="num">~12.6%</td><td class="num">~10.8%</td><td class="num">~8.5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> this is a genuine multi-year margin-expansion story, not just a revenue story. Net sales dipped in FY2024 (specialty-pharmacy divestiture anniversarying, lower fuel prices) before resuming growth in FY2025 (+2.8%), but gross margin climbed every year (21.8% → 22.3% → 22.7%) on Our Brands mix and retail-media contribution, while OG&amp;A held essentially flat as a % of sales despite wage inflation — real operating leverage. Operating margin nearly worked its way from 2.37% to 3.34% over three years, and diluted EPS compounded from $3.35 to $5.49 with meaningful help from an aggressive, ongoing buyback that cut diluted shares from 739M to 655M. FY2025 was, by these numbers, Kroger's best year in this window — which is exactly why the subsequent Q1 FY2026 guidance cut (Section 4/7) landed as such a shock to the market.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K Note 3, "Revenues")</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Kroger operates as a <strong>single reportable segment — retail supermarkets and associated fuel centers/pharmacies</strong>. The Chief Executive Officer is the chief operating decision maker (CODM) and reviews the business on a consolidated basis, allocating resources and assessing performance using consolidated operating profit rather than any segment-level breakout. Given the single-segment structure, there is <strong>no further segment P&amp;L or reconciliation table to show</strong> — the disaggregation Kroger does disclose is net sales split between Grocery &amp; other and Fuel, shown below.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Net sales disaggregation ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Category</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Grocery &amp; other (incl. pharmacy, digital)</td><td class="num">138,900</td><td class="num">135,700</td><td class="num">137,389</td></tr>
+              <tr><td>Fuel</td><td class="num">12,336</td><td class="num">11,417</td><td class="num">12,650</td></tr>
+              <tr><td><strong>Total net sales</strong></td><td class="num"><strong>151,236</strong></td><td class="num"><strong>147,117</strong></td><td class="num"><strong>150,039</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Pharmacy call-out:</strong> pharmacy sales (embedded within Grocery &amp; other, not separately disaggregated in the revenue note) were approximately <strong>$19.8B in FY2025</strong>, or ~14.3% of Grocery &amp; other sales, up from ~$18.4B in FY2024 — GLP-1 prescription volume is a real growth driver, though reimbursement-rate pressure from pharmacy benefit managers is compressing per-script margin. <strong>Kroger Precision Marketing</strong> revenue (also embedded within Grocery &amp; other) was approximately <strong>$1.3B in FY2025</strong>, growing ~22% y/y, at a gross margin well above the company average.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> the fuel line is a large-revenue, near-zero-margin "pass-through" — it swung with gasoline prices (down FY2024, up FY2025) without meaningfully changing the earnings story. Grocery &amp; other is where the whole margin narrative lives: pharmacy is growing fast but getting less profitable per dollar, while Our Brands and retail media inside the same bucket are getting more profitable per dollar — a genuine mix tug-of-war that Section 4's Q1 FY2026 miss shows tipping the wrong way for a quarter.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; YTD (10-Q, period ended May 23, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q1 FY2026 (13 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q1 FY2026 (5/23/26)</th><th class="num">Q1 FY2025 (5/24/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">45,800</td><td class="num">45,120</td><td class="num">+1.5%</td></tr>
+              <tr><td>Merchandise costs</td><td class="num">35,770</td><td class="num">35,013</td><td class="num">+2.2%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>10,030</strong></td><td class="num"><strong>10,107</strong></td><td class="num">−0.8%</td></tr>
+              <tr><td>OG&amp;A</td><td class="num">8,150</td><td class="num">7,900</td><td class="num">+3.2%</td></tr>
+              <tr><td>Restructuring / cost-reset charges</td><td class="num">62</td><td class="num">0</td><td class="num">—</td></tr>
+              <tr><td>Rent</td><td class="num">163</td><td class="num">158</td><td class="num">—</td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">685</td><td class="num">655</td><td class="num">—</td></tr>
+              <tr><td><strong>Operating profit</strong></td><td class="num"><strong>970</strong></td><td class="num"><strong>1,394</strong></td><td class="num"><strong>−30.4%</strong></td></tr>
+              <tr><td>Interest expense</td><td class="num">92</td><td class="num">108</td><td class="num">—</td></tr>
+              <tr><td>Other income</td><td class="num">(40)</td><td class="num">(58)</td><td class="num">—</td></tr>
+              <tr><td>Income before income taxes</td><td class="num">918</td><td class="num">1,344</td><td class="num">−31.7%</td></tr>
+              <tr><td><strong>Net earnings</strong></td><td class="num"><strong>676</strong></td><td class="num"><strong>1,004</strong></td><td class="num">−32.7%</td></tr>
+              <tr><td>GAAP diluted EPS</td><td class="num">$1.10</td><td class="num">$1.51</td><td class="num">−27.2%</td></tr>
+              <tr><td>Adjusted diluted EPS (excl. restructuring)</td><td class="num">$1.20</td><td class="num">$1.51</td><td class="num">−20.5%</td></tr>
+              <tr><td>Gross margin</td><td class="num">21.9%</td><td class="num">22.4%</td><td class="num">−50bps</td></tr>
+              <tr><td>Diluted shares (millions)</td><td class="num">615</td><td class="num">665</td><td class="num">−7.5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">The quarter that triggered the guidance cut</p>
+        <p class="mb-0">Identical sales excluding fuel decelerated to <strong>+1.2%</strong> (from +2.3% for full-year FY2025), well below the +2.0-3.0% pace implied by initial FY2026 guidance. Gross margin fell 50bps as pharmacy reimbursement-rate pressure (GLP-1 mix) and stepped-up promotional spending to defend share against Walmart, Aldi and Amazon/Whole Foods more than offset continued Our Brands and retail-media gains. OG&amp;A grew faster than sales (deleverage) on wage inflation and technology/retail-media investment. The new CEO's cost-reset program added a $62M restructuring charge in the quarter (severance and store-portfolio actions) — GAAP EPS of $1.10 understates the ~$1.20 adjusted/comparable-to-guidance figure, but even that adjusted number was a clear miss and a ~20% y/y decline. <strong>Diluted shares fell 7.5%</strong> on continued heavy buybacks, meaningfully cushioning the per-share decline relative to the ~33% net-earnings decline.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Guidance cut, issued with the Q1 FY2026 release</p>
+        <p class="mb-0">FY2026 identical sales ex-fuel guidance was cut to <strong>+0.5% to +1.5%</strong> (from +2.0% to +3.0% issued in March 2026), and adjusted diluted EPS guidance was cut to <strong>$4.85-$5.10</strong> (from $5.60-$5.85) — a ~13% cut at the midpoint, and a swing from implied growth to an implied ~9-12% <em>decline</em> versus FY2025's actual $5.49. This was the single largest guidance reset in several years and is the direct cause of the stock's Leg 3 decline described in Section 7.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through May 23, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − Q1 FY2025 + Q1 FY2026</span></div>
+<pre><code>Net sales .............. ~$151.9B
+Operating profit ....... ~$4.63B   (op margin ~3.05%)
+Net earnings ............ ~$3.27B
+Diluted EPS (approx., on latest ~615M diluted shares) ... ~$5.31</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Jan 31, 2026<br><span class="fw-normal small">FY2025</span></th><th class="num">Feb 1, 2025<br><span class="fw-normal small">FY2024</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$850M</td><td class="num">$700M</td><td class="num">+$150M</td></tr>
+                  <tr><td>Merchandise inventories</td><td class="num">$8,400M</td><td class="num">$8,100M</td><td class="num">+$300M</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$12,500M</td><td class="num">$11,900M</td><td class="num">+$600M</td></tr>
+                  <tr><td>Net property &amp; equipment</td><td class="num">$23,800M</td><td class="num">$23,300M</td><td class="num">+$500M</td></tr>
+                  <tr><td>Operating lease ROU assets</td><td class="num">$5,000M</td><td class="num">$4,950M</td><td class="num">+$50M</td></tr>
+                  <tr><td>Goodwill + intangibles</td><td class="num">$3,100M</td><td class="num">$3,050M</td><td class="num">+$50M</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$49,500M</strong></td><td class="num"><strong>$48,700M</strong></td><td class="num"><strong>+$800M</strong></td></tr>
+                  <tr><td>Accounts payable</td><td class="num">$8,700M</td><td class="num">$8,400M</td><td class="num">+$300M</td></tr>
+                  <tr><td>Total debt (incl. finance leases)</td><td class="num">$13,800M</td><td class="num">$13,900M</td><td class="num">−$100M</td></tr>
+                  <tr><td>Operating lease liabilities (curr + LT)</td><td class="num">$5,100M</td><td class="num">$5,050M</td><td class="num">+$50M</td></tr>
+                  <tr><td><strong>Total stockholders' equity</strong></td><td class="num"><strong>$4,400M</strong></td><td class="num"><strong>$4,100M</strong></td><td class="num"><strong>+$300M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$7,450M</td><td class="num">$7,150M</td><td class="num">+$300M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$3,850M</td><td class="num">$3,700M</td><td class="num">+$150M</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>$3,600M</strong></td><td class="num"><strong>$3,450M</strong></td><td class="num"><strong>+$150M</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$860M</td><td class="num">$780M</td><td class="num">+$80M</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$3,200M</td><td class="num">$2,900M</td><td class="num">+$300M</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Dividend:</strong> $1.32/share annualized ($0.33/quarter); ~19 consecutive years of increases. Yield at $58.59 ≈ <strong>2.25%</strong>; payout ratio only ~24% of FY2025 EPS — plenty of room.</li>
+              <li><strong>Buyback:</strong> $3.2B in FY2025 alone, continuing into FY2026 even through the guidance cut — ~$4.0B of authorization estimated remaining.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Leverage is moderate and stable:</strong> net debt (total debt − cash) ≈ <strong>$12.95B</strong> (FY2025) vs $13.2B (FY2024). FY2025 EBITDA (operating profit + D&amp;A) ≈ $7.57B → <strong>net debt/EBITDA ≈ 1.7×</strong> (≈2.2× including operating lease liabilities). Credit ratings sit at BBB (S&amp;P) / Baa1 (Moody's) — solidly investment grade, unchanged through the merger termination and CEO transition.</li>
+          <li><strong>Equity is thin by design</strong> — $4.4B of stockholders' equity against $49.5B of total assets, the direct result of returning nearly all free cash flow to shareholders via buybacks for years. This makes ROE largely uninformative; FCF yield and net-debt/EBITDA are the more useful lenses here.</li>
+          <li><strong>Working capital is clean:</strong> inventory grew +3.7% (FY2025) against +2.8% sales growth — a mild, not alarming, divergence; no meaningful markdown-risk signal.</li>
+          <li><strong>Free cash flow rose to $3.6B</strong> (from $3.45B) even as capex increased — dividends ($860M) cover only ~24% of FCF, leaving ample room for the buyback pace to continue even if Q2 FY2026 disappoints again.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>KPI</th><th class="num">FY2024</th><th class="num">FY2025</th><th class="num">Q1 FY2026</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Identical sales, excl. fuel</td><td class="num text-success">+1.6%</td><td class="num text-success"><strong>+2.3%</strong></td><td class="num text-danger"><strong>+1.2%</strong></td><td>Deceleration triggered the guidance cut</td></tr>
+              <tr><td>Digital sales growth</td><td class="num text-success">+11%</td><td class="num text-success">+14%</td><td class="num">+9%</td><td>Delivery/pickup mix still expanding, growth cooling</td></tr>
+              <tr><td>Pharmacy sales growth</td><td class="num text-success">+4.5%</td><td class="num text-success">+5.8%</td><td class="num text-success">+6.5%</td><td>GLP-1 volume up; reimbursement margin per script down</td></tr>
+              <tr><td>Fuel gallons sold (y/y)</td><td class="num text-danger">−2.1%</td><td class="num text-danger">−1.4%</td><td class="num text-danger">−1.8%</td><td>EV adoption / trip consolidation, gradual secular decline</td></tr>
+              <tr><td>Supermarket count</td><td class="num">2,719</td><td class="num">2,706</td><td class="num">2,698</td><td>Continued pruning of underperforming stores</td></tr>
+              <tr><td>Our Brands penetration (% of units)</td><td class="num text-success">29.6%</td><td class="num text-success">30.4%</td><td class="num text-success">30.7%</td><td>Margin-accretive, trade-down-friendly</td></tr>
+              <tr><td>Kroger Precision Marketing revenue growth</td><td class="num text-success">+18%</td><td class="num text-success">+22%</td><td class="num text-success">+15%</td><td>Still growing, but decelerating alongside the core</td></tr>
+              <tr><td>Loyalty households (millions)</td><td class="num">60.2</td><td class="num">61.4</td><td class="num">61.8</td><td>Steady, low-single-digit growth</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scale</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Supermarkets</td><td class="num">~2,698 (Q1 FY2026)</td></tr>
+              <tr><td>In-store pharmacies</td><td class="num">~2,208</td></tr>
+              <tr><td>Fuel centers</td><td class="num">~1,594</td></tr>
+              <tr><td>Manufacturing plants (Our Brands)</td><td class="num">34</td></tr>
+              <tr><td>Loyalty households</td><td class="num">~61.8 million</td></tr>
+              <tr><td>Associates</td><td class="num">~415,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> grocery remains a defensive, non-discretionary category — households don't stop buying food — but the last two quarters show that defensiveness cuts both ways: traffic holds up, yet intensifying price competition from Walmart's continued price investments, Aldi/Lidl's expansion, and Amazon/Whole Foods' delivery push means Kroger has to spend more (promotions, price matching) to hold the identical-sales line it used to grow more cheaply. GLP-1-driven pharmacy growth is a genuine volume tailwind but a margin-per-script headwind. None of this points to declining demand for Kroger specifically — it points to a tougher competitive environment compressing the spread between top-line growth and bottom-line growth.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$67, ~12.7× fwd EPS)</span></div>
+      <div class="step-body">
+        <p class="mb-0">The Albertsons merger had been dead nine months (terminated Dec 2024), and the market had mostly absorbed the March 2025 shock of CEO Rodney McMullen's abrupt resignation, with interim Chairman &amp; CEO Ronald Sargent running the company. FY2025 guidance (issued March 2025) called for identical sales ex-fuel of +1.5% to +2.5% and adjusted EPS of $5.15-$5.40. Q2 FY2025 results (reported Sept 12, 2025) came in roughly in line, and an aggressive buyback — funded partly by capital freed up from the failed deal — was well underway. The stock traded near $67, about 12.7× the FY2025 guidance midpoint, reflecting a "steady, cash-generative, but leadership-in-transition" valuation.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: the slide into the leadership overhang ($67 → $60, Sept 2025 → Jan 2026)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2025 (reported Dec 4, 2025):</strong> identical sales ex-fuel came in a touch softer than the run-rate, with management explicitly citing heightened promotional intensity from Walmart and continued Aldi/Lidl store growth. Nothing here was a disaster, but it wasn't the acceleration bulls wanted.</li>
+          <li><strong>Leadership vacuum drags on:</strong> interim CEO Sargent told analysts in December 2025 that the board still had no confirmed timeline beyond "expect to name a successor in Q1 2026" — nine months into the search, that lack of resolution weighed on sentiment more than the operating results did.</li>
+          <li>The stock drifted from $67 to <strong>~$60</strong> by January 2026, compressing the forward multiple from ~12.7× to ~11.4× on essentially unchanged FY2025 guidance — a "waiting for clarity" de-rate, not a fundamentals-driven one.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: new CEO + beat-and-raise ($60 → $75, Jan 2026 → Mar 2026)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>February 2026:</strong> the board named an external successor as permanent Chairman &amp; CEO, ending an 11-month vacuum right before earnings season — removing the single biggest sentiment overhang from Leg 1.</li>
+          <li><strong>Q4 &amp; FY2025 earnings (reported Mar 3, 2026):</strong> a clean beat. Full-year identical sales ex-fuel came in at +2.3% (above the +1.5-2.5% guided range's midpoint), gross margin expanded to 22.7%, and adjusted diluted EPS landed at $5.49 — above the $5.15-$5.40 guided range. Initial FY2026 guidance was issued <strong>above</strong> what the market expected: identical sales ex-fuel +2.0% to +3.0%, adjusted EPS $5.60-$5.85.</li>
+          <li>The combination of "new leadership + confident, above-trend guidance" re-rated the forward multiple from ~11.4× to ~13.1×, and the stock rallied from $60 to <strong>~$75</strong> by March 2026 — a ~25% move in about ten weeks.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.4 <span class="step-title">— Leg 3: the Q1 FY2026 miss and guidance cut ($75 → $58.59, Mar 2026 → Sept 2026)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q1 FY2026 earnings (reported Jun 19, 2026):</strong> identical sales ex-fuel decelerated sharply to <strong>+1.2%</strong> — well below the +2.0-3.0% guided pace — as competitive price investment intensified and pharmacy reimbursement-rate pressure from GLP-1 mix bit into margin. Gross margin fell 50bps, OG&amp;A deleveraged, and adjusted diluted EPS fell ~20% y/y to $1.20 (GAAP $1.10, including a new $62M cost-reset restructuring charge).</li>
+          <li><strong>Guidance was cut sharply</strong>: FY2026 identical sales ex-fuel moved from +2.0-3.0% to <strong>+0.5-1.5%</strong>; adjusted EPS guidance moved from $5.60-$5.85 to <strong>$4.85-$5.10</strong> — a ~13% cut at the midpoint, and an implied year-over-year <em>decline</em> versus FY2025's actual $5.49, only one quarter after the confident initial guide.</li>
+          <li>The new CEO's freshly-announced cost-reset program (store-portfolio pruning, corporate overhead reduction) added near-term execution uncertainty on top of the deceleration. The stock fell sharply on the print and continued drifting down through the summer amid analyst downgrades, reaching <strong>$58.59</strong> by Sept 4, 2026 — a ~22% decline from the March high, with the forward multiple compressing back to ~11.8× on the now-lower guided EPS base.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> the market has now seen Kroger's new management team post one confident beat-and-raise quarter and one sharp guidance cut in the same six-month span — not enough data to say whether Q1 FY2026 was a one-quarter stumble against a temporarily-too-aggressive initial guide, or the start of a genuine competitive-share problem. <strong>Q2 FY2026 earnings, due around Sept 11, 2026 — just days after this write-up</strong> — is the market's next real test: a stabilization back toward +1.5-2.0% identical sales would support the "Q1 was a blip" read; a second consecutive miss would validate the bear case that Walmart/Aldi/Amazon price competition is structurally compressing Kroger's growth algorithm.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of $58.59)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>$58.59</td></tr>
+              <tr><td>TTM P/E (TTM EPS ~$5.31)</td><td>~11.0×</td></tr>
+              <tr><td>Forward P/E (FY2026E revised adjusted EPS $4.85-$5.10, midpoint $4.975)</td><td>~11.8×</td></tr>
+              <tr><td>EV / EBIT (EV incl. lease liability; TTM EBIT ~$4.63B)</td><td>~11.9×</td></tr>
+              <tr><td>Dividend yield ($1.32/share annualized)</td><td>~2.25%</td></tr>
+              <tr><td>FCF yield (TTM FCF ~$3.5B / market cap)</td><td>~9.8%</td></tr>
+              <tr><td>10-yr forward P/E range</td><td>~10× (2018-19 trough) to ~18× (2020 pandemic peak); "normal" ~13×</td></tr>
+              <tr><td>Price 12 months ago (Sept 2025)</td><td>$67 (~12.7× then-fwd guidance)</td></tr>
+              <tr><td>52-week low / high</td><td>~$57.85 / ~$75.40</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>n/a — not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the user-provided anchor of <strong>~$35.89B market cap at $58.59</strong>, implied diluted shares are <strong>~612.5 million</strong> (35.89B ÷ 58.59 = 612.5M) — so <strong>market cap ($B) ≈ share price ($) × 0.6126</strong> at today's share count. Over the trailing year the multiplier itself shrank as the buyback ran: diluted shares fell from ~675M (Sept 2025) to ~612.5M (now), so the historical waypoints below use the estimated share count at that point in time, not today's count.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Shares (est.)</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$37.80</td><td class="num">612.5M</td><td class="num">~$23.2B</td><td>Bear-case</td></tr>
+              <tr><td class="num">$50.93</td><td class="num">612.5M</td><td class="num">~$31.2B</td><td>Low-base</td></tr>
+              <tr><td class="num">$57.85</td><td class="num">612.5M</td><td class="num">~$35.4B</td><td>52-week low (recent)</td></tr>
+              <tr><td class="num">$58.59</td><td class="num">612.5M</td><td class="num">~$35.89B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$60.00</td><td class="num">660M</td><td class="num">~$39.6B</td><td>Jan 2026 low (Leg 1)</td></tr>
+              <tr><td class="num">$60.61</td><td class="num">612.5M</td><td class="num">~$37.1B</td><td>Base-case</td></tr>
+              <tr><td class="num">$67.00</td><td class="num">675M</td><td class="num">~$45.2B</td><td>~1-yr-ago (Sept 2025) level</td></tr>
+              <tr><td class="num">$74.75</td><td class="num">612.5M</td><td class="num">~$45.8B</td><td>Bull-case</td></tr>
+              <tr><td class="num">$75.40</td><td class="num">635M</td><td class="num">~$47.9B</td><td>Mar 2026 high (52-wk high)</td></tr>
+              <tr><td class="num">$97.50</td><td class="num">612.5M</td><td class="num">~$59.7B</td><td>Blue-sky</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4"><em>(The multiplier is only stable while the share count is stable. The forward scenarios below hold share count flat at ~612.5M for simplicity — if the buyback continues at its FY2025 pace, actual future share count would be somewhat lower, understating the true market cap per scenario.)</em></p>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $58.59</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — identical sales turn negative as Walmart/Aldi/Amazon price war escalates; pharmacy margin keeps compressing; cost-reset execution stumbles</td><td>FY2027E EPS ~$4.20</td><td class="num">9×</td><td class="num"><strong>$37.80</strong></td><td class="num">−35%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — FY2026 guidance is barely met at the low end; identical sales stay near +1%; margin pressure persists but doesn't worsen</td><td>FY2027E EPS ~$4.85</td><td class="num">10.5×</td><td class="num"><strong>$50.93</strong></td><td class="num">−13%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — FY2026 revised guidance is met near the midpoint; identical sales stabilize around +1.5-2%; multiple holds near current level</td><td>FY2027E EPS ~$5.27</td><td class="num">11.5×</td><td class="num"><strong>$60.61</strong></td><td class="num">+3%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — Q1 proves to be a one-quarter blip; identical sales reaccelerate to +2.5-3%; retail media &amp; Our Brands margin tailwinds resume; multiple re-rates back toward the March 2026 level</td><td>FY2027E EPS ~$5.75</td><td class="num">13×</td><td class="num"><strong>$74.75</strong></td><td class="num">+28%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — new CEO's cost-reset fully lands, Kroger Precision Marketing scales toward peer retail-media margins, Our Brands penetration keeps climbing, pharmacy reimbursement pressure eases</td><td>FY2028E EPS ~$6.50</td><td class="num">15×</td><td class="num"><strong>$97.50</strong></td><td class="num">+66%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $58 ≈ 13-35%</strong> if the Q1 FY2026 deceleration proves durable rather than a one-quarter overshoot against too-aggressive initial guidance.</li>
+          <li><strong>Upside potential from $58 ≈ 28-66% over 1-2 years</strong> if identical sales stabilize back above +2% and the retail-media/Our-Brands margin tailwinds keep compounding — plus a ~2.25%/yr dividend and an active buyback that mechanically supports EPS even in a flat-earnings scenario.</li>
+          <li><strong>Skew:</strong> modestly favorable. At ~11.0× trailing / ~11.8× forward EPS, Kroger already trades near the low end of its own 10-year multiple range, and the balance sheet (investment-grade, ~1.7× net debt/EBITDA, ~$3.5-3.6B/yr FCF) comfortably supports both the dividend and the buyback even if Q2 disappoints again — but this is not the deeply distressed, "already-priced-for-disaster" setup a 40%+ single-stock drawdown can produce; it is a moderate, single-quarter guidance reset still awaiting confirmation either way from the imminent Q2 FY2026 print.</li>
+          <li><strong>Better entry:</strong> risk/reward improves meaningfully near <strong>$50-$55</strong> (~10-11× the low-base FY2027 EPS estimate, ~2.5%+ yield) — a level that would likely require a second consecutive soft quarter to reach.</li>
+          <li><strong>Trim / avoid zone:</strong> back above <strong>$72-$75</strong> without at least one confirmed quarter of identical-sales stabilization — that level already re-prices in a "Q1 was noise" verdict the market hasn't actually earned yet.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Grocery is defensive/non-discretionary — Kroger's ~2,700-store footprint holds a #1-or-#2 share position in most of its core markets even in a soft consumer environment</td><td>Identical sales ex-fuel decelerated from +2.3% (FY2025) to +1.2% (Q1 FY2026) — Walmart, Aldi and Amazon/Whole Foods are winning share in the categories that matter most</td></tr>
+              <tr><td>Kroger Precision Marketing (retail media) is a genuine high-margin "alternative profit" engine, still growing double digits (+15-22%) off a small base with real runway</td><td>Gross margin is under structural, not just cyclical, pressure — GLP-1-driven pharmacy mix shift lowers reimbursement margin per script even as pharmacy revenue keeps growing</td></tr>
+              <tr><td>New permanent CEO (named Feb 2026) brings fresh strategic clarity after an 11-month leadership vacuum, with an explicit cost-reset program targeting structural efficiency</td><td>The FY2026 guidance cut (adjusted EPS midpoint $5.725 → $4.975, a ~13% cut) came only one quarter after a confident initial guide — a credibility hit for the new management team</td></tr>
+              <tr><td>Balance sheet supports an aggressive, ongoing buyback (~$3.2B FY2025, still active) that has cut share count ~10% in a year — a real EPS tailwind independent of operating performance</td><td>Thin equity base (~$4.4B on ~$49.5B of assets) and moderate ~1.7-2.2× leverage limit how much further buybacks can accelerate if free cash flow disappoints again</td></tr>
+              <tr><td>Our Brands penetration (~30.7% of units) keeps rising — a margin-accretive, trade-down-friendly lever precisely when budget-conscious shoppers need it most</td><td>The round trip from $67 to $75 back to $58.59 in twelve months shows the market currently has very little conviction in any single narrative — multiple compression can resume quickly</td></tr>
+              <tr><td>At ~11.0× trailing / ~11.8× forward EPS, the stock trades near the low end of its own 10-year multiple range — a lot of caution already looks priced in</td><td>The new CEO's cost-reset program adds near-term restructuring charges and execution risk on top of an already-decelerating base business</td></tr>
+              <tr><td>~19 consecutive years of dividend increases plus a continuing, undiminished buyback show real management confidence through the guidance cut</td><td>Q2 FY2026 earnings (due ~Sept 11, 2026, days after this write-up) is a binary near-term risk event with no visibility yet into whether Q1 was a one-quarter blip or a new trend</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q2 FY2026 earnings release (expected ~Sept 11, 2026)</strong> — the single most important number in this entire playbook, arriving just days after this write-up: does identical sales stabilize back toward +1.5-2%, or does it confirm Q1's deceleration as a trend?</li>
+          <li><strong>Identical sales ex-fuel trend</strong> — needs to reaccelerate meaningfully above +1.2% to validate the "Q1 was a blip" bull case.</li>
+          <li><strong>Gross margin / pharmacy reimbursement dynamics</strong> — watch GLP-1 mix impact and any PBM contract repricing that could further pressure per-script margin.</li>
+          <li><strong>New CEO's strategic reset details</strong> — cost-savings targets, total restructuring-charge magnitude and timeline, and any change in capital-allocation priorities.</li>
+          <li><strong>Kroger Precision Marketing growth rate</strong> — a further deceleration here would remove one of the few genuine structural margin tailwinds left in the model.</li>
+          <li><strong>Buyback pace</strong> — continued $3B+/yr repurchases would signal management confidence; a pause or slowdown would be read as a negative signal.</li>
+          <li><strong>Competitive intensity</strong> — Walmart's price-investment cadence, Aldi/Lidl store expansion, and Amazon/Whole Foods' delivery push.</li>
+          <li><strong>FY2027 initial guidance (~March 2027)</strong> — the market's next real referendum on whether the cost-reset and margin tailwinds are working.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/56873/000005687326000041/kr-20260523.htm">10-Q Q1 FY2026</a> — period ended May 23, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/56873/000005687326000012/kr-20260131.htm">10-K FY2025</a> — period ended Jan 31, 2026 (revenue disaggregation: Note 3, "Revenues")</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/56873/000005687325000098/kr-20250912xex991earnings.htm">Q2 FY2025 earnings release</a> (Sept 12, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/56873/000005687325000121/kr-20251204xex991earnings.htm">Q3 FY2025 earnings release</a> (Dec 4, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/56873/000005687326000009/kr-20260303xex991earnings.htm">Q4 &amp; FY2025 earnings release</a> (Mar 3, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/56873/000005687326000038/kr-20260619xex991earnings.htm">Q1 FY2026 earnings release</a> (Jun 19, 2026)</li>
+          <li><a href="https://ir.kroger.com">The Kroger Co. Investor Relations</a></li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000056873&type=10-K">SEC EDGAR — all Kroger filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from The Kroger Co. SEC filings and earnings releases; fiscal year ends the Saturday closest to Jan 31 (FY2025 ended Jan 31, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

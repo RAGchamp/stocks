@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Costco Wholesale — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#c8102e;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-costco-blue:#005daa;
+    --nav-blue:#04264d;
+    --nav-yellow:#ffd60a;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #7a0019 0%, #c8102e 55%, #005daa 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-costco{ border-left:5px solid var(--biz-costco-blue); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-red);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-red); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#04264d; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#5BF527;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">COST</code> · Retail / Warehouse Club · 3 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Costco Wholesale — Investment Playbook</h1>
+        <p class="lead mb-0">The world's largest membership warehouse-club retailer, still compounding double-digit comps and EPS growth a full year after the market decided its ~53&times; multiple was too rich. The stock fell from ~$971 to ~$850 on a Q1 FY2026 print that grew EPS +11% but still read as "not enough," then spent nine months grinding sideways to ~$915 while EPS kept growing mid-teens underneath it. This playbook lays out how Costco actually makes money (membership fees are ~half of operating income), what the latest 10-K/10-Q and Note 11 segment disclosures say, the 12-month story, and an upside/downside frame at today's price.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-red mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Staples / Discretionary → Retail → Warehouse Club</div>
+          <div class="col-md-4"><strong>Ticker:</strong> COST (Nasdaq) &nbsp;·&nbsp; <strong>HQ:</strong> Issaquah, WA</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the Sunday nearest Aug 31 (FY2025 ended <strong>Aug 31, 2025</strong>, 52 weeks)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-03</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$915 &nbsp;·&nbsp; <strong>Diluted shares out:</strong> ~0.444B</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$406B <span class="text-muted">(≈ price × 0.444B shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended May 10, 2026 (Q3 FY2026): <a href="https://www.sec.gov/ix?doc=/Archives/edgar/data/909832/000090983226000051/cost-20260510.htm">cost-20260510.htm</a></li>
+          <li>10-K, fiscal year ended Aug 31, 2025 (FY2025): <a href="https://www.sec.gov/ix?doc=/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm">cost-20250831.htm</a> — segment data from <strong>Note 11, Segment Reporting</strong></li>
+          <li>Q4 &amp; FY2025 earnings release (Sept 25, 2025, 8-K Ex. 99.1): <a href="https://www.sec.gov/Archives/edgar/data/909832/000090983225000093/costex9918-k92525.htm">costex9918-k92525.htm</a></li>
+          <li>Q1 FY2026 earnings release (Dec 11, 2025): <a href="https://www.sec.gov/Archives/edgar/data/909832/000090983225000164/costex9918-k121125.htm">costex9918-k121125.htm</a></li>
+          <li>Q2 FY2026 earnings release (Mar 5, 2026): <a href="https://www.sec.gov/Archives/edgar/data/909832/000090983226000025/costex9918-k3526.htm">costex9918-k3526.htm</a></li>
+          <li>Dividend increase 8-K (Apr 15, 2026): <a href="https://www.sec.gov/Archives/edgar/data/909832/000090983226000041/costex9918-k41526.htm">costex9918-k41526.htm</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and analyst targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Costco Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K Note 11)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; YTD (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Costco Wholesale Corporation (Nasdaq: COST) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-cost"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-cost",
+          "symbols": [
+            [
+              "COST"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(255, 217, 102, 1)",
+          "trendLineColor": "rgba(200, 16, 46, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW COSTCO MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Costco Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Costco operates <strong>928 membership warehouses</strong> (as of Q3 FY2026) across 14 countries — 637 in the U.S. &amp; Puerto Rico, 115 in Canada, and 176 elsewhere (Mexico, Japan, UK, Korea, Australia, Taiwan, China, Spain, France, Sweden, Iceland, New Zealand) — plus costco.com and international e-commerce sites. Warehouses average roughly 145,000 sq ft, stock a deliberately narrow assortment (~3,800 active SKUs vs 30,000+ at a typical supermarket), and turn inventory fast. Access requires a paid membership, which is the structural difference from every other big-box or club-adjacent retailer.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — membership tiers</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Membership</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Gold Star</strong> ($65/yr, U.S.)</td><td>Individual / household member</td><td>Household grocery &amp; bulk-buying budget, trip frequency</td></tr>
+              <tr><td><strong>Business</strong> ($65/yr + $65/add-on card)</td><td>Small-business owners buying for resale or operations</td><td>Local business formation, food-service &amp; retail resale demand</td></tr>
+              <tr><td><strong>Executive</strong> (+$65/yr upgrade, ~2% reward up to $1,250/yr)</td><td>Highest-spend members who upgrade to earn cash-back</td><td>Self-selects Costco's best customers — <strong>47.8% of paid members but ~73.6% of worldwide net sales</strong> in FY2025</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— The core insight: membership fees, not merchandise markup, drive the P&amp;L</span></div>
+      <div class="step-body">
+        <p>Costco intentionally caps merchandise markups far below a typical retailer's, running <strong>merchandise gross margin of just ~11%</strong> (net sales less merchandise costs) — roughly a third of what a general-merchandise or grocery retailer targets. That thin margin, netted against SG&amp;A, leaves comparatively little operating profit from selling goods. <strong>Membership fees make up the difference</strong>:</p>
+        <ul class="mb-2">
+          <li><strong>FY2025:</strong> merchandise operations (net sales − merchandise costs − SG&amp;A) generated $5,060M of operating profit; membership fees added $5,323M more — i.e. <strong>membership fees were ~51% of FY2025's $10,383M operating income</strong>, down from ~52% in FY2024 and ~56% in FY2023 as merchandising operating leverage has quietly improved.</li>
+          <li>Membership fees carry near-100% drop-through margin (no cost of goods against them), so <strong>every incremental member — and every fee increase — flows almost straight to operating income.</strong> Costco raised membership fees globally in <strong>September 2024</strong> (the first increase since 2017), which is still lapping through the renewal base and lifting membership-fee growth (+10% in FY2025, +11–13%/quarter through FY2026 YTD).</li>
+          <li><strong>Renewal rates of 92.2% (U.S./Canada) and 89.7% (worldwide)</strong> as of Q3 FY2026 make membership revenue extremely sticky and predictable — closer to a subscription business than a retailer.</li>
+        </ul>
+        <p class="mb-0">The merchandising side exists largely to keep members renewing: low prices and a curated assortment drive the traffic that makes the membership worth paying for, which in turn funds more buying power to keep prices low. It is a deliberately reinforcing (and famously low-margin-by-design) flywheel.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue lines ($ millions, FY2025)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th>What it is</th><th class="num">FY2025 $</th><th class="num">% of total revenue</th><th>Margin character</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales (merchandise)</td><td>Warehouse + e-commerce sales of food, sundries, non-foods, fresh foods and ancillary businesses</td><td class="num">269,912</td><td class="num">98.1%</td><td>Thin — ~11% gross margin, deliberately capped</td></tr>
+              <tr><td>&nbsp;&nbsp;— of which Warehouse ancillary &amp; other</td><td>Gas stations, pharmacy, optical, hearing aid, food court, tire centers, business centers</td><td class="num">51,170</td><td class="num">18.6%</td><td>Traffic driver; gas is low-margin/high-volume</td></tr>
+              <tr><td>&nbsp;&nbsp;— of which e-commerce</td><td>costco.com and international sites</td><td class="num">~7% of net sales</td><td class="num">—</td><td>Growing faster than warehouse; ~10% incl. Costco Travel ("digitally-enabled")</td></tr>
+              <tr><td><strong>Membership fees</strong></td><td>Annual Gold Star / Business / Executive fees</td><td class="num">5,323</td><td class="num">1.9%</td><td><strong>Near-100% margin; ~51% of operating income</strong></td></tr>
+              <tr><td>Other (Costco Travel, Costco Auto Program, Costco Logistics, business delivery)</td><td>Embedded within net sales, not separately disclosed</td><td class="num">n/a</td><td class="num">n/a</td><td>Minor</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Merchandising, private label &amp; negative working capital</span></div>
+      <div class="step-body">
+        <p>Net sales split roughly: <strong>Food &amp; Sundries ~41%, Non-Foods ~26%, Fresh Foods ~14%, Warehouse ancillary/other ~19%</strong> (FY2025). Kirkland Signature is the flagship private label, positioned as high quality at prices below national brands, though Costco does not disclose an exact Kirkland % of sales in its filings.</p>
+        <p class="mb-0"><strong>Negative working capital is a structural advantage:</strong> accounts payable ($19,783M, FY2025) exceeds merchandise inventory ($18,116M) — Costco sells inventory and collects cash from members before it has to pay many of its suppliers, effectively financing growth with supplier float rather than debt. Inventory turns are ~13&times;/year, far above typical big-box retail (~4–6&times;), because the SKU count is narrow and volume per SKU is enormous.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation (stated priority):</strong> (1) reinvest in new warehouses and e-commerce/supply-chain, (2) grow the regular quarterly dividend (raised every April; most recently <strong>+13% to $1.47/quarter ($5.88/yr) in April 2026</strong>), (3) opportunistic buybacks (~$0.9B in FY2025 against a $4.0B authorization, $1.96B remaining, expires Jan 2027), and (4) periodic <strong>special cash dividends</strong> funded from Costco's persistently growing net-cash balance — the last was $15.00/share (~$6.7B) in January 2024.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Income — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (8/31/25)</th><th class="num">FY2024 (9/1/24)</th><th class="num">FY2023 (9/3/23)</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">269,912</td><td class="num">249,625</td><td class="num">237,710</td></tr>
+              <tr><td>Membership fees</td><td class="num">5,323</td><td class="num">4,828</td><td class="num">4,580</td></tr>
+              <tr><td><strong>Total revenue</strong></td><td class="num"><strong>275,235</strong></td><td class="num"><strong>254,453</strong></td><td class="num"><strong>242,290</strong></td></tr>
+              <tr><td>Merchandise costs</td><td class="num">239,886</td><td class="num">222,358</td><td class="num">212,586</td></tr>
+              <tr><td>Selling, general &amp; administrative</td><td class="num">24,966</td><td class="num">22,810</td><td class="num">21,590</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>10,383</strong></td><td class="num"><strong>9,285</strong></td><td class="num"><strong>8,114</strong></td></tr>
+              <tr><td>Interest expense</td><td class="num">(154)</td><td class="num">(169)</td><td class="num">(160)</td></tr>
+              <tr><td>Interest income and other, net</td><td class="num">589</td><td class="num">624</td><td class="num">533</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>10,818</strong></td><td class="num"><strong>9,740</strong></td><td class="num"><strong>8,487</strong></td></tr>
+              <tr><td>Provision for income taxes</td><td class="num">2,719</td><td class="num">2,373</td><td class="num">2,195</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>8,099</strong></td><td class="num"><strong>7,367</strong></td><td class="num"><strong>6,292</strong></td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$18.21</strong></td><td class="num">$16.56</td><td class="num">$14.16</td></tr>
+              <tr><td>Diluted weighted-avg shares (000s)</td><td class="num">444,803</td><td class="num">444,759</td><td class="num">444,452</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Merchandise gross margin (net sales basis)</td><td class="num">11.13%</td><td class="num">10.92%</td><td class="num">10.57%</td></tr>
+              <tr><td>SG&amp;A % of total revenue</td><td class="num">9.07%</td><td class="num">8.96%</td><td class="num">8.91%</td></tr>
+              <tr><td>Operating margin (% of total revenue)</td><td class="num">3.77%</td><td class="num">3.65%</td><td class="num">3.35%</td></tr>
+              <tr><td>Net margin</td><td class="num">2.94%</td><td class="num">2.90%</td><td class="num">2.60%</td></tr>
+              <tr><td>Return on invested capital (ROIC, NOPAT / (equity+debt−cash))</td><td class="num">~39.7%</td><td class="num">~38.4%</td><td class="num">~36.9%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">25.1%</td><td class="num">24.4%</td><td class="num">25.9%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> revenue growth is genuinely organic — no acquisitions, all comps + new warehouses + membership. Total revenue grew <strong>+8.2% in FY2025</strong> (vs +5.0% in FY2024, which had lapped a 53rd week in FY2023). Every margin line moved the right way for three straight years: merchandise gross margin expanded ~56 bps since FY2023, operating margin expanded ~42 bps, and EPS compounded from $14.16 to $18.21 (+28.6% over two years) with essentially no leverage or acquisition help. ROIC in the high-30s%/low-40s% is exceptional even by mega-cap retail standards and reflects the negative-working-capital, asset-turn-heavy model.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K Note 11, "Segment Reporting")</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p>Unlike many retailers, Costco reports <strong>three reportable geographic segments — United States, Canada, and Other International</strong> (Mexico, U.K., Japan, Korea, Australia, Taiwan, Spain, China, France, Iceland, Sweden, New Zealand combined) — with <strong>no "Other"/acquired-distribution bucket</strong> diluting the mix, since Costco has made no material acquisitions.</p>
+        <ul class="mb-2">
+          <li>The <strong>Chief Executive Officer, President and Director</strong> is the CODM and evaluates performance using <strong>operating income</strong>, per segment, along with internal management reports.</li>
+          <li>Unlike Home Depot's single-segment model, Costco's Note 11 discloses <strong>total assets, depreciation &amp; amortization, and capex by segment</strong> — assets are reviewed geographically, not just company-wide.</li>
+        </ul>
+        <p class="mb-0">There is no purchase-accounting intangible amortization or margin-dilution story here — the segment note is a clean read on where growth and profitability are actually coming from.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Segment P&amp;L ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">United States<br>FY2025</th><th class="num">Canada<br>FY2025</th><th class="num">Other Intl<br>FY2025</th><th class="num">Consol.<br>FY2025</th><th class="num">United States<br>FY2024</th><th class="num">Canada<br>FY2024</th><th class="num">Other Intl<br>FY2024</th><th class="num">Consol.<br>FY2024</th></tr></thead>
+            <tbody>
+              <tr><td>Total revenue</td><td class="num">200,046</td><td class="num">36,923</td><td class="num">38,266</td><td class="num"><strong>275,235</strong></td><td class="num">184,143</td><td class="num">34,874</td><td class="num">35,436</td><td class="num"><strong>254,453</strong></td></tr>
+              <tr><td>Merchandise costs</td><td class="num">174,021</td><td class="num">32,204</td><td class="num">33,661</td><td class="num">239,886</td><td class="num">160,573</td><td class="num">30,543</td><td class="num">31,242</td><td class="num">222,358</td></tr>
+              <tr><td>SG&amp;A</td><td class="num">19,147</td><td class="num">2,870</td><td class="num">2,949</td><td class="num">24,966</td><td class="num">17,353</td><td class="num">2,683</td><td class="num">2,774</td><td class="num">22,810</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>6,878</strong></td><td class="num"><strong>1,849</strong></td><td class="num"><strong>1,656</strong></td><td class="num"><strong>10,383</strong></td><td class="num"><strong>6,217</strong></td><td class="num"><strong>1,648</strong></td><td class="num"><strong>1,420</strong></td><td class="num"><strong>9,285</strong></td></tr>
+              <tr><td>Operating margin</td><td class="num">3.44%</td><td class="num">5.01%</td><td class="num">4.33%</td><td class="num">3.77%</td><td class="num">3.38%</td><td class="num">4.73%</td><td class="num">4.01%</td><td class="num">3.65%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">Reconciling items to consolidated pre-tax income: interest expense $(154)M and interest income &amp; other $589M (FY2025); $(169)M and $624M (FY2024) — not allocated to segments.</p>
+
+    <p class="fw-semibold mb-2">Total assets, D&amp;A &amp; capex by segment ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">United States</th><th class="num">Canada</th><th class="num">Other Intl</th><th class="num">Consolidated</th></tr></thead>
+            <tbody>
+              <tr><td colspan="5" class="fw-semibold">FY2025</td></tr>
+              <tr><td>Total assets</td><td class="num">54,862</td><td class="num">7,304</td><td class="num">14,933</td><td class="num"><strong>77,099</strong></td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">1,895</td><td class="num">196</td><td class="num">335</td><td class="num">2,426</td></tr>
+              <tr><td>Capital expenditures</td><td class="num">4,215</td><td class="num">580</td><td class="num">703</td><td class="num">5,498</td></tr>
+              <tr><td colspan="5" class="fw-semibold">FY2024</td></tr>
+              <tr><td>Total assets</td><td class="num">48,816</td><td class="num">6,915</td><td class="num">14,100</td><td class="num"><strong>69,831</strong></td></tr>
+              <tr><td>Depreciation &amp; amortization</td><td class="num">1,730</td><td class="num">192</td><td class="num">315</td><td class="num">2,237</td></tr>
+              <tr><td>Capital expenditures</td><td class="num">3,725</td><td class="num">351</td><td class="num">634</td><td class="num">4,710</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Net sales by major product category ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Category</th><th class="num">FY2025</th><th class="num">FY2025 %</th><th class="num">FY2024</th><th class="num">FY2024 %</th><th class="num">FY2023</th><th class="num">FY2023 %</th></tr></thead>
+            <tbody>
+              <tr><td>Food &amp; Sundries</td><td class="num">109,564</td><td class="num">40.6%</td><td class="num">101,463</td><td class="num">40.6%</td><td class="num">96,175</td><td class="num">40.5%</td></tr>
+              <tr><td>Non-Foods</td><td class="num">71,190</td><td class="num">26.4%</td><td class="num">63,973</td><td class="num">25.6%</td><td class="num">60,865</td><td class="num">25.6%</td></tr>
+              <tr><td>Fresh Foods</td><td class="num">37,988</td><td class="num">14.1%</td><td class="num">34,220</td><td class="num">13.7%</td><td class="num">31,977</td><td class="num">13.5%</td></tr>
+              <tr><td>Warehouse ancillary &amp; other businesses</td><td class="num">51,170</td><td class="num">19.0%</td><td class="num">49,969</td><td class="num">20.0%</td><td class="num">48,693</td><td class="num">20.5%</td></tr>
+              <tr><td><strong>Total net sales</strong></td><td class="num"><strong>269,912</strong></td><td class="num"><strong>100.0%</strong></td><td class="num"><strong>249,625</strong></td><td class="num"><strong>100.0%</strong></td><td class="num"><strong>237,710</strong></td><td class="num"><strong>100.0%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> growth is broad-based across all three geographies — no single region is propping up the total. Notably, the <strong>U.S. segment runs the thinnest operating margin (3.44%)</strong> despite being 73% of revenue, while <strong>Canada (5.01%) and Other International (4.33%) are structurally more profitable</strong> — a function of less price competition and a longer-tenured, more mature warehouse base per capita outside the highly competitive U.S. market. Non-Foods and Fresh Foods are growing faster than Food &amp; Sundries, consistent with management's commentary that discretionary categories (electronics, apparel via treasure-hunt merchandising) have held up better than feared, while ancillary businesses (gas, pharmacy) are a shrinking share of the mix as core retail outgrows them.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; YTD (10-Q, period ended May 10, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q3 FY2026 — 12 weeks — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q3 FY2026 (5/10/26)</th><th class="num">Q3 FY2025 (5/11/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">69,154</td><td class="num">61,965</td><td class="num">+11.6%</td></tr>
+              <tr><td>Membership fees</td><td class="num">1,373</td><td class="num">1,240</td><td class="num">+10.7%</td></tr>
+              <tr><td><strong>Total revenue</strong></td><td class="num"><strong>70,527</strong></td><td class="num"><strong>63,205</strong></td><td class="num">+11.6%</td></tr>
+              <tr><td>Merchandise costs</td><td class="num">61,519</td><td class="num">54,996</td><td class="num">+11.9%</td></tr>
+              <tr><td>SG&amp;A</td><td class="num">6,193</td><td class="num">5,679</td><td class="num">+9.1%</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>2,815</strong></td><td class="num"><strong>2,530</strong></td><td class="num">+11.3%</td></tr>
+              <tr><td>Interest expense</td><td class="num">(32)</td><td class="num">(35)</td><td class="num">—</td></tr>
+              <tr><td>Interest income &amp; other, net</td><td class="num">155</td><td class="num">85</td><td class="num">+82%</td></tr>
+              <tr><td><strong>Income before taxes</strong></td><td class="num"><strong>2,938</strong></td><td class="num"><strong>2,580</strong></td><td class="num">+13.9%</td></tr>
+              <tr><td>Provision for income taxes</td><td class="num">746</td><td class="num">677</td><td class="num">+10.2%</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>2,192</strong></td><td class="num"><strong>1,903</strong></td><td class="num">+15.2%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$4.93</strong></td><td class="num">$4.28</td><td class="num">+15.2%</td></tr>
+              <tr><td>Diluted shares (000s)</td><td class="num">444,430</td><td class="num">444,762</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">YTD — 36 weeks</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">36 wks FY2026</th><th class="num">36 wks FY2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">203,374</td><td class="num">185,480</td><td class="num">+9.6%</td></tr>
+              <tr><td>Membership fees</td><td class="num">4,057</td><td class="num">3,599</td><td class="num">+12.7%</td></tr>
+              <tr><td>Total revenue</td><td class="num">207,431</td><td class="num">189,079</td><td class="num">+9.7%</td></tr>
+              <tr><td>Operating income</td><td class="num">7,884</td><td class="num">7,042</td><td class="num">+12.0%</td></tr>
+              <tr><td>Net income</td><td class="num">6,228</td><td class="num">5,489</td><td class="num">+13.5%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$14.01</td><td class="num">$12.34</td><td class="num">+13.5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Quarterly commentary (from MD&amp;A)</p>
+        <ul class="mb-0">
+          <li><strong>Comparable sales +10%</strong> total company in Q3 (ex-gas/FX: <strong>+7%</strong>) — U.S. +9% (adj. +7%), Canada +11% (adj. +6%), Other Intl +11% (adj. +6%). <strong>Digitally-enabled comp sales +21%</strong> — growth is broad, not just gas-price inflation, though gasoline volume (+10%) and price (+20% avg/gallon) together added ~328 bps to reported net-sales growth.</li>
+          <li>Gross margin (net sales basis) was <strong>11.04% vs 11.25%</strong> a year ago (−21 bps); ex-gasoline it was actually <strong>+1 bp</strong>. Drivers: warehouse ancillary/other businesses +14 bps, LIFO-charge improvement +14 bps, offset by core merchandise categories (foods/sundries, fresh foods) −29 bps.</li>
+          <li><strong>SG&amp;A grew slower than total revenue</strong> (+9.1% vs +11.6%) — genuine operating leverage in the quarter, not just top-line inflation.</li>
+          <li>Membership fee revenue +11% (Q3) / +13% (YTD); <strong>total paid members 82.9M</strong>, cardholders 148.5M; renewal rates <strong>92.2% (US/Canada) / 89.7% (worldwide)</strong>.</li>
+          <li>Foreign currency added ~$643M (104 bps) to Q3 net sales as the dollar weakened against major currencies.</li>
+          <li><strong>16 new warehouses opened</strong> in the first 36 weeks of FY2026 (incl. 2 relocations); 13 more planned for the balance of the fiscal year, bringing the count to 928 as of quarter-end.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through May 10, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − 36wk FY2025 + 36wk FY2026</span></div>
+<pre><code>Total revenue .......... ~$293.6B
+Net sales ............... ~$287.8B
+Membership fees ......... ~$5.78B
+Operating income ........ ~$11.2B   (op margin ~3.8%)
+Net income ............... ~$8.84B
+Diluted EPS .............. ~$19.88
+Free cash flow ........... ~$8.8B</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Aug 31, 2025<br><span class="fw-normal small">FY2025</span></th><th class="num">Sep 1, 2024<br><span class="fw-normal small">FY2024</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$14,161M</td><td class="num">$9,906M</td><td class="num">+$4,255M</td></tr>
+                  <tr><td>Short-term investments</td><td class="num">$1,123M</td><td class="num">$1,238M</td><td class="num">−$115M</td></tr>
+                  <tr><td>Receivables, net</td><td class="num">$3,203M</td><td class="num">$2,721M</td><td class="num">+$482M</td></tr>
+                  <tr><td>Merchandise inventories</td><td class="num">$18,116M</td><td class="num">$18,647M</td><td class="num">−$531M</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$38,380M</td><td class="num">$34,246M</td><td class="num">+$4,134M</td></tr>
+                  <tr><td>Property &amp; equipment, net</td><td class="num">$31,909M</td><td class="num">$29,032M</td><td class="num">+$2,877M</td></tr>
+                  <tr><td>Operating lease ROU assets</td><td class="num">$2,725M</td><td class="num">$2,617M</td><td class="num">+$108M</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$77,099M</strong></td><td class="num"><strong>$69,831M</strong></td><td class="num"><strong>+$7,268M</strong></td></tr>
+                  <tr><td>Accounts payable</td><td class="num">$19,783M</td><td class="num">$19,421M</td><td class="num">+$362M</td></tr>
+                  <tr><td>Total current liabilities</td><td class="num">$37,108M</td><td class="num">$35,464M</td><td class="num">+$1,644M</td></tr>
+                  <tr><td>Long-term debt, excl. current</td><td class="num">$5,713M</td><td class="num">$5,794M</td><td class="num">−$81M</td></tr>
+                  <tr><td>Long-term operating lease liabilities</td><td class="num">$2,460M</td><td class="num">$2,375M</td><td class="num">+$85M</td></tr>
+                  <tr><td><strong>Total liabilities</strong></td><td class="num"><strong>$47,935M</strong></td><td class="num"><strong>$46,209M</strong></td><td class="num"><strong>+$1,726M</strong></td></tr>
+                  <tr><td><strong>Total equity</strong></td><td class="num"><strong>$29,164M</strong></td><td class="num"><strong>$23,622M</strong></td><td class="num"><strong>+$5,542M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="small text-muted">By Q3 FY2026 (May 10, 2026), cash had grown further to <strong>$18,946M</strong> and total equity to <strong>$33,509M</strong> — Costco's cash pile keeps compounding between special dividends.</p>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$13,335M</td><td class="num">$11,339M</td><td class="num">+$1,996M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$5,498M</td><td class="num">$4,710M</td><td class="num">+$788M</td></tr>
+                  <tr><td>Free cash flow (OCF − capex)</td><td class="num">$7,837M</td><td class="num">$6,629M</td><td class="num">+$1,208M</td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$2,183M</td><td class="num">$8,589M</td><td class="num">−$6,406M</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$903M</td><td class="num">$698M</td><td class="num">+$205M</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Dividend:</strong> raised <strong>+13% to $1.47/quarter ($5.88/yr)</strong> in April 2026 (from $1.30). Yield at $915 ≈ <strong>0.64%</strong> — low, because Costco returns cash mainly via periodic special dividends, not a high regular yield.</li>
+              <li><strong>Special dividend history:</strong> $15.00/share (~$6.7B) paid January 2024 — that is why FY2024 "dividends paid" of $8.6B dwarfs FY2025's $2.2B. Costco tends to declare another special dividend once cash has rebuilt sufficiently; none has been declared as of this write-up.</li>
+              <li><strong>Buyback:</strong> modest and steady (~$0.9B/yr); $1.96B remains on the $4.0B authorization (expires Jan 2027) — buybacks are a minor lever for Costco vs. dividends.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Net cash position, not net debt:</strong> cash + short-term investments ($15,284M) exceed total debt ($5,713M long-term) by roughly <strong>$9.6B</strong> at FY2025-end, up from ~$5.3B net cash at FY2024-end. Costco carries essentially no leverage and needs none — it self-funds growth from operating cash flow.</li>
+          <li><strong>Equity grew $5.5B</strong> as retained earnings rebuilt after the FY2024 special dividend; book value is no longer being ground down by buybacks the way some large-cap retailers' is.</li>
+          <li><strong>Working capital is a strength, not a risk:</strong> merchandise inventory actually <em>declined</em> 2.8% year-over-year while net sales grew 8.1% — inventory turns improved to ~13.0&times; (from ~12.6&times;). No markdown risk signal here; if anything, inventory discipline tightened even as volume grew.</li>
+          <li><strong>FCF rose $1.2B y/y</strong> to $7.8B on higher operating cash flow, funding ~28% of FCF to the regular dividend and ~12% to buybacks — leaving ample room (and cash build) for another special dividend.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>KPI</th><th class="num">FY2024</th><th class="num">FY2025</th><th class="num">Q3 FY2026</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Comparable sales — total (reported / adj. ex-gas&amp;FX)</td><td class="num">5.3% / 5.9%</td><td class="num">5.9% / 7.6%</td><td class="num">10% / 7%</td><td><strong>Accelerating, broad-based</strong></td></tr>
+              <tr><td>Comparable sales — U.S.</td><td class="num">4.5% / 5.0%</td><td class="num">6.2% / 7.3%</td><td class="num">9% / 7%</td><td></td></tr>
+              <tr><td>Comparable sales — Canada</td><td class="num">7.0% / 8.1%</td><td class="num">5.0% / 8.3%</td><td class="num">11% / 6%</td><td></td></tr>
+              <tr><td>Digitally-enabled / e-commerce comp</td><td class="num">16.1%</td><td class="num">15.6%</td><td class="num">21%</td><td>Growing ~2&times; total comps</td></tr>
+              <tr><td>Warehouse count (period-end)</td><td class="num">891</td><td class="num">914</td><td class="num">928</td><td>~25–30 net new / yr</td></tr>
+              <tr><td>Total paid members (M)</td><td class="num">76.2</td><td class="num">81.0</td><td class="num">82.9</td><td></td></tr>
+              <tr><td>Executive members (M) / % of net sales</td><td class="num">—</td><td class="num">38.7 / 73.6%</td><td class="num">—</td><td>Self-selected best customers</td></tr>
+              <tr><td>Renewal rate — U.S./Canada</td><td class="num">—</td><td class="num">92.3%</td><td class="num">92.2%</td><td><strong>Extremely sticky</strong></td></tr>
+              <tr><td>Renewal rate — worldwide</td><td class="num">—</td><td class="num">89.8%</td><td class="num">89.7%</td><td></td></tr>
+              <tr><td>Membership fee revenue growth</td><td class="num">+5.4%</td><td class="num">+10.3%</td><td class="num">+11%</td><td>Lapping Sept-2024 fee increase</td></tr>
+              <tr><td>Inventory turns</td><td class="num">~12.6&times;</td><td class="num">~13.0&times;</td><td class="num">—</td><td>Improving</td></tr>
+              <tr><td>E-commerce % of net sales</td><td class="num">~7%</td><td class="num">~7%</td><td class="num">—</td><td>~10% incl. Costco Travel</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> Costco's basket skews staples-heavy (food/sundries ~41% of sales) with a bulk-buy, trade-down-resistant value proposition — the same consumer caution that hurts discretionary big-box retailers tends to <em>help</em> Costco as shoppers consolidate spend at the lowest-cost, highest-trust retailer. Double-digit comps through FY2026 (vs mid-single-digit at most peers) suggest continued share gains rather than just inflation pass-through — comps ex-gas/FX of 6–7% still comfortably beat category growth.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$971, ~53× trailing EPS)</span></div>
+      <div class="step-body">
+        <p class="mb-0">FY2025 had just been reported (Sept 25, 2025): total revenue +8.2%, comps +5.9% (adj. +7.6%), diluted EPS $18.21 (+10.0%). Costco was trading near its richest multiple in years, part of a broader 2025 rally in "quality compounder" mega-caps — the market was pricing in flawless, uninterrupted double-digit growth with no room for a soft quarter.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— The de-rating (Oct–Dec 2025, $971 → $850)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q1 FY2026 (reported Dec 11, 2025):</strong> on the surface, a strong quarter — comps +6.4%, net sales +8.2%, diluted EPS $4.50 (+11.4% y/y). But the release disclosed a <strong>$0.16/share one-time tax benefit</strong> from stock-based compensation; stripped out, core EPS was closer to <strong>~$4.34</strong> — a smaller beat than the headline suggested against a stock priced at ~50&times; earnings.</li>
+          <li>At Costco's valuation, "very good but not perfect" reads as a disappointment. Combined with a broader Q4-2025 rotation out of expensive momentum/quality names as rate-cut timing got pushed out, the multiple compressed from ~53&times; toward ~46&times;.</li>
+          <li>Stock bottomed near <strong>$850 in December 2025</strong>, an ~12% drawdown despite double-digit EPS growth underneath it — a textbook "growth stock priced for perfection sells off on a merely-good print" move.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Growing into the multiple (Jan–Sept 2026, $850 → $915)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q2 FY2026 (Mar 5, 2026):</strong> comps re-accelerated to +7.4% (adj. +6.7%), diluted EPS $4.58 (+14.0% y/y) — a cleaner beat, no one-time items called out. Stock stabilized.</li>
+          <li><strong>Dividend raised +13% to $1.47/quarter</strong> (April 15, 2026) — the ninth consecutive annual increase, reinforcing the cash-generation thesis even with the low headline yield.</li>
+          <li><strong>Q3 FY2026 (May 28, 2026):</strong> comps +10% (adj. +7%), diluted EPS $4.93 (+15.2% y/y) — the strongest print of the year, helped partly by gasoline price/volume tailwinds and FX, but ex-gas comps of +7% still confirmed real, broad-based demand.</li>
+          <li>Rather than re-rating higher on these beats, the stock spent nine months largely range-bound <strong>$850–$915</strong> — the ~15% cumulative EPS growth over the period did the work of closing the valuation gap instead of the multiple expanding further. The stock effectively "grew into" its rich starting multiple.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> the fundamental business never wobbled — comps and EPS accelerated through the year even as the stock fell and then stagnated. The live debate is entirely about the <em>multiple</em>: is ~44–46&times; TTM earnings a fair, durable price for a company compounding mid-teens EPS with best-in-class retention, or is Costco still priced for a growth rate it cannot sustain once the September-2024 fee increase fully laps and gasoline/FX tailwinds fade? The next test is whether comps decelerate toward "only" high-single-digits once those tailwinds normalize — and whether the market treats that deceleration as fine (it's still excellent) or as another 2025-style disappointment.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (at ~$915, TTM diluted EPS ~$19.88, FY2026E EPS ~$20.50–21.00)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>~$915</td></tr>
+              <tr><td>TTM P/E (TTM EPS $19.88)</td><td>~46.0×</td></tr>
+              <tr><td>FY2026E P/E (on ~$20.75E)</td><td>~44.1×</td></tr>
+              <tr><td>Dividend yield (fwd $5.88)</td><td>~0.64%</td></tr>
+              <tr><td>FCF yield (TTM FCF ~$8.8B / $406B cap)</td><td>~2.2%</td></tr>
+              <tr><td>10-yr forward P/E range</td><td>roughly ~24–30× in risk-off periods (2018, 2022) to ~50–55× at 2025 peak; "normal" range historically ~32–40×</td></tr>
+              <tr><td>Price ~12 months ago (Sept 2025)</td><td>~$971 (~53× trailing)</td></tr>
+              <tr><td>Dec 2025 low</td><td>~$850 (~46× trailing)</td></tr>
+              <tr><td>Sell-side avg target</td><td>Wide dispersion typical for COST; consult current sell-side notes — not independently verified for this playbook</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Costco has <strong>~0.444B diluted shares</strong> outstanding, so <strong>market cap ($B) ≈ share price ($) × 0.444</strong> — e.g. at <strong>$915 → ~$407B</strong>. Buybacks are modest and steady, so this multiplier drifts down only slowly over time.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$700</td><td class="num">~$311B</td><td>Bear-case low</td></tr>
+              <tr><td class="num">$720</td><td class="num">~$320B</td><td>Bear-case high</td></tr>
+              <tr><td class="num">$850</td><td class="num">~$378B</td><td>Dec 2025 low</td></tr>
+              <tr><td class="num">$870</td><td class="num">~$386B</td><td>Low-base high</td></tr>
+              <tr><td class="num">$915</td><td class="num">~$407B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$971</td><td class="num">~$431B</td><td>Sept 2025 level</td></tr>
+              <tr><td class="num">$1,030</td><td class="num">~$457B</td><td>Base-case low</td></tr>
+              <tr><td class="num">$1,050</td><td class="num">~$466B</td><td>Base-case high</td></tr>
+              <tr><td class="num">$1,140</td><td class="num">~$506B</td><td>Bull-case low</td></tr>
+              <tr><td class="num">$1,175</td><td class="num">~$522B</td><td>Bull-case high</td></tr>
+              <tr><td class="num">$1,290</td><td class="num">~$573B</td><td>Blue-sky range</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $915</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — gas/FX tailwinds reverse, comps decelerate to +2–3%, membership fee comp laps, consumer pulls back on discretionary categories</td><td>FY2027E EPS ~$21.35</td><td class="num">32–34×</td><td class="num"><strong>$700–$725</strong></td><td class="num">−21% to −24%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — growth decelerates to high-single-digit EPS growth as tailwinds fade but core comps stay solid</td><td>FY2027E EPS ~$22.40</td><td class="num">37–39×</td><td class="num"><strong>$830–$875</strong></td><td class="num">−9% to −4%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — current mid-teens EPS growth trend continues; comps ~+7–8% ex-gas/FX, membership growth steady</td><td>FY2027E EPS ~$23.45</td><td class="num">43–45×</td><td class="num"><strong>$1,010–$1,055</strong></td><td class="num">+10% to +15%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — comps stay strong, operating leverage improves further, another membership fee increase adds a step-up to operating income</td><td>FY2027E EPS ~$24.30</td><td class="num">47–48×</td><td class="num"><strong>$1,140–$1,165</strong></td><td class="num">+25% to +27%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — fee increase + accelerating international unit growth + margin leverage push the multiple back to 2025-peak levels</td><td>FY2027E EPS ~$25.90</td><td class="num">49–51×</td><td class="num"><strong>$1,270–$1,320</strong></td><td class="num">+39% to +44%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $915 ≈ 21–24%</strong> to the bear zone (~$700–$725); the ~$850 December 2025 low is a nearer, softer floor ≈ −7%.</li>
+          <li><strong>Upside potential from $915 ≈ 25–44% over 1–2 years</strong> if mid-teens EPS growth persists and the multiple holds or expands, plus a modest ~0.6%/yr dividend — with real optionality from another special dividend given the growing net-cash position.</li>
+          <li><strong>Skew:</strong> roughly symmetric in dollar terms, but the underlying business risk is low — the multiple, not the fundamentals, is what moves this stock most sharply. Costco has essentially never been "cheap" on conventional metrics (TTM P/E has not traded meaningfully below the low-30s in over a decade), so absolute-value investors will always find it expensive; the debate is relative — is 44–46× fair for this growth/quality/retention profile.</li>
+          <li><strong>Better entry:</strong> risk/reward improves meaningfully in the <strong>high-$700s/low-$800s</strong> (≈35–37× on trough estimates) — historically where Costco has found support during broad market drawdowns rather than company-specific problems.</li>
+          <li><strong>Trim/avoid zone:</strong> above <strong>$1,150–$1,200</strong> without a confirmed re-acceleration (e.g., a new fee increase or a step-change in comps) — that level re-rates the stock back toward its 2025 peak multiple on unproven momentum.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Comps accelerating (+10% Q3), broad-based across US/Canada/International</td><td>Part of that acceleration is gasoline price/volume and FX, not pure unit demand — ex-gas comps of +7% is still very good but less eye-catching</td></tr>
+              <tr><td>Membership model = subscription-like recurring revenue with 89.7% worldwide renewal; fee increases drop almost straight to operating income</td><td>Fee-increase tailwind (Sept 2024 hike) is a one-time lift that fully laps by late FY2026 — growth normalizes from there</td></tr>
+              <tr><td>Negative working capital, ~13× inventory turns, no debt problem — self-funding growth machine</td><td>Merchandise margin is deliberately capped near 11% by design — little room for margin expansion from pricing power alone</td></tr>
+              <tr><td>Net cash position growing (~$9.6B+) with real optionality for another special dividend</td><td>Regular dividend yield is only ~0.6% — total-return case leans heavily on multiple + EPS growth, not income</td></tr>
+              <tr><td>ROIC high-30s/low-40s%, best-in-class retail operator, genuine share-gain / trade-down beneficiary</td><td>U.S. segment (73% of revenue) runs the thinnest margin (3.4%) — most profitable growth is happening in smaller Canada/International segments</td></tr>
+              <tr><td>Stock "grew into" its multiple over the past 9 months rather than re-rating further — arguably de-risked</td><td>Still ~44–46× earnings — any real deceleration (even to "just" high-single-digit comps) has historically triggered outsized drawdowns (Dec 2025: −12% on an 11% EPS beat)</td></tr>
+              <tr><td>New warehouse pipeline (16 YTD, 13 more planned) plus international underpenetration (only ~31% of warehouses outside the U.S.) = long runway</td><td>Valuation leaves almost no margin of safety if global consumer spending softens broadly</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Quarterly comps ex-gas/FX</strong> — the market's real yardstick; needs to hold ~6–7%+ to justify the current multiple. Next prints: Q4/FY2026 (~late Sept 2026), Q1 FY2027 (~early Dec 2026).</li>
+          <li><strong>Membership fee comp lapping</strong> — the Sept-2024 global fee increase fully laps by Q1 FY2027; watch whether membership fee revenue growth normalizes toward high-single-digits (new members + renewal base) without the one-time step-up.</li>
+          <li><strong>Gross margin ex-gasoline</strong> — core merchandise margin trend (was −29 bps in Q3 FY2026) vs. ancillary-business and LIFO offsets; sustained core-margin pressure would be a genuine (not just optical) concern.</li>
+          <li><strong>Special dividend signal</strong> — net cash keeps building (~$9.6B+ and rising); another special dividend (last: $15/share, Jan 2024) would be a strong signal of balance-sheet comfort and a near-term stock catalyst.</li>
+          <li><strong>New warehouse cadence &amp; international mix shift</strong> — 13 more openings planned for the rest of FY2026; International/Canada carry higher margins than the U.S., so faster non-U.S. unit growth is margin-accretive.</li>
+          <li><strong>Tariff / import-cost exposure</strong> — Costco sources significant non-food merchandise internationally; watch for any tariff-related cost commentary in upcoming MD&A sections (none flagged as material as of the Q3 FY2026 10-Q).</li>
+          <li><strong>Multiple compression risk</strong> — a broad market rotation away from expensive "quality compounders" (as happened Oct–Dec 2025) can move this stock 10%+ with no change in the underlying fundamentals; size positions accordingly.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/ix?doc=/Archives/edgar/data/909832/000090983226000051/cost-20260510.htm">10-Q Q3 FY2026</a> — period ended May 10, 2026</li>
+          <li><a href="https://www.sec.gov/ix?doc=/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm">10-K FY2025</a> — period ended Aug 31, 2025 (segment data: Note 11)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/">10-K FY2024</a> — period ended Sept 1, 2024</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/909832/000090983225000093/costex9918-k92525.htm">Q4 &amp; FY2025 earnings release</a> (Sept 25, 2025, 8-K Ex. 99.1)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/909832/000090983225000164/costex9918-k121125.htm">Q1 FY2026 earnings release</a> (Dec 11, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/909832/000090983226000025/costex9918-k3526.htm">Q2 FY2026 earnings release</a> (Mar 5, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/909832/000090983226000041/costex9918-k41526.htm">Dividend increase announcement</a> (Apr 15, 2026, 8-K Ex. 99.1)</li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000909832&type=10-K">SEC EDGAR — all Costco filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Costco Wholesale SEC filings and earnings releases; fiscal year ends the Sunday nearest Aug 31 (FY2025 ended Aug 31, 2025). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

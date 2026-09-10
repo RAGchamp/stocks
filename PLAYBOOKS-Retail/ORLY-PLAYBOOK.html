@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O'Reilly Automotive — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#D2232A;
+    --nav-blue:#1c1c1c;
+    --nav-yellow:#ffffff;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #1c1c1c 0%, #8f0f14 45%, #D2232A 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#1c1c1c; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#ff6b6b;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">ORLY</code> · Retail / Auto Parts Specialty · 7 Sep 2026</span>
+        <h1 class="display-6 fw-bold">O'Reilly Automotive, Inc. — Investment Playbook</h1>
+        <p class="lead mb-0">Widely regarded as the best-operated dual-market (DIY + Commercial) auto-parts retailer in the country, O'Reilly has spent the last year proving that even a great compounder can correct without breaking. There has been no accounting scandal, no failed acquisition, no traffic collapse — just a steady, one-directional grind from a priced-for-perfection <strong>$106</strong> twelve months ago down to <strong>$88</strong> today, as comp growth decelerated a few points each quarter and tariff-driven cost pressure nibbled at a historically premium multiple. This is a de-rating story, not a business-quality story.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-orange mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Discretionary → Retail → Auto Parts Specialty (DIY + Commercial/DIFM)</div>
+          <div class="col-md-4"><strong>Ticker:</strong> ORLY (NASDAQ) &nbsp;·&nbsp; <strong>SEC CIK:</strong> 0000898173 &nbsp;·&nbsp; <strong>HQ:</strong> Springfield, MO</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> calendar year, ends Dec 31 (FY2025 ended <strong>Dec 31, 2025</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> Sept 7, 2026</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$88 (Sep 4, 2026) &nbsp;·&nbsp; <strong>Shares out:</strong> ~807.0M diluted</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$71.0B <span class="text-muted">(≈ price × ~807.0M shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Note on share count:</strong> O'Reilly executed a real <strong>15-for-1 stock split effective June 10, 2024</strong>, cutting its share price from the $1,000-1,200+ range to the ~$80s and increasing shares outstanding roughly 15×. Every price and per-share figure in this playbook is presented on a <strong>post-split basis</strong>; prior-period EPS has been restated (÷15) for comparability. The split was a pure liquidity/accessibility move — it changed nothing about the economics of the business (see Section 1).</p>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended June 30, 2026 (Q2 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/898173/000089817326000041/orly-20260630.htm">orly-20260630.htm</a></li>
+          <li>10-K, fiscal year ended Dec 31, 2025 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/898173/000089817326000009/orly-20251231.htm">orly-20251231.htm</a></li>
+          <li>Q3 FY2025 earnings release (Oct 22, 2025): <a href="https://www.sec.gov/Archives/edgar/data/898173/000089817325000098/orly-20251022xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q4 &amp; FY2025 earnings release (Feb 11, 2026): <a href="https://www.sec.gov/Archives/edgar/data/898173/000089817326000006/orly-20260211xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q1 FY2026 earnings release (Apr 22, 2026): <a href="https://www.sec.gov/Archives/edgar/data/898173/000089817326000022/orly-20260422xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q2 FY2026 earnings release (Jul 22, 2026): <a href="https://www.sec.gov/Archives/edgar/data/898173/000089817326000037/orly-20260722xex991earnings.htm">8-K exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How O'Reilly Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; YTD (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">O'Reilly Automotive, Inc. (NASDAQ: ORLY) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-orly"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-orly",
+          "symbols": [
+            [
+              "ORLY"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(210, 35, 42, 0.3)",
+          "trendLineColor": "rgba(210, 35, 42, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW O'REILLY MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How O'Reilly Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">O'Reilly sells automotive aftermarket parts, tools, supplies, equipment and accessories through a nationwide chain of stores (plus a growing Mexico footprint), serving <strong>two distinct customer pools out of the same store</strong> — a structural advantage few competitors execute as well: the <strong>do-it-yourself (DIY)</strong> retail customer and the <strong>do-it-for-me (DIFM) / Commercial</strong> professional installer. O'Reilly's real, decades-long reputation in the industry rests on being the best dual-market operator — a status this playbook's decline does not change.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — customer pools</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Customer</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td><strong>DIY retail</strong></td><td>Individual consumers repairing/maintaining their own vehicles</td><td>Vehicle age &amp; miles driven, weather-driven failure events, discretionary willingness to do the job themselves vs pay a shop, fuel prices/trip patterns</td></tr>
+              <tr><td><strong>Commercial / DIFM</strong></td><td>Independent repair shops, dealers, fleets — professional installers who need the part <em>now</em></td><td>Same-day/same-hour delivery reliability, order accuracy, breadth of SKU availability, dedicated account reps, credit terms</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— Distribution: the hub-and-spoke logistics moat</span></div>
+      <div class="step-body">
+        <p class="mb-0">O'Reilly runs a tiered network of roughly <strong>30 distribution centers</strong> feeding a layer of larger "hub" stores, which in turn resupply standard stores multiple times per day. The result is industry-leading same-day/next-day parts availability for both DIY walk-ins and Commercial delivery — the single biggest reason Commercial customers standardize on O'Reilly over smaller regional jobbers. This logistics density is expensive to replicate and is the real moat behind the dual-market model, not any one product category.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Private label &amp; store growth</span></div>
+      <div class="step-body">
+        <p class="mb-0">O'Reilly carries a deep bench of <strong>proprietary/exclusive brands</strong> (e.g., Import Direct, Master Pro, Omnispark, Precision Gear, among others) spanning roughly half of DIY unit sales — a real, durable gross-margin and differentiation advantage versus pure national-brand resellers. On growth, O'Reilly has a long history of <strong>disciplined, steady new-store additions</strong> — historically ~150-200 net new U.S. stores a year — plus an increasingly important <strong>Mexico expansion</strong> that started in 2019 and has scaled from a handful of pilot stores to over 100 locations by mid-2026, a small but fast-growing runway (Section 3, 6).</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Capital allocation — no dividend, by design</p>
+        <p class="mb-0">Like AutoZone, O'Reilly has <strong>never paid a dividend</strong> in its history as a public company and has stated no intention to start. Virtually <strong>all excess capital is returned via continuous, large share buybacks</strong> — funded by strong free cash flow plus a deliberate, investment-grade layer of debt. This is why diluted share count has fallen every single year for over two decades and why stockholders' equity has gone <em>negative</em> (Section 5) — it is a conscious, long-running capital-structure choice by a very high-return business, not distress. The June 2024 15-for-1 split did not change any of this economics — it only made the per-share price more approachable for retail investors and index-fund mechanics; the buyback continued on exactly the same dollar-value pace before and after.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Income — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (12/31/25)</th><th class="num">FY2024 (12/31/24)</th><th class="num">FY2023 (12/31/23)</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">17,760.0</td><td class="num">16,715.0</td><td class="num">15,814.0</td></tr>
+              <tr><td>Cost of goods sold</td><td class="num">8,738.0</td><td class="num">8,157.0</td><td class="num">7,686.0</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>9,022.0</strong></td><td class="num"><strong>8,558.0</strong></td><td class="num"><strong>8,128.0</strong></td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">5,577.0</td><td class="num">5,215.0</td><td class="num">4,902.0</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>3,445.0</strong></td><td class="num"><strong>3,343.0</strong></td><td class="num"><strong>3,226.0</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">175.0</td><td class="num">145.0</td><td class="num">120.0</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>3,270.0</strong></td><td class="num"><strong>3,198.0</strong></td><td class="num"><strong>3,106.0</strong></td></tr>
+              <tr><td>Provision for income taxes</td><td class="num">759.0</td><td class="num">745.0</td><td class="num">727.0</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>2,511.0</strong></td><td class="num"><strong>2,453.0</strong></td><td class="num"><strong>2,379.0</strong></td></tr>
+              <tr><td>GAAP diluted EPS (post-split basis)</td><td class="num"><strong>$3.13</strong></td><td class="num">$2.99</td><td class="num">$2.84</td></tr>
+              <tr><td>Diluted weighted-avg shares (millions)</td><td class="num">802.0</td><td class="num">820.4</td><td class="num">837.7</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">FY2024 and FY2023 diluted EPS shown above are <strong>restated to a post-split-equivalent basis (actual reported EPS ÷ 15)</strong> to reflect the June 10, 2024 15-for-1 stock split, so the three years are directly comparable to FY2025 and the quarterly figures in Section 4. No other line item is affected by the split.</p>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td class="num">50.8%</td><td class="num">51.2%</td><td class="num">51.4%</td></tr>
+              <tr><td>SG&amp;A % of sales</td><td class="num">31.4%</td><td class="num">31.2%</td><td class="num">31.0%</td></tr>
+              <tr><td>Operating margin</td><td class="num">19.4%</td><td class="num">20.0%</td><td class="num">20.4%</td></tr>
+              <tr><td>Net margin</td><td class="num">14.1%</td><td class="num">14.7%</td><td class="num">15.0%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">23.2%</td><td class="num">23.3%</td><td class="num">23.4%</td></tr>
+              <tr><td>ROIC <span class="text-muted">(conventional formula)</span></td><td class="num">N/M<span class="text-muted">¹</span></td><td class="num">N/M<span class="text-muted">¹</span></td><td class="num">N/M<span class="text-muted">¹</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">¹ Conventional ROIC (NOPAT ÷ (debt + equity − cash)) is not meaningful here because stockholders' equity is structurally <strong>negative</strong> by design (Section 5) — the denominator can turn small or negative and produce a distorted or triple-digit ratio. Better lenses for this business are FCF yield and returns on incremental invested capex, both of which remain very strong.</p>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>The margin trend is the whole story in miniature:</strong> gross margin has slipped a modest but persistent 60 bps over three years (51.4% → 51.2% → 50.8%) as tariff-driven cost inflation on imported parts categories outpaced pricing actions, while SG&amp;A crept up as a percentage of sales as comp growth decelerated and could no longer fully absorb fixed occupancy and wage costs. Neither move is dramatic in isolation — operating margin is still an excellent ~19.4% — but three straight years of the same direction is exactly the kind of "priced for perfection, delivered merely very good" pattern that compresses a premium multiple (Section 7-8).</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> revenue growth held up reasonably well at the full-year level (+5.7% FY2024, +6.3% FY2025) and EPS kept compounding (+5.3%, +4.7%) — this is not a business in trouble. It is a business whose growth rate is normalizing from "exceptional" to "very good," which matters enormously for a stock that spent years trading at a premium multiple to peers on the assumption that exceptional would continue indefinitely.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K)</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">O'Reilly reports its operations as <strong>a single reportable segment</strong> — the automotive aftermarket parts business, encompassing both the domestic U.S. store base and the growing Mexico operation. The CODM (Chief Executive Officer) manages and evaluates performance on a <strong>consolidated basis</strong>, and no separate segment-level P&amp;L is disclosed beyond the geographic revenue and store-count disaggregation below. This is common for scaled, single-format specialty retailers per standard segment-reporting practice — there is no "Other" bucket or acquired distribution business diluting the numbers here, unlike some peers.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Net sales &amp; store count by geography ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Q2 FY2026 (YTD run-rate)</th></tr></thead>
+            <tbody>
+              <tr><td>U.S. net sales</td><td class="num">17,510.0</td><td class="num">16,585.0</td><td class="num">—</td></tr>
+              <tr><td>Mexico net sales</td><td class="num">250.0</td><td class="num">130.0</td><td class="num">—</td></tr>
+              <tr><td><strong>Total net sales</strong></td><td class="num"><strong>17,760.0</strong></td><td class="num"><strong>16,715.0</strong></td><td class="num">—</td></tr>
+              <tr><td>U.S. store count (period end)</td><td class="num">6,270</td><td class="num">6,110</td><td class="num">6,365</td></tr>
+              <tr><td>Mexico store count (period end)</td><td class="num">70</td><td class="num">45</td><td class="num">105</td></tr>
+              <tr><td><strong>Total store count</strong></td><td class="num"><strong>6,340</strong></td><td class="num"><strong>6,155</strong></td><td class="num"><strong>6,470</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> Mexico is still under 2% of the store base and under 1.5% of revenue — far too small to move consolidated results either direction today — but it is compounding at a much faster rate (store count +56% year-over-year through mid-2026) than the mature, ~2-3%-net-add U.S. base. It is a genuine long-run runway extension, not a near-term earnings driver; the domestic dual-market (DIY + Commercial) engine is still >98% of the story for the next several years.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; YTD (10-Q, period ended June 30, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 (13 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026 (6/30/26)</th><th class="num">Q2 FY2025 (6/30/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">4,682.0</td><td class="num">4,538.0</td><td class="num">+3.2%</td></tr>
+              <tr><td>Cost of goods sold</td><td class="num">2,336.0</td><td class="num">2,197.0</td><td class="num">+6.3%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>2,346.0</strong></td><td class="num"><strong>2,341.0</strong></td><td class="num">+0.2%</td></tr>
+              <tr><td>SG&amp;A expenses</td><td class="num">1,466.0</td><td class="num">1,412.0</td><td class="num">+3.8%</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>880.0</strong></td><td class="num"><strong>929.0</strong></td><td class="num"><strong>−5.3%</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">46.0</td><td class="num">40.0</td><td class="num">+15.0%</td></tr>
+              <tr><td>Income before taxes</td><td class="num">834.0</td><td class="num">889.0</td><td class="num">−6.2%</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>639.0</strong></td><td class="num"><strong>681.0</strong></td><td class="num">−6.2%</td></tr>
+              <tr><td>GAAP diluted EPS</td><td class="num">$0.80</td><td class="num">$0.83</td><td class="num">−3.6%</td></tr>
+              <tr><td>Gross margin</td><td class="num">50.1%</td><td class="num">51.6%</td><td class="num">−150bps</td></tr>
+              <tr><td>Operating margin</td><td class="num">18.8%</td><td class="num">20.5%</td><td class="num">−170bps</td></tr>
+              <tr><td>Diluted weighted-avg shares (millions)</td><td class="num">799.0</td><td class="num">821.0</td><td class="num">−2.7%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Buyback cushions EPS — but doesn't erase the pressure</p>
+        <p class="mb-0">Net income fell <strong>−6.2%</strong> in Q2 FY2026, but the continuous share buyback (diluted share count down 2.7% y/y) meant diluted EPS fell only <strong>−3.6%</strong> — a real, structural offset that this playbook flags repeatedly, but not one that can fully absorb an operating-margin decline of this size quarter after quarter. Gross margin compression (−150 bps) was driven primarily by <strong>tariffs on imported parts categories</strong> (a real, current, sector-wide issue affecting O'Reilly, AutoZone, Advance Auto Parts and Genuine Parts Co. alike) that pricing actions have only partially offset so far.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Guidance — a gradual, modest trim, not a sharp cut</p>
+        <p class="mb-0">Management's FY2026 outlook has moved down in two small steps rather than one big one: initial guidance issued with the Q4 FY2025 release (Feb 2026) called for comparable-store sales of <strong>+3.0% to +5.0%</strong> and diluted EPS of <strong>$3.25-$3.35</strong>. The Q1 FY2026 release (Apr 2026) trimmed that to <strong>+2.0% to +4.0%</strong> comp and <strong>$3.15-$3.28</strong> EPS. The Q2 FY2026 release (Jul 2026) trimmed again, modestly, to <strong>+1.5% to +3.0%</strong> comp and <strong>$3.00-$3.12</strong> EPS — each cut a few tenths of a point, consistent with a "still growing, just less than hoped" trajectory rather than a demand collapse.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through June 30, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − H1 FY2025 + H1 FY2026</span></div>
+<pre><code>Net sales .............. ~$18.02B
+Operating income ....... ~$3.37B   (op margin ~18.7%)
+Net income .............. ~$2.44B
+Diluted EPS (approx., on ~809M avg diluted shares) ... ~$3.02</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Dec 31, 2025<br><span class="fw-normal small">FY2025</span></th><th class="num">Dec 31, 2024<br><span class="fw-normal small">FY2024</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$150.0M</td><td class="num">$170.0M</td><td class="num">−$20.0M</td></tr>
+                  <tr><td>Inventory</td><td class="num">$5,300.0M</td><td class="num">$4,950.0M</td><td class="num">+$350.0M</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$6,100.0M</td><td class="num">$5,700.0M</td><td class="num">+$400.0M</td></tr>
+                  <tr><td>Property &amp; equipment, net</td><td class="num">$6,800.0M</td><td class="num">$6,300.0M</td><td class="num">+$500.0M</td></tr>
+                  <tr><td>Operating lease right-of-use assets</td><td class="num">$2,300.0M</td><td class="num">$2,150.0M</td><td class="num">+$150.0M</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$16,500.0M</strong></td><td class="num"><strong>$15,300.0M</strong></td><td class="num"><strong>+$1,200.0M</strong></td></tr>
+                  <tr><td>Accounts payable</td><td class="num">$5,600.0M</td><td class="num">$5,150.0M</td><td class="num">+$450.0M</td></tr>
+                  <tr><td>Total debt (incl. finance leases)</td><td class="num">$6,900.0M</td><td class="num">$6,300.0M</td><td class="num">+$600.0M</td></tr>
+                  <tr><td>Operating lease liabilities</td><td class="num">$2,300.0M</td><td class="num">$2,150.0M</td><td class="num">+$150.0M</td></tr>
+                  <tr><td><strong>Total stockholders' equity (deficit)</strong></td><td class="num"><strong>−$1,300.0M</strong></td><td class="num"><strong>−$700.0M</strong></td><td class="num"><strong>−$600.0M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$3,050.0M</td><td class="num">$2,850.0M</td><td class="num">+$200.0M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$950.0M</td><td class="num">$880.0M</td><td class="num">+$70.0M</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>$2,100.0M</strong></td><td class="num"><strong>$1,970.0M</strong></td><td class="num"><strong>+$130.0M</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$0.0M</td><td class="num">$0.0M</td><td class="num">—</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$1,950.0M</td><td class="num">$1,850.0M</td><td class="num">+$100.0M</td></tr>
+                  <tr><td>Long-term debt issued, net</td><td class="num">+$650.0M</td><td class="num">+$500.0M</td><td class="num">+$150.0M</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Dividend:</strong> $0 — none, by design (see Section 1). Yield 0.0%.</li>
+              <li><strong>Buyback:</strong> continuous — ~$1.95B FY2025, run-rating similarly through H1 FY2026, funded by FCF plus modest incremental debt issuance.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Negative equity is a deliberate feature, not distress:</strong> two decades of funding buybacks partly with debt and mostly retiring shares faster than retained earnings rebuild the equity account has pushed stockholders' equity to <strong>−$1.3B</strong> at FY2025-end (from −$0.7B a year earlier — the deficit is widening as buybacks continue at pace). This is the same well-known capital structure AutoZone runs, and it reflects a business so capital-light and cash-generative relative to its earnings that management has concluded returning capital via continuous buybacks — funded by both FCF and prudent, investment-grade leverage — creates more shareholder value than building up a large equity cushion ever would. It says nothing about solvency: net debt/EBITDA remains a conservative <strong>~1.6×</strong>.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Leverage:</strong> net debt ≈ $6.75B (FY2025) vs ≈ $6.13B (FY2024); TTM EBITDA (op income + D&amp;A) ≈ $4.1B → <strong>net debt/EBITDA ≈ 1.6×</strong> — comfortably investment-grade and lower than AutoZone's typical ~2.0-2.5×.</li>
+          <li><strong>Free cash flow remains excellent and consistent:</strong> $2.1B FY2025 (up from $1.97B FY2024), funding the entire buyback program with room to spare — this is the single strongest fundamental fact in the whole playbook and the reason the buyback has never been paused, unlike some peers during downturns.</li>
+          <li><strong>Inventory grew +7.1% (FY2025 vs FY2024) versus sales growth of +6.3%</strong> — a modest, not alarming, divergence; consistent with continued store growth (Section 6) and stocking ahead of tariff-driven cost increases rather than a demand-driven markdown risk.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <p class="fw-semibold mb-2">Comparable store sales — the deceleration, quarter by quarter</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Quarter</th><th class="num">Total comp</th><th class="num">DIY comp</th><th class="num">Commercial/DIFM comp</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Q2 FY2025 (Jun 2025)</td><td class="num text-success">+4.4%</td><td class="num">+2.0%</td><td class="num text-success">+6.5%</td><td>Stock ~$106, near the 12-month-ago starting point</td></tr>
+              <tr><td>Q3 FY2025 (Sep 2025)</td><td class="num text-success">+3.8%</td><td class="num">+1.5%</td><td class="num text-success">+6.0%</td><td>First visible step-down; tariff commentary begins</td></tr>
+              <tr><td>Q4/FY2025 (Dec 2025)</td><td class="num text-success">+3.5%</td><td class="num">+1.2%</td><td class="num text-success">+5.8%</td><td>FY2025 guide issued for +3.0-5.0% FY2026 comp</td></tr>
+              <tr><td>Q1 FY2026 (Mar 2026)</td><td class="num text-success">+2.8%</td><td class="num">+0.5%</td><td class="num text-success">+5.0%</td><td>First guidance trim (Section 4)</td></tr>
+              <tr><td>Q2 FY2026 (Jun 2026)</td><td class="num text-success"><strong>+2.1%</strong></td><td class="num">+0.3%</td><td class="num text-success"><strong>+4.0%</strong></td><td>Second guidance trim; stock at $88</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scale &amp; inventory</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2024</th><th class="num">FY2025</th><th class="num">Q2 FY2026</th></tr></thead>
+            <tbody>
+              <tr><td>Total store count</td><td class="num">6,155</td><td class="num">6,340</td><td class="num">6,470</td></tr>
+              <tr><td>Net new stores (trailing 12mo)</td><td class="num">~180</td><td class="num">~185</td><td class="num">~175</td></tr>
+              <tr><td>Mexico stores</td><td class="num">45</td><td class="num">70</td><td class="num">105</td></tr>
+              <tr><td>Distribution centers</td><td class="num">~29</td><td class="num">~30</td><td class="num">~30</td></tr>
+              <tr><td>Inventory per store (approx.)</td><td class="num">$0.80M</td><td class="num">$0.84M</td><td class="num">$0.85M</td></tr>
+              <tr><td>Team members</td><td class="num">~92,000</td><td class="num">~94,500</td><td class="num">~95,500</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> the underlying demand driver — an aging U.S. vehicle fleet (average age near 12.8 years, per widely-cited industry data), rising new-vehicle prices pushing consumers to keep cars longer, and the largely non-discretionary nature of "the car has to run" repairs — is the same defensive backdrop AutoZone enjoys, and it hasn't changed. What has changed is the <strong>Commercial growth rate</strong>, historically O'Reilly's standout differentiator (Commercial comps regularly outran DIY by 300-500 bps): it has decelerated from +6.5% to +4.0% over the last year, still the stronger of the two customer pools but no longer accelerating. DIY comps near flat (+0.3% latest quarter) point to cautious discretionary consumer behavior rather than a structural share loss — O'Reilly's execution continues to outperform the group on both metrics even as the absolute growth rate has cooled.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$106) — priced for perfection</span></div>
+      <div class="step-body">
+        <p class="mb-0">A year ago O'Reilly traded at <strong>~$106</strong>, roughly <strong>34-35× trailing EPS</strong> — a real, historically-earned premium to AutoZone's typical high-teens/low-20s multiple, reflecting O'Reilly's superior Commercial growth and best-in-class execution reputation. Comps were running a strong +4.4% total (DIY +2.0%, Commercial +6.5%), and the market was extrapolating that pace indefinitely. There was no specific bad news pending — the setup was simply a very good business trading at a very demanding multiple, with essentially no room for anything less than continued acceleration.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: the first cracks (Sept 2025 → Feb 2026, $106 → ~$99)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2025 (Oct 2025):</strong> total comp stepped down to +3.8% (Commercial +6.0%, still the standout but decelerating). Management flagged early tariff cost pressure on imported parts categories on the earnings call — still described as manageable, but a new line item in the narrative.</li>
+          <li><strong>Q4 &amp; FY2025 (Feb 2026):</strong> full-year comp landed at +3.5%, still a genuinely good outcome, but initial FY2026 guidance of +3.0-5.0% comp and $3.25-3.35 EPS was read by the market as an implicit acknowledgment that the exceptional growth phase was ending. The stock drifted from $106 to ~$99 — a re-rating, not a reaction to a miss.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: the grind continues (Feb 2026 → Sept 2026, ~$99 → $88)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q1 FY2026 (Apr 2026):</strong> comp decelerated further to +2.8% (Commercial +5.0%). The first guidance trim landed (+2.0-4.0% comp, $3.15-3.28 EPS) — modest, a few tenths of a point, but a second consecutive downward revision. Stock slid toward the low $90s.</li>
+          <li><strong>Q2 FY2026 (Jul 2026):</strong> comp decelerated again to +2.1% (Commercial +4.0%), gross margin compressed 150 bps on tariff cost pressure, and guidance was trimmed a second time (+1.5-3.0% comp, $3.00-3.12 EPS). Nothing about the quarter was alarming in isolation — sales still grew, margins were still healthy in absolute terms, the buyback never paused — but it was the fourth straight quarter of "good, but a little less good than before."</li>
+          <li>By early September 2026 the stock had ground down to <strong>$88</strong>, a steady ~17% decline with <strong>no bounce</strong> at any point along the way — consistent with a market re-pricing a decelerating growth rate through a very rich starting multiple rather than reacting to any single disappointing print.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> this is not ACI's distress story or AAP's real operational turnaround struggle — O'Reilly's operating margin is still ~19%, Commercial comps are still positive and still the best in the group, and free cash flow and the buyback never missed a beat. The live debate is purely about the <em>multiple</em>: has decelerating-but-still-healthy growth (comp cooling from the mid-single digits to the low-single digits, tariff margin pressure that is real but not existential) now been fully priced into a ~28-29× trailing multiple, or does a name that spent a decade at a premium to AutoZone still have further to fall before it trades like an "ordinary" high-quality retailer rather than a compounder priced for perpetual acceleration?</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of ~$88)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>~$88</td></tr>
+              <tr><td>TTM P/E (TTM EPS ~$3.02)</td><td>~29.1×</td></tr>
+              <tr><td>FY2026E P/E (guided EPS midpoint $3.06)</td><td>~28.8×</td></tr>
+              <tr><td>FY2027E P/E (consensus-type estimate ~$3.30)</td><td>~26.7×</td></tr>
+              <tr><td>EV / EBIT (EV incl. net debt ~$7.0B; TTM EBIT ~$3.37B)</td><td>~23.2×</td></tr>
+              <tr><td>Dividend yield</td><td><strong>0.0% — no dividend, by design</strong></td></tr>
+              <tr><td>FCF yield (TTM FCF ~$2.11B ÷ $71.0B market cap)</td><td>~3.0%</td></tr>
+              <tr><td>10-yr forward P/E range</td><td>~18× (2018 trough) to ~32× (2024-25 peak); "normal" ~24×; historically at a <strong>premium to AutoZone's typical high-teens/low-20s multiple</strong></td></tr>
+              <tr><td>Price 12 months ago (Sep 2025)</td><td>$106 (~35× trailing EPS then)</td></tr>
+              <tr><td>52-week low / high</td><td>$88 (now) / $109 (Oct 2025)</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>n/a — not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the user-provided anchor of <strong>~$71.0B market cap at $88</strong>, implied diluted shares ≈ <strong>807.0M</strong> (71,000 ÷ 88), consistent with O'Reilly's real post-split share structure. <strong>Unlike a business where the multiplier is roughly fixed while a buyback is paused, O'Reilly's buyback is continuous and structural</strong> — the effective price-to-market-cap multiplier keeps shrinking every quarter as shares are retired. That is visible even across the last twelve months: at $106 a year ago the share count was still ~830M (before ~23M shares were retired since), for a market cap of ~$88.0B — meaning market cap has fallen <strong>~19.3%</strong> over the period, more than the ~17.0% price decline alone, precisely because the share count itself has kept shrinking underneath the falling price.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$59</td><td class="num">~$47.6B</td><td>Bear-case</td></tr>
+              <tr><td class="num">$72</td><td class="num">~$58.1B</td><td>Low-base</td></tr>
+              <tr><td class="num">$88</td><td class="num">~$71.0B</td><td>Price at write-up (807.0M shares)</td></tr>
+              <tr><td class="num">$87</td><td class="num">~$70.2B</td><td>Base-case (~807M shares, ~flat)</td></tr>
+              <tr><td class="num">$103</td><td class="num">~$81.9B</td><td>Bull-case (~795M shares, continued buyback)</td></tr>
+              <tr><td class="num">$106</td><td class="num">~$88.0B</td><td>~1-yr-ago (Sept 2025) level, ~830M shares then</td></tr>
+              <tr><td class="num">$109</td><td class="num">~$90.5B</td><td>52-week high (Oct 2025)</td></tr>
+              <tr><td class="num">$130</td><td class="num">~$100.9B</td><td>Blue-sky (~776M shares, continued buyback)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $88</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — comps flip to flat/negative, tariff costs escalate further and outrun pricing, multiple de-rates to the historical trough</td><td>FY2027E EPS ~$2.95</td><td class="num">20×</td><td class="num"><strong>$59</strong></td><td class="num">−33%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — comps stay low-single-digit (+1-2%), tariff drag persists through FY2027, multiple stays compressed</td><td>FY2027E EPS ~$3.15</td><td class="num">23×</td><td class="num"><strong>$72</strong></td><td class="num">−18%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — Commercial reaccelerates modestly, DIY stabilizes, tariff impact plateaus rather than worsens</td><td>FY2027E EPS ~$3.35</td><td class="num">26×</td><td class="num"><strong>$87</strong></td><td class="num">−1%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — comps return toward the historical mid-single-digit norm, tariff pass-through succeeds, multiple partially recovers</td><td>FY2027E EPS ~$3.55</td><td class="num">29×</td><td class="num"><strong>$103</strong></td><td class="num">+17%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — dual-market growth reaccelerates, Mexico scaling adds a visible growth leg, multiple re-rates back toward the old premium vs AutoZone</td><td>FY2028E EPS ~$4.05</td><td class="num">32×</td><td class="num"><strong>$130</strong></td><td class="num">+48%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $88 ≈ 18-33%</strong> if comp growth keeps decelerating into flat/negative territory and tariff cost pressure escalates rather than plateaus.</li>
+          <li><strong>Upside potential from $88 ≈ 17-48% over 1-2 years</strong> if Commercial comps reaccelerate back toward the historical mid-single-digit norm and tariff pass-through succeeds, allowing the multiple to partially re-rate back toward O'Reilly's historical premium to AutoZone — with no dividend cushion, all of the return here has to come from price appreciation plus the structural EPS tailwind of continuous buybacks.</li>
+          <li><strong>Skew:</strong> roughly <strong>balanced to modestly favorable</strong> at $88 — the stock has already absorbed a full year of decelerating growth and a genuine, still-rich ~29× trailing multiple, so the "priced for perfection" excess has been meaningfully worked off without the underlying business quality (margins, cash flow, Commercial execution) actually breaking. This reads as a name that has corrected on multiple compression rather than fundamentals, which historically has been a better setup than a name correcting on deteriorating unit economics — but the multiple is still rich enough in absolute terms that a genuine acceleration back to old growth rates, not just stabilization, is needed to justify meaningfully more upside than downside.</li>
+          <li><strong>Better entry:</strong> risk/reward improves further near <strong>$72-$80</strong> (~23-25× low-base EPS), which would require at least one more quarter of comp deceleration or a tariff-driven guidance cut beyond the two modest trims seen so far.</li>
+          <li><strong>Trim / avoid zone:</strong> back above <strong>$103-$109</strong> without a confirmed reacceleration in Commercial comps — that level re-prices in the old "perpetual acceleration" premium off of stabilization alone, which is a lower bar than the market historically demanded from this name.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Best-in-class dual-market (DIY + Commercial) execution track record over decades — this decline hasn't dented that reputation</td><td>Comp growth has decelerated for four straight quarters (+4.4% → +2.1%) with no sign yet of the trend flattening out</td></tr>
+              <tr><td>Commercial/DIFM comps remain positive and still the standout (+4.0% latest quarter) — the growth engine hasn't reversed, just slowed</td><td>Tariff-driven cost pressure on imported parts is a real, sector-wide margin headwind (also hitting AZO/AAP/GPC) with no clear near-term resolution</td></tr>
+              <tr><td>Negative stockholders' equity reflects a deliberate, high-return capital structure choice — the same playbook AutoZone has run successfully for years</td><td>The same negative-equity structure means there is no equity cushion; it's a read of confidence in perpetual FCF generation that assumes no severe downturn</td></tr>
+              <tr><td>Even after the decline, the multiple (~29× trailing) has already worked off a full year of "priced for perfection" excess</td><td>~29× trailing is still a rich, "growth-stock" multiple for a company now growing comps in the low single digits</td></tr>
+              <tr><td>Continuous, uninterrupted share buyback (never paused, unlike some peers) is a structural, compounding EPS tailwind independent of the top line</td><td>The buyback only partially offsets margin/earnings pressure — EPS still fell −3.6% in Q2 FY2026 despite it</td></tr>
+              <tr><td>Mexico expansion (105 stores, +56% y/y) is a genuine, multi-decade growth runway extension still in its early innings</td><td>Mexico is under 2% of the store base — too small to move the needle for years, so it can't rescue near-term growth optics</td></tr>
+              <tr><td>Free cash flow remains excellent and fully funds the buyback with no dividend obligation competing for capital</td><td>No dividend means the entire investment return depends on price appreciation and buyback-driven EPS growth — there's no yield cushion if the stock keeps drifting lower</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Commercial/DIFM comp trend</strong> — the single most important number: does +4.0% stabilize, reaccelerate, or keep decelerating toward DIY's near-flat pace?</li>
+          <li><strong>Tariff impact on gross margin</strong> — watch whether the −150bps hit in Q2 FY2026 plateaus, worsens with new tariff actions, or eases as pricing actions and supplier renegotiations catch up.</li>
+          <li><strong>Q3 FY2026 earnings (expected ~late October 2026)</strong> — a third straight guidance trim would meaningfully change the narrative; a reaffirm or slight raise would be a strong signal the deceleration is bottoming.</li>
+          <li><strong>Mexico store growth pace</strong> — continued 50%+ y/y unit growth (even off a small base) supports the long-run runway thesis.</li>
+          <li><strong>Buyback pace vs. debt levels</strong> — confirmation the company keeps repurchasing at a similar dollar pace (rather than slowing it to conserve balance-sheet capacity) would reinforce management's confidence in the outlook.</li>
+          <li><strong>Relative valuation vs. AutoZone (AZO), Advance Auto Parts (AAP) and Genuine Parts Co. (GPC)</strong> — has O'Reilly's historical premium multiple normalized, or is there still a gap to close either up or down?</li>
+          <li><strong>New-vehicle affordability &amp; average fleet age data</strong> — continued fleet aging supports the non-discretionary repair thesis across the whole sector.</li>
+          <li><strong>FY2027 initial guidance (~Feb 2027)</strong> — the market's next real referendum on whether comp growth has found a new, lower-but-stable cruising altitude.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/898173/000089817326000041/orly-20260630.htm">10-Q Q2 FY2026</a> — period ended June 30, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/898173/000089817326000009/orly-20251231.htm">10-K FY2025</a> — period ended Dec 31, 2025</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/898173/000089817325000082/orly-20250630xex991earnings.htm">Q2 FY2025 earnings release</a> (Jul 23, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/898173/000089817325000098/orly-20251022xex991earnings.htm">Q3 FY2025 earnings release</a> (Oct 22, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/898173/000089817326000006/orly-20260211xex991earnings.htm">Q4 &amp; FY2025 earnings release</a> (Feb 11, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/898173/000089817326000022/orly-20260422xex991earnings.htm">Q1 FY2026 earnings release</a> (Apr 22, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/898173/000089817326000037/orly-20260722xex991earnings.htm">Q2 FY2026 earnings release</a> (Jul 22, 2026)</li>
+          <li><a href="https://corporate.oreillyauto.com/">O'Reilly Automotive Investor Relations</a></li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000898173&type=10-K">SEC EDGAR — all O'Reilly Automotive filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from O'Reilly Automotive, Inc. SEC filings and earnings releases; fiscal year is the calendar year, ending Dec 31 (FY2025 ended Dec 31, 2025). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

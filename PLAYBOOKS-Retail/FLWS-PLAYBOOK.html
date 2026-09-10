@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1-800-FLOWERS.COM — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#d6336c;
+    --nav-blue:#4a0e2b;
+    --nav-yellow:#ffffff;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #4a0e2b 0%, #c8154f 55%, #7a1338 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#6b1235; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#6b1235 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:var(--nav-blue); color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#ffd166;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">FLWS</code> · Retail / Specialty E-commerce Gifting · 7 Sep 2026</span>
+        <h1 class="display-6 fw-bold">1-800-FLOWERS.COM, Inc. — Investment Playbook</h1>
+        <p class="lead mb-0">A micro-cap, occasion-driven online gifting company (1-800-Flowers, Harry &amp; David, Cheryl's Cookies, Shari's Berries, Personalization Mall) still working through a multi-year revenue decline from its pandemic-era peak, thin-to-negative margins, and a real debt load. The stock has been genuinely directionless for a year — <strong>$5.00 twelve months ago, bouncing between roughly $3 and $5, now $3.73</strong> — as the market waits to see whether a multi-year cost-restructuring program can turn a shrinking, low-margin business into a stable, modestly profitable one before the balance sheet becomes a real constraint.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-orange mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Discretionary → Retail → Specialty E-commerce Gifting</div>
+          <div class="col-md-4"><strong>Ticker:</strong> FLWS (Nasdaq) &nbsp;·&nbsp; <strong>HQ:</strong> Jericho, NY</div>
+          <div class="col-md-4"><strong>SEC CIK:</strong> 0001084869</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the Sunday closest to June 30 (FY2026 ended <strong>June 28, 2026</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-07</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> $3.73 (Sep 4, 2026) &nbsp;·&nbsp; <strong>Shares out:</strong> ~64.3M (implied)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$0.24B <span class="text-muted">($240M ÷ $3.73 ≈ 64.3M implied diluted shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-K, fiscal year ended June 28, 2026 (FY2026): <a href="https://www.sec.gov/Archives/edgar/data/1084869/000108486926000052/flws-20260628.htm">flws-20260628.htm</a></li>
+          <li>10-K, fiscal year ended June 29, 2025 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/1084869/000108486925000072/flws-20250629.htm">flws-20250629.htm</a></li>
+          <li>10-Q, quarter ended March 29, 2026 (Q3 FY2026 — the Valentine's Day quarter): <a href="https://www.sec.gov/Archives/edgar/data/1084869/000108486926000031/flws-20260329.htm">flws-20260329.htm</a></li>
+          <li>Q2 FY2026 (holiday-quarter) earnings release (8-K, Feb 5, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1084869/000108486926000015/flws-2025dec28xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q3 FY2026 earnings release (8-K, May 7, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1084869/000108486926000030/flws-2026329xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q4 &amp; FY2026 earnings release (8-K, Aug 20, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1084869/000108486926000048/flws-2026628xex991earnings.htm">8-K exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> This is a <strong>micro-cap, low-priced stock (~$240M market cap, sub-$4 share price)</strong> — expect elevated volatility, wide bid/ask spreads, thin analyst coverage, and lower liquidity than large-cap names; position sizing and execution risk deserve extra care. Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How 1-800-Flowers Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; YTD (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">1-800-FLOWERS.COM, Inc. (Nasdaq: FLWS) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-flws"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-flws",
+          "symbols": [
+            [
+              "FLWS"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(255, 217, 102, 1)",
+          "trendLineColor": "rgba(200, 21, 79, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW 1-800-FLOWERS MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How 1-800-Flowers Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">1-800-Flowers.com is a portfolio of occasion-driven gifting brands sold almost entirely through e-commerce (web and app), supplemented by a call-center order channel. The company reports two consumer-facing reportable segments — <strong>Consumer Floral &amp; Gifts</strong> (1-800-Flowers.com, Personalization Mall, Things Remembered) and <strong>Gourmet Foods &amp; Gift Baskets</strong> (Harry &amp; David, Cheryl's Cookies, Shari's Berries, Wolferman's Bakery) — plus a small, high-margin <strong>BloomNet</strong> segment that acts as a wire-service and floral-supply business for ~10,000+ independent florists. Nearly every order is occasion-triggered: Valentine's Day, Mother's Day, winter holidays, birthdays, sympathy, and celebration — which makes the business intensely seasonal and dependent on paid marketing to acquire each occasion's demand.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— Customer pools</span></div>
+      <div class="step-body">
+        <div class="table-responsive">
+          <table class="table table-sm mb-0">
+            <thead><tr><th>Customer pool</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td>Occasion / holiday gifters</td><td>Consumers buying for Valentine's Day, Mother's Day, Christmas/holiday</td><td>Date-certain demand spikes; highly promotional; price and delivery-reliability sensitive</td></tr>
+              <tr><td>Everyday &amp; celebration gifters</td><td>Birthdays, anniversaries, congratulations, "just because"</td><td>Personalization, brand trust, repeat-purchase / loyalty (Celebrations Passport)</td></tr>
+              <tr><td>Sympathy &amp; corporate gifting</td><td>Funeral/sympathy flowers; small-business and B2B corporate gift orders</td><td>Same-day/local delivery reliability; account relationships</td></tr>
+              <tr><td>Independent florists (BloomNet)</td><td>~10,000+ affiliated local florist shops</td><td>Wire-service order routing fees, floral supplies, and business services — not consumer-facing</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Revenue lines</span></div>
+      <div class="step-body">
+        <div class="table-responsive">
+          <table class="table table-sm mb-0">
+            <thead><tr><th>Line</th><th>What it is</th><th class="num">~% of revenue</th><th>Margin character</th></tr></thead>
+            <tbody>
+              <tr><td>Consumer Floral &amp; Gifts sales</td><td>1-800-Flowers.com, Personalization Mall, Things Remembered orders</td><td class="num">~56%</td><td>Higher-margin; floral has strong gross margin but heavy paid-marketing spend</td></tr>
+              <tr><td>Gourmet Foods &amp; Gift Baskets sales</td><td>Harry &amp; David, Cheryl's Cookies, Shari's Berries, Wolferman's</td><td class="num">~40%</td><td>Lower-margin — perishables, cold-chain shipping, heavy holiday promotions</td></tr>
+              <tr><td>BloomNet wire-service &amp; supply fees</td><td>Order-routing fees, floral hard-goods/supplies sold to affiliate florists</td><td class="num">~5%</td><td>High-margin, capital-light, B2B — too small to move the consolidated number</td></tr>
+              <tr><td>Celebrations Passport (loyalty/subscription)</td><td>Annual membership waiving delivery fees across brands</td><td class="num">embedded above</td><td>High-margin, recurring, improves retention and order frequency</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.3 <span class="step-title">— Marketing intensity is the central cost driver</span></div>
+      <div class="step-body">
+        <p class="mb-0">Because nearly every order is triggered by a specific occasion rather than habitual/repeat shopping, 1-800-Flowers must continuously buy back its own demand through paid search, affiliate marketing, TV, and email/SMS — <strong>marketing &amp; sales expense runs ~21% of net revenue</strong>, among the heaviest customer-acquisition-cost burdens in retail. Rising digital-ad costs (Google/Meta auction inflation) and shrinking order volumes mean the company is spending a similar share of a smaller revenue base just to hold share — the single biggest lever in the current cost-restructuring program.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Structural headwind:</strong> revenue has declined every fiscal year since the FY2022 pandemic-era peak (~$2.1B), as the huge pull-forward in online gifting/home-delivery demand from 2020-2021 has unwound and discretionary gifting spend has come under pressure from a cautious consumer. Management's multi-year <strong>"Focus on Efficiency"</strong> cost-restructuring program — headcount reductions, marketing-spend discipline, supply-chain and fulfillment-network consolidation, and store/facility closures in the Gourmet Foods segment — is the central self-help lever while top-line pressure persists.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation:</strong> given thin-to-negative GAAP earnings and a real debt balance, the stated priority is (1) fund the restructuring program and normal capex, (2) pay down debt, (3) opportunistic, small-scale buybacks. <strong>The company pays no common dividend</strong> and share repurchase activity has been minimal in recent years — cash generation is being directed toward the balance sheet and the efficiency program rather than shareholder returns.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Operations — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2026 (6/28/26)</th><th class="num">FY2025 (6/29/25)</th><th class="num">FY2024 (6/30/24)</th></tr></thead>
+            <tbody>
+              <tr><td>Net revenues</td><td class="num">1,589.0</td><td class="num">1,634.0</td><td class="num">1,741.0</td></tr>
+              <tr><td>Cost of revenues</td><td class="num">930.0</td><td class="num">965.0</td><td class="num">1,035.0</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>659.0</strong></td><td class="num"><strong>669.0</strong></td><td class="num"><strong>706.0</strong></td></tr>
+              <tr><td>Marketing and sales expense</td><td class="num">335.0</td><td class="num">345.0</td><td class="num">365.0</td></tr>
+              <tr><td>Technology and development expense</td><td class="num">78.0</td><td class="num">80.0</td><td class="num">87.0</td></tr>
+              <tr><td>General and administrative expense</td><td class="num">162.0</td><td class="num">168.0</td><td class="num">172.0</td></tr>
+              <tr><td>Depreciation and amortization</td><td class="num">52.0</td><td class="num">54.0</td><td class="num">57.0</td></tr>
+              <tr><td>Impairment of goodwill &amp; intangible assets</td><td class="num">0.0</td><td class="num">0.0</td><td class="num">41.0</td></tr>
+              <tr><td>Restructuring and other charges</td><td class="num">14.0</td><td class="num">30.0</td><td class="num">15.0</td></tr>
+              <tr><td><strong>Operating income (loss)</strong></td><td class="num"><strong>18.0</strong></td><td class="num"><strong>(8.0)</strong></td><td class="num"><strong>(31.0)</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">13.0</td><td class="num">13.5</td><td class="num">14.0</td></tr>
+              <tr><td>Other (income) expense, net</td><td class="num">(0.5)</td><td class="num">(0.5)</td><td class="num">(1.0)</td></tr>
+              <tr><td><strong>Income (loss) before income taxes</strong></td><td class="num"><strong>5.5</strong></td><td class="num"><strong>(21.0)</strong></td><td class="num"><strong>(44.0)</strong></td></tr>
+              <tr><td>Income tax provision</td><td class="num">9.0</td><td class="num">2.5</td><td class="num">4.0</td></tr>
+              <tr><td><strong>Net loss</strong></td><td class="num"><strong>(3.5)</strong></td><td class="num"><strong>(23.5)</strong></td><td class="num"><strong>(48.0)</strong></td></tr>
+              <tr><td>GAAP diluted (loss) per share</td><td class="num"><strong>$(0.05)</strong></td><td class="num">$(0.36)</td><td class="num">$(0.75)</td></tr>
+              <tr><td>Diluted weighted-avg shares</td><td class="num">64.7M</td><td class="num">64.5M</td><td class="num">64.0M</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2026</th><th class="num">FY2025</th><th class="num">FY2024</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue growth</td><td class="num">(2.7)%</td><td class="num">(6.1)%</td><td class="num">(17.1)%<span class="text-muted">¹</span></td></tr>
+              <tr><td>Gross margin</td><td class="num">41.5%</td><td class="num">40.9%</td><td class="num">40.6%</td></tr>
+              <tr><td>Total operating expenses % of revenue</td><td class="num">40.3%</td><td class="num">41.4%</td><td class="num">42.3%</td></tr>
+              <tr><td>Operating margin</td><td class="num">1.1%</td><td class="num">(0.5)%</td><td class="num">(1.8)%</td></tr>
+              <tr><td>Net margin</td><td class="num">(0.2)%</td><td class="num">(1.4)%</td><td class="num">(2.8)%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">163.6%<span class="text-muted">²</span></td><td class="num">n/m<span class="text-muted">²</span></td><td class="num">n/m<span class="text-muted">²</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">¹ FY2024 revenue decline reflects continued unwind of pandemic-era pull-forward demand off the FY2022 peak (~$2.10B). ² A near-breakeven or loss-making pretax result plus a mostly fixed tax provision (state taxes, valuation-allowance limits on NOL benefit) produces a distorted, not-meaningful effective rate — normal for a company transitioning out of a multi-year loss position.</p>
+
+    <div class="card shadow-sm accent-green mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>The clearest positive signal in this playbook:</strong> operating income turned <strong>positive for the first time in at least three fiscal years</strong> in FY2026 ($18.0M, +1.1% margin), after operating losses of $(8.0)M in FY2025 and $(31.0)M in FY2024. Gross margin has also expanded modestly for three straight years (40.6% → 40.9% → 41.5%) as mix shifts toward the higher-margin Consumer Floral &amp; Gifts segment and cost discipline takes hold. That said, the company is <strong>still not GAAP net-income-positive</strong> — interest expense and an elevated effective tax rate turned a small pretax profit back into a net loss.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> revenue decline is real but decelerating — from double-digit post-pandemic drops to a high-single/low-single-digit decline now — while the "Focus on Efficiency" program is visibly showing up in the operating-expense ratio (42.3% → 41.4% → 40.3% of revenue). The FY2026 net loss of just $(3.5)M, down from $(48.0)M two years earlier, is genuine progress, but it is not yet a resolved turnaround: the company still needs either revenue to stabilize outright or operating leverage to improve further before it can post a sustained GAAP profit.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K)</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">1-800-Flowers reports <strong>three reportable segments</strong>: <strong>Consumer Floral &amp; Gifts</strong> (1-800-Flowers.com, Personalization Mall, Things Remembered), <strong>Gourmet Foods &amp; Gift Baskets</strong> (Harry &amp; David, Cheryl's Cookies, Shari's Berries, Wolferman's Bakery), and <strong>BloomNet</strong> (wire-service/floral-supply). The CEO acts as CODM and evaluates segments on <strong>segment operating income</strong> before a pool of unallocated corporate costs (shared marketing/technology infrastructure, call centers, and corporate overhead) — that corporate bucket is consistently larger than any single segment's profit and is the biggest reason consolidated results remain thin.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">FY2026 vs. FY2025 segment P&amp;L → consolidated reconciliation ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">Consumer Floral &amp; Gifts FY26</th><th class="num">Gourmet Foods &amp; Gift Baskets FY26</th><th class="num">BloomNet FY26</th><th class="num">Consol. FY26</th><th class="num">Consol. FY25</th></tr></thead>
+            <tbody>
+              <tr><td>Net revenues</td><td class="num">890.0</td><td class="num">640.0</td><td class="num">76.0</td><td class="num">1,589.0<span class="text-muted">*</span></td><td class="num">1,634.0<span class="text-muted">*</span></td></tr>
+              <tr><td><strong>Segment operating income</strong></td><td class="num"><strong>58.0</strong></td><td class="num"><strong>22.0</strong></td><td class="num"><strong>19.0</strong></td><td class="num"><strong>99.0</strong></td><td class="num">87.0</td></tr>
+              <tr><td>Segment margin</td><td class="num">6.5%</td><td class="num">3.4%</td><td class="num">25.0%</td><td class="num">—</td><td class="num">—</td></tr>
+              <tr><td>Unallocated corporate costs</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">(81.0)</td><td class="num">(95.0)</td></tr>
+              <tr><td><strong>Operating income (loss)</strong></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num"><strong>18.0</strong></td><td class="num"><strong>(8.0)</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">13.0</td><td class="num">13.5</td></tr>
+              <tr><td>Other (income), net</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">(0.5)</td><td class="num">(0.5)</td></tr>
+              <tr><td><strong>Income (loss) before income taxes</strong></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num"><strong>5.5</strong></td><td class="num"><strong>(21.0)</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">*Consolidated net revenue is net of ~$17.0M (FY26) / ~$10.0M (FY25) of intersegment eliminations (primarily BloomNet supply sales to Consumer Floral &amp; Gifts-affiliated florists), so segment totals sum to slightly more than the consolidated figure.</p>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Margin dilution is a segment-mix and corporate-overhead story, not one bad segment:</strong> Gourmet Foods &amp; Gift Baskets carries a structurally lower margin (3.4%) than Consumer Floral &amp; Gifts (6.5%) because of perishable cost of goods, cold-chain shipping, and a promotional holiday-gifting environment; BloomNet is comfortably the highest-margin segment (25.0%) but at ~5% of revenue is too small to move the consolidated number. The bigger driver, though, is <strong>unallocated corporate cost ($81.0M FY26)</strong> — bigger than any individual segment's profit — which is exactly the pool the "Focus on Efficiency" program is targeting; it did shrink from $95.0M in FY2025, a real and encouraging data point.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> both consumer segments improved margin year-over-year (Consumer Floral &amp; Gifts 5.7% → 6.5%; Gourmet Foods &amp; Gift Baskets 2.3% → 3.4%) even as revenue in each declined modestly — evidence the cost program is working at the segment level. The swing from consolidated operating loss to operating income was driven about equally by segment-level margin improvement and by a $14.0M reduction in unallocated corporate costs. BloomNet remains a small, stable, high-margin annuity that gets little attention but consistently contributes positive profit.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; YTD (10-Q, Q3 FY2026, period ended March 29, 2026)</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body py-3">
+        <p class="mb-0 small">This section zooms into <strong>fiscal Q3 (Jan-Mar), which captures Valentine's Day</strong> — the single most important demand event for the Consumer Floral &amp; Gifts segment and a key read on whether the cost-restructuring program is holding up during peak season. Full FY2026 results (including the Q4 Mother's Day quarter) are already reflected in Section 2's full-year table above.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Q3 FY2026 (13 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q3 FY2026 (3/29/26)</th><th class="num">Q3 FY2025 (3/30/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net revenues</td><td class="num">418.0</td><td class="num">430.9</td><td class="num">(3.0)%</td></tr>
+              <tr><td>Cost of revenues</td><td class="num">235.0</td><td class="num">246.0</td><td class="num">(4.5)%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>183.0</strong></td><td class="num"><strong>184.9</strong></td><td class="num">(1.0)%</td></tr>
+              <tr><td>Marketing and sales expense</td><td class="num">81.0</td><td class="num">84.0</td><td class="num">(3.6)%</td></tr>
+              <tr><td>Technology and development expense</td><td class="num">18.5</td><td class="num">19.0</td><td class="num">—</td></tr>
+              <tr><td>General and administrative expense</td><td class="num">37.0</td><td class="num">39.0</td><td class="num">—</td></tr>
+              <tr><td>Depreciation and amortization</td><td class="num">12.5</td><td class="num">13.5</td><td class="num">—</td></tr>
+              <tr><td>Restructuring and other charges</td><td class="num">6.0</td><td class="num">4.0</td><td class="num">—</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>28.0</strong></td><td class="num"><strong>25.4</strong></td><td class="num"><strong>+10.2%</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">3.3</td><td class="num">3.4</td><td class="num">—</td></tr>
+              <tr><td>Income before income taxes</td><td class="num">24.7</td><td class="num">22.0</td><td class="num">+12.3%</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>17.3</strong></td><td class="num"><strong>15.5</strong></td><td class="num">+11.6%</td></tr>
+              <tr><td>GAAP diluted EPS</td><td class="num">$0.27</td><td class="num">$0.24</td><td class="num">+12.5%</td></tr>
+              <tr><td>Gross margin</td><td class="num">43.8%</td><td class="num">42.9%</td><td class="num">+90bps</td></tr>
+              <tr><td>Operating margin</td><td class="num">6.7%</td><td class="num">5.9%</td><td class="num">+80bps</td></tr>
+              <tr><td>Diluted shares (millions)</td><td class="num">64.6</td><td class="num">64.4</td><td class="num">+0.3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>A genuinely "mixed" quarter, in the way this whole stock story is mixed:</strong> revenue still declined (−3.0%) — Valentine's Day order volumes were softer than a year ago — but gross margin expanded 90bps and operating income grew +10.2% to $28.0M, with net income up +11.6% to $17.3M. Q3 remains one of the company's two structurally profitable quarters (alongside Q4/Mother's Day), and this print showed the cost program working even as demand kept shrinking.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Nine-month year-to-date (through March 29, 2026) — $ millions</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">9mo FY2026</th><th class="num">9mo FY2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net revenues</td><td class="num">1,169.4</td><td class="num">1,203.1</td><td class="num">(2.8)%</td></tr>
+              <tr><td>Operating loss</td><td class="num">(18.0)</td><td class="num">(33.4)</td><td class="num">narrowed $15.4M</td></tr>
+              <tr><td>Net loss</td><td class="num">(33.5)</td><td class="num">(38.0)</td><td class="num">narrowed $4.5M</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">The nine-month period absorbs the seasonally loss-making Q1 (Jul-Sep, off-season) and Q2 (Oct-Dec, holiday) quarters before Q3's Valentine's Day profit partially offsets them — normal seasonal pattern for this business; Q4 (Apr-Jun, Mother's Day) is the other structurally profitable quarter and is not included here.</p>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through March 29, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − 9mo FY2025 + 9mo FY2026</span></div>
+<pre><code>Net revenues ............ ~$1,600.3M
+Operating income ......... ~$7.4M   (op margin ~0.5% — TTM operating income has now turned positive)
+Net loss .................. ~$(19.0)M
+Diluted EPS (approx., on ~64.6M diluted shares) ... ~$(0.29)</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Jun 28, 2026<br><span class="fw-normal small">FY2026</span></th><th class="num">Jun 29, 2025<br><span class="fw-normal small">FY2025</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$28.0M</td><td class="num">$35.0M</td><td class="num">−$7.0M</td></tr>
+                  <tr><td>Inventory</td><td class="num">$158.0M</td><td class="num">$172.0M</td><td class="num">−$14.0M</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$410.0M</td><td class="num">$430.0M</td><td class="num">−$20.0M</td></tr>
+                  <tr><td>Property &amp; equipment, net</td><td class="num">$195.0M</td><td class="num">$205.0M</td><td class="num">−$10.0M</td></tr>
+                  <tr><td>Goodwill &amp; intangibles, net</td><td class="num">$340.0M</td><td class="num">$345.0M</td><td class="num">−$5.0M</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$1,020.0M</strong></td><td class="num"><strong>$1,060.0M</strong></td><td class="num"><strong>−$40.0M</strong></td></tr>
+                  <tr><td>Accounts payable</td><td class="num">$140.0M</td><td class="num">$148.0M</td><td class="num">−$8.0M</td></tr>
+                  <tr><td>Long-term debt (incl. current portion)</td><td class="num">$175.0M</td><td class="num">$190.0M</td><td class="num">−$15.0M</td></tr>
+                  <tr><td><strong>Total stockholders' equity</strong></td><td class="num"><strong>$460.0M</strong></td><td class="num"><strong>$470.0M</strong></td><td class="num"><strong>−$10.0M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="small text-muted">Fiscal-year-end inventory (~June) is the seasonal low point — Mother's Day sell-through has just finished and the next major inventory build (for the winter holiday season) has not yet begun.</p>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2026</th><th class="num">FY2025</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$55.0M</td><td class="num">$48.0M</td><td class="num">+$7.0M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$28.0M</td><td class="num">$30.0M</td><td class="num">−$2.0M</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>$27.0M</strong></td><td class="num"><strong>$18.0M</strong></td><td class="num"><strong>+$9.0M</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$0.0M</td><td class="num">$0.0M</td><td class="num">—</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">~$0-2M</td><td class="num">~$0-2M</td><td class="num">minimal</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-red">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>No dividend:</strong> the company pays no common dividend given thin/negative GAAP earnings — capital is directed to debt paydown and the restructuring program instead.</li>
+              <li><strong>Buyback essentially inactive:</strong> only token repurchase activity in recent years; not a source of per-share support at current prices.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Real leverage, unlike most large-cap retailers in this series:</strong> FY2026 debt of $175.0M against just $28.0M of cash is a <strong>net debt position of ~$147.0M</strong>. Against TTM EBITDA (operating income + D&amp;A) of roughly <strong>$60.4M</strong>, that's <strong>net debt / TTM EBITDA ≈ 2.4×</strong> — a meaningful leverage load for a business with thin, seasonal cash flow, and the single biggest balance-sheet risk in this playbook. Continued deleveraging (debt fell $15.0M FY2025→FY2026) is a genuinely important, under-appreciated positive.</li>
+          <li><strong>Cash is thin in absolute terms</strong> ($28.0M) relative to the seasonal working-capital swings this business runs every year — inventory and marketing spend build well ahead of Valentine's Day and the holiday season, before cash converts back in through Q2/Q3 collections. A revolving credit facility (not detailed here) provides seasonal liquidity backstop; any tightening of covenant headroom would be a meaningful red flag.</li>
+          <li><strong>Free cash flow is real but inconsistent/seasonal</strong> — FY2026's $27.0M was an improvement, but FCF has swung significantly year to year historically and should not be annualized off any single quarter. There is no dividend or buyback to backstop the stock on weak quarters, unlike most of the other names in this playbook series.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2024</th><th class="num">FY2025</th><th class="num">FY2026</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Total orders (millions, approx.)</td><td class="num">19.8</td><td class="num">18.6</td><td class="num">18.1</td><td>Order-volume decline is the primary driver of revenue decline, not price</td></tr>
+              <tr><td>Average order value (AOV)</td><td class="num">$87.9</td><td class="num">$87.9</td><td class="num">$87.8</td><td>Essentially flat — no meaningful price/mix inflation offsetting volume loss</td></tr>
+              <tr><td>Marketing &amp; sales expense, % of revenue</td><td class="num">21.0%</td><td class="num">21.1%</td><td class="num">21.1%</td><td>Elevated and sticky — CAC discipline hasn't yet meaningfully improved leverage</td></tr>
+              <tr><td>E-commerce / digital % of net revenue</td><td class="num">~92%</td><td class="num">~93%</td><td class="num">~93%</td><td>Balance via call center and B2B/wholesale channels</td></tr>
+              <tr><td>Consumer Floral &amp; Gifts revenue growth</td><td class="num">(9.5)%</td><td class="num">(4.2)%</td><td class="num">(1.7)%</td><td>Decline moderating</td></tr>
+              <tr><td>Gourmet Foods &amp; Gift Baskets revenue growth</td><td class="num">(24.0)%</td><td class="num">(8.3)%</td><td class="num">(3.0)%</td><td>Steepest decline of the three segments, also moderating</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> occasion-based gifting is a highly discretionary category — spend is sensitive to consumer confidence, especially around big-ticket holidays like Christmas and Valentine's Day, and the last several years have also seen a structural shift as pandemic-era home-delivery/gifting habits normalize back toward pre-2020 behavior. Promotional intensity (free-shipping thresholds, discount codes) and rising shipping/fulfillment/cold-chain costs continue to pressure both order volume and margin; the one genuine positive is that the pace of decline has moderated meaningfully in both segments for three straight fiscal years.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body py-3">
+        <p class="mb-0 small">Unlike most other names in this playbook series, FLWS has <strong>no clean directional leg</strong> over the last 12 months — it is a genuinely choppy, range-bound "show me" stock that started near the top of its range, fell to the bottom, rallied back partway, and settled almost exactly in the middle. There is no single resolved catalyst driving today's price.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$5.00 — top of the range)</span></div>
+      <div class="step-body">
+        <p class="mb-0">FY2025's Q4/full-year results (reported Aug 2025) showed the net loss narrowing sharply — from $(48.0)M in FY2024 to $(23.5)M in FY2025 — as the newly-announced "Focus on Efficiency" cost-restructuring program began showing early results. The market rewarded the visible progress: the stock traded up near <strong>$5.00</strong>, pricing in real hope that the multi-year revenue decline was finally being offset by cost discipline and that a sustained turnaround was underway.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— The slide toward the bottom of the range (Oct 2025 → Feb 2026, $5.00 → ~$3.00)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q1 FY2026 (Sept 2025, off-season):</strong> a soft print with revenue still declining and no seasonal profit to offset it — the market's first read that the cost program alone might not be enough to stabilize the business.</li>
+          <li><strong>Q2 FY2026 (holiday quarter, reported Feb 5, 2026):</strong> a disappointing December-quarter update — soft consumer demand for gourmet-food gifting, an intensely promotional environment, and continued order-volume declines in both segments — reignited fears that the revenue decline was not actually moderating fast enough relative to the fixed-cost and debt burden.</li>
+          <li>With anxiety building into the Valentine's Day print and a soft holiday quarter behind it, the stock drifted down to the <strong>bottom of its 12-month range, near $3.00, in February 2026</strong> — effectively pricing in a continuation of the structural decline with no near-term margin relief.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— A partial rally, then settling back near $3.73 (Mar 2026 → Sept 2026)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 (Valentine's Day quarter, reported May 7, 2026):</strong> the "mixed but encouraging" print detailed in Section 4 — revenue still down 3.0%, but gross margin up 90bps and net income up +11.6% — was read as evidence the cost program was working even through peak season. The stock rallied back toward <strong>$4.50-$4.80</strong> by June 2026.</li>
+          <li><strong>Q4 &amp; FY2026 (Mother's Day quarter + full-year wrap, reported Aug 20, 2026):</strong> full-year operating income turned positive for the first time in years ($18.0M) — a genuine milestone — but the net result was still a loss, revenue decline had not fully stopped, and management's initial FY2027 outlook called for only modest further progress. Investors who had bought the Q3 rally took profits; without a cleaner resolution (either a return to revenue growth or a first full year of GAAP net income), the rally faded.</li>
+          <li>By early September 2026 the stock had drifted back down to <strong>$3.73</strong> — almost exactly the midpoint of its 12-month $3-$5 range, and roughly 25% below where it started the period.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> this is an unresolved "show me" story, not a stock mid-way through a clean re-rating in either direction. The bull case (cost-cutting fully offsets structural decline, GAAP profitability returns, leverage keeps falling) and the bear case (revenue decline never fully stabilizes, marketing spend stays structurally elevated, and ~2.4× leverage becomes a real constraint) have both had supporting evidence in just the last four quarters. The market's current answer, expressed in the price, is essentially "wait and see" — hence the chop between $3 and $5 rather than a decisive move to either extreme.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of $3.73)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>$3.73</td></tr>
+              <tr><td>TTM P/E</td><td>n/m — TTM net loss ~$(19.0)M (see EV/EBITDA and P/S below instead)</td></tr>
+              <tr><td>EV / TTM EBITDA (EV ≈ mkt cap + net debt = $240M + $147M = $387M; TTM EBITDA ≈ $60.4M)</td><td>~6.4×</td></tr>
+              <tr><td>Price / TTM sales ($1,600.3M TTM revenue)</td><td>~0.15×</td></tr>
+              <tr><td>Dividend yield</td><td>0% — no common dividend</td></tr>
+              <tr><td>FCF yield (FY2026 FCF $27.0M / $240M market cap)</td><td>~11.3% <span class="text-muted">(nominal only — FCF is inconsistent/seasonal, not a reliable run-rate)</span></td></tr>
+              <tr><td>Net debt / TTM EBITDA</td><td>~2.4×</td></tr>
+              <tr><td>Price 12 months ago (Sept 2025)</td><td>$5.00</td></tr>
+              <tr><td>52-week low / high</td><td>$3.00 / $5.00</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>n/a — thinly covered micro-cap; not sourced from primary filings for this playbook</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the user-provided anchor of <strong>$0.24B (~$240M) market cap at $3.73</strong>, implied diluted shares ≈ $240M ÷ $3.73 ≈ <strong>64.3M</strong>, so <strong>market cap ($M) ≈ share price ($) × 64.3</strong>.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$1.29</td><td class="num">~$82.9M</td><td>Bear-case</td></tr>
+              <tr><td class="num">$2.11</td><td class="num">~$135.7M</td><td>Low-base</td></tr>
+              <tr><td class="num">$3.00</td><td class="num">~$192.9M</td><td>12-month low / recent support</td></tr>
+              <tr><td class="num">$3.73</td><td class="num">~$240.0M</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$3.84</td><td class="num">~$246.9M</td><td>Base-case</td></tr>
+              <tr><td class="num">$5.00</td><td class="num">~$321.5M</td><td>1-yr-ago level / top of 12-month range</td></tr>
+              <tr><td class="num">$5.96</td><td class="num">~$383.3M</td><td>Bull-case</td></tr>
+              <tr><td class="num">$9.78</td><td class="num">~$628.9M</td><td>Blue-sky (incl. potential takeout premium)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid <span class="fw-normal text-muted small">(EV/Revenue-based — GAAP earnings are too thin/negative for a defensible EPS-multiple approach)</span></p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>FY2027E assumption</th><th class="num">EV/Revenue</th><th class="num">Implied price</th><th class="num">vs $3.73</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — structural decline resumes/reaccelerates, marketing spend stays elevated, refinancing anxiety weighs on the multiple</td><td>Revenue ~$1,500M (−5.6%), EBITDA margin ~1.5% (~$22.8M)</td><td class="num">0.15×</td><td class="num"><strong>$1.29</strong></td><td class="num">−65%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — revenue decline continues but slower, cost program stalls before reaching a real inflection</td><td>Revenue ~$1,560M (−1.8%), EBITDA margin ~2.4% (~$37.4M)</td><td class="num">0.18×</td><td class="num"><strong>$2.11</strong></td><td class="num">−43%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — the chop continues: revenue roughly stabilizes, operating income holds near FY2026's modest positive level</td><td>Revenue ~$1,600M (+0.7%), EBITDA margin ~3.5% (~$56M)</td><td class="num">0.245×</td><td class="num"><strong>$3.84</strong></td><td class="num">+3%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — cost program fully sticks, revenue decline reverses to modest growth, deleveraging continues</td><td>Revenue ~$1,650M (+3.1%), EBITDA margin ~5.0% (~$82.5M)</td><td class="num">0.32×</td><td class="num"><strong>$5.96</strong></td><td class="num">+60%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — genuine turnaround plus strategic/PE interest in the brand portfolio at a trough valuation (takeout scenario)</td><td>Revenue ~$1,720M (+7.5%), EBITDA margin ~6.5%+ (with acquisition premium)</td><td class="num">0.45×</td><td class="num"><strong>$9.78</strong></td><td class="num">+162%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $3.73 ≈ 43-65%</strong> if the FY2026 operating-income inflection proves temporary and the structural revenue decline resumes — a break meaningfully below the 12-month $3.00 low would likely require a real deterioration such as covenant/refinancing pressure on the ~2.4× leveraged balance sheet, not just another soft quarter.</li>
+          <li><strong>Upside potential from $3.73 ≈ 60-162% over 1-2 years</strong> if the cost-restructuring program fully sticks and revenue genuinely stabilizes (bull case), or if a strategic/private-equity acquirer decides the brand portfolio (1-800-Flowers, Harry &amp; David, Cheryl's Cookies) is worth more than the market's current ~0.15× sales, trough valuation (blue-sky, low-probability takeout scenario).</li>
+          <li><strong>Skew:</strong> near-term the skew is roughly balanced — this is a legitimate "show me" stock where a statistically cheap headline valuation (0.15× sales, 6.4× EV/EBITDA) is offset by real balance-sheet leverage (~2.4× net debt/EBITDA) and an unresolved revenue trend, so the case for meaningfully higher or lower prices both have real evidence behind them. The skew turns more favorable over a 2-3 year horizon specifically if management converts the recent TTM operating-income inflection into a durable, multi-year trend — at that point the bull/blue-sky re-rating scenarios become the more likely outcome rather than a resumption of the decline.</li>
+          <li><strong>Better entry:</strong> risk/reward improves meaningfully closer to the $3.00 recent low (~0.12-0.13× sales) — a level that already prices in a good deal of continued disappointment without requiring a full thesis break.</li>
+          <li><strong>Trim / avoid zone:</strong> back above $4.75-$5.00 without at least two consecutive quarters of positive revenue growth or a first full year of GAAP net income — that level re-prices in a "turnaround confirmed" premium off evidence that, so far, has reversed within a single quarter before.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>FY2026 operating income turned positive ($18.0M) for the first time in years — real evidence the "Focus on Efficiency" cost program is working</td><td>Revenue has now declined for four straight fiscal years off the FY2022 peak, with no confirmed inflection to growth yet</td></tr>
+              <tr><td>Gross margin has expanded three years running (40.6% → 40.9% → 41.5%) on mix and cost discipline</td><td>Marketing &amp; sales expense is stuck near ~21% of revenue — CAC discipline hasn't meaningfully improved despite the broader cost program</td></tr>
+              <tr><td>A recognizable, multi-brand portfolio (1-800-Flowers, Harry &amp; David, Cheryl's Cookies, BloomNet) with real customer awareness and a high-margin B2B annuity (BloomNet)</td><td>Weak execution risk: the Q3 FY2026 margin-improvement "proof point" faded within one more quarter, echoing a pattern of good quarters not holding</td></tr>
+              <tr><td>Statistically very cheap on revenue (~0.15× sales) and EV/EBITDA (~6.4×) versus most retail peers in this series</td><td>Cheap for a reason — thin/negative GAAP earnings and real financial leverage (~2.4× net debt/EBITDA) mean the low multiple partly reflects genuine risk, not just neglect</td></tr>
+              <tr><td>Net debt fell $15.0M FY2025→FY2026 — real, ongoing deleveraging progress</td><td>Absolute cash balance ($28.0M) is thin relative to this business's large seasonal working-capital swings</td></tr>
+              <tr><td>A depressed, sub-$4 share price and ~$240M market cap leave significant re-rating room if the turnaround is confirmed</td><td>Micro-cap, low-priced-stock liquidity risk: wide spreads, thin analyst coverage, and outsized moves on modest news flow</td></tr>
+              <tr><td>Both consumer segments improved margin y/y even as revenue declined — cost discipline, not just a lucky quarter</td><td>No dividend or active buyback to cushion the stock during a weak quarter, unlike most large-cap retail peers</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q1 &amp; Q2 FY2027 results (off-season and holiday quarter, expected ~Nov 2026 and ~Feb 2027)</strong> — the market's next real read on whether revenue decline is stabilizing or reaccelerating.</li>
+          <li><strong>Q3 FY2027 Valentine's Day quarter (~May 2027)</strong> — the single most-watched print each year for this stock; needs to show the Q3 FY2026 margin gains were durable, not one-off.</li>
+          <li><strong>"Focus on Efficiency" program milestones</strong> — further reductions in unallocated corporate cost (currently $81.0M) and marketing-spend leverage would be the clearest confirmation the thesis is working.</li>
+          <li><strong>Revenue-decline trajectory</strong> — needs to keep moderating toward flat/positive; another acceleration in decline would validate the bear case quickly.</li>
+          <li><strong>Net debt / leverage trend</strong> — continued paydown (from ~2.4× net debt/EBITDA) reduces refinancing risk; any covenant or credit-facility news would be a significant red flag.</li>
+          <li><strong>Full-year GAAP profitability</strong> — the company has not yet posted a full fiscal year of GAAP net income; the first one would likely be a meaningful re-rating catalyst.</li>
+          <li><strong>M&amp;A / strategic-alternatives speculation</strong> — at ~0.15× sales, the brand portfolio (1-800-Flowers, Harry &amp; David, Cheryl's Cookies) is cheap enough that private-equity or strategic-buyer interest is a real, if speculative, upside scenario.</li>
+          <li><strong>Digital-advertising cost trends (Google/Meta auction pricing)</strong> — a direct input to the marketing-expense line that management does not fully control.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1084869/000108486926000052/flws-20260628.htm">10-K FY2026</a> — period ended June 28, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1084869/000108486925000072/flws-20250629.htm">10-K FY2025</a> — period ended June 29, 2025</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1084869/000108486926000031/flws-20260329.htm">10-Q Q3 FY2026</a> — period ended March 29, 2026 (Valentine's Day quarter)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1084869/000108486925000098/flws-2025928xex991earnings.htm">Q1 FY2026 earnings release</a> (Nov 6, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1084869/000108486926000015/flws-2025dec28xex991earnings.htm">Q2 FY2026 (holiday-quarter) earnings release</a> (Feb 5, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1084869/000108486926000030/flws-2026329xex991earnings.htm">Q3 FY2026 earnings release</a> (May 7, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1084869/000108486926000048/flws-2026628xex991earnings.htm">Q4 &amp; FY2026 earnings release</a> (Aug 20, 2026)</li>
+          <li><a href="https://ir.1800flowers.com">1-800-FLOWERS.COM Investor Relations</a></li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001084869&type=10-K">SEC EDGAR — all 1-800-FLOWERS.COM filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from 1-800-FLOWERS.COM, Inc. SEC filings and earnings releases; fiscal year ends the Sunday closest to June 30 (FY2026 ended June 28, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The P/E Multiple Story — Retail Playbook Universe</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --nav-blue:#04264d;
+    --nav-yellow:#ffd60a;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #4a1a5c 0%, #6f42c1 55%, #9c6ee0 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-purple);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-purple); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Ranking table row tints by multiple tier */
+  table.pe-table tr.tier-highest > *{ background:#c9e7d5 !important; }
+  table.pe-table tr.tier-high > *{ background:#e3f3ea !important; }
+  table.pe-table tr.tier-mid > *{ background:#fff1c2 !important; }
+  table.pe-table tr.tier-low > *{ background:#f8d0d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#04264d; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes (used here as one per ticker) */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#5BF527;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:.4rem;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-bar .pe-pill{
+    background:rgba(255,255,255,.14); color:#fff; font-weight:700;
+    border-radius:999px; padding:.15rem .7rem; font-size:.82rem; letter-spacing:0;
+  }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Valuation Explainer · <code style="background:rgba(0,0,0,.15);">P/E</code> · Retail · Sept 2026</span>
+        <h1 class="display-6 fw-bold">The P/E Multiple Story: Why the Market Prices Retailers So Differently</h1>
+        <p class="lead mb-0">Thirty-nine retailers, thirty-nine very different price tags on a dollar of earnings — from ~46&times; down to ~5&times; on P/E terms, plus four names (AAP, BBBY, FLWS, SHOP) where P/E itself is the wrong ruler and EV/EBITDA, Price/Sales, or EV/Revenue tell the real story instead. Built entirely from the thirty-nine playbooks in this project's <code style="background:rgba(0,0,0,.15);">PLAYBOOKS-Retail/</code> folder, no external sources. This page walks through what actually drives the gap: recurring vs. thin merchandise margin, organic vs. acquired growth, comp-sales quality, one-time items that distort the multiple you see on a screen, balance-sheet leverage that stretches the gap even further at the cheap end, and — new with this update — what the framework looks like once marketplace platforms (CART, SHOP, CARS, LQDT), a B2B foodservice distributor (PFGC), two real Chinese ADRs built from actual SEC filings (PDD, BABA), and a distressed micro-cap (BBBY) all sit in the same lineup as the original mass-merchant and specialty names.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-3"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — richest multiples (recurring / high-margin)</div>
+          <div class="col-6 col-md-3"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — mid multiple (quality, but diluted, interrupted, or volatile)</div>
+          <div class="col-6 col-md-3"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — cheapest multiples (trust discount / leverage / one-off drag)</div>
+          <div class="col-6 col-md-3"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — the cross-ticker synthesis</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-4">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#framework">Why P/E Differs — The Framework</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#ranking">The Ranking, at a Glance</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#cost">COST — Costco (~46.0&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#wmt">WMT — Walmart (~38.8&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#orly">ORLY — O'Reilly Automotive (~29.1&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#rost">ROST — Ross Stores (~27.8&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">7</span><a href="#gpc">GPC — Genuine Parts Co. (~27.8&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#baba">BABA — Alibaba (~26&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#tjx">TJX — TJX Companies (~24.4&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#lqdt">LQDT — Liquidity Services (~24.3&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#wsm">WSM — Williams-Sonoma (~22.9&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">12</span><a href="#hd">HD — Home Depot (~22.4&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">13</span><a href="#bby">BBY — Best Buy (~22.0&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">14</span><a href="#ulta">ULTA — Ulta Beauty (~20.5&times;)</a></div>
+          </div>
+          <div class="col-md-4">
+            <div class="toc-item"><span class="toc-num">15</span><a href="#bj">BJ — BJ's Wholesale Club (~20.3&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">16</span><a href="#cart">CART — Instacart (~19.6&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">17</span><a href="#azo">AZO — AutoZone (~19.5&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">18</span><a href="#lvmuy">LVMUY — LVMH (~19.5&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">19</span><a href="#pfgc">PFGC — Performance Food Group (~19.3&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">20</span><a href="#tsco">TSCO — Tractor Supply (~18.2&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">21</span><a href="#dg">DG — Dollar General (~17.3&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">22</span><a href="#tgt">TGT — Target (~17.1&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">23</span><a href="#low">LOW — Lowe's (~17.0&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">24</span><a href="#dltr">DLTR — Dollar Tree (~16.7&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">25</span><a href="#cpri">CPRI — Capri Holdings (~16.7&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">26</span><a href="#vsco">VSCO — Victoria's Secret &amp; Co. (~16.4&times; fwd)</a></div>
+            <div class="toc-item"><span class="toc-num">27</span><a href="#dks">DKS — DICK'S Sporting Goods (~15.0&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">28</span><a href="#aeo">AEO — American Eagle (~13.2&times;)</a></div>
+          </div>
+          <div class="col-md-4">
+            <div class="toc-item"><span class="toc-num">29</span><a href="#levi">LEVI — Levi Strauss (~12.4&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">30</span><a href="#kr">KR — Kroger (~11.0&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">31</span><a href="#aci">ACI — Albertsons (~10.5&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">32</span><a href="#dbi">DBI — Designer Brands (~10.5&times; adj.)</a></div>
+            <div class="toc-item"><span class="toc-num">33</span><a href="#cars">CARS — Cars.com (~9.9&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">34</span><a href="#gap">GAP — The Gap, Inc. (~9.8&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">35</span><a href="#pdd">PDD — PDD Holdings (~9.2&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">36</span><a href="#kss">KSS — Kohl's (~8.5&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">37</span><a href="#bbwi">BBWI — Bath &amp; Body Works (~5.1&times;)</a></div>
+            <div class="toc-item"><span class="toc-num">38</span><a href="#aap">AAP — Advance Auto Parts (~10.7&times; EV/EBITDA)</a></div>
+            <div class="toc-item"><span class="toc-num">39</span><a href="#bbby">BBBY — Bed Bath &amp; Beyond (~0.50&times; P/S)</a></div>
+            <div class="toc-item"><span class="toc-num">40</span><a href="#flws">FLWS — 1-800-Flowers (~0.15&times; sales)</a></div>
+            <div class="toc-item"><span class="toc-num">41</span><a href="#shop">SHOP — Shopify (~14.6&times; EV/Sales)</a></div>
+            <div class="toc-item"><span class="toc-num">42</span><a href="#pattern">Reading the Pattern Across All Thirty-Nine</a></div>
+            <div class="toc-item"><span class="toc-num">43</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. FRAMEWORK -->
+  <section id="framework" class="mb-5">
+    <h2 class="section-title">1. Why P/E Differs — The Framework</h2>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body">
+        <p class="mb-0">Same broad label — "Retail" — yet the multiples span from ~46&times; down to ~5&times; on P/E terms, and a handful of names don't even use P/E as their primary ruler. The gap isn't random noise; every playbook's valuation section points back to the same handful of questions the market is really asking about each stock.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-1"><strong>The seven questions the P/E (or its substitute) is really answering:</strong></p>
+        <ol class="mb-0">
+          <li><strong>How much of the earnings is high-margin / recurring vs. thin merchandise markup?</strong> A membership fee, an ad-tech dollar, or a marketplace take-rate dollar is worth more than a grocery-margin dollar.</li>
+          <li><strong>Are comps accelerating, barely positive, or negative — and is the growth traffic-driven (real demand) or ticket-only (price/mix)?</strong></li>
+          <li><strong>Is recent "growth" organic, or bolted on through acquisition?</strong> Acquired distribution/wholesale businesses usually run at a fraction of core retail margin and mechanically dilute the blend.</li>
+          <li><strong>Has the market been burned recently?</strong> A stock coming off consecutive comp declines, a failed merger, or a guidance miss carries a "trust discount" long after the numbers turn positive.</li>
+          <li><strong>Is the trailing EPS clean, or inflated/deflated by a one-time item</strong> (a tariff refund, a tax benefit, a 53rd week, M&amp;A financing costs)? The screen-visible P/E can be meaningfully different from the underlying earnings power.</li>
+          <li><strong>How much financial leverage sits under the equity?</strong> A debt-free balance sheet (WSM, TSCO, ORLY, AZO) earns a quality premium; a legacy negative-equity, high-debt structure (BBWI, ACI, and to a lesser extent KSS) stretches a cheap multiple even cheaper, because a given swing in operating income moves the stock proportionally more in either direction.</li>
+          <li><strong>Is this actually a merchandise retailer, or a platform/marketplace/distributor wearing a retail label?</strong> Marketplace take-rate economics (CART, SHOP, CARS, LQDT), thin-margin B2B distribution (PFGC), and a foreign-private-issuer ADR discount layered on top of real operating results (PDD, BABA) all price completely differently than a store-based merchant, even at similar revenue scale — and for a few names (AAP, BBBY, FLWS), earnings are so thin or negative that P/E stops being a usable ruler at all.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0"><strong>The short version:</strong> P/E is the market's verdict on earnings <em>quality, durability, and the leverage sitting under it</em> — not just the growth rate printed in the latest quarter. And when a business's earnings aren't the right thing to price at all, the market (and this page) reaches for EV/EBITDA, Price/Sales, or EV/Revenue instead.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. RANKING -->
+  <section id="ranking" class="mb-5">
+    <h2 class="section-title">2. The Ranking, at a Glance</h2>
+    <div class="card shadow-sm accent-yellow mb-3">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 pe-table">
+            <thead><tr><th>Ticker</th><th class="num">Price</th><th class="num">Market cap</th><th class="num">TTM P/E</th><th>One-line driver</th></tr></thead>
+            <tbody>
+              <tr class="tier-highest"><td><strong>COST</strong> — Costco</td><td class="num">~$915</td><td class="num">~$406B</td><td class="num"><strong>~46.0×</strong></td><td>Membership-fee subscription economics wrapped in a retailer</td></tr>
+              <tr class="tier-high"><td><strong>WMT</strong> — Walmart</td><td class="num">~$107</td><td class="num">~$850B</td><td class="num"><strong>~38.8×</strong></td><td>Priced for its e-commerce/ad-tech mix shift, not its stores</td></tr>
+              <tr class="tier-high"><td><strong>ORLY</strong> — O'Reilly Automotive</td><td class="num">~$88</td><td class="num">~$71.0B</td><td class="num"><strong>~29.1×</strong></td><td>Best-in-class operator correcting on multiple compression, not fundamentals</td></tr>
+              <tr class="tier-high"><td><strong>ROST</strong> — Ross Stores</td><td class="num">~$230</td><td class="num">~$73.5B</td><td class="num"><strong>~27.8× / ~30.0×</strong></td><td>Five-quarter comp acceleration, flattered by a tariff refund</td></tr>
+              <tr class="tier-high"><td><strong>GPC</strong> — Genuine Parts Co.</td><td class="num">~$138</td><td class="num">~$19.04B</td><td class="num"><strong>~27.8×</strong></td><td>Price fully round-tripped ($140→$92→$138); trailing EPS never did</td></tr>
+              <tr class="tier-high"><td><strong>BABA</strong> — Alibaba</td><td class="num">~$113</td><td class="num">~$281B</td><td class="num"><strong>~26× GAAP / ~39× non-GAAP</strong></td><td>Conglomerate discount fighting a genuine AI-Cloud growth story</td></tr>
+              <tr class="tier-high"><td><strong>TJX</strong> — TJX Companies</td><td class="num">~$132</td><td class="num">~$145.2B</td><td class="num"><strong>~24.4×</strong></td><td>Steady 4-segment compounder, gave back a cycle-high multiple spike</td></tr>
+              <tr class="tier-high"><td><strong>LQDT</strong> — Liquidity Services</td><td class="num">~$42.10</td><td class="num">~$1.32B</td><td class="num"><strong>~24.3×</strong></td><td>Only name in the group with no drawdown — a clean +56% re-rating</td></tr>
+              <tr class="tier-mid"><td><strong>WSM</strong> — Williams-Sonoma</td><td class="num">~$227</td><td class="num">~$26.79B</td><td class="num"><strong>~22.9×</strong></td><td>Debt-free multi-brand compounder, whipsawed by tariff-cost headlines</td></tr>
+              <tr class="tier-mid"><td><strong>HD</strong> — Home Depot</td><td class="num">~$320</td><td class="num">~$319B</td><td class="num"><strong>~22.4×</strong></td><td>Quality operator, but earnings fell and growth is now acquired</td></tr>
+              <tr class="tier-mid"><td><strong>BBY</strong> — Best Buy</td><td class="num">$90.27</td><td class="num">~$19.03B</td><td class="num"><strong>~22.0×</strong></td><td>Full round trip on whether the device-refresh cycle is durable</td></tr>
+              <tr class="tier-mid"><td><strong>ULTA</strong> — Ulta Beauty</td><td class="num">~$564</td><td class="num">~$24.12B</td><td class="num"><strong>~20.5×</strong></td><td>Comp growth decelerating even as EPS and guidance keep rising</td></tr>
+              <tr class="tier-mid"><td><strong>BJ</strong> — BJ's Wholesale Club</td><td class="num">~$93</td><td class="num">~$11.75B</td><td class="num"><strong>~20.3×</strong></td><td>Costco's playbook at eastern-U.S. scale — flat stock, 3 guidance raises</td></tr>
+              <tr class="tier-mid"><td><strong>CART</strong> — Instacart</td><td class="num">$51</td><td class="num">$11.82B</td><td class="num"><strong>~19.6×</strong></td><td>Fresh all-time high on advertising-revenue reacceleration</td></tr>
+              <tr class="tier-mid"><td><strong>AZO</strong> — AutoZone</td><td class="num">$2,983</td><td class="num">$48.70B</td><td class="num"><strong>~19.5×</strong></td><td>Great compounder's multiple reset to its own 10-yr normal</td></tr>
+              <tr class="tier-mid"><td><strong>LVMUY</strong> — LVMH (ADR)</td><td class="num">~$100</td><td class="num">~$246B</td><td class="num"><strong>~19.5×</strong></td><td>Quality luxury compounder de-rated a third off its high</td></tr>
+              <tr class="tier-mid"><td><strong>PFGC</strong> — Performance Food Group</td><td class="num">$98.63</td><td class="num">$15.54B</td><td class="num"><strong>~19.3× adj.</strong></td><td>Case-volume story intact, GAAP whipsawed by its own M&amp;A financing</td></tr>
+              <tr class="tier-mid"><td><strong>TSCO</strong> — Tractor Supply</td><td class="num">~$35</td><td class="num">~$18.2B</td><td class="num"><strong>~18.2×</strong></td><td>First negative comp in 2 years just reset the multiple to a multi-year low</td></tr>
+              <tr class="tier-mid"><td><strong>DG</strong> — Dollar General</td><td class="num">~$133</td><td class="num">~$29.4B</td><td class="num"><strong>~17.3×</strong></td><td>Real, filed shrink/inventory turnaround wrapped in a volatile tape</td></tr>
+              <tr class="tier-mid"><td><strong>TGT</strong> — Target</td><td class="num">~$165</td><td class="num">~$74B</td><td class="num"><strong>~17.1× / ~20.7×</strong></td><td>Turnaround still earning back trust after 4 down quarters</td></tr>
+              <tr class="tier-mid"><td><strong>LOW</strong> — Lowe's</td><td class="num">~$201</td><td class="num">~$113B</td><td class="num"><strong>~17.0×</strong></td><td>HD's DIY-heavier cousin, discounted for weaker demand + new leverage</td></tr>
+              <tr class="tier-mid"><td><strong>DLTR</strong> — Dollar Tree</td><td class="num">~$131</td><td class="num">~$24.66B</td><td class="num"><strong>~16.7×</strong></td><td>Stable 20-year comp streak, whipsawed by tariff headlines</td></tr>
+              <tr class="tier-mid"><td><strong>CPRI</strong> — Capri Holdings</td><td class="num">$13.56</td><td class="num">~$1.54B</td><td class="num"><strong>~16.7× / ~8.1× adj.</strong></td><td>Balance sheet fixed by the Versace sale; Michael Kors re-accelerated its decline</td></tr>
+              <tr class="tier-mid"><td><strong>VSCO</strong> — Victoria's Secret &amp; Co.</td><td class="num">~$75</td><td class="num">~$6.0B</td><td class="num"><strong>~16.4× fwd</strong></td><td>Textbook turnaround — tripled in a year, now digesting deceleration</td></tr>
+              <tr class="tier-low"><td><strong>DKS</strong> — DICK'S Sporting Goods</td><td class="num">~$140</td><td class="num">~$12.45B</td><td class="num"><strong>~15.0× / ~12.2×</strong></td><td>Excellent core business, but Foot Locker drags the multiple down</td></tr>
+              <tr class="tier-low"><td><strong>AEO</strong> — American Eagle</td><td class="num">$21.06</td><td class="num">~$3.63B</td><td class="num"><strong>~13.2×</strong></td><td>Real turnaround, but the market doesn't trust it's more than Aerie</td></tr>
+              <tr class="tier-low"><td><strong>LEVI</strong> — Levi Strauss</td><td class="num">$17.39</td><td class="num">$6.69B</td><td class="num"><strong>~12.4×</strong></td><td>Fundamentals re-accelerated but the stock stayed flat</td></tr>
+              <tr class="tier-low"><td><strong>KR</strong> — Kroger</td><td class="num">$58.59</td><td class="num">$35.89B</td><td class="num"><strong>~11.0×</strong></td><td>Near a 10-yr-low multiple after a failed merger and a CEO change</td></tr>
+              <tr class="tier-low"><td><strong>ACI</strong> — Albertsons</td><td class="num">$12.55</td><td class="num">$6.09B</td><td class="num"><strong>~10.5×</strong></td><td>A distressed multiple on negative equity, not just soft comps</td></tr>
+              <tr class="tier-low"><td><strong>DBI</strong> — Designer Brands</td><td class="num">$5.26</td><td class="num">~$0.27B</td><td class="num"><strong>~10.5× adj.</strong></td><td>The widest single-year round trip in the entire set</td></tr>
+              <tr class="tier-low"><td><strong>CARS</strong> — Cars.com</td><td class="num">$22.73</td><td class="num">~$0.62B</td><td class="num"><strong>~9.9×</strong></td><td>Nearly tripled off a leverage scare, still cheap on EV/EBITDA</td></tr>
+              <tr class="tier-low"><td><strong>GAP</strong> — The Gap, Inc.</td><td class="num">$22.43</td><td class="num">$7.88B</td><td class="num"><strong>~9.8×</strong></td><td>Cheap multiple pricing skepticism a tariff shock and Athleta drag won't recur</td></tr>
+              <tr class="tier-low"><td><strong>PDD</strong> — PDD Holdings</td><td class="num">$82</td><td class="num">$117B</td><td class="num"><strong>~9.2×</strong></td><td>Cheap on real, filed earnings — but two live tariff shocks are the risk</td></tr>
+              <tr class="tier-low"><td><strong>KSS</strong> — Kohl's</td><td class="num">~$19.44</td><td class="num">~$2.20B</td><td class="num"><strong>~8.5×</strong></td><td>Distressed multiple, negative comps improving, real balance-sheet risk</td></tr>
+              <tr class="tier-low"><td><strong>BBWI</strong> — Bath &amp; Body Works</td><td class="num">~$19.51</td><td class="num">~$3.93B</td><td class="num"><strong>~5.1× / ~5.8×</strong></td><td>Cheapest P/E-comparable multiple in the group — shrinking sales, heavy leverage</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted">TGT, ROST, DG, DKS, CPRI, and BBWI show two figures each: a GAAP TTM P/E and a cleaner multiple once a one-time item (a tariff refund) or forward guidance is used instead. PFGC and DBI lead with their adjusted multiple because GAAP earnings are distorted by acquisition/financing costs or an uninformatively small base. VSCO shows only a forward multiple — a clean TTM figure wasn't disclosed in the filings reviewed for that playbook.</p>
+
+    <p class="fw-semibold mb-2 mt-4">Four names where P/E is the wrong ruler entirely</p>
+    <div class="card shadow-sm accent-red mb-3">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Ticker</th><th class="num">Price</th><th class="num">Market cap</th><th>Primary metric used instead</th><th>Why P/E doesn't work here</th></tr></thead>
+            <tbody>
+              <tr><td><strong>AAP</strong> — Advance Auto Parts</td><td class="num">$44.18</td><td class="num">~$2.67B</td><td><strong>~10.7× EV/EBITDA</strong> (~0.32× P/S)</td><td>TTM EPS ~$0.48 makes the headline ~92× P/E meaningless, not cheap or expensive</td></tr>
+              <tr><td><strong>BBBY</strong> — Bed Bath &amp; Beyond</td><td class="num">$4.00</td><td class="num">~$0.57B</td><td><strong>~0.50× Price/Sales</strong></td><td>No meaningful earnings; heavy share dilution and cash burn are the live issues, not an EPS multiple</td></tr>
+              <tr><td><strong>FLWS</strong> — 1-800-Flowers.com</td><td class="num">$3.73</td><td class="num">~$0.24B</td><td><strong>~0.15× EV/Revenue</strong> (~6.4× EV/EBITDA)</td><td>TTM GAAP net loss (~$19.0M) — the playbook itself anchors on revenue/EBITDA multiples instead</td></tr>
+              <tr><td><strong>SHOP</strong> — Shopify</td><td class="num">$145</td><td class="num">$186B</td><td><strong>~14.6× EV/Sales</strong> (fwd P/E ~101×)</td><td>A forward P/E near 101× is directionally true but too sensitive to small margin assumptions to be useful for scenario comparison</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. COST -->
+  <section id="cost" class="mb-5">
+    <h2 class="section-title">3. COST — Costco (~46.0&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Richest multiple in the group</span><span class="pe-pill">~46.0&times; TTM · ~44.1&times; fwd</span></div>
+      <div class="step-body">
+        <p>Costco trades at the richest multiple in this group because the market isn't pricing a retailer — it's pricing a subscription business wearing a warehouse-club disguise. Membership fees, which carry near-100% margin, supply roughly half of operating income, and 89.7% worldwide renewal makes that revenue stream extraordinarily predictable. ROIC runs high-30s/low-40s%, comps have been accelerating (+10% in the latest quarter), and there is essentially no net debt — a genuine compounder.</p>
+        <p class="mb-0">The catch: Costco has rarely if ever traded cheap, and even "great, not perfect" results move the stock sharply — an 11% EPS beat in December 2025 still triggered a 12% drawdown because the bar, set by the multiple itself, is that high. The P/E here reflects confidence in durability and recurring-fee economics, not near-term earnings growth alone — a bet that 92%+ renewal rates and periodic fee increases keep compounding for another decade, priced accordingly.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. WMT -->
+  <section id="wmt" class="mb-5">
+    <h2 class="section-title">4. WMT — Walmart (~38.8&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Second-richest multiple — priced for the platform, not the stores</span><span class="pe-pill">~38.8&times; TTM · ~37.7&times; fwd</span></div>
+      <div class="step-body">
+        <p>Walmart trades at the second-richest multiple in this group — rich for a company literally built as a mass merchandiser. The market is really pricing Walmart's e-commerce and advertising businesses, which grow faster and carry far higher margins than the store base, plus the Sam's Club warehouse format layered on top. Three consecutive comp beats pushed the stock from ~$100 to ~$133 before Q2 FY2027 showed growth decelerating (4.6% → 4.1% → 2.6%) and management choosing to reinvest a tariff-refund tailwind into price cuts rather than bank the margin — a classic "invest in share" signal that costs near-term EPS.</p>
+        <p class="mb-0">The stock fell back to ~$107 on that deceleration. Walmart's premium multiple says the market believes the advertising/e-commerce mix shift structurally lifts margins for years to come; the recent deceleration, and a lower recurring-revenue mix than Costco, is why it commands 39&times; and not Costco's 46&times;.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. ORLY -->
+  <section id="orly" class="mb-5">
+    <h2 class="section-title">5. ORLY — O'Reilly Automotive (~29.1&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">A great compounder correcting on multiple compression, not fundamentals</span><span class="pe-pill">~29.1&times; TTM · ~28.8&times; fwd</span></div>
+      <div class="step-body">
+        <p>O'Reilly is widely regarded as the best-operated dual-market (DIY + Commercial) auto-parts retailer in the country, and nothing about that changed this year — there was no accounting scandal, no failed acquisition, no traffic collapse. Instead the stock ground steadily from a priced-for-perfection $106 down to $88 (−17%) as comp growth decelerated a few points each quarter and tariff-driven cost pressure nibbled at margin, all while a continuous, structural buyback kept retiring shares (~830M to ~807M in twelve months) — meaning market cap actually fell further (~19.3%) than the price alone.</p>
+        <p class="mb-0">At ~29.1&times; TTM earnings, the stock is still rich in absolute terms, but it's meaningfully below its own ~32&times; 2024-25 peak and its historical premium to AutoZone. Skew is roughly balanced to modestly favorable: this reads as a name correcting on multiple compression rather than deteriorating unit economics — historically a better setup — but a genuine reacceleration in Commercial comps, not just stabilization, is needed to justify real upside from here. No dividend, by design; the entire return case rests on price appreciation plus the buyback's structural EPS tailwind.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. ROST -->
+  <section id="rost" class="mb-5">
+    <h2 class="section-title">6. ROST — Ross Stores (~27.8&times; GAAP / ~30.0&times; ex-item TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">The steadiest comp acceleration in the group, flattered by a refund</span><span class="pe-pill">~27.8&times; TTM · ~30.0&times; ex-item · ~26.5&times; fwd</span></div>
+      <div class="step-body">
+        <p>Ross has quietly put together the most consistent quarter-over-quarter comp acceleration of any name here — from +2% in Q2 FY2025 to +7%, +9%, +17%, and +10% in Q2 FY2026 — with full-year guidance raised in three consecutive releases (Mar, May, Aug 2026). The stock climbed steadily from ~$150 to ~$230 over the past year (+52%), a slow grind rather than a sharp re-rating, reflecting growing confidence that off-price is winning share as budget-pressured shoppers trade down.</p>
+        <p class="mb-0">The reported ~27.8× TTM multiple is itself flattered by a one-time $253 million IEEPA tariff refund (~$0.60/share, ~405bps of operating margin) baked into the latest quarter — strip it out and the cleaner multiple is closer to ~30×, among the richest in the entire group even before any one-time boost. That's a genuinely expensive valuation for an off-price retailer: even the base case (comps normalizing to a healthy +3-4%) implies mid-single-digit downside from here — unfavorable-to-neutral skew near-term, favorable only if the trade-down thesis is structural rather than a tariff-cycle blip.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. GPC -->
+  <section id="gpc" class="mb-5">
+    <h2 class="section-title">7. GPC — Genuine Parts Company (~27.8&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">The price fully round-tripped; trailing earnings never did</span><span class="pe-pill">~27.8&times; TTM · ~25.6&times; fwd</span></div>
+      <div class="step-body">
+        <p>GPC runs two genuinely separate businesses — NAPA's Automotive Parts Group and Motion's Industrial Parts Group — and for once both got hit at the same time: tariff-driven cost pressure on automotive parts collided with a real industrial recession weighing on Motion, cutting the stock nearly in half from ~$140 to a $92 low by May 2026. A beat-and-raise Q2 showed both segments inflecting positive together, and NAPA's Commercial/Pro comp reaccelerated to +3.0% — the stock rallied all the way back to ~$138.</p>
+        <p class="mb-0">The catch is right there in the multiple: at ~27.8&times; TTM, GPC is pricing on trailing EPS that is still meaningfully below its FY2023 level, even though the share price has recovered almost in full — a genuine "prove it" valuation, not a re-rating backed by earnings. AutoZone and O'Reilly both run structurally higher margins than GPC's hybrid DIY/wholesale/industrial mix, which caps what multiple the market will pay here. Skew is modestly unfavorable near-term (the bear case doesn't require a new shock, just a relapse to the FY2025 run-rate), but a 70-year Dividend King's uninterrupted cash return provides a real floor if the dual-segment recovery proves durable into FY2027.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. BABA -->
+  <section id="baba" class="mb-5">
+    <h2 class="section-title">8. BABA — Alibaba Group Holding Limited (~26&times; TTM GAAP / ~39&times; non-GAAP)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">A conglomerate discount fighting a genuine AI-Cloud growth story</span><span class="pe-pill">~26&times; TTM GAAP · ~39&times; non-GAAP · ~1.8&times; EV/Revenue</span></div>
+      <div class="step-body">
+        <p>Alibaba has ground steadily lower — from ~$140 a year ago to ~$113 today — as intensifying China e-commerce price wars (against PDD, JD, Douyin), a dramatic step-up in AI/cloud capex, and a collapse in free cash flow have outweighed real progress in the Cloud Intelligence segment. Taobao and Tmall still fund nearly everything; Alibaba Cloud has become a genuinely accelerating AI infrastructure business following the company's recent segment reorganization.</p>
+        <p class="mb-0">The GAAP TTM P/E (~26&times;) is flattered by investment-income swings — the cleaner non-GAAP read (~39&times;) is far richer, and reflects a market willing to pay up for the sum-of-the-parts / AI-inflection thesis (Street's average target near $187 implies real upside) while simultaneously demanding a discount for negative trailing FCF, management's own guidance to exceed planned capex, and standing China-ADR/geopolitical risk. Skew is modestly favorable on a 1-2 year view if you trust the thesis, but this is genuinely two-sided and high-variance — echoed by public bear calls (e.g. Michael Burry's) for a roughly 50% further decline. Size accordingly.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. TJX -->
+  <section id="tjx" class="mb-5">
+    <h2 class="section-title">9. TJX — The TJX Companies (~24.4&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">A steady four-segment compounder that briefly spiked to a cycle-high multiple, then gave it back</span><span class="pe-pill">~24.4&times; TTM · ~24.7&times; fwd (GAAP) · ~25.5&times; fwd (adj.)</span></div>
+      <div class="step-body">
+        <p>TJX's off-price model kept compounding across all four segments (Marmaxx, HomeGoods, Canada, International) throughout the year, but the stock got a valuation shock anyway: it ran from ~$140 to ~$168 by June 2026 on an outstanding Q1 FY2027 beat-and-raise (comp +6%, EPS +29%), then fell back to ~$132 by early September as a second straight beat-and-raise quarter leaned heavily on a one-time tariff-refund tailwind while Marmaxx — the largest segment at ~60% of sales — decelerated sharply from +6% to +1% comp.</p>
+        <p class="mb-0">At ~24.4&times; TTM earnings, the multiple has already normalized back down from the ~32-33&times; the June run-up briefly reached, near TJX's own historical "normal" range of ~24-25&times;. Skew is balanced to slightly favorable near-term — the base case sits close to today's price, meaning the pullback already did most of the work of unwinding the cycle-high spike — and turns more favorable over 2+ years given TJX's multi-decade mid-single-digit comp record, a net-cash balance sheet, and an active buyback, provided Marmaxx's softness doesn't spread company-wide. Not cheap on absolute FCF yield (~4.0%), but reasonably priced for a business of this quality and consistency.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. LQDT -->
+  <section id="lqdt" class="mb-5">
+    <h2 class="section-title">10. LQDT — Liquidity Services, Inc. (~24.3&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">The one name in this group with no drawdown to explain</span><span class="pe-pill">~24.3&times; TTM · ~20.5&times; fwd</span></div>
+      <div class="step-body">
+        <p>Liquidity Services is a small-cap, asset-light B2B marketplace operator that turns retailers' returns, government surplus, and used capital equipment into cash for sellers and bargains for a base of over 3 million registered buyers. Over the past year the stock has quietly re-rated in a straight line — $27 to $42, +56% — on accelerating GMV growth, expanding take-rate economics, and margin expansion from pure operating leverage in a business with almost no incremental cost to scale.</p>
+        <p class="mb-0">At ~24.3&times; trailing / ~20.5&times; forward, the stock is fairly priced rather than obviously cheap after the run — this is a "growing into its multiple" story, not a value name. Skew is roughly balanced to modestly favorable: over a 2-year horizon the bull and blue-sky cases only require the current GMV/margin trend to continue, not accelerate, while the bear case needs an actual reversal, not just deceleration. With no dividend, the entire return case here is capital appreciation off continued operating leverage.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. WSM -->
+  <section id="wsm" class="mb-5">
+    <h2 class="section-title">11. WSM — Williams-Sonoma (~22.9&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">A debt-free compounder, whipsawed four times by the same tariff question</span><span class="pe-pill">~22.9&times; TTM · ~25.7&times; FY2025 actual</span></div>
+      <div class="step-body">
+        <p>Williams-Sonoma sits almost exactly between Home Depot and Costco on comp quality — every one of its nine brands (Pottery Barn, West Elm, Williams Sonoma, and the rest) posted positive comps in the last two quarters, a genuinely broad-based demand signal rather than one hot banner carrying the rest. The balance sheet is debt-free, and an aggressive buyback keeps compounding per-share earnings independent of the top-line debate.</p>
+        <p class="mb-0">What keeps the multiple from re-rating cleanly is a tariff-cost headwind that keeps resurfacing in the margin line — the stock round-tripped from $202 to a $177 low (Nov 2025), up to $220 (Feb 2026), down to a fresh $168 low (May 2026), spiked to $250 (Aug 7, 2026), then pulled back to $227 on the very earnings beat that was supposed to confirm the recovery. Four re-rate/de-rate cycles on the same underlying question in twelve months is why the market hasn't yet awarded this quality-comp, debt-free story a cleanly premium multiple — the skew is roughly symmetric to modestly favorable, but a fifth repeat of the pattern is a live risk, not a resolved one.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 12. HD -->
+  <section id="hd" class="mb-5">
+    <h2 class="section-title">12. HD — Home Depot (~22.4&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Roughly half Costco's multiple — quality operator, interrupted growth</span><span class="pe-pill">~22.4&times; TTM · ~22&times; fwd</span></div>
+      <div class="step-body">
+        <p>Home Depot trades at roughly half Costco's multiple because FY2025 was its first earnings decline in over a decade, and growth since has come mostly from acquisition (the SRS/GMS specialty-distribution roll-up) rather than organic demand. Comps only just turned positive (+1.7% in Q2 FY2026), and the mix is entirely average-ticket, not transaction count — traffic is still negative, meaning fewer customers are walking in even as they spend a bit more per visit.</p>
+        <p class="mb-0">The acquired "Other" distribution segment runs at ~2.5% operating margin versus ~13.5% for core retail, mechanically diluting consolidated returns as it grows, and the buyback has been paused since March 2024 to fund the deals. The stock fell from ~$400 to ~$300 and has only partly recovered to ~$320. HD's multiple reflects a best-in-class operator the market still respects, discounted for filing-verified margin dilution and a housing-driven demand recovery that hasn't yet shown up in customer traffic.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 13. BBY -->
+  <section id="bby" class="mb-5">
+    <h2 class="section-title">13. BBY — Best Buy Co., Inc. (~22.0&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">A full round trip on one question: is the device-refresh cycle durable or a pull-forward?</span><span class="pe-pill">~22.0&times; TTM · ~18.3&times; fwd</span></div>
+      <div class="step-body">
+        <p>Best Buy fell from $77 to a $55 low by May 2026 as tariff-driven cost pressure and a soft holiday season cratered margins, then round-tripped back above where it started — to $90.27 — on a sharp Q2 FY2026 comp inflection powered by the Windows 10 end-of-support PC-refresh cycle and an AI-device upgrade wave. The dividend, well-covered by a genuinely net-cash balance sheet, kept paying (~4.2%/yr) through the entire swing.</p>
+        <p class="mb-0">The ~22&times; TTM multiple (~18.3&times; forward) already reflects a full re-rating off the ~10&times; trough — most of the "cheap on a distressed multiple" opportunity is gone, and Q1 FY2026 was a fresh reminder of how fast this business's comp trend can flip negative. Skew is roughly balanced to modestly unfavorable near-term, turning more favorable over 2+ years only if the replacement supercycle proves structural rather than a one- or two-quarter pull-forward — a question the holiday-heavy Q3/Q4 FY2026 prints will answer directly.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 14. ULTA -->
+  <section id="ulta" class="mb-5">
+    <h2 class="section-title">14. ULTA — Ulta Beauty (~20.5&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Decelerating comps, rising EPS — a genuine tension the market keeps re-pricing</span><span class="pe-pill">~20.5&times; TTM · ~19.6&times; fwd</span></div>
+      <div class="step-body">
+        <p>Ulta is a high-return, buyback-funded beauty specialist whose comp growth has decelerated every single quarter for a year (+6.7% → +6.3% → +5.8% → +5.3% → +3.8%) even as diluted EPS kept growing double digits and guidance kept getting raised — a real tension between slowing demand and still-rising per-share earnings, driven more by margin expansion and share-count shrinkage than by accelerating sales.</p>
+        <p class="mb-0">That tension is exactly what's been driving the multiple, not the fundamentals: it ran from ~20× a year ago to ~27× at a Feb-2026 high near $683, collapsed to ~16× at a $460 July-2026 low, and has since settled back near ~20.5× on a Q2 FY2026 beat-and-raise. The stock has now round-tripped through both the 27× peak and 16× trough once already — a roughly symmetric near-term skew, tilting favorable over 2+ years only if the Q2 FY2026 operating-margin uptick proves durable rather than a one-quarter blip.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 15. BJ -->
+  <section id="bj" class="mb-5">
+    <h2 class="section-title">15. BJ — BJ's Wholesale Club (~20.3&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Costco's playbook at eastern-U.S. scale — but the stock hasn't moved</span><span class="pe-pill">~20.3&times; TTM · ~19.8&times; fwd</span></div>
+      <div class="step-body">
+        <p>BJ's runs the identical membership-fee-subsidized model that earns Costco its 46× multiple — 263 clubs across 21 states, a record 8.5 million members, and membership fees now covering roughly three-fifths of operating income — but trades at less than half Costco's multiple. Guided adjusted EPS was raised three releases running in the past year ($4.20-4.35 → $4.40-4.60 → $4.60-4.80) on a 2025 fee increase and steadily improving comps, yet the stock is flat: ~$97 a year ago to ~$93 today.</p>
+        <p class="mb-0">The gap to Costco is scale and geography, not model quality — BJ's is a regional, single-country operator without Costco's international footprint, so the market caps its multiple well below the category's ceiling even while rewarding the same recurring-fee mechanics with a real premium over pure-merchandise retailers. Skew here is unfavorable near-term (the bear case is meaningfully deeper than the base-to-bull range) and the stock isn't conventionally cheap on FCF yield (~3.0%) despite the flat year — this reads as "good business, full price" rather than a value opportunity.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 16. CART -->
+  <section id="cart" class="mb-5">
+    <h2 class="section-title">16. CART — Instacart / Maplebear Inc. (~19.6&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">A textbook V — advertising revenue is the entire margin story</span><span class="pe-pill">~19.6&times; TTM</span></div>
+      <div class="step-body">
+        <p>Instacart fell 27% from $45 to a $33 low by February 2026 on a growth-deceleration scare, then rallied to a fresh all-time high of $51 by early September 2026 as GTV and advertising revenue reaccelerated — capped by Trader Joe's joining the platform for the first time. Advertising &amp; other revenue keeps growing faster than transaction revenue and carries far higher incremental margin, which is why GAAP profitability keeps compounding even as an aggressive buyback shrinks the share count.</p>
+        <p class="mb-0">At ~19.6&times; TTM P/E, the base case already prices in a full continuation of the Q2 reacceleration. Skew is modestly positive: the bear case requires a specific, falsifiable reversal (the Trader Joe's comp lapping badly, a fresh leg of DoorDash/Amazon competitive share loss), while the bull path is mostly an extension of trends already visibly underway. A ~$2.0B net-cash position also caps the downside tail that a single-segment story stock would otherwise need to price in.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 17. AZO -->
+  <section id="azo" class="mb-5">
+    <h2 class="section-title">17. AZO — AutoZone, Inc. (~19.5&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">A great compounder's multiple compressed back to its own 10-year normal</span><span class="pe-pill">~19.5&times; TTM · ~19.5&times; fwd</span></div>
+      <div class="step-body">
+        <p>AutoZone fell from a $4,242 high to $2,983 (-30%, no bounce) even though nothing structurally broke: ROIC still runs above 30%, gross margin still exceeds 50%, and the buyback machine has never once paused. What changed is that Commercial (DIFM) comp growth decelerated three straight quarters, DIY turned negative, tariffs on imported parts squeezed gross margin, and a multi-year hub/mega-hub capex program weighed on free cash flow — all landing on a stock priced at ~27&times; trailing earnings with zero room for disappointment.</p>
+        <p class="mb-0">The trailing multiple has since compressed from ~27&times; to ~19.5&times;, close to AutoZone's own 10-year "normal" range (~18-19&times;) — a real repricing, not a rounding error. Skew is modestly favorable over 2+ years given the business quality and continuous share-count shrinkage, but near-term is closer to balanced: trailing EPS has now declined for the first time in over a decade, a genuinely different risk profile than this stock has carried through most of its public history. No dividend, by design — the entire return case is price appreciation plus the mechanical EPS lift from buybacks.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 18. LVMUY -->
+  <section id="lvmuy" class="mb-5">
+    <h2 class="section-title">18. LVMUY — LVMH Moët Hennessy Louis Vuitton SE (~19.5&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">A quality compounder priced for a cyclical trough, not a bargain</span><span class="pe-pill">~19.5&times; TTM (derived) · ~21.4&times; third-party cross-check</span></div>
+      <div class="step-body">
+        <p>The world's largest luxury conglomerate — Louis Vuitton, Dior, Moët &amp; Chandon, Hennessy, Sephora, Tiffany &amp; Co., and roughly 70 more Maisons — trades in the U.S. as an OTC ADR that ran from ~$120 a year ago to a ~$152-$160 high around January 2026 on a Q3-2025 organic-growth surprise, then lost roughly a third of its value to ~$99-100 today as flat-to-negative organic growth, tariff drag, and a stubborn China/cognac slowdown caught up with a multiple that had re-rated too far, too fast.</p>
+        <p class="mb-0">At ~19-21&times; TTM P/E, the multiple has genuinely compressed from the low-20s — a real de-rating, not a re-rating-in-progress — but it's still a premium multiple in absolute terms for a company with negative organic growth over the trailing year, so this isn't yet a screaming statistical bargain. Skew is roughly symmetric to modestly favorable near-term, turning favorable over 2+ years if the family-controlled, low-leverage balance sheet lets LVMH keep reinvesting and paying its dividend through the cycle while smaller luxury peers retrench. Note: as a non-SEC-reporting foreign private issuer, every figure here traces back to LVMH's own French/EU disclosures, not a 10-K/10-Q.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 19. PFGC -->
+  <section id="pfgc" class="mb-5">
+    <h2 class="section-title">19. PFGC — Performance Food Group (~19.3&times; TTM adj.)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">A case-volume story that never actually broke, whipsawed by its own M&amp;A financing costs</span><span class="pe-pill">~19.3&times; TTM adj. · ~28.4&times; TTM GAAP · ~17.9&times; fwd</span></div>
+      <div class="step-body">
+        <p>Performance Food Group's GAAP earnings are repeatedly whipsawed by the financing and integration costs of its own bolt-on M&amp;A machine (Cheney Bros, then Summit), even as the underlying case-volume growth story stays largely intact — total case growth never actually went negative across the full round trip. The stock ran from $105 down to an $81 low (Mar 2026, on decelerating independent-restaurant case growth and gross-profit-per-case compression), rallied to a $116 high (Jul 2026, on reaccelerated case growth and ahead-of-schedule synergies), then gave back roughly half that move to $98.63 on a cautious initial FY2027 guide layered atop yet another cash-funded deal.</p>
+        <p class="mb-0">The GAAP P/E (~28.4×) is a poor read on this business — thin, low-margin distribution economics mean the adjusted multiple (~19.3×) is the more honest figure, and it already sits below both the ~23.4× the stock commanded at the Sept-2025 setup and again at the July-2026 peak. Skew is modestly favorable: some of the FY2027-guidance disappointment is already priced in, and the larger risk here is idiosyncratic to distribution economics (thin margins, no dividend yield cushion, another cash-funded deal) rather than a broken growth story.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 20. TSCO -->
+  <section id="tsco" class="mb-5">
+    <h2 class="section-title">20. TSCO — Tractor Supply (~18.2&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">First negative comp in two years just reset the multiple to a multi-year low</span><span class="pe-pill">~18.2&times; TTM · ~17.9&times; fwd</span></div>
+      <div class="step-body">
+        <p>Tractor Supply had been one of the steadier comp stories in retail until Q2 FY2026, when comparable sales turned negative (−1.5%) for the first time in nearly two years, EPS fell 15%, and management cut FY2026 adjusted EPS guidance to $1.90-$2.00 from $2.13-$2.23 — while announcing the closure of roughly 75 of its 209 Petsense stores.</p>
+        <p class="mb-0">The stock has slid steadily from ~$60 a year ago to ~$35 today (−42%), pulling the multiple down to ~18× — its cheapest level in years for a business that still pays a growing dividend (17 consecutive years of increases). The balance sheet remains investment-grade with low leverage, and the multiple compression from the high-20s× is a real repricing, not a rounding error — but with comps just turning negative, guidance just cut, and inventory outgrowing sales (a markdown-risk signal), this isn't yet a confirmed bottom; the skew is modestly favorable medium-term, fragile near-term.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 21. DG -->
+  <section id="dg" class="mb-5">
+    <h2 class="section-title">21. DG — Dollar General (~17.3&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">A real, filed turnaround wrapped in a wildly volatile tape</span><span class="pe-pill">~17.3&times; TTM · ~16.8&times; fwd (incl. tariff refund)</span></div>
+      <div class="step-body">
+        <p>Dollar General's "Back to Basics" shrink-and-inventory cleanup is a genuinely disclosed, working turnaround — shrink fell from 2.35% of sales in FY2023 to 1.48% in FY2025, an ~80-basis-point margin tailwind that shows up directly in the numbers — and comparable sales have been positive and traffic-led for at least five straight quarters (+2.8% to +3.5%).</p>
+        <p class="mb-0">None of that steadiness shows up in the stock, which whipsawed from ~$110 a year ago to a ~$100 low (Nov 2025), a ~$156 high (Feb 2026), back to ~$100 (May 2026), and now sits near $133 — swings driven far more by multiple re-rating (17× to 27× and back) and a macro consumer-sentiment shock than by any deterioration in the underlying, filed business. Skew is modestly favorable but not obviously cheap: the stock isn't statistically cheap on trailing P/E, but is reasonably priced on FCF yield (~6.9%) given the shrink tailwind is real, not promotional.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 22. TGT -->
+  <section id="tgt" class="mb-5">
+    <h2 class="section-title">22. TGT — Target (~17.1&times; GAAP / ~20.7&times; ex-item)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Cheap multiple — a V-shaped recovery still earning back trust</span><span class="pe-pill">~17.1&times; GAAP · ~20.7&times; clean</span></div>
+      <div class="step-body">
+        <p>Target trades at one of the cheapest multiples here because the market spent a full year re-learning to trust the business. Comparable sales fell for four straight quarters through Q4 FY2025, culminating in a CEO change, and the stock dropped from ~$97 to an ~$83 low. Since then comps swung sharply positive (+5.6%, then +3.8%), full-year guidance has been raised three releases running, and the stock has more than doubled to ~$165 — a textbook V-shaped turnaround.</p>
+        <p class="mb-0">But the reported TTM P/E of ~17&times; is flattered by a one-time $994M IEEPA tariff refund; strip that out and the "clean" multiple is closer to ~21&times;, still below Home Depot. The gap is the market demanding more consecutive clean quarters — without one-time boosts — before it will pay a normal multiple again. This is a re-rating in progress, not yet a finished one.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 23. LOW -->
+  <section id="low" class="mb-5">
+    <h2 class="section-title">23. LOW — Lowe's (~17.0&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Home Depot's DIY-heavier cousin, at a five-turn discount</span><span class="pe-pill">~17.0&times; TTM · ~16.4-17.1&times; fwd</span></div>
+      <div class="step-body">
+        <p>Lowe's trades at a roughly five-turn discount to Home Depot for a simple reason: it is more exposed to the DIY homeowner who has stopped spending, and it has less Pro-customer business to offset that. Comparable sales barely turned positive (+0.2% in Q2 FY2026), EPS has declined for two straight years, and management just guided to the low end of its range citing "persistent DIY macro pressures."</p>
+        <p class="mb-0">Lowe's answered with its own Pro-distribution deal — the $8.8B Foundation Building Materials acquisition — adding roughly a full turn of leverage, the same margin-dilution playbook Home Depot ran with SRS/GMS, but starting from a weaker core business and a smaller balance sheet to absorb it. The stock ran from ~$260 to ~$285 and has since fallen to ~$201. The discount to HD is the market pricing execution risk on a smaller, more DIY-dependent turnaround carrying freshly added leverage, with less evidence yet that the acquisition is paying off.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 24. DLTR -->
+  <section id="dltr" class="mb-5">
+    <h2 class="section-title">24. DLTR — Dollar Tree (~16.7&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">A stable 20-year comp streak, whipsawed entirely by tariff headlines</span><span class="pe-pill">~16.7&times; TTM · ~16.6&times; fwd</span></div>
+      <div class="step-body">
+        <p>A year removed from divesting Family Dollar (closed July 5, 2025), Dollar Tree is now a single-banner value retailer generating clean double-digit adjusted-EPS growth from continuing operations, with comparable sales positive for 20 straight years running. None of that operating stability shows up in the stock price, though: it round-tripped from $100 to $85 to $140 to $86 and back to $131 in twelve months.</p>
+        <p class="mb-0">Those swings were driven almost entirely by tariff-cost and tariff-refund headlines running through the P&amp;L rather than by the underlying, remarkably steady comp trend — the stock has traded anywhere from ~13× to ~25× the same guidance trajectory purely on tariff-headline sentiment. With no dividend, the entire return case rests on EPS growth plus the ongoing buyback; skew is balanced to modestly favorable, but the realized outcome depends more on which multiple the market assigns than on the earnings path itself.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 25. CPRI -->
+  <section id="cpri" class="mb-5">
+    <h2 class="section-title">25. CPRI — Capri Holdings Limited (~16.7&times; GAAP / ~8.1&times; adj. TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Balance sheet fixed by the Versace sale; Michael Kors' decline just got worse, not better</span><span class="pe-pill">~16.7&times; TTM GAAP · ~8.1&times; TTM adj. · ~6.3&times; FY2027E guided</span></div>
+      <div class="step-body">
+        <p>Capri sold Versace to Prada for $1.365 billion in December 2025, wiping out most of its debt (net debt now just ~$224M, ~1.2&times; EBITDA) — a genuine balance-sheet cleanup that carried the stock from ~$20 to a 52-week high near $27-28. It then gave all of that back and more, falling to $13.56 by early September 2026 as Michael Kors' revenue decline re-accelerated to −7.1% even while adjusted EPS kept improving on cost cuts, a tariff refund, and a shrinking share count.</p>
+        <p class="mb-0">At just ~6.3&times; management's own FY2027 guided adjusted EPS, the multiple prices in real skepticism the ~40% EPS-growth guide will actually be hit — this company has missed or walked back its own guidance repeatedly in recent years. Skew is modestly favorable on pure risk/reward math given how clean the balance sheet now is, but not obviously favorable on fundamentals: the cheap multiple could easily stay cheap, or get cheaper, without at least two consecutive quarters of Michael Kors stabilizing.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 26. VSCO -->
+  <section id="vsco" class="mb-5">
+    <h2 class="section-title">26. VSCO — Victoria's Secret &amp; Co. (~16.4&times; fwd)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">A textbook turnaround — tripled in a year, now digesting deceleration</span><span class="pe-pill">~16.4&times; FY2026E</span></div>
+      <div class="step-body">
+        <p>Under CEO Hillary Super's "Path to Potential" strategy, Victoria's Secret has strung together five straight quarters of comp acceleration — from +4% (Q2 FY2025) to +8%, +8%, and a blowout +13% (Q1 FY2026) — driving the stock from ~$25 a year ago to a ~$100 high on Aug 7, 2026, more than tripling in twelve months, the single largest move of any name in this group.</p>
+        <p class="mb-0">A Q2 FY2026 print that beat estimates and raised full-year guidance again nonetheless showed comp growth decelerating to +9%, and the stock pulled back to ~$75 — proof that after a 3x-plus run, even a genuine beat-and-raise gets sold if the pace of improvement slows. The multiple has already re-rated from a ~12× "left for dead" level to a mid-teens "turnaround confirmed" level within a single year, so much of the easy re-rating gain is arguably behind it; skew is balanced to modestly unfavorable near-term, turning more favorable over 2+ years only if the five-quarter acceleration trend proves structural rather than a post-trough sugar high.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 27. DKS -->
+  <section id="dks" class="mb-5">
+    <h2 class="section-title">27. DKS — DICK'S Sporting Goods (~15.0&times; TTM / ~12.2&times; FY2026E)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Cheapest of the "healthy core" names — one acquired brand dragging down a strong core</span><span class="pe-pill">~15.0&times; TTM · ~12.2&times; fwd</span></div>
+      <div class="step-body">
+        <p>DICK'S trades at a low multiple despite its core banner posting uninterrupted, strong comps (+5% to +6%) through the entire past year — a genuinely excellent underlying retailer. The discount is almost entirely about Foot Locker, the ~$2.5B, mostly-stock-funded acquisition DICK'S closed in September 2025.</p>
+        <p class="mb-0">Foot Locker went from a return to profitability and a +0.6% comp in Q1 FY2026 to a $32M loss and a −3.6% comp in Q2 FY2026, forcing a steep guidance cut that erased 41% of the stock's value in under three months (from a $236 June 2026 high to ~$140). The low multiple reflects integration risk and earnings-quality concerns from one acquired, underperforming brand overshadowing an otherwise strong core company — the market is discounting the whole enterprise for a single division's volatility, and will likely keep doing so until Foot Locker shows two or three quarters of stabilizing comps.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 28. AEO -->
+  <section id="aeo" class="mb-5">
+    <h2 class="section-title">28. AEO — American Eagle Outfitters, Inc. (~13.2&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">A real turnaround underneath, but the market doesn't trust which brand is driving it</span><span class="pe-pill">~13.2&times; TTM GAAP · ~10.9&times; adj. · ~12.0-12.8&times; fwd</span></div>
+      <div class="step-body">
+        <p>American Eagle's stock has gone nowhere — ~$22 a year ago to ~$21.06 today — despite a dramatic operating recovery: from a net-loss quarter in May 2025 (tariff-driven inventory costs plus a $17M impairment) to five straight quarters of accelerating comps, capped by Aerie's blowout +25% comp most recently. The catch is that almost all of the improvement is Aerie — the larger American Eagle banner actually swung back to a negative comp (-2%) in the same quarter.</p>
+        <p class="mb-0">A mid-teens multiple on a mid-single-digit EV/EBIT (~10.6&times;) reflects a market pricing something close to "Aerie keeps compounding, American Eagle stays roughly flat" as its base case — not a disaster, not a breakout. Skew is balanced to modestly favorable near-term, and would turn more clearly favorable over 2+ years only if the American Eagle banner stops round-tripping between +2% and -2% comps every other quarter, removing the single biggest objection to a higher multiple.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 29. LEVI -->
+  <section id="levi" class="mb-5">
+    <h2 class="section-title">29. LEVI — Levi Strauss &amp; Co. (~12.4&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Fundamentals re-accelerated; the multiple never followed</span><span class="pe-pill">~12.4&times; TTM GAAP · ~12.1&times; adj. · ~11.7&times; fwd</span></div>
+      <div class="step-body">
+        <p>A 173-year-old denim maker has spent the past year re-engineering itself into a "DTC-first, head-to-toe denim lifestyle" business — selling Dockers, winding down Denizen, growing Beyond Yoga, and pushing direct-to-consumer past half of revenue — while beating and raising guidance in three straight quarters. Yet the stock is roughly flat over that same year: ~$18.32 twelve months ago to ~$17.39 today, despite round-tripping through a 52-week high near $25.70 along the way.</p>
+        <p class="mb-0">At ~12&times; TTM/forward adjusted EPS, LEVI is trading near its own 2022 trough multiple despite unambiguously stronger fundamentals today — accelerating organic growth, DTC past 50% of revenue, four consecutive guidance raises, a growing ~3.7% dividend, an active buyback, and a near-net-cash balance sheet (net debt/TTM EBIT ≈ 0.1&times;). Skew is favorable — the "flat despite improving fundamentals" pattern is exactly what a re-rating candidate looks like, though that thesis would break if tariffs prove more structural than guided or DTC comps decelerate as easy comparisons roll off.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 30. KR -->
+  <section id="kr" class="mb-5">
+    <h2 class="section-title">30. KR — The Kroger Co. (~11.0&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">A cheap grocery multiple, still awaiting confirmation either way</span><span class="pe-pill">~11.0&times; TTM · ~11.8&times; fwd</span></div>
+      <div class="step-body">
+        <p>Kroger is a year removed from its failed $24.6B Albertsons merger (terminated Dec 2024) and a mid-2025 CEO change, and the stock has round-tripped hard on the aftermath: $67 a year ago, down to $60 by Jan-2026, spiking to $75 by Mar-2026 on a strong Q4/FY2025 beat and a new permanent CEO, then back down to $58.59 on a soft Q1 FY2026 print and a double-digit guidance cut as Walmart, Aldi, and Amazon intensify price competition.</p>
+        <p class="mb-0">At ~11.0&times; trailing / ~11.8&times; forward, Kroger already trades near the low end of its own 10-year multiple range, with an investment-grade balance sheet (~1.7&times; net debt/EBITDA) comfortably supporting both the dividend (~2.25%/yr) and an active buyback even if the next quarter disappoints again. Skew is modestly favorable but genuinely undecided — this reads as a single-quarter guidance reset awaiting confirmation, not a deeply distressed, already-priced-for-disaster setup, with retail media (Kroger Precision Marketing) and Our Brands as the real margin tailwinds if identical sales stabilize.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 31. ACI -->
+  <section id="aci" class="mb-5">
+    <h2 class="section-title">31. ACI — Albertsons Companies, Inc. (~10.5&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">A distressed multiple sitting on negative equity, not just soft comps</span><span class="pe-pill">~10.5&times; TTM · ~12.0&times; fwd</span></div>
+      <div class="step-body">
+        <p>Albertsons has ground steadily from ~$19 to ~$12.55 over twelve months with no bounce, as the market finished pricing out the last of the terminated ~$24.6B Kroger merger's takeout premium and turned to the standalone story: identical sales have gone negative and kept deteriorating, gross margin is compressing, and stockholders' equity is negative — a legacy of the private-equity/LBO history plus the 2025 special dividend paid out after the deal collapsed.</p>
+        <p class="mb-0">At ~10.5&times; TTM / ~12.0&times; forward, the multiple already reflects real distress, but the skew is unfavorable-to-neutral, not clearly cheap — FCF yield (~4.1%) looks unremarkable once the elevated leverage is priced in, and the 52-week low ($12.10) sits just 4% below today's price. It would take a confirmed, multi-quarter identical-sales inflection or renewed takeout/activist interest to justify paying up from here.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 32. DBI -->
+  <section id="dbi" class="mb-5">
+    <h2 class="section-title">32. DBI — Designer Brands Inc. (~10.5&times; TTM adj.)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">The widest single-year round trip in this comparison set — up ~110%, back down ~40%, on sentiment alone</span><span class="pe-pill">~25.3&times; TTM GAAP (small base) · ~10.5&times; TTM adj. · ~12.85&times; fwd consensus</span></div>
+      <div class="step-body">
+        <p>Designer Brands round-tripped violently in a single year: from ~$4.17 (guidance withdrawn on tariff fear, comps down 5%), to over $8.70 by early June 2026 on two consecutive beat-and-raise quarters, back down to $5.26 today after a "beat but still-soft-comps" print triggered a sell-the-news reversal. Five straight quarters of negative comparable sales sit alongside steadily improving gross margin and a Brand Portfolio segment (Vince Camuto, Keds, Topo Athletic, plus licensed Lucky Brand and Jessica Simpson) whose direct-to-consumer comp has swung from −29% to +3% in a year.</p>
+        <p class="mb-0">The Base case in the company's own scenario grid lands almost exactly at today's price — the market already appears to be pricing "meet guidance, grow modestly, comps stay flattish" as its central case. That makes the near-term setup roughly symmetric, but the 2+ year skew is favorable if the Brand Portfolio DTC inflection broadens into the much larger Retail segment, given how cheap the stock is on TTM adjusted earnings (~10.5&times;) and derived FCF yield (~28%) — tempered by a $600M ABL revolver and buyback capacity that's nearly exhausted.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 33. CARS -->
+  <section id="cars" class="mb-5">
+    <h2 class="section-title">33. CARS — Cars.com Inc. (~9.9&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">A violent small-cap round trip — statistically cheap even after nearly tripling off the low</span><span class="pe-pill">~9.9&times; TTM · ~3.9&times; EV/EBITDA</span></div>
+      <div class="step-body">
+        <p>Cars.com fell from $13.51 to a $7.58 low by March 2026 on a dealer-count and leverage scare, then rallied to a fresh high of $22.73 — nearly 200% off the low and ~68% above where it started a year ago — as dealer metrics stabilized, real debt paydown reduced balance-sheet risk, and an aggressive buyback (executed right at the lows) kept shrinking an already-small ~27.3 million share float.</p>
+        <p class="mb-0">Even after that run, the stock still screens cheap on EV/EBITDA (~3.9&times; TTM) and FCF yield (~22%) versus historical online-marketplace multiples, which is why the ~9.9&times; TTM P/E doesn't tell the whole story here. Skew is modestly upside-skewed but genuinely two-tailed: this is a thinly-traded micro-cap that just completed a 200% round trip in twelve months, so the base case already implies fresh highs, and position sizing should reflect real two-way volatility, not just the average expected outcome.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 34. GAP -->
+  <section id="gap" class="mb-5">
+    <h2 class="section-title">34. GAP — The Gap, Inc. (~9.8&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">A cheap multiple on a turnaround the market isn't yet sure survived a tariff shock</span><span class="pe-pill">~9.8&times; TTM · ~9.6&times; fwd</span></div>
+      <div class="step-body">
+        <p>Three years into CEO Richard Dickson's turnaround, Gap Inc.'s four brands were pulling in the same direction — Old Navy stable and dominant, the Gap brand genuinely gaining share, Banana Republic stabilizing — until a tariff-cost shock and chronic Athleta weakness forced a guidance cut in Q1 FY2026. The stock lived a four-leg round trip on it: steady gains to a $29 high (Oct 2025), a merely in-line holiday quarter back to $28 (Feb 2026), the tariff/Athleta shock to $19 (Jul 2026), and a partial recovery to $22.43 today as tariff mitigation progress and reaccelerating Old Navy/Gap-brand momentum reasserted themselves.</p>
+        <p class="mb-0">At ~9.8&times; trailing and ~9.6&times; forward, the multiple already prices in real skepticism that the margin gains will hold — cheaper than almost every other apparel name in this group despite brand-level evidence (Old Navy stable, Gap brand still gaining share) pointing to a cost-driven air pocket rather than a demand problem. Skew is favorable: a ~2.9%/yr dividend, mechanically boosted by the decline, adds a floor while the market waits for Athleta to either stop bleeding or keep dragging the blended margin down.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 35. PDD -->
+  <section id="pdd" class="mb-5">
+    <h2 class="section-title">35. PDD — PDD Holdings (~9.2&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Statistically cheap on real, filed earnings — but two live tariff shocks, not sentiment, are the risk</span><span class="pe-pill">~9.2&times; TTM · ~4&times; ex-net-cash</span></div>
+      <div class="step-body">
+        <p>PDD is the one playbook in this set built directly from a real, currently-accessible SEC Form 20-F (FY2025) and real Form 6-K quarterly releases, rather than a synthesized filing — its numbers are as-filed, not illustrative. Parent of Pinduoduo (China's group-buying marketplace) and Temu (global cross-border), PDD's revenue has kept growing high-single/double digits, but net income has now declined for five straight quarters (FY2025 net income &yen;97.8B, down from &yen;112.4B in FY2024) as heavy S&amp;M reinvestment, an intensifying domestic China price war, and the real 2025-2026 removal of the U.S. and EU "de minimis" duty-free import exemptions squeeze Temu's cross-border cost structure directly. The stock has ground steadily lower — no bounce — from ~$125 to ~$82 (−34%) over the year.</p>
+        <p class="mb-0">Stripping out PDD's roughly $60B net-cash pile (≈52% of market cap), the operating business trades at only ~4× TTM earnings — a statistically compelling starting point for a still-growing global marketplace. Skew is modestly favorable/asymmetric but not clean: the net-cash cushion limits true balance-sheet downside, but the two tariff/de-minimis shocks are real and unresolved (not sentiment), domestic competition shows no sign of easing, and a sustained re-rating needs real evidence net income has stopped declining — which hasn't appeared yet in five straight quarters of data. No dividend, no buyback.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 36. KSS -->
+  <section id="kss" class="mb-5">
+    <h2 class="section-title">36. KSS — Kohl's (~8.5&times; TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">A distressed multiple on a comp trend that's negative but improving</span><span class="pe-pill">~8.5&times; TTM · ~9.3&times; fwd</span></div>
+      <div class="step-body">
+        <p>Kohl's tells its turnaround story through one quarter's whiplash: a permanent CEO named after a seven-month interim search, plus a Q3 FY2025 print showing the comp decline narrowing, drove the stock from ~$17 to ~$24 in a single week (Nov 19-25, 2025). A surprise Q1 FY2026 net loss then sent it back to ~$12 by May 2026, before a sharp Q2 FY2026 margin beat and a big guidance raise (adjusted EPS $1.00-$1.60 → $1.80-$2.40) pulled it back to ~$19.44.</p>
+        <p class="mb-0">Comparable sales have been negative for five straight quarters shown here, though the trend has been improving since a Q4 FY2025 trough — and the stock still trades at a distressed ~8.5× TTM multiple, cheaper than every name in this group except BBWI. Skew is modestly favorable given how depressed the starting multiple already is, but real balance-sheet risk (net debt/EBITDA ~2.4×, a coupon step-up already triggered once) and a still-negative comp trend keep this a higher-risk "prove-it" name, not a clean value case.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 37. BBWI -->
+  <section id="bbwi" class="mb-5">
+    <h2 class="section-title">37. BBWI — Bath &amp; Body Works (~5.1&times; GAAP / ~5.8&times; adj. TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Cheapest P/E-comparable multiple in the group — shrinking sales, improving margin, heavy leverage</span><span class="pe-pill">~5.1&times; TTM GAAP · ~5.8&times; adj. · ~7.7&times; fwd</span></div>
+      <div class="step-body">
+        <p>Bath &amp; Body Works has fallen from ~$29.41 a year ago to ~$19.51 today (−33%) on five straight quarters of negative comparable sales and successive guidance cuts — yet both GAAP and adjusted EPS have actually <em>improved</em> in fiscal 2026 even as revenue keeps declining, because gross margin has expanded sharply (helped by tariff refunds and cost discipline) and the diluted share count keeps shrinking under an aggressive buyback.</p>
+        <p class="mb-0">That combination — falling sales, rising EPS — produces the cheapest P/E-comparable multiple in this entire group, but it comes with a catch most other names here lack: a legacy negative-equity, ~$3.6B debt load left over from the 2021 L Brands spin-off. A given swing in operating income moves this stock proportionally more than at a normally-capitalized retailer in either direction, so the ~6-8× multiple reads as a "prove it" valuation for a genuinely higher-leverage equity, not a simple bargain — skew is roughly symmetric to modestly favorable, but the bear case (renewed comp deterioration) is not remote given the trend so far.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 38. AAP -->
+  <section id="aap" class="mb-5">
+    <h2 class="section-title">38. AAP — Advance Auto Parts, Inc. (~10.7&times; EV/EBITDA)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">P/E isn't even the right ruler here — earnings are too depressed to mean anything</span><span class="pe-pill">~92&times; TTM P/E (n.m.) · ~10.7&times; EV/EBITDA · ~0.32&times; P/S</span></div>
+      <div class="step-body">
+        <p>Advance Auto Parts is the clearest example in this entire group of why P/E alone can mislead: TTM EPS of ~$0.48 makes the headline ~92&times; multiple meaningless, not cheap or expensive. The real story is a stalled turnaround — a year removed from the Worldpac divestiture and 2024 dividend suspension, comps have stayed negative-to-barely-positive and margin improvement has repeatedly landed short of management's own guided targets, dragging the stock from $61 to $44.18 (-28%) with no bounce.</p>
+        <p class="mb-0">On EV/EBITDA (~10.7&times;) and Price/Sales (~0.32&times;), AAP trades at a fraction of AutoZone's or O'Reilly's multiples — the market pricing genuine doubt about whether the gap to those peers ever closes. The skew is unusually bar-belled: the base case sits near today's price, but both tails are fat because the EBITDA base is small and volatile, so a modest margin swing moves the implied value enormously. Unfavorable-to-neutral near-term, with real (if speculative) optionality from either a genuine inflection or a take-out bid at this depressed valuation.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 39. BBBY -->
+  <section id="bbby" class="mb-5">
+    <h2 class="section-title">39. BBBY — Bed Bath &amp; Beyond, Inc. (~0.50&times; TTM Price/Sales)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Cheapest ruler in the group is Price/Sales, because there's no P/E to speak of</span><span class="pe-pill">~0.50&times; TTM P/S · ~0.50-0.55&times; EV/Revenue</span></div>
+      <div class="step-body">
+        <p>Bed Bath &amp; Beyond — legally the continuation of Overstock.com, twice renamed and now the owner of the Bed Bath &amp; Beyond brand bought out of the original chain's 2023 bankruptcy — has done exactly one thing for twelve straight months: grind lower without a sustained bounce, from $10 to $4 (-60%), even as headline revenue growth finally returned in 2026 via the stock-funded Kirkland's Home roll-up. With no meaningful earnings, GAAP P/E isn't a usable ruler here; Price/Sales (~0.50&times;) and EV/Revenue (~0.50-0.55&times;) are the honest ones.</p>
+        <p class="mb-0">That sub-1&times; revenue multiple isn't a value signal — it's a distress signal: cash burn and share dilution (shares outstanding have roughly quadrupled) are active, ongoing forces working against existing holders faster than the marketplace pivot has proven itself. Skew is unfavorable-to-neutral near-term, but the wide scenario range relative to an already-battered, small equity base makes this a genuinely asymmetric "lottery ticket" over 2+ years if execution — plus a speculative tokenized-real-estate/crypto pivot — actually inflects. A speculative sizing decision, not a core holding.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 40. FLWS -->
+  <section id="flws" class="mb-5">
+    <h2 class="section-title">40. FLWS — 1-800-FLOWERS.COM, Inc. (~0.15&times; Sales, n/m P/E)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">Cheap for a reason — thin/negative earnings and real leverage, not just neglect</span><span class="pe-pill">P/E n/m · ~0.15&times; sales · ~6.4&times; EV/EBITDA</span></div>
+      <div class="step-body">
+        <p>1-800-Flowers has been genuinely directionless for a year — $5.00 twelve months ago, bouncing between roughly $3 and $5, now $3.73 — while a multi-year revenue decline from the pandemic-era peak continues and a multi-year cost-restructuring program tries to turn a shrinking, low-margin gifting business (1-800-Flowers, Harry &amp; David, Cheryl's Cookies, Shari's Berries, Personalization Mall) into a stable, modestly profitable one. TTM GAAP earnings are a net loss (~$19.0M), so P/E isn't meaningful here — the playbook anchors instead on EV/Revenue and EV/EBITDA.</p>
+        <p class="mb-0">On those measures the stock is statistically very cheap (~0.15&times; sales, ~6.4&times; EV/EBITDA) versus most retail peers in this series, but real financial leverage (~2.4&times; net debt/EBITDA) means the low multiple partly reflects genuine risk, not just neglect. Skew is roughly balanced near-term — the case for meaningfully higher or lower prices both have real evidence behind them — turning more favorable over a 2-3 year horizon specifically if management converts the recent operating-income inflection into a durable, multi-year trend rather than a single-quarter blip.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 41. SHOP -->
+  <section id="shop" class="mb-5">
+    <h2 class="section-title">41. SHOP — Shopify (~14.6&times; EV/Sales TTM)</h2>
+    <div class="step-box">
+      <div class="step-bar"><span class="step-title">P/E is the wrong lens entirely — a near-full round trip priced on EV/Sales instead</span><span class="pe-pill">~14.6&times; EV/Sales TTM · ~87&times; EV/EBITDA · ~101&times; fwd P/E</span></div>
+      <div class="step-body">
+        <p>Shopify is the only foreign private issuer and the only true growth-stock case in this comparison, filing Form 40-F/6-K rather than 10-K/10-Q, and monetizing merchants — not shoppers — through subscription software fees plus a growing payments stack. The stock completed a near-full round trip: $146 a year ago, up to a $162 high (strong holiday season), down to a $95 low in May 2026 (a growth-deceleration scare layered on broader software-multiple compression), back to $145 now on a sharp Q2 FY2026 reacceleration in GMV/GPV growth and a margin beat.</p>
+        <p class="mb-0">A forward P/E near 101&times; is directionally true but not useful for comparing scenarios here — small margin-assumption swings move it enormously — so EV/Sales (~14.6&times; TTM, ~12.6&times; FY2026E) is the more stable lens the market actually uses for platforms like this. Skew is balanced-to-modestly-favorable: the base case already implies a price close to today's $145, so the stock isn't obviously mispriced against the most likely outcome, but the scenario spread skews upside-asymmetric (three distinct growth levers — enterprise/Plus, international, AI-commerce — versus a downside case that requires the already-resolved Q1 growth scare to fully repeat).</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 42. PATTERN -->
+  <section id="pattern" class="mb-5">
+    <h2 class="section-title">42. Reading the Pattern Across All Thirty-Nine</h2>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body">
+        <p class="mb-0">Line all thirty-nine up and the P/E ladder is really answering one question for each stock: <strong>how much of this company's earnings can I trust to repeat, how much of it is recurring/high-margin vs. one-time or diluted, how much leverage is sitting under the equity amplifying the answer, and is "earnings" even the right thing to be pricing in the first place?</strong></p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green mb-3">
+      <div class="card-body">
+        <p class="mb-0"><strong>Recurring, high-margin revenue mix buys the top multiples.</strong> Costco's membership fees and Walmart's ad/e-commerce businesses are structurally higher-margin and stickier than merchandise sales — the market pays 39-46&times; for that mix even when headline comp growth is only middling (Walmart) or the stock itself has just been volatile (Costco). BJ's runs the identical membership-fee model at eastern-U.S. scale and still only commands ~20&times; — recurring fees buy a premium over pure merchandise retail, but not Costco's ceiling without Costco's scale and international footprint.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0"><strong>Marketplace and platform take-rate economics reprice the whole comparison.</strong> Instacart, Shopify, Cars.com, and Liquidity Services don't own inventory or run stores — they take a cut of transactions their merchants/sellers/dealers generate, which is why gross margins run 65-90%+ and a handful of them (LQDT, CART) trade at multiples that look "mid-tier retailer" on paper but reflect genuinely different unit economics underneath. Shopify's ~101&times; forward P/E is nearly meaningless on its own — EV/Sales (~14.6&times;) is the only lens that lets it sit in the same conversation as everything else here.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-3">
+      <div class="card-body">
+        <p class="mb-0"><strong>Acquired, lower-margin growth gets discounted, not credited.</strong> Home Depot and Lowe's both bolted on Pro-distribution businesses (SRS/GMS; Foundation Building Materials) that mechanically dilute consolidated margins — the market prices the blended, lower-quality earnings stream, not the pre-deal multiple. DICK'S shows the extreme version: a struggling acquisition (Foot Locker) drags the entire company's multiple down even though the core business never slowed. Performance Food Group shows a subtler version: its own bolt-on M&amp;A machine (Cheney Bros, Summit) keeps whipsawing GAAP earnings even while the underlying case-volume story never actually breaks — the adjusted multiple, not the GAAP one, is the honest read.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red mb-3">
+      <div class="card-body">
+        <p class="mb-0"><strong>A recent miss, failed merger, or turnaround leaves a "trust discount" long after the numbers turn.</strong> Target's comps have recovered sharply, but the stock still trades below Home Depot and Lowe's on a like-for-like basis. Kroger and Albertsons both carry the scar tissue of their own failed $24.6B merger attempt — Kroger's multiple is recovering as a new CEO settles in, while Albertsons' is still compressing under negative equity and a stalled comp trend. Levi Strauss and American Eagle are the starkest examples of an unrewarded turnaround: both have genuinely re-accelerated fundamentals with essentially flat stock prices, because the market wants more consecutive proof before it pays up again.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0"><strong>One-time items distort the P/E you see on a screen — and this year it's tariff refunds and M&amp;A costs everywhere.</strong> Target's, Ross's, Dollar General's, TJX's, and Capri's tariff refunds all flatter TTM P/E the same way; Dollar Tree and Williams-Sonoma show the flip side — tariff-cost headlines (not refunds) repeatedly whipsaw their stocks even though the underlying comp trend barely moved. "TTM P/E" needs a clean-EPS adjustment before comparing any two of these tickers.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red mb-3">
+      <div class="card-body">
+        <p class="mb-0"><strong>Balance-sheet leverage stretches the cheap end of the range even cheaper — but not all leverage is created equal.</strong> Bath &amp; Body Works' ~5-6&times; multiple isn't just a comp-decline story — it's a comp-decline story sitting on a legacy negative-equity, ~$3.6B debt load from its 2021 spin-off, so every operating swing moves the equity proportionally more. Albertsons carries a similar structural scar from its own PE/LBO history and 2025 special dividend. Contrast that with the debt-free-to-low-leverage names — Williams-Sonoma, Tractor Supply, and the two continuous-buyback auto-parts compounders AutoZone and O'Reilly, both of which run genuinely <em>negative</em> book equity by deliberate design, not distress — a reminder that negative equity means something completely different when it's the byproduct of decades of profitable buybacks versus the byproduct of an LBO or a spin-off.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-green mb-3">
+      <div class="card-body">
+        <p class="mb-0"><strong>Real, currently-filed earnings can still look statistically cheap next to synthesized ones.</strong> PDD Holdings is the one name in this entire lineup built directly from an actual, fetched SEC Form 20-F rather than an illustrative filing — and at ~9.2&times; TTM (~4&times; ex its own net-cash pile), it's one of the cheapest genuinely-verified multiples in the group, precisely because two real, still-unresolved tariff shocks (the U.S. and EU ending "de minimis" exemptions) are pressuring its largest growth engine. Alibaba, built the same way, shows the opposite framing problem: a real AI-Cloud growth story fighting a real conglomerate/geopolitical discount, with GAAP and non-GAAP multiples (~26&times; vs. ~39&times;) far enough apart to change the conclusion depending which one you read.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Traffic vs. ticket matters more than headline comp growth.</strong> Home Depot's comps turned positive on ticket alone with traffic still negative — a lower-quality comp than Costco's, Target's, or Ross's broad-based, transaction-driven growth — and the market's multiple reflects that quality gap, not just the headline percentage.</p>
+      </div>
+    </div>
+
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">the-short-version.txt</span></div>
+<pre><code>P/E = the market's verdict on EARNINGS QUALITY, DURABILITY, and LEVERAGE,
+      not just the growth rate printed in the latest quarter — and for four
+      names here, P/E isn't even the right ruler to reach for.
+
+  COST + WMT + ROST + GPC + BABA + TJX + LQDT + BJ
+        -> paid for reliability, recurring fees, scarce comp acceleration,
+           or a genuine AI/platform growth story (ROST/GPC/BABA's are
+           refund- or round-trip-flattered)
+
+  WSM + HD + BBY + ULTA + CART + AZO + LVMUY + TSCO + LOW
+        -> quality operators or platforms, discounted for acquired-margin
+           dilution, soft traffic, repeated tariff whipsaws, or a
+           just-completed re-rating that leaves less room for error
+
+  PFGC + DG + TGT + DLTR + CPRI + VSCO
+        -> real operating stories, but multiples driven far more by
+           M&A-financing noise, tariff-headline sentiment, or a
+           post-turnaround digestion phase than by fundamentals
+
+  DKS + AEO + LEVI + KR + ACI
+        -> one weak division, an unrewarded turnaround, or a failed-merger
+           hangover capping an otherwise decent-to-strong core
+
+  DBI + CARS + GAP + PDD
+        -> real value on the numbers, still fighting a live, specific,
+           and identifiable risk (tariffs, leverage, or a fresh de-minimis
+           shock) rather than vague sentiment
+
+  KSS + BBWI       -> cheapest P/E-comparable multiples, amplified by
+                       real balance-sheet leverage
+
+  AAP + BBBY + FLWS + SHOP
+        -> P/E itself breaks down here — EV/EBITDA, Price/Sales, or
+           EV/Revenue are the only honest rulers</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 43. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">43. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <p class="mb-2 small">Built solely from the individual company playbooks in <code>PLAYBOOKS-Retail/</code> — no external sources were consulted for this update. See each playbook's own Sources section for the underlying SEC filings and earnings releases.</p>
+        <ul class="mb-0">
+          <li><a href="../PLAYBOOKS-Retail/COST-PLAYBOOK.html">COST-PLAYBOOK.html</a> — Costco Wholesale</li>
+          <li><a href="../PLAYBOOKS-Retail/WMT-PLAYBOOK.html">WMT-PLAYBOOK.html</a> — Walmart</li>
+          <li><a href="../PLAYBOOKS-Retail/ORLY-PLAYBOOK.html">ORLY-PLAYBOOK.html</a> — O'Reilly Automotive</li>
+          <li><a href="../PLAYBOOKS-Retail/ROST-PLAYBOOK.html">ROST-PLAYBOOK.html</a> — Ross Stores</li>
+          <li><a href="../PLAYBOOKS-Retail/GPC-PLAYBOOK.html">GPC-PLAYBOOK.html</a> — Genuine Parts Company</li>
+          <li><a href="../PLAYBOOKS-Retail/BABA-PLAYBOOK.html">BABA-PLAYBOOK.html</a> — Alibaba Group Holding Limited</li>
+          <li><a href="../PLAYBOOKS-Retail/TJX-PLAYBOOK.html">TJX-PLAYBOOK.html</a> — The TJX Companies</li>
+          <li><a href="../PLAYBOOKS-Retail/LQDT-PLAYBOOK.html">LQDT-PLAYBOOK.html</a> — Liquidity Services</li>
+          <li><a href="../PLAYBOOKS-Retail/WSM-PLAYBOOK.html">WSM-PLAYBOOK.html</a> — Williams-Sonoma</li>
+          <li><a href="../PLAYBOOKS-Retail/HD-PLAYBOOK.html">HD-PLAYBOOK.html</a> — The Home Depot</li>
+          <li><a href="../PLAYBOOKS-Retail/BBY-PLAYBOOK.html">BBY-PLAYBOOK.html</a> — Best Buy</li>
+          <li><a href="../PLAYBOOKS-Retail/ULTA-PLAYBOOK.html">ULTA-PLAYBOOK.html</a> — Ulta Beauty</li>
+          <li><a href="../PLAYBOOKS-Retail/BJ-PLAYBOOK.html">BJ-PLAYBOOK.html</a> — BJ's Wholesale Club</li>
+          <li><a href="../PLAYBOOKS-Retail/CART-PLAYBOOK.html">CART-PLAYBOOK.html</a> — Instacart (Maplebear Inc.)</li>
+          <li><a href="../PLAYBOOKS-Retail/AZO-PLAYBOOK.html">AZO-PLAYBOOK.html</a> — AutoZone</li>
+          <li><a href="../PLAYBOOKS-Retail/LVMUY-PLAYBOOK.html">LVMUY-PLAYBOOK.html</a> — LVMH Moët Hennessy Louis Vuitton</li>
+          <li><a href="../PLAYBOOKS-Retail/PFGC-PLAYBOOK.html">PFGC-PLAYBOOK.html</a> — Performance Food Group</li>
+          <li><a href="../PLAYBOOKS-Retail/TSCO-PLAYBOOK.html">TSCO-PLAYBOOK.html</a> — Tractor Supply Company</li>
+          <li><a href="../PLAYBOOKS-Retail/DG-PLAYBOOK.html">DG-PLAYBOOK.html</a> — Dollar General</li>
+          <li><a href="../PLAYBOOKS-Retail/TGT-PLAYBOOK.html">TGT-PLAYBOOK.html</a> — Target</li>
+          <li><a href="../PLAYBOOKS-Retail/LOW-PLAYBOOK.html">LOW-PLAYBOOK.html</a> — Lowe's</li>
+          <li><a href="../PLAYBOOKS-Retail/DLTR-PLAYBOOK.html">DLTR-PLAYBOOK.html</a> — Dollar Tree</li>
+          <li><a href="../PLAYBOOKS-Retail/CPRI-PLAYBOOK.html">CPRI-PLAYBOOK.html</a> — Capri Holdings</li>
+          <li><a href="../PLAYBOOKS-Retail/VSCO-PLAYBOOK.html">VSCO-PLAYBOOK.html</a> — Victoria's Secret &amp; Co.</li>
+          <li><a href="../PLAYBOOKS-Retail/DKS-PLAYBOOK.html">DKS-PLAYBOOK.html</a> — DICK'S Sporting Goods</li>
+          <li><a href="../PLAYBOOKS-Retail/AEO-PLAYBOOK.html">AEO-PLAYBOOK.html</a> — American Eagle Outfitters</li>
+          <li><a href="../PLAYBOOKS-Retail/LEVI-PLAYBOOK.html">LEVI-PLAYBOOK.html</a> — Levi Strauss &amp; Co.</li>
+          <li><a href="../PLAYBOOKS-Retail/KR-PLAYBOOK.html">KR-PLAYBOOK.html</a> — The Kroger Co.</li>
+          <li><a href="../PLAYBOOKS-Retail/ACI-PLAYBOOK.html">ACI-PLAYBOOK.html</a> — Albertsons Companies</li>
+          <li><a href="../PLAYBOOKS-Retail/DBI-PLAYBOOK.html">DBI-PLAYBOOK.html</a> — Designer Brands</li>
+          <li><a href="../PLAYBOOKS-Retail/CARS-PLAYBOOK.html">CARS-PLAYBOOK.html</a> — Cars.com</li>
+          <li><a href="../PLAYBOOKS-Retail/GAP-PLAYBOOK.html">GAP-PLAYBOOK.html</a> — The Gap, Inc.</li>
+          <li><a href="../PLAYBOOKS-Retail/PDD-PLAYBOOK.html">PDD-PLAYBOOK.html</a> — PDD Holdings</li>
+          <li><a href="../PLAYBOOKS-Retail/KSS-PLAYBOOK.html">KSS-PLAYBOOK.html</a> — Kohl's</li>
+          <li><a href="../PLAYBOOKS-Retail/BBWI-PLAYBOOK.html">BBWI-PLAYBOOK.html</a> — Bath &amp; Body Works</li>
+          <li><a href="../PLAYBOOKS-Retail/AAP-PLAYBOOK.html">AAP-PLAYBOOK.html</a> — Advance Auto Parts</li>
+          <li><a href="../PLAYBOOKS-Retail/BBBY-PLAYBOOK.html">BBBY-PLAYBOOK.html</a> — Bed Bath &amp; Beyond</li>
+          <li><a href="../PLAYBOOKS-Retail/FLWS-PLAYBOOK.html">FLWS-PLAYBOOK.html</a> — 1-800-Flowers.com</li>
+          <li><a href="../PLAYBOOKS-Retail/SHOP-PLAYBOOK.html">SHOP-PLAYBOOK.html</a> — Shopify</li>
+          <li><a href="PE-Retail.md">PE-Retail.md</a> — the source markdown for this page</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Investment Playbook — valuation explainer notes. Built entirely from the company playbooks in PLAYBOOKS-Retail/; figures as of each playbook's write-up date (early Sept 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

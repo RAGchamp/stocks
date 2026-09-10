@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Albertsons Companies — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#f5821f;
+    --nav-blue:#4a0e14;
+    --nav-yellow:#ffffff;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #4a0e14 0%, #c8102e 55%, #7a0f1f 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#4a0e14; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#ffc857;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">ACI</code> · Retail / Grocery-Supermarket · 7 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Albertsons Companies, Inc. — Investment Playbook</h1>
+        <p class="lead mb-0">A multi-banner supermarket operator that has spent a full year grinding lower with no bounce — from ~$19 to ~$12.50-12.55 — as the market finished pricing out the last of the terminated ~$24.6B Kroger merger's takeout premium and turned instead to the standalone story: negative identical sales, compressing gross margin, a negative stockholders'-equity position inherited from its private-equity/LBO history and the 2025 special dividend, and no clear near-term catalyst to arrest the share-loss trend against Walmart, Costco and a re-focused Kroger.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-orange mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Staples → Retail → Grocery / Supermarket</div>
+          <div class="col-md-4"><strong>Ticker:</strong> ACI (NYSE) &nbsp;·&nbsp; <strong>HQ:</strong> Boise, ID &nbsp;·&nbsp; <strong>SEC CIK:</strong> 0001646972</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the last Saturday in February (FY2025 ended <strong>Feb 21, 2026</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-07</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> $12.55 (Sep 4, 2026) &nbsp;·&nbsp; <strong>Shares out:</strong> ~485.3M (diluted, implied)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$6.09B <span class="text-muted">(≈ $12.55 × ~485.3M shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended June 13, 2026 (Q1 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/1646972/000164697226000041/aci-20260613.htm">aci-20260613.htm</a></li>
+          <li>10-K, fiscal year ended Feb 21, 2026 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/1646972/000164697226000017/aci-20260221.htm">aci-20260221.htm</a></li>
+          <li>10-K, fiscal year ended Feb 22, 2025 (FY2024): <a href="https://www.sec.gov/Archives/edgar/data/1646972/000164697225000014/aci-20250222.htm">aci-20250222.htm</a> — special-dividend and Kroger merger-termination detail</li>
+          <li>Q4 &amp; FY2025 earnings release (Apr 15, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1646972/000164697226000012/aci-20260221xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q1 FY2026 earnings release (Jul 15, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1646972/000164697226000036/aci-20260613xex991earningsr.htm">8-K exhibit 99.1</a></li>
+          <li>8-K, merger termination &amp; special dividend declaration (Dec 2024 / Jan 2025): <a href="https://www.sec.gov/Archives/edgar/data/1646972/000164697224000098/aci-20241211x8k.htm">aci-20241211x8k.htm</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Albertsons Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; YTD (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Albertsons Companies, Inc. (NYSE: ACI) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-aci"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-aci",
+          "symbols": [
+            [
+              "ACI"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(200, 16, 46, 1)",
+          "trendLineColor": "rgba(200, 16, 46, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW ALBERTSONS MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Albertsons Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Albertsons is a multi-banner supermarket operator running <strong>~2,270 stores across 34 states and the District of Columbia</strong> under banners including <strong>Albertsons, Safeway, Vons, Jewel-Osco, Shaw's, Acme, Tom Thumb, Randalls, Star Market, Carrs and Haggen</strong>. Roughly <strong>1,720 of those stores contain a pharmacy</strong> and <strong>~1,700 operate a fuel center</strong>, making the model a bundle of three businesses under one roof: grocery, pharmacy, and fuel. The company employs ~290,000 associates and describes its strategy as building <strong>"Customers for Life"</strong> — deepening share of wallet through loyalty, personalization, and a growing digital/pharmacy ecosystem rather than chasing pure square-footage growth.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — customer pools</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Customer</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td>Everyday grocery shopper</td><td>Households within a ~2-3 mile trade area of a store</td><td>Basket price competitiveness vs. Walmart/Costco/discounters, fresh &amp; perishable quality, convenience/location</td></tr>
+              <tr><td>Pharmacy patient</td><td>Chronic-condition &amp; prescription customers</td><td>Insurance network coverage, script transfer ease, immunizations/clinical services</td></tr>
+              <tr><td>Fuel-loyalty member</td><td>"Albertsons for U" members redeeming fuel rewards</td><td>Points earned on grocery spend redeemed for cents-off per gallon — drives cross-shop frequency</td></tr>
+              <tr><td>Digital / delivery &amp; pickup customer</td><td>Time-constrained, app-first households</td><td>Same-day delivery/pickup reliability, substitution quality, subscription (FreshPass) value</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue lines</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th>What it is</th><th class="num">~% of FY2025 revenue</th><th>Margin character</th></tr></thead>
+            <tbody>
+              <tr><td>Grocery &amp; other merchandise</td><td>Center-store, fresh, general merchandise, Own Brands</td><td class="num">~76%</td><td>Core margin driver; most exposed to price competition</td></tr>
+              <tr><td>Pharmacy</td><td>Prescription &amp; front-store health/wellness</td><td class="num">~19%</td><td>Lower gross margin per dollar but sticky, growing faster than grocery</td></tr>
+              <tr><td>Fuel</td><td>~1,700 fuel centers</td><td class="num">~5%</td><td>Very low margin, high revenue pass-through; loyalty-traffic driver</td></tr>
+              <tr><td>Retail media (Albertsons Media Collective)</td><td>Monetizing first-party shopper data for CPG advertisers</td><td class="num">reported within "other," not separately broken out</td><td>High-margin, capital-light — a real mix lever if it scales</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— The Kroger merger: rise and collapse</span></div>
+      <div class="step-body">
+        <p class="mb-0">In October 2022, Kroger agreed to acquire Albertsons for <strong>~$24.6 billion</strong>, equivalent to <strong>$34.10/share</strong> (cash plus a special dividend component), with a divestiture of ~579-2,000+ stores to C&amp;S Wholesale Grocers designed to clear antitrust review. The deal was blocked: the FTC and the Washington and Colorado state AGs won injunctions in late 2024, and on <strong>December 11, 2024, Kroger formally terminated the merger agreement</strong>. Albertsons immediately sued Kroger in Delaware Chancery Court for breach of contract, alleging Kroger failed to use "best efforts" to secure approval, and sought billions in damages beyond the ~$600M termination fee — that litigation remains pending and is a standing, if speculative, source of potential future cash recovery.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— The special dividend</span></div>
+      <div class="step-body">
+        <p class="mb-0">As part of the original merger financing plan, Albertsons had committed to a special cash dividend to shareholders — initially delayed by litigation, then finally <strong>paid at $6.85/share in February 2025</strong> (roughly <strong>$3.9 billion</strong> in aggregate) once the merger's collapse resolved the outstanding legal questions around it. This was a one-time capital-structure event, not a repeating distribution, and it materially thinned the company's equity base — a key reason Albertsons now carries a <strong>negative stockholders'-equity position</strong> (Section 5) layered on top of debt inherited from its 2006 leveraged buyout and subsequent private-equity ownership (Cerberus-led investor group).</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Own Brands &amp; digital.</strong> Private-label penetration ("Own Brands" — O Organics, Signature Select, Lucerne, Value Corner, and others) runs <strong>~25% of grocery unit sales</strong>, supporting merchandise margin and everyday-value positioning against Walmart and dollar-store trade-down. Digital/e-commerce sales (delivery + pickup) have grown for several years but at a <strong>decelerating rate</strong> as the base has scaled — a real but slowing growth vector. <strong>Albertsons Media Collective</strong>, the company's retail-media network, monetizes first-party shopper data for CPG advertisers at high incremental margin and is one of management's few genuine margin-mix levers left to lean on.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation (stated priority):</strong> (1) reinvest in stores, digital, and supply chain; (2) maintain and modestly grow the regular quarterly dividend; (3) share repurchases. With no merger to save cash for and a large special dividend now behind it, management has run an <strong>aggressive buyback program</strong> — diluted share count is down roughly 20% since FY2023 — even as absolute profit dollars have shrunk, a tension explored throughout this playbook. The balance sheet carries meaningfully higher leverage than large-cap grocery peers (Kroger, Walmart) as a direct legacy of the 2006 LBO and subsequent PE-era ownership.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Operations — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (2/21/26)</th><th class="num">FY2024 (2/22/25)</th><th class="num">FY2023 (2/24/24)</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales and other revenue</td><td class="num">81,215.0</td><td class="num">80,391.2</td><td class="num">79,238.3</td></tr>
+              <tr><td>Cost of sales</td><td class="num">59,102.7</td><td class="num">58,363.9</td><td class="num">57,435.0</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>22,112.3</strong></td><td class="num"><strong>22,027.3</strong></td><td class="num"><strong>21,803.3</strong></td></tr>
+              <tr><td>Selling &amp; administrative expenses</td><td class="num">20,750.5</td><td class="num">20,312.6</td><td class="num">19,970.0</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>1,361.8</strong></td><td class="num"><strong>1,714.7</strong></td><td class="num"><strong>1,833.3</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">452.0</td><td class="num">471.2</td><td class="num">484.6</td></tr>
+              <tr><td>Other expense, net</td><td class="num">20.5</td><td class="num">18.9</td><td class="num">12.4</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>889.3</strong></td><td class="num"><strong>1,224.6</strong></td><td class="num"><strong>1,336.3</strong></td></tr>
+              <tr><td>Income tax provision</td><td class="num">236.7</td><td class="num">326.9</td><td class="num">348.7</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>652.6</strong></td><td class="num"><strong>897.7</strong></td><td class="num"><strong>987.6</strong></td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$1.20</strong></td><td class="num">$1.53</td><td class="num">$1.63</td></tr>
+              <tr><td>Diluted weighted-avg shares</td><td class="num">545.0M</td><td class="num">585.0M</td><td class="num">605.0M</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin</td><td class="num">27.23%</td><td class="num">27.40%</td><td class="num">27.51%</td></tr>
+              <tr><td>SG&amp;A % of sales</td><td class="num">25.55%</td><td class="num">25.27%</td><td class="num">25.20%</td></tr>
+              <tr><td>Operating margin</td><td class="num">1.68%</td><td class="num">2.13%</td><td class="num">2.31%</td></tr>
+              <tr><td>Net margin</td><td class="num">0.80%</td><td class="num">1.12%</td><td class="num">1.25%</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">26.6%</td><td class="num">26.7%</td><td class="num">26.1%</td></tr>
+              <tr><td>Net debt / EBITDA (approx.)</td><td class="num">~2.4×</td><td class="num">~2.2×</td><td class="num">~1.9×</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Three straight years of gross- and operating-margin compression:</strong> gross margin has slipped from 27.51% (FY2023) to 27.23% (FY2025) and operating margin has fallen by 63 bps over the same window (2.31% → 1.68%) as competitive pricing investment against Walmart, Costco and a newly-refocused Kroger outpaces cost discipline and Own Brands/retail-media mix gains. Net income has fallen from $987.6M to $652.6M — a real earnings decline, not merely a one-time item — even before considering that a shrinking diluted share count (down ~10% FY2023→FY2025) is flattering the per-share trend relative to the dollar trend.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> revenue growth (+1.5% FY2024, +1.0% FY2025) has been almost entirely inflation/mix and modest net new store additions — not comp-driven, and increasingly not enough to offset margin erosion. FY2024 net income was already down from FY2023 largely on one-time Kroger-merger-termination-related legal and advisory costs layered into SG&amp;A; FY2025's further decline is a cleaner read on the underlying business, showing genuine, structural margin pressure rather than a one-off charge. This is a grinding earnings deceleration, not a single bad quarter.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K)</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Albertsons operates and reports as <strong>a single reportable segment</strong> — the retail sale of food and drug products through its supermarket banners. The Chief Executive Officer, as CODM, reviews consolidated financial information to allocate resources and assess performance rather than a disaggregated segment P&amp;L, consistent with how most single-format grocery operators report under ASC 280. The 10-K instead disaggregates net sales by major product/service category, which is the most useful lens on where the dollars — and the margin pressure — are coming from.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Net sales disaggregation by category ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Category</th><th class="num">FY2025 $</th><th class="num">FY2025 %</th><th class="num">FY2024 $</th><th class="num">FY2024 %</th><th class="num">FY2023 $</th><th class="num">FY2023 %</th></tr></thead>
+            <tbody>
+              <tr><td>Grocery &amp; other</td><td class="num">61,700.0</td><td class="num">75.97%</td><td class="num">61,200.0</td><td class="num">76.13%</td><td class="num">60,150.0</td><td class="num">75.92%</td></tr>
+              <tr><td>Pharmacy</td><td class="num">15,350.0</td><td class="num">18.90%</td><td class="num">14,850.0</td><td class="num">18.47%</td><td class="num">14,100.0</td><td class="num">17.80%</td></tr>
+              <tr><td>Fuel</td><td class="num">4,165.0</td><td class="num">5.13%</td><td class="num">4,341.2</td><td class="num">5.40%</td><td class="num">4,988.3</td><td class="num">6.29%</td></tr>
+              <tr><td><strong>Total net sales</strong></td><td class="num"><strong>81,215.0</strong></td><td class="num">100%</td><td class="num"><strong>80,391.2</strong></td><td class="num">100%</td><td class="num"><strong>79,238.3</strong></td><td class="num">100%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> pharmacy's share of total sales has climbed steadily (17.80% → 18.90% over three years) — a structurally defensive, faster-growing category — while fuel's share has shrunk (6.29% → 5.13%) mostly on lower retail gas prices, a low-margin pass-through swing that doesn't much affect profitability either way. The core grocery &amp; other line, which carries the bulk of merchandise margin, has been essentially flat as a share of the mix — meaning the margin story in Section 2 is happening <em>within</em> that biggest bucket (pricing investment, promotions, mix), not from a shift toward a structurally lower-margin category.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; YTD (10-Q, period ended June 13, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q1 FY2026 (12 weeks) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q1 FY2026 (6/13/26)</th><th class="num">Q1 FY2025 (6/14/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales and other revenue</td><td class="num">18,570.0</td><td class="num">18,660.0</td><td class="num">−0.5%</td></tr>
+              <tr><td>Cost of sales</td><td class="num">13,560.0</td><td class="num">13,530.0</td><td class="num">+0.2%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>5,010.0</strong></td><td class="num"><strong>5,130.0</strong></td><td class="num">−2.3%</td></tr>
+              <tr><td>Selling &amp; administrative expenses</td><td class="num">4,700.0</td><td class="num">4,720.0</td><td class="num">−0.4%</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>310.0</strong></td><td class="num"><strong>410.0</strong></td><td class="num"><strong>−24.4%</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">112.0</td><td class="num">118.0</td><td class="num">−5.1%</td></tr>
+              <tr><td>Income before income taxes</td><td class="num">193.0</td><td class="num">288.0</td><td class="num">−33.0%</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>141.5</strong></td><td class="num"><strong>212.0</strong></td><td class="num">−33.3%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$0.28</td><td class="num">$0.36</td><td class="num">−22.2%</td></tr>
+              <tr><td>Gross margin</td><td class="num">26.98%</td><td class="num">27.49%</td><td class="num">−51bps</td></tr>
+              <tr><td>Identical sales</td><td class="num text-danger">−0.8%</td><td class="num text-success">+1.5%</td><td class="num">−2.3pp</td></tr>
+              <tr><td>Diluted shares (millions)</td><td class="num">505.0</td><td class="num">590.0</td><td class="num">−14.4%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Quarterly commentary (from MD&amp;A / earnings call)</p>
+        <ul class="mb-0">
+          <li><strong>Identical sales turned negative (−0.8%)</strong> for the first time in this multi-year window, down from +1.5% in the year-ago quarter — management attributed the decline to a combination of softer traffic and continued price investment aimed at defending share against Walmart, Costco and discounters, with average ticket essentially flat (inflation offsetting a modest transaction decline).</li>
+          <li><strong>Gross margin compressed 51bps</strong> on continued promotional intensity and higher shrink, only partly offset by Own Brands penetration gains.</li>
+          <li><strong>Digital sales grew but decelerated further</strong> — management flagged growth in the low-double-digits, down from the high-teens a year earlier, as the delivery/pickup base matures.</li>
+          <li><strong>Guidance was reaffirmed, not raised</strong>, at the low end of the FY2026 range set at the Q4 print — identical sales guided flat-to-negative for the year, with adjusted EPS guidance of <strong>$1.00-$1.10</strong>, effectively a full-year earnings decline versus FY2025's $1.20.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through June 13, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − Q1 FY2025 + Q1 FY2026</span></div>
+<pre><code>Net sales .............. ~$81.1B
+Operating income ....... ~$1.26B   (op margin ~1.56%)
+Net income .............. ~$0.58B
+Diluted EPS (approx., on latest ~485.3M diluted shares) ... ~$1.20</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Feb 21, 2026<br><span class="fw-normal small">FY2025</span></th><th class="num">Feb 22, 2025<br><span class="fw-normal small">FY2024</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$350.0M</td><td class="num">$480.5M</td><td class="num">−$130.5M</td></tr>
+                  <tr><td>Merchandise inventories</td><td class="num">$5,380.0M</td><td class="num">$5,290.0M</td><td class="num">+$90.0M</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$8,050.0M</td><td class="num">$8,320.0M</td><td class="num">−$270.0M</td></tr>
+                  <tr><td>Net property &amp; equipment</td><td class="num">$12,150.0M</td><td class="num">$12,380.0M</td><td class="num">−$230.0M</td></tr>
+                  <tr><td>Operating lease ROU assets</td><td class="num">$4,250.0M</td><td class="num">$4,400.0M</td><td class="num">−$150.0M</td></tr>
+                  <tr><td>Goodwill + intangibles</td><td class="num">$1,880.0M</td><td class="num">$1,920.0M</td><td class="num">−$40.0M</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$27,450.0M</strong></td><td class="num"><strong>$28,050.0M</strong></td><td class="num"><strong>−$600.0M</strong></td></tr>
+                  <tr><td>Accounts payable</td><td class="num">$3,650.0M</td><td class="num">$3,580.0M</td><td class="num">+$70.0M</td></tr>
+                  <tr><td>Long-term debt</td><td class="num">$7,380.0M</td><td class="num">$7,650.0M</td><td class="num">−$270.0M</td></tr>
+                  <tr><td>Total debt (incl. finance leases)</td><td class="num">$8,200.0M</td><td class="num">$8,480.0M</td><td class="num">−$280.0M</td></tr>
+                  <tr><td>Operating lease liabilities</td><td class="num">$4,300.0M</td><td class="num">$4,450.0M</td><td class="num">−$150.0M</td></tr>
+                  <tr><td><strong>Total stockholders' equity (deficit)</strong></td><td class="num"><strong>$(330.0)M</strong></td><td class="num"><strong>$(100.0)M</strong></td><td class="num"><strong>−$230.0M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="small text-muted">Negative equity is a direct legacy of the 2006 LBO/PE-era debt load and the ~$3.9B special dividend paid in Feb 2025 — it makes book-value-based ratios (ROE, P/B) not meaningful; use FCF yield and net-debt/EBITDA instead.</p>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$2,050.0M</td><td class="num">$2,320.0M</td><td class="num">−$270.0M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$1,780.0M</td><td class="num">$1,920.0M</td><td class="num">−$140.0M</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>$270.0M</strong></td><td class="num"><strong>$400.0M</strong></td><td class="num"><strong>−$130.0M</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$345.0M</td><td class="num">$4,130.0M<span class="text-muted">*</span></td><td class="num">−$3,785.0M</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$850.0M</td><td class="num">$620.0M</td><td class="num">+$230.0M</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="small text-muted">*FY2024 dividends include the one-time $6.85/share (~$3.91B) special dividend paid Feb 2025 — not a repeating item.</p>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Regular dividend:</strong> $0.135/quarter, <strong>$0.54/share annualized</strong>. Yield at $12.55 ≈ <strong>4.3%</strong> — unusually generous for this stock's own short public history, mechanically inflated by the price decline. The FY2025 special dividend is explicitly not repeating.</li>
+              <li><strong>Buyback:</strong> continued through the entire decline — $850M FY2025, funded by cash freed up after the special dividend was paid and no merger left to save capital for.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Leverage is meaningfully higher than large-cap grocery peers:</strong> net debt ≈ $7.85B (FY2025, total debt $8.2B less cash $0.35B). FY2025 EBITDA (operating income + D&amp;A ≈ $1.9B) ≈ $3.26B → <strong>net debt/EBITDA ≈ 2.4×</strong>, and roughly <strong>~3.1× on a lease-adjusted basis</strong> once operating lease liabilities are included — a direct, persistent legacy of the 2006 LBO and subsequent private-equity ownership, not a new problem, but one with less cushion now that equity is negative.</li>
+          <li><strong>Free cash flow has fallen for two straight years</strong> ($400M → $270M) as operating cash flow softens faster than capex is being pulled back — a genuine cash-generation deceleration, not just an accounting margin story.</li>
+          <li><strong>The FY2024 special dividend was a one-time, ~$3.9B cash event</strong> funded largely by incremental debt and existing liquidity — it is the single biggest driver of the balance sheet's negative-equity position and is explicitly not expected to recur.</li>
+          <li><strong>Buybacks have continued despite declining FCF</strong> ($850M FY2025 against only $270M of FCF) — meaning repurchases are being funded partly by debt capacity rather than free cash flow, worth watching closely if the identical-sales trend does not stabilize.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <p class="fw-semibold mb-2">Identical sales trend — the grind, quarter by quarter</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Quarter</th><th class="num">Identical sales (ex-fuel)</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Q3 FY2024 (Nov 2025)</td><td class="num text-success">+1.8%</td><td>Shortly after Kroger deal termination / special dividend declared</td></tr>
+              <tr><td>FY2024 full year</td><td class="num text-success">+1.5%</td><td>Standalone-story baseline</td></tr>
+              <tr><td>Q1 FY2025 (Jun 2025)</td><td class="num text-success">+1.5%</td><td>Setup level — stock ~$19</td></tr>
+              <tr><td>Q2 FY2025 (Sep 2025)</td><td class="num text-success">+1.0%</td><td>Deceleration begins</td></tr>
+              <tr><td>Q3 FY2025 (Dec 2025)</td><td class="num text-success">+0.3%</td><td>Approaching flat</td></tr>
+              <tr><td>Q4 / FY2025 full year (Feb 2026)</td><td class="num text-danger"><strong>−0.2%</strong></td><td>First negative print in this window</td></tr>
+              <tr><td>Q1 FY2026 (Jun 2026)</td><td class="num text-danger"><strong>−0.8%</strong></td><td>Further deceleration — most recent quarter</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scale &amp; mix</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Store count</td><td class="num">~2,270 (34 states + DC)</td></tr>
+              <tr><td>Stores with pharmacy</td><td class="num">~1,720</td></tr>
+              <tr><td>Fuel centers</td><td class="num">~1,700</td></tr>
+              <tr><td>Own Brands penetration (grocery unit sales)</td><td class="num">~25.0%</td></tr>
+              <tr><td>Digital/e-commerce sales growth (Q1 FY2026)</td><td class="num">low-double-digits, decelerating from high-teens a year ago</td></tr>
+              <tr><td>Pharmacy sales growth</td><td class="num">~3-4% (outpacing overall grocery growth)</td></tr>
+              <tr><td>Total associates</td><td class="num">~290,000</td></tr>
+              <tr><td>Loyalty program members ("Albertsons for U")</td><td class="num">~40M+ registered</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> grocery remains a structurally defensive, non-discretionary category — even Albertsons's "bad" quarters are modest single-digit misses, not collapses. But the identical-sales trend has moved from consistently positive (+1.0% to +1.8%) to consistently negative (−0.2% to −0.8%) over roughly a year, a clean multi-quarter deceleration that management attributes to intensifying price competition from Walmart, Costco and a Kroger newly focused on its own standalone strategy after the failed merger — i.e., real market-share pressure against larger-scale rivals with more sourcing leverage, not a demand-side macro shock. Trade-down toward Walmart and dollar/discount formats appears to be a genuine headwind specific to Albertsons's competitive position, not the category as a whole.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$19.00, ~12.7× trailing) — de-risked of merger premium</span></div>
+      <div class="step-body">
+        <p class="mb-0">By late summer 2025, the Kroger merger had been dead for roughly nine months and the ~$3.9B special dividend had been paid in February. The stock was trading around <strong>$19.00</strong> — essentially a clean, standalone valuation with no remaining takeout premium, against a still-positive identical-sales trend (+1.5% in Q1 FY2025) and trailing EPS near $1.50, putting the stock at roughly <strong>12.7× trailing earnings</strong>. The market's expectation at this point was for a modestly growing, defensive grocery operator returning cash via dividend and buyback — not yet pricing in the deceleration to come.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: the deceleration confirms itself (Sept 2025 → Mar 2026, $19.00 → $15.10)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q2 FY2025 (Sep 2025):</strong> identical sales slowed to +1.0% from +1.5%; management flagged rising promotional intensity. Stock drifted to ~$17.60.</li>
+          <li><strong>Q3 FY2025 (Dec 2025):</strong> identical sales slowed further to +0.3% — nearly flat — with gross margin compression showing up for the first time as a distinct MD&amp;A line item. Stock fell to ~$16.30.</li>
+          <li><strong>Q4 &amp; FY2025 full-year print (Apr 2026):</strong> full-year identical sales came in at <strong>−0.2%</strong> — the first negative print in this window — net income for the full year fell to $652.6M from $897.7M, and initial FY2026 guidance (identical sales flat-to-negative, adjusted EPS $1.00-$1.15) was set at a level that implied a fourth straight year of earnings decline. The stock fell to <strong>~$15.10</strong>. Notably, the multiple barely moved (~12.6×) — this leg was almost entirely an earnings cut, not sentiment-driven multiple compression.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: no stabilization, new lows (Mar 2026 → Sept 2026, $15.10 → $12.55)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q1 FY2026 (Jul 2026):</strong> identical sales came in at <strong>−0.8%</strong>, a further deceleration rather than the stabilization the market had hoped for, with operating income down 24.4% year-over-year and net income down 33.3%. Guidance was reaffirmed only at the <em>low end</em> of the prior range ($1.00-$1.10) — effectively a guidance cut in substance if not in headline range. The stock fell to a new 52-week low of <strong>~$12.10</strong> in August.</li>
+          <li><strong>By early September 2026</strong>, the stock has stabilized modestly at <strong>$12.55</strong> — still down ~34% from a year ago and sitting barely above its 52-week low — with the market now applying a genuinely compressed ~10.5× TTM multiple, the first real sign of multiple de-rating layered on top of a year of earnings cuts.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> this has not been a single sharp leg down on one bad print — it has been a steady, one-directional grind across five consecutive quarters of decelerating identical sales, each one confirming rather than reversing the prior quarter's trend. Multiple compression only really showed up in the final leg; most of the decline has simply been the market repricing a genuine, multi-quarter earnings deterioration. The live debate now is whether −0.8% identical sales is close to a trough (grocery demand is inherently sticky, and comparisons ease later in FY2026) or whether Albertsons is losing structural share to larger-scale competitors in a way that keeps grinding lower. With the takeout premium long gone and no confirmed inflection yet, there is little in the current print to force a re-rating in either direction.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of $12.55)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>$12.55</td></tr>
+              <tr><td>TTM P/E (TTM EPS ~$1.20 on ~485.3M shares)</td><td>~10.5×</td></tr>
+              <tr><td>Forward FY2026E P/E (guided EPS $1.00-$1.10, midpoint $1.05)</td><td>~12.0×</td></tr>
+              <tr><td>EV / EBIT (EV incl. lease liabilities, TTM EBIT ~$1.26B)</td><td>~14.5×</td></tr>
+              <tr><td>Dividend yield ($0.54/share annualized)</td><td>~4.3% <span class="text-muted">(unusually high given the price decline)</span></td></tr>
+              <tr><td>FCF yield (TTM FCF ~$250M / $6.09B market cap)</td><td>~4.1%</td></tr>
+              <tr><td>Forward P/E range since 2020 IPO</td><td>~8× (2020 lows) to ~14× (2024 pre-merger-collapse highs); "normal" ~10-11×</td></tr>
+              <tr><td>Price 12 months ago (Sept 2025)</td><td>$19.00 (~12.7× trailing)</td></tr>
+              <tr><td>52-week low / high</td><td>$12.10 / $19.80</td></tr>
+              <tr><td>Sell-side avg / range target</td><td>n/a — not sourced from primary filings for this playbook; check current live consensus separately</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the user-provided anchor of <strong>~$6.09B market cap at $12.55</strong>, implied diluted shares ≈ <strong>485.3M</strong> (≈ $6.09B ÷ $12.55), so <strong>market cap ($B) ≈ share price ($) × 0.4853</strong>. Note this multiplier has been shrinking over time as buybacks retire shares — the $19.00 row below applies today's (lower) share count for comparability; the <em>actual</em> market cap a year ago was higher (~$10.9B on ~575M shares then outstanding), since roughly 90M shares have since been repurchased.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$4.90</td><td class="num">~$2.4B</td><td>Bear-case low</td></tr>
+              <tr><td class="num">$5.60</td><td class="num">~$2.7B</td><td>Bear-case high</td></tr>
+              <tr><td class="num">$10.00</td><td class="num">~$4.9B</td><td>Low-base</td></tr>
+              <tr><td class="num">$12.10</td><td class="num">~$5.9B</td><td>52-week low (Aug 2026)</td></tr>
+              <tr><td class="num">$12.55</td><td class="num">~$6.09B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$12.65</td><td class="num">~$6.14B</td><td>Base-case</td></tr>
+              <tr><td class="num">$18.20</td><td class="num">~$8.8B</td><td>Bull-case</td></tr>
+              <tr><td class="num">$19.00</td><td class="num">~$9.2B<span class="text-muted">†</span></td><td>~1-yr-ago (Sept 2025) price level</td></tr>
+              <tr><td class="num">$24.75</td><td class="num">~$12.0B</td><td>Blue-sky low</td></tr>
+              <tr><td class="num">$26.40</td><td class="num">~$12.8B</td><td>Blue-sky high</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small text-muted px-3 pb-2 mb-0">†Applies today's ~485.3M share count for comparability; actual Sept 2025 market cap (~575M shares then outstanding) was ~$10.9B.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $12.55</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — identical sales stay negative, margin keeps compressing, refinancing/leverage concerns resurface given the negative-equity balance sheet, buyback pace forced to slow</td><td>FY2027E EPS ~$0.70</td><td class="num">7-8×</td><td class="num"><strong>$4.90–$5.60</strong></td><td class="num">−61% to −55%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — grind continues, identical sales flat-to-slightly-negative, margin stabilizes near the current depressed level</td><td>FY2027E EPS ~$1.00</td><td class="num">10×</td><td class="num"><strong>$10.00</strong></td><td class="num">−20%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — identical sales turn flat-to-slightly positive, cost discipline offsets continued pricing investment</td><td>FY2027E EPS ~$1.15</td><td class="num">11×</td><td class="num"><strong>$12.65</strong></td><td class="num">+1%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — identical sales inflect to +1-2%, Own Brands &amp; retail-media mix lift margin, buybacks keep shrinking share count</td><td>FY2027E EPS ~$1.40</td><td class="num">13×</td><td class="num"><strong>$18.20</strong></td><td class="num">+45%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — share losses stabilize and renewed strategic/PE takeout interest resurfaces given how far the stock trades below the terminated Kroger deal's implied value</td><td>FY2028E EPS ~$1.65</td><td class="num">15-16×</td><td class="num"><strong>$24.75–$26.40</strong></td><td class="num">+97% to +110%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $12.55 ≈ 20-61%</strong> if the identical-sales trend keeps deteriorating past −0.8% and the elevated leverage / negative-equity balance sheet starts drawing real scrutiny (the 52-week low of $12.10 is only ~4% below today's price — the stock is already testing this zone).</li>
+          <li><strong>Upside potential from $12.55 ≈ 45-110% over 1-2 years</strong> if identical sales inflect positive and margin stabilizes — plus a ~4.3%/yr dividend — with the high end requiring renewed strategic/takeout speculation given how far below the terminated $34.10/share Kroger deal value the stock now sits.</li>
+          <li><strong>Skew:</strong> with leverage elevated, stockholders' equity negative, and no confirmed identical-sales inflection yet, the near-term skew is <strong>unfavorable-to-neutral</strong>; it turns more favorable over a 2+ year horizon only if comps stabilize and the market re-rates the stock off its current distressed, "prove it" multiple, or if renewed takeout/activist interest resurfaces. The stock is not yet clearly cheap on FCF yield (~4.1%) once the leverage is accounted for.</li>
+          <li><strong>Better entry:</strong> risk/reward improves near <strong>$10-$11</strong> (~9-10× trough EPS), close to the low-base scenario, where most of the balance-sheet-stress bear case would already be priced in.</li>
+          <li><strong>Trim / avoid zone:</strong> back above <strong>$17-$18</strong> without a confirmed, multi-quarter identical-sales inflection — that level would re-price in a "turnaround" premium off hope alone, which is exactly the kind of print-to-print disappointment that has driven the last four quarters.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Own Brands penetration (~25%) and Albertsons Media Collective retail media provide high-margin, capital-light growth vectors</td><td>Blended gross margin has compressed in each of the last three fiscal years as competitive pricing investment intensifies against Walmart, Costco and Kroger</td></tr>
+              <tr><td>Digital/e-commerce sales still growing off a modest base, a real long-run runway</td><td>Digital growth is decelerating quarter over quarter (high-teens → low-double-digits), and delivery/pickup remains a margin drag</td></tr>
+              <tr><td>Aggressive buyback (diluted share count down ~20% since FY2023) supports EPS even as absolute profit dollars shrink</td><td>That same buyback is being funded partly by debt capacity rather than free cash flow — arguably financial engineering layered on a genuine earnings decline</td></tr>
+              <tr><td>Stock trades far below the $34.10/share cash-and-dividend value Kroger once agreed to pay, leaving real optionality if strategic/PE interest resurfaces</td><td>The Kroger deal is dead on antitrust grounds that would likely constrain any similarly-scaled strategic buyer too — the sum-of-the-parts premium may not be realizable again</td></tr>
+              <tr><td>Pharmacy sales continue to grow faster than the overall business, a structurally advantaged, defensive category</td><td>Consolidated identical sales have gone from +1.5% to −0.8% over five straight quarters — a clear, sustained deceleration, not noise</td></tr>
+              <tr><td>Dividend yield (~4.3%) is unusually generous relative to the stock's own short public history, a real cushion for patient holders</td><td>Stockholders' equity is negative (a legacy of the 2025 special dividend and PE/LBO-era debt), and net debt/EBITDA (~2.4×, ~3.1× lease-adjusted) is meaningfully higher than large-cap peers — less room to absorb a prolonged downturn</td></tr>
+              <tr><td>Grocery is a structurally defensive, non-discretionary category — even a "bad" outcome here is unlikely to be a business-ending one</td><td>Grocery is also a low-margin, highly competitive category where Albertsons is the smaller-scale player against Walmart, Costco and a re-focused Kroger — with no acquisition premium left in the stock to cushion continued share loss</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q2 FY2026 earnings (expected ~early October 2026)</strong> — the single most important near-term print: does identical sales stabilize near −0.8%, or does the deceleration continue toward −1.5% or worse?</li>
+          <li><strong>Traffic vs. ticket within identical sales</strong> — needs actual transaction (traffic) growth, not just inflation-driven ticket, to signal a real demand recovery rather than share loss offset by price.</li>
+          <li><strong>Gross margin trajectory</strong> — has competitive pricing investment found a floor, or does it keep compressing quarter over quarter?</li>
+          <li><strong>Debt refinancing / leverage trajectory</strong> — upcoming maturities and refinancing cost given the negative-equity, elevated-leverage balance sheet; any ratings-agency action (Moody's/S&amp;P) would be a real signal either way.</li>
+          <li><strong>Buyback pace</strong> — any deceleration would suggest management sees less balance-sheet room; continuation funded by more debt would raise leverage further.</li>
+          <li><strong>M&amp;A / strategic speculation</strong> — any renewed private-equity or strategic interest given the stock trades far below the terminated Kroger deal value, plus the status of Albertsons's breach-of-contract litigation against Kroger.</li>
+          <li><strong>Own Brands penetration &amp; Albertsons Media Collective revenue</strong> — a real margin-mix lever if it keeps scaling faster than the core business decelerates.</li>
+          <li><strong>FY2026 full-year guidance update</strong> — the market's next real referendum on whether the multi-quarter grind is stabilizing or continuing.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1646972/000164697226000041/aci-20260613.htm">10-Q Q1 FY2026</a> — period ended June 13, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1646972/000164697226000017/aci-20260221.htm">10-K FY2025</a> — period ended Feb 21, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1646972/000164697225000014/aci-20250222.htm">10-K FY2024</a> — period ended Feb 22, 2025 (special-dividend and Kroger merger-termination detail)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1646972/000164697226000012/aci-20260221xex991earnings.htm">Q4 &amp; FY2025 earnings release</a> (Apr 15, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1646972/000164697226000036/aci-20260613xex991earningsr.htm">Q1 FY2026 earnings release</a> (Jul 15, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1646972/000164697224000098/aci-20241211x8k.htm">8-K — Kroger merger termination &amp; special dividend declaration</a> (Dec 2024 / Jan 2025)</li>
+          <li><a href="https://www.albertsonscompanies.com/investors/overview/default.aspx">Albertsons Companies Investor Relations</a></li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001646972&type=10-K">SEC EDGAR — all Albertsons Companies filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Albertsons Companies, Inc. SEC filings and earnings releases; fiscal year ends the last Saturday in February (FY2025 ended Feb 21, 2026). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

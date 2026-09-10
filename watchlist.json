@@ -1,0 +1,4021 @@
+{
+  "source": "watchlist.html",
+  "generated": "2026-09-03",
+  "count": 669,
+  "stocks": [
+    {
+      "name": "Nvidia",
+      "ticker": "NVDA",
+      "industry": "Big-Tech",
+      "cik": "1045810"
+    },
+    {
+      "name": "Apple",
+      "ticker": "AAPL",
+      "industry": "Big-Tech",
+      "cik": "320193"
+    },
+    {
+      "name": "Amazon",
+      "ticker": "AMZN",
+      "industry": "Big-Tech",
+      "cik": "1018724"
+    },
+    {
+      "name": "Microsoft",
+      "ticker": "MSFT",
+      "industry": "Big-Tech",
+      "cik": "789019"
+    },
+    {
+      "name": "Google",
+      "ticker": "GOOG",
+      "industry": "Big-Tech",
+      "cik": "1652044"
+    },
+    {
+      "name": "Meta - Facebook",
+      "ticker": "META",
+      "industry": "Big-Tech",
+      "cik": "1326801"
+    },
+    {
+      "name": "Broadcom",
+      "ticker": "AVGO",
+      "industry": "Big-Tech",
+      "cik": "1730168"
+    },
+    {
+      "name": "Taiwan Semi",
+      "ticker": "TSM",
+      "industry": "Big-Tech",
+      "cik": "1046179"
+    },
+    {
+      "name": "Berkshire Hathaway",
+      "ticker": "BRK.B",
+      "industry": "Conglomorate",
+      "cik": "1067983"
+    },
+    {
+      "name": "Tesla",
+      "ticker": "TSLA",
+      "industry": "Auto-Mfg",
+      "cik": "1318605"
+    },
+    {
+      "name": "Disney",
+      "ticker": "DIS",
+      "industry": "Media",
+      "cik": "1744489"
+    },
+    {
+      "name": "Walmart",
+      "ticker": "WMT",
+      "industry": "Retail",
+      "cik": "104169"
+    },
+    {
+      "name": "HomeDepot",
+      "ticker": "HD",
+      "industry": "Retail",
+      "cik": "354950"
+    },
+    {
+      "name": "Lowes",
+      "ticker": "LOW",
+      "industry": "Retail",
+      "cik": "60667"
+    },
+    {
+      "name": "Target",
+      "ticker": "TGT",
+      "industry": "Retail",
+      "cik": "27419"
+    },
+    {
+      "name": "PDD (Temu)",
+      "ticker": "PDD",
+      "industry": "Retail-ch-owned",
+      "cik": "1737806"
+    },
+    {
+      "name": "Alibaba",
+      "ticker": "BABA",
+      "industry": "Retail-ch-owned",
+      "cik": "1577552"
+    },
+    {
+      "name": "Costco",
+      "ticker": "COST",
+      "industry": "Retail",
+      "cik": "909832"
+    },
+    {
+      "name": "BJs",
+      "ticker": "BJs",
+      "industry": "Retail",
+      "cik": "1531152"
+    },
+    {
+      "name": "Ulta Beauty",
+      "ticker": "ULTA",
+      "industry": "Retail",
+      "cik": "1403568"
+    },
+    {
+      "name": "Ross Stores",
+      "ticker": "ROST",
+      "industry": "Retail",
+      "cik": "745732"
+    },
+    {
+      "name": "Williams-Sanoma",
+      "ticker": "WSM",
+      "industry": "Retail",
+      "cik": "719955"
+    },
+    {
+      "name": "Tractor Supply",
+      "ticker": "TSCO",
+      "industry": "Retail",
+      "cik": "916365"
+    },
+    {
+      "name": "Dollar Tree",
+      "ticker": "DLTR",
+      "industry": "Retail",
+      "cik": "935703"
+    },
+    {
+      "name": "Dollar General",
+      "ticker": "DG",
+      "industry": "Retail",
+      "cik": "29534"
+    },
+    {
+      "name": "Dicks Sporting",
+      "ticker": "DKS",
+      "industry": "Retail",
+      "cik": "1089063"
+    },
+    {
+      "name": "Kohls",
+      "ticker": "KSS",
+      "industry": "Retail",
+      "cik": "885639"
+    },
+    {
+      "name": "Bath and Body works",
+      "ticker": "BBWI",
+      "industry": "Retail",
+      "cik": "701985"
+    },
+    {
+      "name": "Victoria's Secret",
+      "ticker": "VSCO",
+      "industry": "Retail",
+      "cik": "1856437"
+    },
+    {
+      "name": "Capri Holdings",
+      "ticker": "CPRI",
+      "industry": "Retail",
+      "cik": "1530721"
+    },
+    {
+      "name": "American Eagle",
+      "ticker": "AEO",
+      "industry": "Retail",
+      "cik": "919012"
+    },
+    {
+      "name": "Levi Strauss Co",
+      "ticker": "LEVI",
+      "industry": "Retail",
+      "cik": "94845"
+    },
+    {
+      "name": "TJX",
+      "ticker": "TJX",
+      "industry": "Retail",
+      "cik": "109198"
+    },
+    {
+      "name": "Louis Vuitton",
+      "ticker": "LVMUY",
+      "industry": "Retail",
+      "cik": null
+    },
+    {
+      "name": "Designer Brands",
+      "ticker": "DBI",
+      "industry": "Retail",
+      "cik": "1319947"
+    },
+    {
+      "name": "Best Buy",
+      "ticker": "BBY",
+      "industry": "Retail",
+      "cik": "764478"
+    },
+    {
+      "name": "Kroger",
+      "ticker": "KR",
+      "industry": "Retail",
+      "cik": "56873"
+    },
+    {
+      "name": "Albertsons",
+      "ticker": "ACI",
+      "industry": "Retail",
+      "cik": "1646972"
+    },
+    {
+      "name": "Shopify",
+      "ticker": "SHOP",
+      "industry": "Retail",
+      "cik": "1594805"
+    },
+    {
+      "name": "Liquidity Services",
+      "ticker": "LQDT",
+      "industry": "Retail",
+      "cik": "1235468"
+    },
+    {
+      "name": "1800-Flowers.",
+      "ticker": "FLWS",
+      "industry": "Retail",
+      "cik": "1084869"
+    },
+    {
+      "name": "Instacart",
+      "ticker": "CART",
+      "industry": "Retail",
+      "cik": "1579091"
+    },
+    {
+      "name": "Performance Food Group",
+      "ticker": "PFGC",
+      "industry": "Retail",
+      "cik": "1618673"
+    },
+    {
+      "name": "McDonald's",
+      "ticker": "MCD",
+      "industry": "Restaurants",
+      "cik": "63908"
+    },
+    {
+      "name": "Yum",
+      "ticker": "YUM",
+      "industry": "Restaurants",
+      "cik": "1041061"
+    },
+    {
+      "name": "Starbucks",
+      "ticker": "SBUX",
+      "industry": "Restaurants",
+      "cik": "829224"
+    },
+    {
+      "name": "Krispy Kreme",
+      "ticker": "DNUT",
+      "industry": "Restaurants",
+      "cik": "1857154"
+    },
+    {
+      "name": "Dominos",
+      "ticker": "DPZ",
+      "industry": "Restaurants",
+      "cik": "1286681"
+    },
+    {
+      "name": "Chipotle",
+      "ticker": "CMG",
+      "industry": "Restaurants",
+      "cik": "1058090"
+    },
+    {
+      "name": "Darden",
+      "ticker": "DRI",
+      "industry": "Restaurants",
+      "cik": "940944"
+    },
+    {
+      "name": "Cracker Barrel",
+      "ticker": "CBRL",
+      "industry": "Restaurants",
+      "cik": "1067294"
+    },
+    {
+      "name": "Texas Roadhouse",
+      "ticker": "TXRH",
+      "industry": "Restaurants",
+      "cik": "1289460"
+    },
+    {
+      "name": "DutchBros",
+      "ticker": "BROS",
+      "industry": "Restaurants",
+      "cik": "1866581"
+    },
+    {
+      "name": "Wendys",
+      "ticker": "WEN",
+      "industry": "Restaurants",
+      "cik": "30697"
+    },
+    {
+      "name": "Shake Shack",
+      "ticker": "SHAK",
+      "industry": "Restaurants",
+      "cik": "1620533"
+    },
+    {
+      "name": "Dine Brands",
+      "ticker": "DIN",
+      "industry": "Restaurants",
+      "cik": "49754"
+    },
+    {
+      "name": "Doordash",
+      "ticker": "DASH",
+      "industry": "Restaurants",
+      "cik": "1792789"
+    },
+    {
+      "name": "Toast",
+      "ticker": "TOST",
+      "industry": "Restaurants",
+      "cik": "1650164"
+    },
+    {
+      "name": "Delta Airlines",
+      "ticker": "DAL",
+      "industry": "Airlines",
+      "cik": "27904"
+    },
+    {
+      "name": "American Airlines",
+      "ticker": "AAL",
+      "industry": "Airlines",
+      "cik": "6201"
+    },
+    {
+      "name": "United",
+      "ticker": "UAL",
+      "industry": "Airlines",
+      "cik": "100517"
+    },
+    {
+      "name": "Alaska Air",
+      "ticker": "ALK",
+      "industry": "Airlines",
+      "cik": "766421"
+    },
+    {
+      "name": "Southwest Airlines",
+      "ticker": "LUV",
+      "industry": "Airlines",
+      "cik": "92380"
+    },
+    {
+      "name": "JetBlue",
+      "ticker": "JBLU",
+      "industry": "Airlines",
+      "cik": "1158463"
+    },
+    {
+      "name": "Frontier Airlines",
+      "ticker": "ULCC",
+      "industry": "Airlines",
+      "cik": "1670076"
+    },
+    {
+      "name": "Air Lease",
+      "ticker": "AL",
+      "industry": "Airlines",
+      "cik": "1487712"
+    },
+    {
+      "name": "Marriott",
+      "ticker": "MAR",
+      "industry": "Hotels",
+      "cik": "1048286"
+    },
+    {
+      "name": "Host Hotels",
+      "ticker": "HST",
+      "industry": "Hotels",
+      "cik": "1070750"
+    },
+    {
+      "name": "Hyatt",
+      "ticker": "H",
+      "industry": "Hotels",
+      "cik": "1468174"
+    },
+    {
+      "name": "Wyndham Hotels",
+      "ticker": "WH",
+      "industry": "Hotels",
+      "cik": "1722684"
+    },
+    {
+      "name": "Hilton",
+      "ticker": "HLT",
+      "industry": "Hotels",
+      "cik": "1585689"
+    },
+    {
+      "name": "Intercontinental Hotels",
+      "ticker": "IHG",
+      "industry": "Hotels",
+      "cik": "858446"
+    },
+    {
+      "name": "Choice Hotels",
+      "ticker": "CHH",
+      "industry": "Hotels",
+      "cik": "1046311"
+    },
+    {
+      "name": "Airbnb",
+      "ticker": "ABNB",
+      "industry": "Hotels",
+      "cik": "1559720"
+    },
+    {
+      "name": "Carnival Cruises",
+      "ticker": "CCL",
+      "industry": "Cruises",
+      "cik": "815097"
+    },
+    {
+      "name": "Royal Caribbean Cruises",
+      "ticker": "RCL",
+      "industry": "Cruises",
+      "cik": "884887"
+    },
+    {
+      "name": "SeaWorld",
+      "ticker": "SEAS",
+      "industry": "Entertainment-Gen",
+      "cik": "1564902"
+    },
+    {
+      "name": "LasVegas Sands",
+      "ticker": "LVS",
+      "industry": "Entertainment-Casino",
+      "cik": "1300514"
+    },
+    {
+      "name": "MGM Grand",
+      "ticker": "MGM",
+      "industry": "Entertainment-Casino",
+      "cik": "789570"
+    },
+    {
+      "name": "Wynn Resorts",
+      "ticker": "WYNN",
+      "industry": "Entertainment-Casino",
+      "cik": "1174922"
+    },
+    {
+      "name": "Draft Kings",
+      "ticker": "DKNG",
+      "industry": "Entertainment-Online-Betting",
+      "cik": "1772757"
+    },
+    {
+      "name": "Penn National Gaming",
+      "ticker": "PENN",
+      "industry": "Entertainment-Online-Betting",
+      "cik": "921738"
+    },
+    {
+      "name": "Boyd Gaming",
+      "ticker": "BYD",
+      "industry": "Entertainment-Online-Betting",
+      "cik": "906553"
+    },
+    {
+      "name": "Live Nation",
+      "ticker": "LYV",
+      "industry": "Entertainment-Gen",
+      "cik": "1335258"
+    },
+    {
+      "name": "Dave & Busters",
+      "ticker": "PLAY",
+      "industry": "Entertainment-Gen",
+      "cik": "1525769"
+    },
+    {
+      "name": "Netflix",
+      "ticker": "NFLX",
+      "industry": "Media",
+      "cik": "1065280"
+    },
+    {
+      "name": "Sony",
+      "ticker": "SONY",
+      "industry": "Media",
+      "cik": "313838"
+    },
+    {
+      "name": "IHeart Media",
+      "ticker": "IHRT",
+      "industry": "Media",
+      "cik": "1400891"
+    },
+    {
+      "name": "Spotify",
+      "ticker": "SPOT",
+      "industry": "Media",
+      "cik": "1639920"
+    },
+    {
+      "name": "Comcast",
+      "ticker": "CMCSA",
+      "industry": "Media",
+      "cik": "1166691"
+    },
+    {
+      "name": "Warner Bros Media",
+      "ticker": "WBD",
+      "industry": "Media",
+      "cik": "1437107"
+    },
+    {
+      "name": "Charter",
+      "ticker": "CHTR",
+      "industry": "Media",
+      "cik": "1091667"
+    },
+    {
+      "name": "Fox",
+      "ticker": "FOX",
+      "industry": "Media",
+      "cik": "1754301"
+    },
+    {
+      "name": "Tegna",
+      "ticker": "TGNA",
+      "industry": "Media",
+      "cik": "39899"
+    },
+    {
+      "name": "Nexstar Media Group",
+      "ticker": "NXST",
+      "industry": "Media",
+      "cik": "1142417"
+    },
+    {
+      "name": "EW Scripps",
+      "ticker": "SSP",
+      "industry": "Media",
+      "cik": "832428"
+    },
+    {
+      "name": "Gray Television inc",
+      "ticker": "GTN",
+      "industry": "Media",
+      "cik": "43196"
+    },
+    {
+      "name": "Sinclair Broadcast",
+      "ticker": "SBGI",
+      "industry": "Media",
+      "cik": "912752"
+    },
+    {
+      "name": "Echostar",
+      "ticker": "SATS",
+      "industry": "Telecom - Satellite",
+      "cik": "1415404"
+    },
+    {
+      "name": "IAC Interactive",
+      "ticker": "IAC",
+      "industry": "Media",
+      "cik": "1800227"
+    },
+    {
+      "name": "Thomson Reuters",
+      "ticker": "TRI",
+      "industry": "Media",
+      "cik": "1075124"
+    },
+    {
+      "name": "New York Times",
+      "ticker": "NYT",
+      "industry": "Media",
+      "cik": "71691"
+    },
+    {
+      "name": "News Corp",
+      "ticker": "NWSA",
+      "industry": "Media",
+      "cik": "1564708"
+    },
+    {
+      "name": "Roku",
+      "ticker": "ROKU",
+      "industry": "Media-Tech",
+      "cik": "1428439"
+    },
+    {
+      "name": "IMAX",
+      "ticker": "IMAX",
+      "industry": "Movie Theater",
+      "cik": "921582"
+    },
+    {
+      "name": "Cinemark",
+      "ticker": "CNK",
+      "industry": "Movie Theater",
+      "cik": "1385280"
+    },
+    {
+      "name": "Expedia",
+      "ticker": "EXPE",
+      "industry": "Travel-Portal",
+      "cik": "1324424"
+    },
+    {
+      "name": "Booking Holdings",
+      "ticker": "BKNG",
+      "industry": "Travel-Portal",
+      "cik": "1075531"
+    },
+    {
+      "name": "Trip Advisor",
+      "ticker": "TRIP",
+      "industry": "Travel-Portal",
+      "cik": "1526520"
+    },
+    {
+      "name": "Make my Trip",
+      "ticker": "MMYT",
+      "industry": "Travel-Portal",
+      "cik": "1495153"
+    },
+    {
+      "name": "Sirius XM",
+      "ticker": "SIRI",
+      "industry": "Media",
+      "cik": "908937"
+    },
+    {
+      "name": "Virgin Galactic",
+      "ticker": "SPCE",
+      "industry": "Space",
+      "cik": "1706946"
+    },
+    {
+      "name": "Iridium",
+      "ticker": "IRDM",
+      "industry": "Space",
+      "cik": "1418819"
+    },
+    {
+      "name": "P&G",
+      "ticker": "PG",
+      "industry": "Consumer-Household Products",
+      "cik": "80424"
+    },
+    {
+      "name": "Colgate",
+      "ticker": "CL",
+      "industry": "Consumer-Household Products",
+      "cik": "21665"
+    },
+    {
+      "name": "Church & Dwight",
+      "ticker": "CHD",
+      "industry": "Consumer-Household Products",
+      "cik": "313927"
+    },
+    {
+      "name": "Clorox",
+      "ticker": "CLX",
+      "industry": "Consumer-Household Products",
+      "cik": "21076"
+    },
+    {
+      "name": "Kimberly Clark",
+      "ticker": "KMB",
+      "industry": "Consumer-Household Products",
+      "cik": "55785"
+    },
+    {
+      "name": "Newell Brands",
+      "ticker": "NWL",
+      "industry": "Consumer-Household Products",
+      "cik": "814453"
+    },
+    {
+      "name": "Estee Lauder",
+      "ticker": "EL",
+      "industry": "Consumer-Household Products",
+      "cik": "1001250"
+    },
+    {
+      "name": "Coca Cola",
+      "ticker": "KO",
+      "industry": "Consumer-Beverages",
+      "cik": "21344"
+    },
+    {
+      "name": "Pepsi",
+      "ticker": "PEP",
+      "industry": "Consumer-Beverages",
+      "cik": "77476"
+    },
+    {
+      "name": "Celcius Holdings",
+      "ticker": "CELH",
+      "industry": "Consumer-Beverages",
+      "cik": "1341766"
+    },
+    {
+      "name": "Monster Beverage",
+      "ticker": "MNST",
+      "industry": "Consumer-Beverages",
+      "cik": "865752"
+    },
+    {
+      "name": "Molson Coors",
+      "ticker": "TAP",
+      "industry": "Consumer-Beverages",
+      "cik": "24545"
+    },
+    {
+      "name": "Anheuser-Busch",
+      "ticker": "BUD",
+      "industry": "Consumer-Beverages",
+      "cik": "1668717"
+    },
+    {
+      "name": "Boston Beer",
+      "ticker": "SAM",
+      "industry": "Consumer-Beverages",
+      "cik": "949870"
+    },
+    {
+      "name": "Brown-Forman",
+      "ticker": "BF.B",
+      "industry": "Consumer-Beverages",
+      "cik": "14693"
+    },
+    {
+      "name": "Constellation Brands",
+      "ticker": "STZ",
+      "industry": "Consumer-Beverages",
+      "cik": "16918"
+    },
+    {
+      "name": "Diageo",
+      "ticker": "DEO",
+      "industry": "Consumer-Beverages",
+      "cik": "835403"
+    },
+    {
+      "name": "Nike",
+      "ticker": "NKE",
+      "industry": "Consumer-Sports Products",
+      "cik": "320187"
+    },
+    {
+      "name": "Under Armour",
+      "ticker": "UA",
+      "industry": "Consumer-Sports Products",
+      "cik": "1336917"
+    },
+    {
+      "name": "LuLu",
+      "ticker": "LULU",
+      "industry": "Consumer-Sports Products",
+      "cik": "1397187"
+    },
+    {
+      "name": "Columbia Sportswear",
+      "ticker": "COLM",
+      "industry": "Consumer-Sports Products",
+      "cik": "1050797"
+    },
+    {
+      "name": "Peloton",
+      "ticker": "PTON",
+      "industry": "Consumer-Sports Products",
+      "cik": "1639825"
+    },
+    {
+      "name": "Polo Ralph Lauren",
+      "ticker": "RL",
+      "industry": "Consumer-Apparel",
+      "cik": "1037038"
+    },
+    {
+      "name": "PVH",
+      "ticker": "PVH",
+      "industry": "Consumer-Apparel",
+      "cik": "78239"
+    },
+    {
+      "name": "Tapestry",
+      "ticker": "TPR",
+      "industry": "Consumer-Apparel",
+      "cik": "1116132"
+    },
+    {
+      "name": "VF Corp",
+      "ticker": "VFC",
+      "industry": "Consumer-Apparel",
+      "cik": "103379"
+    },
+    {
+      "name": "StichFix -",
+      "ticker": "SFIX",
+      "industry": "Consumer-Apparel",
+      "cik": "1576942"
+    },
+    {
+      "name": "Crocs",
+      "ticker": "CROX",
+      "industry": "Consumer-Apparel",
+      "cik": "1334036"
+    },
+    {
+      "name": "Caleres",
+      "ticker": "CAL",
+      "industry": "Consumer-Apparel",
+      "cik": "14707"
+    },
+    {
+      "name": "Callaway Golf",
+      "ticker": "MODG",
+      "industry": "Consumer-Sports Products",
+      "cik": "837465"
+    },
+    {
+      "name": "Etsy",
+      "ticker": "ETSY",
+      "industry": "Consumer-Apparel",
+      "cik": "1370637"
+    },
+    {
+      "name": "Hasbro",
+      "ticker": "HAS",
+      "industry": "Consumer-Toys",
+      "cik": "46080"
+    },
+    {
+      "name": "Mattel",
+      "ticker": "MAT",
+      "industry": "Consumer-Toys",
+      "cik": "63276"
+    },
+    {
+      "name": "Hershey",
+      "ticker": "HSY",
+      "industry": "Consumer-Food",
+      "cik": "47111"
+    },
+    {
+      "name": "Mondelez",
+      "ticker": "MDLZ",
+      "industry": "Consumer-Food",
+      "cik": "1103982"
+    },
+    {
+      "name": "General Mills",
+      "ticker": "GIS",
+      "industry": "Consumer-Food",
+      "cik": "40704"
+    },
+    {
+      "name": "Campbell Soup",
+      "ticker": "CPB",
+      "industry": "Consumer-Food",
+      "cik": "16732"
+    },
+    {
+      "name": "Conagra",
+      "ticker": "CAG",
+      "industry": "Consumer-Food",
+      "cik": "23217"
+    },
+    {
+      "name": "Lamb Weston",
+      "ticker": "LW",
+      "industry": "Consumer-Food",
+      "cik": "1679273"
+    },
+    {
+      "name": "Hormel",
+      "ticker": "HRL",
+      "industry": "Consumer-Food",
+      "cik": "48465"
+    },
+    {
+      "name": "Tyson Foods",
+      "ticker": "TSN",
+      "industry": "Consumer-Food",
+      "cik": "100493"
+    },
+    {
+      "name": "Beyond Meat",
+      "ticker": "BYND",
+      "industry": "Consumer-Food",
+      "cik": "1655210"
+    },
+    {
+      "name": "JM Smucker",
+      "ticker": "SJM",
+      "industry": "Consumer-Food",
+      "cik": "91419"
+    },
+    {
+      "name": "McCormick",
+      "ticker": "MKC",
+      "industry": "Consumer-Food",
+      "cik": "63754"
+    },
+    {
+      "name": "Intl Flavors",
+      "ticker": "IFF",
+      "industry": "Consumer-Food",
+      "cik": "51253"
+    },
+    {
+      "name": "Sysco",
+      "ticker": "SYY",
+      "industry": "Consumer-Food",
+      "cik": "96021"
+    },
+    {
+      "name": "Archer Daniels",
+      "ticker": "ADM",
+      "industry": "Agriculture",
+      "cik": "7084"
+    },
+    {
+      "name": "CF Industries",
+      "ticker": "CF",
+      "industry": "Agriculture",
+      "cik": "1324404"
+    },
+    {
+      "name": "FMC Corp",
+      "ticker": "FMC",
+      "industry": "Agriculture",
+      "cik": "37785"
+    },
+    {
+      "name": "Mosaic",
+      "ticker": "MOS",
+      "industry": "Agriculture",
+      "cik": "1285785"
+    },
+    {
+      "name": "Bunge",
+      "ticker": "BG",
+      "industry": "Agriculture",
+      "cik": "1144519"
+    },
+    {
+      "name": "Calmine Foods",
+      "ticker": "CALM",
+      "industry": "Agriculture",
+      "cik": "16160"
+    },
+    {
+      "name": "Fresh Delmonte",
+      "ticker": "FDP",
+      "industry": "Agriculture",
+      "cik": "1047340"
+    },
+    {
+      "name": "Calavo Growers",
+      "ticker": "CVGW",
+      "industry": "Agriculture",
+      "cik": "1133470"
+    },
+    {
+      "name": "Chewy",
+      "ticker": "CHWY",
+      "industry": "Pet store",
+      "cik": "1766502"
+    },
+    {
+      "name": "Freshpet",
+      "ticker": "FRPT",
+      "industry": "Pet store",
+      "cik": "1611647"
+    },
+    {
+      "name": "Trupanion",
+      "ticker": "TRUP",
+      "industry": "Pet store",
+      "cik": "1371285"
+    },
+    {
+      "name": "JB Hunt",
+      "ticker": "JBHT",
+      "industry": "Trucking",
+      "cik": "728535"
+    },
+    {
+      "name": "Old Dominion",
+      "ticker": "ODFL",
+      "industry": "Trucking",
+      "cik": "878927"
+    },
+    {
+      "name": "Landstar",
+      "ticker": "LSTR",
+      "industry": "Trucking",
+      "cik": "853816"
+    },
+    {
+      "name": "knight-Swift",
+      "ticker": "KNX",
+      "industry": "Trucking",
+      "cik": "1492691"
+    },
+    {
+      "name": "Werner",
+      "ticker": "WERN",
+      "industry": "Trucking",
+      "cik": "793074"
+    },
+    {
+      "name": "Heartland",
+      "ticker": "HTLD",
+      "industry": "Trucking",
+      "cik": "799233"
+    },
+    {
+      "name": "CSX",
+      "ticker": "CSX",
+      "industry": "Railroads",
+      "cik": "277948"
+    },
+    {
+      "name": "Norfolk Southern",
+      "ticker": "NSC",
+      "industry": "Railroads",
+      "cik": "702165"
+    },
+    {
+      "name": "Union Pacific",
+      "ticker": "UNP",
+      "industry": "Railroads",
+      "cik": "100885"
+    },
+    {
+      "name": "UPS",
+      "ticker": "UPS",
+      "industry": "Courier services",
+      "cik": "1090727"
+    },
+    {
+      "name": "Fedex",
+      "ticker": "FDX",
+      "industry": "Courier services",
+      "cik": "1048911"
+    },
+    {
+      "name": "Expeditors",
+      "ticker": "EXPD",
+      "industry": "Logistics",
+      "cik": "746515"
+    },
+    {
+      "name": "CH Robinson",
+      "ticker": "CHRW",
+      "industry": "Logistics",
+      "cik": "1043277"
+    },
+    {
+      "name": "XPO Logistics",
+      "ticker": "XPO",
+      "industry": "Logistics",
+      "cik": "1166003"
+    },
+    {
+      "name": "Uber",
+      "ticker": "UBER",
+      "industry": "Taxi Services",
+      "cik": "1543151"
+    },
+    {
+      "name": "Lyft",
+      "ticker": "LYFT",
+      "industry": "Taxi Services",
+      "cik": "1759509"
+    },
+    {
+      "name": "Salesforce",
+      "ticker": "CRM",
+      "industry": "Tech-Enterprise",
+      "cik": "1108524"
+    },
+    {
+      "name": "Adobe",
+      "ticker": "ADBE",
+      "industry": "Tech-Enterprise",
+      "cik": "796343"
+    },
+    {
+      "name": "Oracle",
+      "ticker": "ORCL",
+      "industry": "Tech-Enterprise",
+      "cik": "1341439"
+    },
+    {
+      "name": "SAP",
+      "ticker": "SAP",
+      "industry": "Tech-Enterprise",
+      "cik": "1000184"
+    },
+    {
+      "name": "IBM",
+      "ticker": "IBM",
+      "industry": "Tech-Enterprise",
+      "cik": "51143"
+    },
+    {
+      "name": "Kyndryl Holdings",
+      "ticker": "KD",
+      "industry": "Tech-Enterprise",
+      "cik": "1867072"
+    },
+    {
+      "name": "Ebay",
+      "ticker": "EBAY",
+      "industry": "Tech-Enterprise",
+      "cik": "1065088"
+    },
+    {
+      "name": "Global Payments",
+      "ticker": "GPN",
+      "industry": "Tech-Fintech",
+      "cik": "1123360"
+    },
+    {
+      "name": "WorkDay",
+      "ticker": "WDAY",
+      "industry": "Tech-Enterprise",
+      "cik": "1327811"
+    },
+    {
+      "name": "Autodesk",
+      "ticker": "ADSK",
+      "industry": "Tech-Enterprise",
+      "cik": "769397"
+    },
+    {
+      "name": "Akamai",
+      "ticker": "AKAM",
+      "industry": "Tech-Enterprise",
+      "cik": "1086222"
+    },
+    {
+      "name": "Verisign",
+      "ticker": "VRSN",
+      "industry": "Tech-Enterprise",
+      "cik": "1014473"
+    },
+    {
+      "name": "NetApp",
+      "ticker": "NTAP",
+      "industry": "Tech-Enterprise",
+      "cik": "1002047"
+    },
+    {
+      "name": "Fortinet",
+      "ticker": "FTNT",
+      "industry": "Tech-Enterprise",
+      "cik": "1262039"
+    },
+    {
+      "name": "Atlassian",
+      "ticker": "TEAM",
+      "industry": "Tech-Enterprise",
+      "cik": "1650372"
+    },
+    {
+      "name": "DigitalOcean",
+      "ticker": "DOCN",
+      "industry": "Tech-Enterprise",
+      "cik": "1582961"
+    },
+    {
+      "name": "CGI Inc",
+      "ticker": "GIB",
+      "industry": "Tech-Consulting",
+      "cik": "1061574"
+    },
+    {
+      "name": "Accenture",
+      "ticker": "ACN",
+      "industry": "Tech-Consulting",
+      "cik": "1467373"
+    },
+    {
+      "name": "Cognizant",
+      "ticker": "CTSH",
+      "industry": "Tech-Consulting",
+      "cik": "1058290"
+    },
+    {
+      "name": "Infosys",
+      "ticker": "INFY",
+      "industry": "Tech-Consulting",
+      "cik": "1067491"
+    },
+    {
+      "name": "EPAM",
+      "ticker": "EPAM",
+      "industry": "Tech-Consulting",
+      "cik": "1352010"
+    },
+    {
+      "name": "DXC Tech",
+      "ticker": "DXC",
+      "industry": "Tech-Consulting",
+      "cik": "1688568"
+    },
+    {
+      "name": "Gartner",
+      "ticker": "IT",
+      "industry": "Tech-Consulting",
+      "cik": "749251"
+    },
+    {
+      "name": "Open Text",
+      "ticker": "OTEX",
+      "industry": "Tech-Enterprise",
+      "cik": "1002638"
+    },
+    {
+      "name": "Progress Software",
+      "ticker": "PRGS",
+      "industry": "Tech-Enterprise",
+      "cik": "876167"
+    },
+    {
+      "name": "HP Enterprises",
+      "ticker": "HPE",
+      "industry": "Tech-Enterprise",
+      "cik": "1645590"
+    },
+    {
+      "name": "Verizon",
+      "ticker": "VZ",
+      "industry": "Telecom - Major",
+      "cik": "732712"
+    },
+    {
+      "name": "AT&T",
+      "ticker": "T",
+      "industry": "Telecom - Major",
+      "cik": "732717"
+    },
+    {
+      "name": "T-Mobile",
+      "ticker": "TMUS",
+      "industry": "Telecom - Major",
+      "cik": "1283699"
+    },
+    {
+      "name": "United States Cellular Corporation",
+      "ticker": "USM",
+      "industry": "Telecom - Major",
+      "cik": "821130"
+    },
+    {
+      "name": "Telephone and Data systems",
+      "ticker": "TDS",
+      "industry": "Telecom - Services",
+      "cik": "96966"
+    },
+    {
+      "name": "American Tower",
+      "ticker": "AMT",
+      "industry": "Telecom - Services",
+      "cik": "1053507"
+    },
+    {
+      "name": "Ciena",
+      "ticker": "CIEN",
+      "industry": "Telecom - Services",
+      "cik": "936395"
+    },
+    {
+      "name": "Lumen Tech",
+      "ticker": "LUMN",
+      "industry": "Telecom - Services",
+      "cik": "18926"
+    },
+    {
+      "name": "Crown Castle International",
+      "ticker": "CCI",
+      "industry": "Telecom - Services",
+      "cik": "1051470"
+    },
+    {
+      "name": "Digital Realty",
+      "ticker": "DLR",
+      "industry": "Telecom - Services",
+      "cik": "1297996"
+    },
+    {
+      "name": "Equinix",
+      "ticker": "EQIX",
+      "industry": "Telecom - Services",
+      "cik": "1101239"
+    },
+    {
+      "name": "SBA Communications",
+      "ticker": "SBAC",
+      "industry": "Telecom - Services",
+      "cik": "1034054"
+    },
+    {
+      "name": "Snapchat",
+      "ticker": "SNAP",
+      "industry": "Tech - Social Media",
+      "cik": "1564408"
+    },
+    {
+      "name": "Pinterest",
+      "ticker": "PINS",
+      "industry": "Tech - Social Media & Life style",
+      "cik": "1506293"
+    },
+    {
+      "name": "Zoom",
+      "ticker": "ZM",
+      "industry": "Tech - Social Media & Life style",
+      "cik": "1585521"
+    },
+    {
+      "name": "Ring Central",
+      "ticker": "RNG",
+      "industry": "Tech - Social Media & Life style",
+      "cik": "1384905"
+    },
+    {
+      "name": "Dropbox",
+      "ticker": "DBX",
+      "industry": "Tech-Enterprise",
+      "cik": "1467623"
+    },
+    {
+      "name": "Docusign",
+      "ticker": "DOCU",
+      "industry": "Tech-Misc",
+      "cik": "1261333"
+    },
+    {
+      "name": "Hubspot",
+      "ticker": "HUBS",
+      "industry": "Tech-Enterprise",
+      "cik": "1404655"
+    },
+    {
+      "name": "ServiceNow",
+      "ticker": "NOW",
+      "industry": "Tech-Enterprise",
+      "cik": "1373715"
+    },
+    {
+      "name": "Snowflake",
+      "ticker": "SNOW",
+      "industry": "Tech-Enterprise",
+      "cik": "1640147"
+    },
+    {
+      "name": "Teradata",
+      "ticker": "TDC",
+      "industry": "Tech-Enterprise",
+      "cik": "816761"
+    },
+    {
+      "name": "Upwork",
+      "ticker": "UPWK",
+      "industry": "Tech-Enterprise",
+      "cik": "1627475"
+    },
+    {
+      "name": "JFrog",
+      "ticker": "FROG",
+      "industry": "Tech-Enterprise",
+      "cik": "1800667"
+    },
+    {
+      "name": "MongoDB",
+      "ticker": "MDB",
+      "industry": "Tech-Enterprise",
+      "cik": "1441816"
+    },
+    {
+      "name": "Twilio",
+      "ticker": "TWLO",
+      "industry": "Tech-Enterprise",
+      "cik": "1447669"
+    },
+    {
+      "name": "Crowd Strike",
+      "ticker": "CRWD",
+      "industry": "Tech-Enterprise",
+      "cik": "1535527"
+    },
+    {
+      "name": "Roblox",
+      "ticker": "RBLX",
+      "industry": "Tech-Gaming",
+      "cik": "1315098"
+    },
+    {
+      "name": "Rogers Communications",
+      "ticker": "RCI",
+      "industry": "Tech-Enterprise",
+      "cik": "733099"
+    },
+    {
+      "name": "Fastly",
+      "ticker": "FSLY",
+      "industry": "Tech-Enterprise",
+      "cik": "1517413"
+    },
+    {
+      "name": "Fiverr",
+      "ticker": "FVRR",
+      "industry": "Tech-Enterprise",
+      "cik": "1762301"
+    },
+    {
+      "name": "Godaddy",
+      "ticker": "GDDY",
+      "industry": "Tech-Misc",
+      "cik": "1609711"
+    },
+    {
+      "name": "Trade Desk",
+      "ticker": "TTD",
+      "industry": "Tech-Enterprise",
+      "cik": "1671933"
+    },
+    {
+      "name": "Booz Allen Hamilton",
+      "ticker": "BAH",
+      "industry": "Tech-Enterprise",
+      "cik": "1443646"
+    },
+    {
+      "name": "Gitlab",
+      "ticker": "GTLB",
+      "industry": "Tech-Enterprise",
+      "cik": "1653482"
+    },
+    {
+      "name": "Pager Duty",
+      "ticker": "PD",
+      "industry": "Tech-Enterprise",
+      "cik": "1568100"
+    },
+    {
+      "name": "CDW Corp",
+      "ticker": "CDW",
+      "industry": "Tech-Enterprise",
+      "cik": "1402057"
+    },
+    {
+      "name": "Confluent",
+      "ticker": "CFLT",
+      "industry": "Tech-Enterprise",
+      "cik": "1699838"
+    },
+    {
+      "name": "Samsara",
+      "ticker": "IOT",
+      "industry": "Tech-Enterprise",
+      "cik": "1642896"
+    },
+    {
+      "name": "UI Path",
+      "ticker": "PATH",
+      "industry": "Tech-Enterprise",
+      "cik": "1734722"
+    },
+    {
+      "name": "Datadog",
+      "ticker": "DDOG",
+      "industry": "Tech-Enterprise",
+      "cik": "1561550"
+    },
+    {
+      "name": "ARM Holdings",
+      "ticker": "ARM",
+      "industry": "Tech-Semiconductors",
+      "cik": "1973239"
+    },
+    {
+      "name": "Intel",
+      "ticker": "INTC",
+      "industry": "Tech-Semiconductors",
+      "cik": "50863"
+    },
+    {
+      "name": "AMD",
+      "ticker": "AMD",
+      "industry": "Tech-Semiconductors",
+      "cik": "2488"
+    },
+    {
+      "name": "Qualcomm",
+      "ticker": "QCOM",
+      "industry": "Tech-Semiconductors",
+      "cik": "804328"
+    },
+    {
+      "name": "Applied Mat",
+      "ticker": "AMAT",
+      "industry": "Tech-Semiconductors",
+      "cik": "6951"
+    },
+    {
+      "name": "KLA-Tencor",
+      "ticker": "KLAC",
+      "industry": "Tech-Semiconductors",
+      "cik": "319201"
+    },
+    {
+      "name": "LAM Research",
+      "ticker": "LRCX",
+      "industry": "Tech-Semiconductors",
+      "cik": "707549"
+    },
+    {
+      "name": "NXP Semiconductor",
+      "ticker": "NXPI",
+      "industry": "Tech-Semiconductors",
+      "cik": "1413447"
+    },
+    {
+      "name": "Analog Devices",
+      "ticker": "ADI",
+      "industry": "Tech-Semiconductors",
+      "cik": "6281"
+    },
+    {
+      "name": "Microchip",
+      "ticker": "MCHP",
+      "industry": "Tech-Semiconductors",
+      "cik": "827054"
+    },
+    {
+      "name": "Micron",
+      "ticker": "MU",
+      "industry": "Tech-Semiconductors",
+      "cik": "723125"
+    },
+    {
+      "name": "Skyworks",
+      "ticker": "SWKS",
+      "industry": "Tech-Semiconductors",
+      "cik": "4127"
+    },
+    {
+      "name": "Texas Instruments",
+      "ticker": "TXN",
+      "industry": "Tech-Semiconductors",
+      "cik": "97476"
+    },
+    {
+      "name": "ASML",
+      "ticker": "ASML",
+      "industry": "Tech-Semiconductors",
+      "cik": "937966"
+    },
+    {
+      "name": "Cisco",
+      "ticker": "CSCO",
+      "industry": "Tech-Networking",
+      "cik": "858877"
+    },
+    {
+      "name": "F5",
+      "ticker": "FFIV",
+      "industry": "Tech-Networking",
+      "cik": "1048695"
+    },
+    {
+      "name": "Arista",
+      "ticker": "ANET",
+      "industry": "Tech-Networking",
+      "cik": "1596532"
+    },
+    {
+      "name": "Palo Alto Networks",
+      "ticker": "PANW",
+      "industry": "Tech-Networking",
+      "cik": "1327567"
+    },
+    {
+      "name": "Motorola Solutions",
+      "ticker": "MSI",
+      "industry": "Tech-Enterprise",
+      "cik": "68505"
+    },
+    {
+      "name": "HPQ",
+      "ticker": "HPQ",
+      "industry": "Tech-Hardware",
+      "cik": "47217"
+    },
+    {
+      "name": "Xerox",
+      "ticker": "XRX",
+      "industry": "Tech-Hardware",
+      "cik": "1770450"
+    },
+    {
+      "name": "Western Digital",
+      "ticker": "WDC",
+      "industry": "Tech-Misc",
+      "cik": "106040"
+    },
+    {
+      "name": "Seagate Tech",
+      "ticker": "STX",
+      "industry": "Tech-Misc",
+      "cik": "1137789"
+    },
+    {
+      "name": "Amphenol",
+      "ticker": "APH",
+      "industry": "Tech-Misc",
+      "cik": "820313"
+    },
+    {
+      "name": "IPG Photonics",
+      "ticker": "IPGP",
+      "industry": "Tech-Misc",
+      "cik": "1111928"
+    },
+    {
+      "name": "Electronic Arts",
+      "ticker": "EA",
+      "industry": "Tech-Gaming",
+      "cik": "712515"
+    },
+    {
+      "name": "Take Two Interactive",
+      "ticker": "TTWO",
+      "industry": "Tech-Gaming",
+      "cik": "946581"
+    },
+    {
+      "name": "Agilent Tech",
+      "ticker": "A",
+      "industry": "Tech-Scientific Instruments",
+      "cik": "1090872"
+    },
+    {
+      "name": "Bruker",
+      "ticker": "BRKR",
+      "industry": "Tech-Scientific Instruments",
+      "cik": "1109354"
+    },
+    {
+      "name": "Ametek",
+      "ticker": "AME",
+      "industry": "Tech-Misc",
+      "cik": "1037868"
+    },
+    {
+      "name": "Arrow Electronics",
+      "ticker": "ARW",
+      "industry": "Tech-Misc",
+      "cik": "7536"
+    },
+    {
+      "name": "Vishay Intertechnology",
+      "ticker": "VSH",
+      "industry": "Tech-Misc",
+      "cik": "103730"
+    },
+    {
+      "name": "Vishay Precision Group",
+      "ticker": "VPG",
+      "industry": "Tech-Misc",
+      "cik": "1487952"
+    },
+    {
+      "name": "Dell Tech",
+      "ticker": "DELL",
+      "industry": "Tech-Misc",
+      "cik": "1571996"
+    },
+    {
+      "name": "Logitech",
+      "ticker": "LOGI",
+      "industry": "Tech-Misc",
+      "cik": "1032975"
+    },
+    {
+      "name": "TD Synnex",
+      "ticker": "SNX",
+      "industry": "Tech-Misc",
+      "cik": "1177394"
+    },
+    {
+      "name": "Clearfield",
+      "ticker": "CLFD",
+      "industry": "Tech-Misc",
+      "cik": "796505"
+    },
+    {
+      "name": "IQVIA",
+      "ticker": "IQV",
+      "industry": "Tech-Misc",
+      "cik": "1478242"
+    },
+    {
+      "name": "IQVIA",
+      "ticker": "SANM",
+      "industry": "Tech-Misc",
+      "cik": "897723"
+    },
+    {
+      "name": "GM",
+      "ticker": "GM",
+      "industry": "Auto-Mfg",
+      "cik": "1467858"
+    },
+    {
+      "name": "Ford",
+      "ticker": "F",
+      "industry": "Auto-Mfg",
+      "cik": "37996"
+    },
+    {
+      "name": "Toyota",
+      "ticker": "TM",
+      "industry": "Auto-Mfg",
+      "cik": "1094517"
+    },
+    {
+      "name": "Honda",
+      "ticker": "HMC",
+      "industry": "Auto-Mfg",
+      "cik": "715153"
+    },
+    {
+      "name": "Stellantis",
+      "ticker": "STLA",
+      "industry": "Auto-Mfg",
+      "cik": "1605484"
+    },
+    {
+      "name": "Volkswagen Group",
+      "ticker": "VWAPY",
+      "industry": "Auto-Mfg",
+      "cik": null
+    },
+    {
+      "name": "BYD Group",
+      "ticker": "HKG:1211",
+      "industry": "Auto-Mfg",
+      "cik": null
+    },
+    {
+      "name": "Mercedez Benz",
+      "ticker": "MBGYY",
+      "industry": "Auto-Mfg",
+      "cik": null
+    },
+    {
+      "name": "Porsche AG",
+      "ticker": "DRPRY",
+      "industry": "Auto-Mfg",
+      "cik": null
+    },
+    {
+      "name": "BMW",
+      "ticker": "BMWYY",
+      "industry": "Auto-Mfg",
+      "cik": null
+    },
+    {
+      "name": "Ferrari",
+      "ticker": "RACE",
+      "industry": "Auto-Mfg",
+      "cik": "1648416"
+    },
+    {
+      "name": "Harley Davidson",
+      "ticker": "HOG",
+      "industry": "Auto-Mfg",
+      "cik": "793952"
+    },
+    {
+      "name": "Brunswick",
+      "ticker": "BC",
+      "industry": "Auto-Mfg",
+      "cik": "14930"
+    },
+    {
+      "name": "Polaris",
+      "ticker": "PII",
+      "industry": "Auto-Mfg",
+      "cik": "931015"
+    },
+    {
+      "name": "Paccar",
+      "ticker": "PCAR",
+      "industry": "Auto-Mfg",
+      "cik": "75362"
+    },
+    {
+      "name": "Carmax",
+      "ticker": "KMX",
+      "industry": "Auto-Dealerships",
+      "cik": "1170010"
+    },
+    {
+      "name": "Carvana",
+      "ticker": "CVNA",
+      "industry": "Auto-Dealerships",
+      "cik": "1690820"
+    },
+    {
+      "name": "Cars.com",
+      "ticker": "CARS",
+      "industry": "Auto-online-retail",
+      "cik": "1683606"
+    },
+    {
+      "name": "Autozone",
+      "ticker": "AZO",
+      "industry": "Auto-Parts-Retail",
+      "cik": "866787"
+    },
+    {
+      "name": "Advance Auto",
+      "ticker": "AAP",
+      "industry": "Auto-Parts-Retail",
+      "cik": "1158449"
+    },
+    {
+      "name": "Genuine Parts",
+      "ticker": "GPC",
+      "industry": "Auto-Parts-Retail",
+      "cik": "40987"
+    },
+    {
+      "name": "O'Reily Auto",
+      "ticker": "ORLY",
+      "industry": "Auto-Parts-Retail",
+      "cik": "898173"
+    },
+    {
+      "name": "Magna International",
+      "ticker": "MGA",
+      "industry": "Auto-Parts-Mfg",
+      "cik": "749098"
+    },
+    {
+      "name": "Carparts",
+      "ticker": "PRTS",
+      "industry": "Auto-Parts-Online",
+      "cik": "1378950"
+    },
+    {
+      "name": "LKQ",
+      "ticker": "LKQ",
+      "industry": "Auto-Parts-distributors",
+      "cik": "1065696"
+    },
+    {
+      "name": "Allison Transmission",
+      "ticker": "ALSN",
+      "industry": "Auto-Parts-Mfg",
+      "cik": "1411207"
+    },
+    {
+      "name": "American Axle",
+      "ticker": "AXL",
+      "industry": "Auto-Parts-Mfg",
+      "cik": "1062231"
+    },
+    {
+      "name": "Aptiv",
+      "ticker": "APTV",
+      "industry": "Auto-Parts-Mfg",
+      "cik": "1521332"
+    },
+    {
+      "name": "Autoliv",
+      "ticker": "ALV",
+      "industry": "Auto-Parts-Mfg",
+      "cik": "1034670"
+    },
+    {
+      "name": "Borgwarner",
+      "ticker": "BWA",
+      "industry": "Auto-Parts-Mfg",
+      "cik": "908255"
+    },
+    {
+      "name": "Dana",
+      "ticker": "DAN",
+      "industry": "Auto-Parts-Mfg",
+      "cik": "26780"
+    },
+    {
+      "name": "Douglas Dynamics",
+      "ticker": "PLOW",
+      "industry": "Auto-Parts-Mfg",
+      "cik": "1287213"
+    },
+    {
+      "name": "Garrett Motion",
+      "ticker": "GTX",
+      "industry": "Auto-Parts-Mfg",
+      "cik": "1735707"
+    },
+    {
+      "name": "Gentex",
+      "ticker": "GNTX",
+      "industry": "Auto-Parts-Mfg",
+      "cik": "355811"
+    },
+    {
+      "name": "Gentherm",
+      "ticker": "THRM",
+      "industry": "Auto-Parts-Mfg",
+      "cik": "903129"
+    },
+    {
+      "name": "Lear",
+      "ticker": "LEA",
+      "industry": "Auto-Parts-Mfg",
+      "cik": "842162"
+    },
+    {
+      "name": "Visteon",
+      "ticker": "VC",
+      "industry": "Auto-Parts-Mfg",
+      "cik": "1111335"
+    },
+    {
+      "name": "Goodyear",
+      "ticker": "GT",
+      "industry": "Auto-Tires",
+      "cik": "42582"
+    },
+    {
+      "name": "Blink Charging",
+      "ticker": "BLNK",
+      "industry": "Auto-EV",
+      "cik": "1429764"
+    },
+    {
+      "name": "Chargepoint",
+      "ticker": "CHPT",
+      "industry": "Auto-EV",
+      "cik": "1777393"
+    },
+    {
+      "name": "EVGO",
+      "ticker": "EVGO",
+      "industry": "Auto-EV",
+      "cik": "1821159"
+    },
+    {
+      "name": "Boeing",
+      "ticker": "BA",
+      "industry": "Industrial-Aerospace-Defense",
+      "cik": "12927"
+    },
+    {
+      "name": "Airbus",
+      "ticker": "EADSY",
+      "industry": "Industrial-Aerospace-Defense",
+      "cik": null
+    },
+    {
+      "name": "Bombardier (Canadian dollars)",
+      "ticker": "BDRBF",
+      "industry": "Industrial-Aerospace-Defense",
+      "cik": null
+    },
+    {
+      "name": "General Dynamics",
+      "ticker": "GD",
+      "industry": "Industrial-Defense",
+      "cik": "40533"
+    },
+    {
+      "name": "BAE Systems",
+      "ticker": "BAESY",
+      "industry": "Industrial-Defense",
+      "cik": null
+    },
+    {
+      "name": "Viasat",
+      "ticker": "VSAT",
+      "industry": "Industrial-Defense",
+      "cik": "797721"
+    },
+    {
+      "name": "Lockheed Martin",
+      "ticker": "LMT",
+      "industry": "Industrial-Defense",
+      "cik": "936468"
+    },
+    {
+      "name": "L3Harris",
+      "ticker": "LHX",
+      "industry": "Industrial-Defense",
+      "cik": "202058"
+    },
+    {
+      "name": "Northrop Grumman",
+      "ticker": "NOC",
+      "industry": "Industrial-Defense",
+      "cik": "1133421"
+    },
+    {
+      "name": "Raytheon",
+      "ticker": "RTX",
+      "industry": "Industrial-Defense",
+      "cik": "101829"
+    },
+    {
+      "name": "Textron",
+      "ticker": "TXT",
+      "industry": "Industrial-Defense",
+      "cik": "217346"
+    },
+    {
+      "name": "TransDigm",
+      "ticker": "TDG",
+      "industry": "Industrial-Aerospace-spare-parts",
+      "cik": "1260221"
+    },
+    {
+      "name": "Joby Aviation",
+      "ticker": "JOBY",
+      "industry": "Industrial-Aerospace-Air Taxi",
+      "cik": "1819848"
+    },
+    {
+      "name": "Otis",
+      "ticker": "OTIS",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "1781335"
+    },
+    {
+      "name": "Carrier",
+      "ticker": "CARR",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "1783180"
+    },
+    {
+      "name": "GE",
+      "ticker": "GE",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "40545"
+    },
+    {
+      "name": "Deere",
+      "ticker": "DE",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "315189"
+    },
+    {
+      "name": "Caterpillar",
+      "ticker": "CAT",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "18230"
+    },
+    {
+      "name": "Agco",
+      "ticker": "AGCO",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "880266"
+    },
+    {
+      "name": "Roper Ind",
+      "ticker": "ROP",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "882835"
+    },
+    {
+      "name": "Eaton",
+      "ticker": "ETN",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "1551182"
+    },
+    {
+      "name": "Emerson Electric",
+      "ticker": "EMR",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "32604"
+    },
+    {
+      "name": "Rockwell Automation",
+      "ticker": "ROK",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "1024478"
+    },
+    {
+      "name": "Whirlpool",
+      "ticker": "WHR",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "106640"
+    },
+    {
+      "name": "3M",
+      "ticker": "MMM",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "66740"
+    },
+    {
+      "name": "Honeywell",
+      "ticker": "HON",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "773840"
+    },
+    {
+      "name": "Cummins",
+      "ticker": "CMI",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "26172"
+    },
+    {
+      "name": "Dover",
+      "ticker": "DOV",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "29905"
+    },
+    {
+      "name": "Flowserve",
+      "ticker": "FLS",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "30625"
+    },
+    {
+      "name": "Grainger",
+      "ticker": "GWW",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "277135"
+    },
+    {
+      "name": "Illinois Tool Works",
+      "ticker": "ITW",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "49826"
+    },
+    {
+      "name": "Ingressol Rand",
+      "ticker": "IR",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "1699150"
+    },
+    {
+      "name": "Vontier",
+      "ticker": "VNT",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "1786842"
+    },
+    {
+      "name": "Trane",
+      "ticker": "TT",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "1466258"
+    },
+    {
+      "name": "Parker-Hannifin",
+      "ticker": "PH",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "76334"
+    },
+    {
+      "name": "Generac Holdings",
+      "ticker": "GNRC",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "1474735"
+    },
+    {
+      "name": "Pentair",
+      "ticker": "PNR",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "77360"
+    },
+    {
+      "name": "Snap-on",
+      "ticker": "SNA",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "91440"
+    },
+    {
+      "name": "Stanley Black and Decker",
+      "ticker": "SWK",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "93556"
+    },
+    {
+      "name": "Xylem",
+      "ticker": "XYL",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "1524472"
+    },
+    {
+      "name": "Avery Dennison",
+      "ticker": "AVY",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "8818"
+    },
+    {
+      "name": "International Paper",
+      "ticker": "IP",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "51434"
+    },
+    {
+      "name": "Packaging Corp of America",
+      "ticker": "PKG",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "75677"
+    },
+    {
+      "name": "Sylvamo",
+      "ticker": "SLVM",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "1856485"
+    },
+    {
+      "name": "Sealed Air",
+      "ticker": "SEE",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "1012100"
+    },
+    {
+      "name": "Rogers Corp",
+      "ticker": "ROG",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "84748"
+    },
+    {
+      "name": "Timken",
+      "ticker": "TKR",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "98362"
+    },
+    {
+      "name": "Zillow",
+      "ticker": "Z",
+      "industry": "Realestate-Online",
+      "cik": "1617640"
+    },
+    {
+      "name": "DR Horton",
+      "ticker": "DHI",
+      "industry": "Realestate-Homebuilders",
+      "cik": "882184"
+    },
+    {
+      "name": "Pulte",
+      "ticker": "PHM",
+      "industry": "Realestate-Homebuilders",
+      "cik": "822416"
+    },
+    {
+      "name": "Lennar",
+      "ticker": "LEN",
+      "industry": "Realestate-Homebuilders",
+      "cik": "920760"
+    },
+    {
+      "name": "NVR",
+      "ticker": "NVR",
+      "industry": "Realestate-Homebuilders",
+      "cik": "906163"
+    },
+    {
+      "name": "American Homes $ Rent",
+      "ticker": "AMH",
+      "industry": "Realestate-REIT",
+      "cik": "1562401"
+    },
+    {
+      "name": "Mohawk Industries",
+      "ticker": "MHK",
+      "industry": "Realestate-Homefurnishings",
+      "cik": "851968"
+    },
+    {
+      "name": "Leggett",
+      "ticker": "LEG",
+      "industry": "Realestate-Homefurnishings",
+      "cik": "58492"
+    },
+    {
+      "name": "Ethan Allen",
+      "ticker": "ETD",
+      "industry": "Realestate-Homefurnishings",
+      "cik": "896156"
+    },
+    {
+      "name": "Apt Inv",
+      "ticker": "AIV",
+      "industry": "Realestate-REIT",
+      "cik": "922864"
+    },
+    {
+      "name": "Avalon Bay",
+      "ticker": "AVB",
+      "industry": "Realestate-REIT",
+      "cik": "915912"
+    },
+    {
+      "name": "Equity Residential",
+      "ticker": "EQR",
+      "industry": "Realestate-REIT",
+      "cik": "906107"
+    },
+    {
+      "name": "Essex Property",
+      "ticker": "ESS",
+      "industry": "Realestate-REIT",
+      "cik": "920522"
+    },
+    {
+      "name": "Mid America Apartments",
+      "ticker": "MAA",
+      "industry": "Realestate-REIT",
+      "cik": "912595"
+    },
+    {
+      "name": "UDR Inc",
+      "ticker": "UDR",
+      "industry": "Realestate-REIT",
+      "cik": "74208"
+    },
+    {
+      "name": "Realty inc",
+      "ticker": "O",
+      "industry": "Realestate-REIT",
+      "cik": "726728"
+    },
+    {
+      "name": "Sherwin Williams",
+      "ticker": "SHW",
+      "industry": "Realestate-Home-Products",
+      "cik": "89800"
+    },
+    {
+      "name": "PPG Industries",
+      "ticker": "PPG",
+      "industry": "Realestate-Home-Products",
+      "cik": "79879"
+    },
+    {
+      "name": "Johnson Controls",
+      "ticker": "JCI",
+      "industry": "Realestate-Home-Products",
+      "cik": "833444"
+    },
+    {
+      "name": "AO Smith",
+      "ticker": "AOS",
+      "industry": "Realestate-Home-Products",
+      "cik": "91142"
+    },
+    {
+      "name": "ADT",
+      "ticker": "ADT",
+      "industry": "Realestate-Home-Products",
+      "cik": "1703056"
+    },
+    {
+      "name": "Masco",
+      "ticker": "MAS",
+      "industry": "Realestate-Home-Products",
+      "cik": "62996"
+    },
+    {
+      "name": "Fastenel",
+      "ticker": "FAST",
+      "industry": "Realestate-Home-Products",
+      "cik": "815556"
+    },
+    {
+      "name": "POOL",
+      "ticker": "POOL",
+      "industry": "Realestate-Home-Products",
+      "cik": "945841"
+    },
+    {
+      "name": "Wayerhaeuser",
+      "ticker": "WY",
+      "industry": "Realestate-Home-Products",
+      "cik": "106535"
+    },
+    {
+      "name": "Restoration hardware",
+      "ticker": "RH",
+      "industry": "Realestate-Home-Products",
+      "cik": "1528849"
+    },
+    {
+      "name": "Floor & Decor",
+      "ticker": "FND",
+      "industry": "Realestate-Home-Products",
+      "cik": "1507079"
+    },
+    {
+      "name": "Fidelity National Financial",
+      "ticker": "FNF",
+      "industry": "Realestate-Title-Insurance",
+      "cik": "1331875"
+    },
+    {
+      "name": "First American",
+      "ticker": "FAF",
+      "industry": "Realestate-Title-Insurance",
+      "cik": "1472787"
+    },
+    {
+      "name": "Old Republic",
+      "ticker": "ORI",
+      "industry": "Realestate-Title-Insurance",
+      "cik": "74260"
+    },
+    {
+      "name": "Stewart Information",
+      "ticker": "STC",
+      "industry": "Realestate-Title-Insurance",
+      "cik": "94344"
+    },
+    {
+      "name": "Madison Square Garden",
+      "ticker": "MSGS",
+      "industry": "Misc-Sports-Arena",
+      "cik": "1795250"
+    },
+    {
+      "name": "TexasPacLand",
+      "ticker": "TPL",
+      "industry": "Misc-Land-Royalties",
+      "cik": "1811074"
+    },
+    {
+      "name": "Exxon",
+      "ticker": "XOM",
+      "industry": "Energy-Major-Oil-Gas",
+      "cik": "34088"
+    },
+    {
+      "name": "Cheveron",
+      "ticker": "CVX",
+      "industry": "Energy-Major-Oil-Gas",
+      "cik": "93410"
+    },
+    {
+      "name": "Conoco Phillips",
+      "ticker": "COP",
+      "industry": "Energy-Major-Oil-Gas",
+      "cik": "1163165"
+    },
+    {
+      "name": "Apache",
+      "ticker": "APA",
+      "industry": "Energy-Exploration",
+      "cik": "6769"
+    },
+    {
+      "name": "Ovintiv",
+      "ticker": "OVV",
+      "industry": "Energy-Exploration",
+      "cik": "1792580"
+    },
+    {
+      "name": "Coterra Energy",
+      "ticker": "CTRA",
+      "industry": "Energy-Exploration",
+      "cik": "858470"
+    },
+    {
+      "name": "Devon",
+      "ticker": "DVN",
+      "industry": "Energy-Exploration",
+      "cik": "1090012"
+    },
+    {
+      "name": "EOG",
+      "ticker": "EOG",
+      "industry": "Energy-Exploration",
+      "cik": "821189"
+    },
+    {
+      "name": "CVR Energy",
+      "ticker": "CVI",
+      "industry": "Energy-Refining",
+      "cik": "1376139"
+    },
+    {
+      "name": "Occidental",
+      "ticker": "OXY",
+      "industry": "Energy-Exploration",
+      "cik": "797468"
+    },
+    {
+      "name": "Marathon Petroleum",
+      "ticker": "MPC",
+      "industry": "Energy-Refining",
+      "cik": "1510295"
+    },
+    {
+      "name": "Valero Energy",
+      "ticker": "VLO",
+      "industry": "Energy-Refining",
+      "cik": "1035002"
+    },
+    {
+      "name": "HF Sinclair (Holly Frontier)",
+      "ticker": "DINO",
+      "industry": "Energy-Refining",
+      "cik": "1915657"
+    },
+    {
+      "name": "Phillips 66",
+      "ticker": "PSX",
+      "industry": "Energy-Refining",
+      "cik": "1534701"
+    },
+    {
+      "name": "Cheniere Energy",
+      "ticker": "LNG",
+      "industry": "Energy-LNG",
+      "cik": "3570"
+    },
+    {
+      "name": "Kinder Morgan",
+      "ticker": "KMI",
+      "industry": "EnergyPipelines",
+      "cik": "1506307"
+    },
+    {
+      "name": "OneOK",
+      "ticker": "OKE",
+      "industry": "EnergyPipelines",
+      "cik": "1039684"
+    },
+    {
+      "name": "Williams",
+      "ticker": "WMB",
+      "industry": "EnergyPipelines",
+      "cik": "107263"
+    },
+    {
+      "name": "Energy Transfer",
+      "ticker": "ET",
+      "industry": "EnergyPipelines",
+      "cik": "1276187"
+    },
+    {
+      "name": "Baker Hughes",
+      "ticker": "BKR",
+      "industry": "Energy-Services",
+      "cik": "1701605"
+    },
+    {
+      "name": "Halliburton",
+      "ticker": "HAL",
+      "industry": "Energy-Services",
+      "cik": "45012"
+    },
+    {
+      "name": "National Oilwell",
+      "ticker": "NOV",
+      "industry": "Energy-Services",
+      "cik": "1021860"
+    },
+    {
+      "name": "Schlumberger",
+      "ticker": "SLB",
+      "industry": "Energy-Services",
+      "cik": "87347"
+    },
+    {
+      "name": "Technip",
+      "ticker": "FTI",
+      "industry": "Energy-Services",
+      "cik": "1681459"
+    },
+    {
+      "name": "Helmerich",
+      "ticker": "HP",
+      "industry": "Energy-Services",
+      "cik": "46765"
+    },
+    {
+      "name": "Murphy Oil",
+      "ticker": "MUR",
+      "industry": "Energy-Services",
+      "cik": "717423"
+    },
+    {
+      "name": "MurphyUSA",
+      "ticker": "MUSA",
+      "industry": "Energy-Services",
+      "cik": "1573516"
+    },
+    {
+      "name": "New Fortress Energy",
+      "ticker": "NFE",
+      "industry": "Energy-Services",
+      "cik": "1749723"
+    },
+    {
+      "name": "United Health",
+      "ticker": "UNH",
+      "industry": "Healthcare-Insurance",
+      "cik": "731766"
+    },
+    {
+      "name": "Elevance (Formerly known as Anthem)",
+      "ticker": "ELV",
+      "industry": "Healthcare-Insurance",
+      "cik": "1156039"
+    },
+    {
+      "name": "Cigna",
+      "ticker": "CI",
+      "industry": "Healthcare-Insurance",
+      "cik": "1739940"
+    },
+    {
+      "name": "Humana",
+      "ticker": "HUM",
+      "industry": "Healthcare-Insurance",
+      "cik": "49071"
+    },
+    {
+      "name": "Centene",
+      "ticker": "CNC",
+      "industry": "Healthcare-Insurance",
+      "cik": "1071739"
+    },
+    {
+      "name": "Molina",
+      "ticker": "MOH",
+      "industry": "Healthcare-Insurance",
+      "cik": "1179929"
+    },
+    {
+      "name": "CVS (Also owns Aetna)",
+      "ticker": "CVS",
+      "industry": "Healthcare-Insurance-Drug stores",
+      "cik": "64803"
+    },
+    {
+      "name": "Bristol Myers",
+      "ticker": "BMY",
+      "industry": "Healthcare-Pharma-Mfg",
+      "cik": "14272"
+    },
+    {
+      "name": "Cardinal Health",
+      "ticker": "CAH",
+      "industry": "Healthcare-Pharma-Dist",
+      "cik": "721371"
+    },
+    {
+      "name": "McKesson",
+      "ticker": "MCK",
+      "industry": "Healthcare-Pharma-Dist",
+      "cik": "927653"
+    },
+    {
+      "name": "Waters",
+      "ticker": "WAT",
+      "industry": "Healthcare-Pharma-Dist",
+      "cik": "1000697"
+    },
+    {
+      "name": "Labcorp of America",
+      "ticker": "LH",
+      "industry": "Healthcare-Diagnostics",
+      "cik": "920148"
+    },
+    {
+      "name": "Quest Diagnostics",
+      "ticker": "DGX",
+      "industry": "Healthcare-Diagnostics",
+      "cik": "1022079"
+    },
+    {
+      "name": "GoodRx",
+      "ticker": "GDRX",
+      "industry": "Healthcare-Misc",
+      "cik": "1809519"
+    },
+    {
+      "name": "Tenet Healthcare",
+      "ticker": "THC",
+      "industry": "Healthcare-Mfg",
+      "cik": "70318"
+    },
+    {
+      "name": "Abbott",
+      "ticker": "ABT",
+      "industry": "Healthcare-Mfg",
+      "cik": "1800"
+    },
+    {
+      "name": "Agilent",
+      "ticker": "A",
+      "industry": "Healthcare-Mfg",
+      "cik": "1090872"
+    },
+    {
+      "name": "Baxter",
+      "ticker": "BAX",
+      "industry": "Healthcare-Mfg",
+      "cik": "10456"
+    },
+    {
+      "name": "Beckton Dickinson",
+      "ticker": "BDX",
+      "industry": "Healthcare-Mfg",
+      "cik": "10795"
+    },
+    {
+      "name": "Boston Scientific",
+      "ticker": "BSX",
+      "industry": "Healthcare-Mfg",
+      "cik": "885725"
+    },
+    {
+      "name": "Danaher",
+      "ticker": "DHR",
+      "industry": "Healthcare-Mfg",
+      "cik": "313616"
+    },
+    {
+      "name": "Edward Life",
+      "ticker": "EW",
+      "industry": "Healthcare-Mfg",
+      "cik": "1099800"
+    },
+    {
+      "name": "Hologic",
+      "ticker": "HOLX",
+      "industry": "Healthcare-Mfg",
+      "cik": "859737"
+    },
+    {
+      "name": "Idexx Lab",
+      "ticker": "IDXX",
+      "industry": "Healthcare-Mfg",
+      "cik": "874716"
+    },
+    {
+      "name": "Intutive Surgical",
+      "ticker": "ISRG",
+      "industry": "Healthcare-Mfg",
+      "cik": "1035267"
+    },
+    {
+      "name": "Johnson and Johnson",
+      "ticker": "JNJ",
+      "industry": "Healthcare-Mfg",
+      "cik": "200406"
+    },
+    {
+      "name": "Kenvue",
+      "ticker": "KVUE",
+      "industry": "Healthcare-Mfg",
+      "cik": "1944048"
+    },
+    {
+      "name": "Medtronic",
+      "ticker": "MDT",
+      "industry": "Healthcare-Mfg",
+      "cik": "1613103"
+    },
+    {
+      "name": "Resmed",
+      "ticker": "RMD",
+      "industry": "Healthcare-Mfg",
+      "cik": "943819"
+    },
+    {
+      "name": "Stryker",
+      "ticker": "SYK",
+      "industry": "Healthcare-Mfg",
+      "cik": "310764"
+    },
+    {
+      "name": "Teleflex",
+      "ticker": "TFX",
+      "industry": "Healthcare-Mfg",
+      "cik": "96943"
+    },
+    {
+      "name": "Thermo Fisher",
+      "ticker": "TMO",
+      "industry": "Healthcare-Mfg",
+      "cik": "97745"
+    },
+    {
+      "name": "Align Tech",
+      "ticker": "ALGN",
+      "industry": "Healthcare-Mfg",
+      "cik": "1097149"
+    },
+    {
+      "name": "Dentsply",
+      "ticker": "XRAY",
+      "industry": "Healthcare-Mfg",
+      "cik": "818479"
+    },
+    {
+      "name": "The Cooper cos",
+      "ticker": "COO",
+      "industry": "Healthcare-Mfg",
+      "cik": "711404"
+    },
+    {
+      "name": "Mettler Toledo",
+      "ticker": "MTD",
+      "industry": "Healthcare-Mfg",
+      "cik": "1037646"
+    },
+    {
+      "name": "Illumina",
+      "ticker": "ILMN",
+      "industry": "Healthcare-Mfg",
+      "cik": "1110803"
+    },
+    {
+      "name": "HCA Inc",
+      "ticker": "HCA",
+      "industry": "Healthcare-Services",
+      "cik": "860730"
+    },
+    {
+      "name": "Ventas",
+      "ticker": "VTR",
+      "industry": "Healthcare-Services",
+      "cik": "740260"
+    },
+    {
+      "name": "Welltower",
+      "ticker": "WELL",
+      "industry": "Healthcare-Services",
+      "cik": "766704"
+    },
+    {
+      "name": "DaVita",
+      "ticker": "DVA",
+      "industry": "Healthcare-Services",
+      "cik": "927066"
+    },
+    {
+      "name": "Universal Health Services inc",
+      "ticker": "UHS",
+      "industry": "Healthcare-Services",
+      "cik": "352915"
+    },
+    {
+      "name": "Hims and Hers",
+      "ticker": "HIMS",
+      "industry": "Healthcare-Services",
+      "cik": "1773751"
+    },
+    {
+      "name": "JP Morgan",
+      "ticker": "JPM",
+      "industry": "Financial-Banks",
+      "cik": "19617"
+    },
+    {
+      "name": "WellsFargo",
+      "ticker": "WFC",
+      "industry": "Financial-Banks",
+      "cik": "72971"
+    },
+    {
+      "name": "Bank of America",
+      "ticker": "BAC",
+      "industry": "Financial-Banks",
+      "cik": "70858"
+    },
+    {
+      "name": "Citi",
+      "ticker": "C",
+      "industry": "Financial-Banks",
+      "cik": "831001"
+    },
+    {
+      "name": "US Bancorp",
+      "ticker": "USB",
+      "industry": "Financial-Banks",
+      "cik": "36104"
+    },
+    {
+      "name": "Comerica",
+      "ticker": "CMA",
+      "industry": "Financial-Banks",
+      "cik": "28412"
+    },
+    {
+      "name": "Truist Financial",
+      "ticker": "TFC",
+      "industry": "Financial-Banks",
+      "cik": "92230"
+    },
+    {
+      "name": "Fifth Third",
+      "ticker": "FITB",
+      "industry": "Financial-Banks",
+      "cik": "35527"
+    },
+    {
+      "name": "First Horizon",
+      "ticker": "FHN",
+      "industry": "Financial-Banks",
+      "cik": "36966"
+    },
+    {
+      "name": "Huntington Bancshares",
+      "ticker": "HBAN",
+      "industry": "Financial-Banks",
+      "cik": "49196"
+    },
+    {
+      "name": "Webster Bank",
+      "ticker": "WBS",
+      "industry": "Financial-Banks",
+      "cik": "801337"
+    },
+    {
+      "name": "Key Bank",
+      "ticker": "KEY",
+      "industry": "Financial-Banks",
+      "cik": "91576"
+    },
+    {
+      "name": "M&T Bank",
+      "ticker": "MTB",
+      "industry": "Financial-Banks",
+      "cik": "36270"
+    },
+    {
+      "name": "PNC Financial",
+      "ticker": "PNC",
+      "industry": "Financial-Banks",
+      "cik": "713676"
+    },
+    {
+      "name": "Regions Financial",
+      "ticker": "RF",
+      "industry": "Financial-Banks",
+      "cik": "1281761"
+    },
+    {
+      "name": "Zions",
+      "ticker": "ZION",
+      "industry": "Financial-Banks",
+      "cik": "109380"
+    },
+    {
+      "name": "Travellers",
+      "ticker": "TRV",
+      "industry": "Financial-Insurance",
+      "cik": "86312"
+    },
+    {
+      "name": "Allstate",
+      "ticker": "ALL",
+      "industry": "Financial-Insurance",
+      "cik": "899051"
+    },
+    {
+      "name": "Progressive",
+      "ticker": "PGR",
+      "industry": "Financial-Insurance",
+      "cik": "80661"
+    },
+    {
+      "name": "AIG",
+      "ticker": "AIG",
+      "industry": "Financial-Insurance",
+      "cik": "5272"
+    },
+    {
+      "name": "Hartford Insurance",
+      "ticker": "HIG",
+      "industry": "Financial-Insurance",
+      "cik": "874766"
+    },
+    {
+      "name": "Arch Capital",
+      "ticker": "ACGL",
+      "industry": "Financial-Insurance",
+      "cik": "947484"
+    },
+    {
+      "name": "MGIC",
+      "ticker": "MTG",
+      "industry": "Financial-Insurance",
+      "cik": "876437"
+    },
+    {
+      "name": "Radian Group",
+      "ticker": "RDN",
+      "industry": "Financial-Insurance",
+      "cik": "890926"
+    },
+    {
+      "name": "W.R. Berkley",
+      "ticker": "WRB",
+      "industry": "Financial-Insurance",
+      "cik": "11544"
+    },
+    {
+      "name": "Sirius Point",
+      "ticker": "SPNT",
+      "industry": "Financial-Insurance",
+      "cik": "1576018"
+    },
+    {
+      "name": "Selective Insurance",
+      "ticker": "SIGI",
+      "industry": "Financial-Insurance",
+      "cik": "230557"
+    },
+    {
+      "name": "Torchmark (Globe Life)",
+      "ticker": "GL",
+      "industry": "Financial-Insurance",
+      "cik": "320335"
+    },
+    {
+      "name": "Lincoln National",
+      "ticker": "LNC",
+      "industry": "Financial-Insurance",
+      "cik": "59558"
+    },
+    {
+      "name": "Chubb current Parent ACE",
+      "ticker": "CB",
+      "industry": "Financial-Insurance",
+      "cik": "896159"
+    },
+    {
+      "name": "Chubb original",
+      "ticker": "CB",
+      "industry": "Financial-Insurance",
+      "cik": "20171"
+    },
+    {
+      "name": "Cincinnati Financial",
+      "ticker": "CINF",
+      "industry": "Financial-Insurance",
+      "cik": "20286"
+    },
+    {
+      "name": "Loews",
+      "ticker": "L",
+      "industry": "Financial-Insurance",
+      "cik": "60086"
+    },
+    {
+      "name": "Metlife",
+      "ticker": "MET",
+      "industry": "Financial-Insurance",
+      "cik": "1099219"
+    },
+    {
+      "name": "Prudential",
+      "ticker": "PRU",
+      "industry": "Financial-Insurance",
+      "cik": "1137774"
+    },
+    {
+      "name": "Unum",
+      "ticker": "UNM",
+      "industry": "Financial-Insurance",
+      "cik": "5513"
+    },
+    {
+      "name": "Aflac",
+      "ticker": "AFL",
+      "industry": "Financial-Insurance",
+      "cik": "4977"
+    },
+    {
+      "name": "Principal Financial",
+      "ticker": "PFG",
+      "industry": "Financial-Planning",
+      "cik": "1126328"
+    },
+    {
+      "name": "Voya Financial",
+      "ticker": "VOYA",
+      "industry": "Financial-Planning",
+      "cik": "1535929"
+    },
+    {
+      "name": "Aon",
+      "ticker": "AON",
+      "industry": "Financial-Insurance Brokers",
+      "cik": "315293"
+    },
+    {
+      "name": "Arthur J Gallagher",
+      "ticker": "AJG",
+      "industry": "Financial-Insurance Brokers",
+      "cik": "354190"
+    },
+    {
+      "name": "Marsh & McMellan",
+      "ticker": "MMC",
+      "industry": "Financial-Insurance Brokers",
+      "cik": "62709"
+    },
+    {
+      "name": "Goosehead Insurance",
+      "ticker": "GSHD",
+      "industry": "Financial-Insurance Startup",
+      "cik": "1726978"
+    },
+    {
+      "name": "Guidewire",
+      "ticker": "GWRE",
+      "industry": "Financial-Insurance Tech",
+      "cik": "1528396"
+    },
+    {
+      "name": "Lemonade",
+      "ticker": "LMND",
+      "industry": "Financial-Insurance Startup",
+      "cik": "1691421"
+    },
+    {
+      "name": "Verisk Analytics",
+      "ticker": "VRSK",
+      "industry": "Financial-Insurance Tech",
+      "cik": "1442145"
+    },
+    {
+      "name": "Visa",
+      "ticker": "V",
+      "industry": "Financial-Credit Cards",
+      "cik": "1403161"
+    },
+    {
+      "name": "American Express",
+      "ticker": "AXP",
+      "industry": "Financial-Credit Cards",
+      "cik": "4962"
+    },
+    {
+      "name": "Mastercard",
+      "ticker": "MA",
+      "industry": "Financial-Credit Cards",
+      "cik": "1141391"
+    },
+    {
+      "name": "Synchrony Financial",
+      "ticker": "SYF",
+      "industry": "Financial-Credit Cards",
+      "cik": "1601712"
+    },
+    {
+      "name": "Capital One",
+      "ticker": "COF",
+      "industry": "Financial-Credit Cards",
+      "cik": "927628"
+    },
+    {
+      "name": "Ally Financial",
+      "ticker": "ALLY",
+      "industry": "Financial-Credit Cards",
+      "cik": "40729"
+    },
+    {
+      "name": "Ameriprise",
+      "ticker": "AMP",
+      "industry": "Financial-Credit Cards",
+      "cik": "820027"
+    },
+    {
+      "name": "Bread Financial",
+      "ticker": "BFH",
+      "industry": "Financial-Credit Cards",
+      "cik": "1101215"
+    },
+    {
+      "name": "Broadridge Financial",
+      "ticker": "BR",
+      "industry": "Financial-Tech",
+      "cik": "1383312"
+    },
+    {
+      "name": "Paypal",
+      "ticker": "PYPL",
+      "industry": "Financial-Payments",
+      "cik": "1633917"
+    },
+    {
+      "name": "Factset",
+      "ticker": "FDS",
+      "industry": "Financial-Data",
+      "cik": "1013237"
+    },
+    {
+      "name": "Intuit",
+      "ticker": "INTU",
+      "industry": "Financial-Services",
+      "cik": "896878"
+    },
+    {
+      "name": "HR Block",
+      "ticker": "HRB",
+      "industry": "Financial-Services",
+      "cik": "12659"
+    },
+    {
+      "name": "ADP",
+      "ticker": "ADP",
+      "industry": "Financial-Services",
+      "cik": "8670"
+    },
+    {
+      "name": "Paychex",
+      "ticker": "PAYX",
+      "industry": "Financial-Services",
+      "cik": "723531"
+    },
+    {
+      "name": "Evercore Inc",
+      "ticker": "EVR",
+      "industry": "Financial-Inv Banking",
+      "cik": "1360901"
+    },
+    {
+      "name": "Goldman Sachs",
+      "ticker": "GS",
+      "industry": "Financial-Inv Banking",
+      "cik": "886982"
+    },
+    {
+      "name": "Morgan Stanley",
+      "ticker": "MS",
+      "industry": "Financial-Inv Banking",
+      "cik": "895421"
+    },
+    {
+      "name": "Bank of NY Mellon",
+      "ticker": "BK",
+      "industry": "Financial-Services",
+      "cik": "1390777"
+    },
+    {
+      "name": "Charles Schwab",
+      "ticker": "SCHW",
+      "industry": "Financial-Services",
+      "cik": "316709"
+    },
+    {
+      "name": "Affiliated Managers",
+      "ticker": "AMG",
+      "industry": "Financial-Planning",
+      "cik": "1004434"
+    },
+    {
+      "name": "Blackrock",
+      "ticker": "BLK",
+      "industry": "Financial-Services",
+      "cik": "1364742"
+    },
+    {
+      "name": "Blackstone",
+      "ticker": "BX",
+      "industry": "Financial-PE",
+      "cik": "1393818"
+    },
+    {
+      "name": "Raymond James",
+      "ticker": "RJF",
+      "industry": "Financial-Services",
+      "cik": "720005"
+    },
+    {
+      "name": "LPL Financial",
+      "ticker": "LPLA",
+      "industry": "Financial-Services",
+      "cik": "1397911"
+    },
+    {
+      "name": "Janus Henderson",
+      "ticker": "JHG",
+      "industry": "Financial-Services",
+      "cik": "1274173"
+    },
+    {
+      "name": "Allianz",
+      "ticker": "ALIZF",
+      "industry": "Financial-Services",
+      "cik": null
+    },
+    {
+      "name": "Franklin Resources",
+      "ticker": "BEN",
+      "industry": "Financial-Services",
+      "cik": "38777"
+    },
+    {
+      "name": "Invesco",
+      "ticker": "IVZ",
+      "industry": "Financial-Services",
+      "cik": "914208"
+    },
+    {
+      "name": "Northern Trust",
+      "ticker": "NTRS",
+      "industry": "Financial-Services",
+      "cik": "73124"
+    },
+    {
+      "name": "State Street",
+      "ticker": "STT",
+      "industry": "Financial-Services",
+      "cik": "93751"
+    },
+    {
+      "name": "T. Rowe Price",
+      "ticker": "TROW",
+      "industry": "Financial-Services",
+      "cik": "1113169"
+    },
+    {
+      "name": "Jeffries",
+      "ticker": "JEF",
+      "industry": "Financial-Services",
+      "cik": "96223"
+    },
+    {
+      "name": "Interactive Group",
+      "ticker": "IAC",
+      "industry": "Financial-Services",
+      "cik": "1381197"
+    },
+    {
+      "name": "Trade Web",
+      "ticker": "TW",
+      "industry": "Financial-Services",
+      "cik": "1758730"
+    },
+    {
+      "name": "Carlyle",
+      "ticker": "CG",
+      "industry": "Financial-PE",
+      "cik": "1527166"
+    },
+    {
+      "name": "CBOE Global Markets",
+      "ticker": "CBOE",
+      "industry": "Financial-Exchanges",
+      "cik": "1374310"
+    },
+    {
+      "name": "CME Group",
+      "ticker": "CME",
+      "industry": "Financial-Exchanges",
+      "cik": "1156375"
+    },
+    {
+      "name": "Intercontinental Exchange",
+      "ticker": "ICE",
+      "industry": "Financial-Exchanges",
+      "cik": "1571949"
+    },
+    {
+      "name": "London Stock Exchange",
+      "ticker": "LNSTY",
+      "industry": "Financial-Exchanges",
+      "cik": null
+    },
+    {
+      "name": "MSCI",
+      "ticker": "MSCI",
+      "industry": "Financial-Indices",
+      "cik": "1408198"
+    },
+    {
+      "name": "Nasdaq",
+      "ticker": "NDAQ",
+      "industry": "Financial-Exchanges",
+      "cik": "1120193"
+    },
+    {
+      "name": "S&P Global",
+      "ticker": "SPGI",
+      "industry": "Financial-Indices",
+      "cik": "64040"
+    },
+    {
+      "name": "RELX Group",
+      "ticker": "RELX",
+      "industry": "Financial-Services",
+      "cik": "929869"
+    },
+    {
+      "name": "Equifax",
+      "ticker": "EFX",
+      "industry": "Financial-Credi-Agency",
+      "cik": "33185"
+    },
+    {
+      "name": "TransUnion",
+      "ticker": "TRU",
+      "industry": "Financial-Credi-Agency",
+      "cik": "1552033"
+    },
+    {
+      "name": "Moodys",
+      "ticker": "MCO",
+      "industry": "Financial-Credi-Agency",
+      "cik": "1059556"
+    },
+    {
+      "name": "Fair Isaac",
+      "ticker": "FICO",
+      "industry": "Financial-Credi-Agency",
+      "cik": "814547"
+    },
+    {
+      "name": "Morningstar",
+      "ticker": "MORN",
+      "industry": "Financial-Data",
+      "cik": "1289419"
+    },
+    {
+      "name": "Chegg",
+      "ticker": "CHGG",
+      "industry": "Financial-Services",
+      "cik": "1364954"
+    },
+    {
+      "name": "SS&C Tech",
+      "ticker": "SSNC",
+      "industry": "Financial-Services",
+      "cik": "1402436"
+    },
+    {
+      "name": "Rocket",
+      "ticker": "RKT",
+      "industry": "Financial-Loans",
+      "cik": "1805284"
+    },
+    {
+      "name": "Upstart",
+      "ticker": "UPST",
+      "industry": "Financial-Loans",
+      "cik": "1647639"
+    },
+    {
+      "name": "Loan Depot",
+      "ticker": "LDI",
+      "industry": "Financial-Loans",
+      "cik": "1831631"
+    },
+    {
+      "name": "Apollo Global",
+      "ticker": "APO",
+      "industry": "Financial-PE",
+      "cik": "1411494"
+    },
+    {
+      "name": "KKR",
+      "ticker": "KKR",
+      "industry": "Financial-PE",
+      "cik": "1404912"
+    },
+    {
+      "name": "Sofi Tech",
+      "ticker": "SOFI",
+      "industry": "Financial-Loans",
+      "cik": "1818874"
+    },
+    {
+      "name": "Associated Capital",
+      "ticker": "AC",
+      "industry": "Financial-Services",
+      "cik": "1642122"
+    },
+    {
+      "name": "Fidelity National Info serv",
+      "ticker": "FIS",
+      "industry": "Financial-Services",
+      "cik": "1136893"
+    },
+    {
+      "name": "AES Corp",
+      "ticker": "AES",
+      "industry": "Utilities",
+      "cik": "874761"
+    },
+    {
+      "name": "NRG Energy",
+      "ticker": "NRG",
+      "industry": "Utilities",
+      "cik": "1013871"
+    },
+    {
+      "name": "Ameren Corp",
+      "ticker": "AEE",
+      "industry": "Utilities",
+      "cik": "1002910"
+    },
+    {
+      "name": "CenterPoint Energy",
+      "ticker": "CNP",
+      "industry": "Utilities",
+      "cik": "1130310"
+    },
+    {
+      "name": "CMS Energy",
+      "ticker": "CMS",
+      "industry": "Utilities",
+      "cik": "201533"
+    },
+    {
+      "name": "DTE Energy Co",
+      "ticker": "DTE",
+      "industry": "Utilities",
+      "cik": "936340"
+    },
+    {
+      "name": "Eversource Energy",
+      "ticker": "ES",
+      "industry": "Utilities",
+      "cik": "72741"
+    },
+    {
+      "name": "Exelon Corp",
+      "ticker": "EXC",
+      "industry": "Utilities",
+      "cik": "1109357"
+    },
+    {
+      "name": "NextEra Energy",
+      "ticker": "NEE",
+      "industry": "Utilities",
+      "cik": "753308"
+    },
+    {
+      "name": "NiSource Inc",
+      "ticker": "NI",
+      "industry": "Utilities",
+      "cik": "1111711"
+    },
+    {
+      "name": "Pinnacle West Capital",
+      "ticker": "PNW",
+      "industry": "Utilities",
+      "cik": "764622"
+    },
+    {
+      "name": "Sempra Energy",
+      "ticker": "SRE",
+      "industry": "Utilities",
+      "cik": "1032208"
+    },
+    {
+      "name": "Xcel Energy Inc",
+      "ticker": "XEL",
+      "industry": "Utilities",
+      "cik": "72903"
+    },
+    {
+      "name": "American Water Works",
+      "ticker": "AWK",
+      "industry": "Utilities",
+      "cik": "1410636"
+    },
+    {
+      "name": "Alliant Energy Corp",
+      "ticker": "LNT",
+      "industry": "Utilities",
+      "cik": "352541"
+    },
+    {
+      "name": "American Electric Power",
+      "ticker": "AEP",
+      "industry": "Utilities",
+      "cik": "4904"
+    },
+    {
+      "name": "Consolidated Edison",
+      "ticker": "ED",
+      "industry": "Utilities",
+      "cik": "1047862"
+    },
+    {
+      "name": "Dominion Energy",
+      "ticker": "D",
+      "industry": "Utilities",
+      "cik": "715957"
+    },
+    {
+      "name": "Duke Energy",
+      "ticker": "DUK",
+      "industry": "Utilities",
+      "cik": "1326160"
+    },
+    {
+      "name": "Edison Int",
+      "ticker": "EIX",
+      "industry": "Utilities",
+      "cik": "827052"
+    },
+    {
+      "name": "Entergy",
+      "ticker": "ETR",
+      "industry": "Utilities",
+      "cik": "65984"
+    },
+    {
+      "name": "FirstEnergy",
+      "ticker": "FE",
+      "industry": "Utilities",
+      "cik": "1031296"
+    },
+    {
+      "name": "PPL Corp",
+      "ticker": "PPL",
+      "industry": "Utilities",
+      "cik": "922224"
+    },
+    {
+      "name": "Public Service Enterprise Group",
+      "ticker": "PEG",
+      "industry": "Utilities",
+      "cik": "788784"
+    },
+    {
+      "name": "Southern Co",
+      "ticker": "SO",
+      "industry": "Utilities",
+      "cik": "92122"
+    },
+    {
+      "name": "Wec Energy",
+      "ticker": "WEC",
+      "industry": "Utilities",
+      "cik": "783325"
+    },
+    {
+      "name": "Southwest Gas",
+      "ticker": "SWX",
+      "industry": "Utilities",
+      "cik": "1692115"
+    },
+    {
+      "name": "Arcelor Mittal",
+      "ticker": "MT",
+      "industry": "Commodities-Steel",
+      "cik": "1243429"
+    },
+    {
+      "name": "Nucor",
+      "ticker": "NUE",
+      "industry": "Commodities-Steel",
+      "cik": "73309"
+    },
+    {
+      "name": "Commercial Metals",
+      "ticker": "CMC",
+      "industry": "Commodities-Steel",
+      "cik": "22444"
+    },
+    {
+      "name": "Steel Dynamics",
+      "ticker": "STLD",
+      "industry": "Commodities-Steel",
+      "cik": "1022671"
+    },
+    {
+      "name": "BHP",
+      "ticker": "BHP",
+      "industry": "Commodities-Mining",
+      "cik": "811809"
+    },
+    {
+      "name": "Allegheney",
+      "ticker": "ATI",
+      "industry": "Commodities-Steel",
+      "cik": "1018963"
+    },
+    {
+      "name": "Rio Tinto",
+      "ticker": "RIO",
+      "industry": "Commodities-Mining",
+      "cik": "863064"
+    },
+    {
+      "name": "Newmont",
+      "ticker": "NEM",
+      "industry": "Commodities-Mining",
+      "cik": "1164727"
+    },
+    {
+      "name": "Southern Copper",
+      "ticker": "SCCO",
+      "industry": "Commodities-Copper",
+      "cik": "1001838"
+    },
+    {
+      "name": "Freeport-McMoran",
+      "ticker": "FCX",
+      "industry": "Commodities-Copper",
+      "cik": "831259"
+    },
+    {
+      "name": "Royal Gold",
+      "ticker": "RGLD",
+      "industry": "Commodities-Gold",
+      "cik": "85535"
+    },
+    {
+      "name": "Alcoa",
+      "ticker": "AA",
+      "industry": "Commodities-Aluminum",
+      "cik": "1675149"
+    },
+    {
+      "name": "Cleveland Cliffs",
+      "ticker": "CLF",
+      "industry": "Commodities-Steel",
+      "cik": "764065"
+    },
+    {
+      "name": "Peabody",
+      "ticker": "BTU",
+      "industry": "Commodities-Mining",
+      "cik": "1064728"
+    },
+    {
+      "name": "Lithium Americas",
+      "ticker": "LAC",
+      "industry": "Commodities-Mining",
+      "cik": "1440972"
+    },
+    {
+      "name": "DowDupont",
+      "ticker": "DOW",
+      "industry": "Commodities-Chemicals",
+      "cik": "1751788"
+    },
+    {
+      "name": "Eastman Chemicals",
+      "ticker": "EMN",
+      "industry": "Commodities-Chemicals",
+      "cik": "915389"
+    },
+    {
+      "name": "Albermale",
+      "ticker": "ALB",
+      "industry": "Commodities-Chemicals",
+      "cik": "915913"
+    },
+    {
+      "name": "Celanese",
+      "ticker": "CE",
+      "industry": "Commodities-Chemicals",
+      "cik": "1306830"
+    },
+    {
+      "name": "Ecolab",
+      "ticker": "ECL",
+      "industry": "Commodities-Chemicals",
+      "cik": "31462"
+    },
+    {
+      "name": "Lyondell Bessel",
+      "ticker": "LYB",
+      "industry": "Commodities-Chemicals",
+      "cik": "1489393"
+    },
+    {
+      "name": "Sociedad Quimica",
+      "ticker": "SQM",
+      "industry": "Commodities-Mining",
+      "cik": "909037"
+    },
+    {
+      "name": "Air Products",
+      "ticker": "APD",
+      "industry": "Commodities-Chemicals",
+      "cik": "2969"
+    },
+    {
+      "name": "Koppers Holdings",
+      "ticker": "KOP",
+      "industry": "Commodities-Chemicals",
+      "cik": "1315257"
+    },
+    {
+      "name": "Fluor Corp",
+      "ticker": "FLR",
+      "industry": "Construction",
+      "cik": "1124198"
+    },
+    {
+      "name": "Jacobs Engineering Group",
+      "ticker": "J",
+      "industry": "Construction",
+      "cik": "52988"
+    },
+    {
+      "name": "Quanta Services Inc",
+      "ticker": "PWR",
+      "industry": "Construction",
+      "cik": "1050915"
+    },
+    {
+      "name": "Martin Marietta Materials",
+      "ticker": "MLM",
+      "industry": "Construction",
+      "cik": "916076"
+    },
+    {
+      "name": "Vulcan Materials",
+      "ticker": "VMC",
+      "industry": "Construction",
+      "cik": "1396009"
+    },
+    {
+      "name": "Public Storage",
+      "ticker": "PSA",
+      "industry": "Misc-Storage Services",
+      "cik": "1393311"
+    },
+    {
+      "name": "ExtraSpace Storage",
+      "ticker": "EXR",
+      "industry": "Misc-Storage Services",
+      "cik": "1289490"
+    },
+    {
+      "name": "Cubesmart",
+      "ticker": "CUBE",
+      "industry": "Misc-Storage Services",
+      "cik": "1298675"
+    },
+    {
+      "name": "Waste Management",
+      "ticker": "WM",
+      "industry": "Misc Waste Mgmt",
+      "cik": "823768"
+    },
+    {
+      "name": "Iron Mountain",
+      "ticker": "IRM",
+      "industry": "Misc",
+      "cik": "1020569"
+    },
+    {
+      "name": "Prologis",
+      "ticker": "PLD",
+      "industry": "Misc",
+      "cik": "1045609"
+    },
+    {
+      "name": "Clean Harbor",
+      "ticker": "CLH",
+      "industry": "Misc",
+      "cik": "822818"
+    },
+    {
+      "name": "Omnicom Group",
+      "ticker": "OMC",
+      "industry": "Misc",
+      "cik": "29989"
+    },
+    {
+      "name": "Lamar Adverising",
+      "ticker": "LAMR",
+      "industry": "Misc",
+      "cik": "1090425"
+    },
+    {
+      "name": "Cintas Corporation",
+      "ticker": "CTAS",
+      "industry": "Misc",
+      "cik": "723254"
+    },
+    {
+      "name": "Copart Inc",
+      "ticker": "CPRT",
+      "industry": "Misc",
+      "cik": "900075"
+    },
+    {
+      "name": "Republic Services Inc",
+      "ticker": "RSG",
+      "industry": "Misc",
+      "cik": "1060391"
+    },
+    {
+      "name": "Rollins Inc",
+      "ticker": "ROL",
+      "industry": "Misc",
+      "cik": "84839"
+    },
+    {
+      "name": "Robert Half International",
+      "ticker": "RHI",
+      "industry": "Misc",
+      "cik": "315213"
+    },
+    {
+      "name": "CBRE Group",
+      "ticker": "CBRE",
+      "industry": "Misc",
+      "cik": "1138118"
+    },
+    {
+      "name": "United Rentals",
+      "ticker": "URI",
+      "industry": "Misc",
+      "cik": "1067701"
+    },
+    {
+      "name": "Crane Co",
+      "ticker": "CR",
+      "industry": "Misc",
+      "cik": "25445"
+    },
+    {
+      "name": "First Solar",
+      "ticker": "FSLR",
+      "industry": "Misc",
+      "cik": "1274494"
+    },
+    {
+      "name": "Gamestop",
+      "ticker": "GME",
+      "industry": "Misc",
+      "cik": "1326380"
+    },
+    {
+      "name": "Angi Homeservices",
+      "ticker": "ANGI",
+      "industry": "Misc",
+      "cik": "1705110"
+    },
+    {
+      "name": "Icahn Enterprises",
+      "ticker": "IEP",
+      "industry": "Misc",
+      "cik": "813762"
+    },
+    {
+      "name": "Planet Fitness",
+      "ticker": "PLNT",
+      "industry": "Misc",
+      "cik": "1637207"
+    },
+    {
+      "name": "Zip recruiter",
+      "ticker": "ZIP",
+      "industry": "Misc",
+      "cik": "1617553"
+    },
+    {
+      "name": "Biglari Holdings",
+      "ticker": "BH",
+      "industry": "Misc",
+      "cik": "1726173"
+    }
+  ]
+}

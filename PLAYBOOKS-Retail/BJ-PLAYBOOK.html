@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BJ's Wholesale Club — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#c8102e;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-bj-orange:#d9480f;
+    --nav-dark:#3a1006;
+    --nav-gold:#ffb703;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-dark);
+    color:var(--nav-gold);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-gold);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #5c1400 0%, #d9480f 55%, #f7941e 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-bj{ border-left:5px solid var(--biz-bj-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-bj-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-bj-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + warm stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#fbe4d5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#fdf1e8 !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#3a1006; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#2a2a2a; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#3a1006 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffe9d6 !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:var(--nav-dark); color:var(--nav-gold); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-dark);
+    color:var(--nav-gold);
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-dark); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">BJ</code> · Retail / Warehouse Club · 5 Sep 2026</span>
+        <h1 class="display-6 fw-bold">BJ's Wholesale Club Holdings — Investment Playbook</h1>
+        <p class="lead mb-0">An eastern-U.S. membership warehouse club running the same "cheap merchandise, profit from the membership card" playbook as Costco — 263 clubs across 21 states, a member base that just hit a record 8.5 million, and membership fees that now cover roughly three-fifths of operating income. The stock has been flat for a year — ~$97 in September 2025 to ~$93 today — even as guided adjusted EPS was raised three times in a row ($4.20-4.35 → $4.40-4.60 → $4.60-4.80) on the back of a 2025 fee increase and steadily improving comps. This playbook lays out how BJ's actually makes money, the 10-K/10-Q numbers, the 12-month story behind the flat tape, and an upside/downside frame at today's price.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-bj mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Retail → Warehouse Club</div>
+          <div class="col-md-4"><strong>Ticker:</strong> BJ (NYSE) &nbsp;·&nbsp; <strong>HQ:</strong> Marlborough, MA &nbsp;·&nbsp; <strong>SEC CIK:</strong> 1531152</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> ends the Saturday nearest Jan 31 (FY2025 ended <strong>Jan 31, 2026</strong>, 52 weeks)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-05</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$93 &nbsp;·&nbsp; <strong>Shares outstanding:</strong> ~126.3M</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$11.75-11.77B <span class="text-muted">(≈ price × ~126.3M shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, 13 &amp; 26 weeks ended Aug 1, 2026 (Q2 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/1531152/000153115226000057/bj-20260801.htm">bj-20260801.htm</a></li>
+          <li>10-K, fiscal year ended Jan 31, 2026 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/1531152/000153115226000007/bj-20260131.htm">bj-20260131.htm</a> — segment data from <strong>Note 15, Segment Reporting</strong></li>
+          <li>Q2 FY2026 earnings release (Aug 21, 2026, 8-K Ex. 99.1): <a href="https://www.sec.gov/Archives/edgar/data/1531152/000153115226000053/bj-2026080126x8kex991.htm">bj-2026080126x8kex991.htm</a></li>
+          <li>Q1 FY2026 earnings release (May 22, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1531152/000153115226000026/bj-2026050226x8kex991.htm">bj-2026050226x8kex991.htm</a></li>
+          <li>Q4 &amp; Full Year FY2025 earnings release (Mar 5, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1531152/000153115226000003/bj-202601312025x8kex991.htm">bj-202601312025x8kex991.htm</a></li>
+          <li>Q3 FY2025 earnings release (Nov 21, 2025): <a href="https://www.sec.gov/Archives/edgar/data/1531152/000153115225000127/bj-2025110125x8kex991.htm">bj-2025110125x8kex991.htm</a></li>
+          <li>Q2 FY2025 earnings release (Aug 22, 2025): <a href="https://www.sec.gov/Archives/edgar/data/1531152/000153115225000097/bj-2025080225x8kex991.htm">bj-2025080225x8kex991.htm</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-bj">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and analyst targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How BJ's Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K Note 15)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; YTD (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">BJ's Wholesale Club Holdings, Inc. (NYSE: BJ) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-bj"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-bj",
+          "symbols": [
+            [
+              "BJ"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(247, 148, 30, 1)",
+          "trendLineColor": "rgba(217, 72, 15, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW BJ'S MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How BJ's Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">BJ's operates <strong>263 membership warehouse clubs and 199 BJ's Gas stations across 21 states</strong> (as of Jan 31, 2026; 267 clubs as of the Q2 FY2026 earnings release), concentrated almost entirely in the <strong>eastern half of the United States</strong> — a deliberate contrast with Costco's national/international footprint. Clubs stock a curated assortment focused on groceries, fresh foods, general merchandise and gasoline, enhanced by digital capabilities (BOPIS, same-day delivery, scan-and-go). As with Costco, access requires a paid membership — the structural feature that separates BJ's from ordinary big-box or grocery competitors.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue engine — membership tiers</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Membership</th><th>Who</th><th>What drives their spend</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Club</strong> ($60/yr)</td><td>Individual / household member</td><td>Household grocery &amp; bulk-buying budget, trip frequency, gas savings</td></tr>
+              <tr><td><strong>Club+</strong> ($120/yr, ~2% reward on most purchases + perks such as free same-day delivery credits)</td><td>Higher-spend members who upgrade for cash-back</td><td>Self-selects BJ's best, most loyal customers — similar mechanic to Costco's Executive tier</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">BJ's raised membership fees in <strong>January 2025</strong> — the first increase in seven years (Club $55→$60; Club+ $110→$120) — which is the main driver of the ~9-11%/quarter membership-fee-income growth seen through FY2025 and into FY2026 as the increase laps through the renewal base.</p>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— The core insight: membership fees are a rising share of operating income</span></div>
+      <div class="step-body">
+        <p>Like Costco, BJ's runs thin markups on merchandise (net sales generate an ~18-19% blended gross margin including gasoline, well below a typical grocery/general-merchandise retailer) and leans on near-100%-margin membership fees to carry profitability. BJ's does not disclose a formal "membership operating profit" split the way Costco's segment note does, but a simple overlay — <strong>membership fee income as a % of total operating income</strong> — tells the same story:</p>
+        <ul class="mb-2">
+          <li><strong>FY2025:</strong> membership fee income of $499.8M against total operating income of $816.6M ≈ <strong>61% of operating income</strong>, up from ~59% in FY2024 and ~53% in FY2023 — a mechanical result of the January 2025 fee increase landing almost entirely on the operating-income line (no incremental cost of goods against it) while merchandise-side operating leverage has been mixed (see Section 2).</li>
+          <li>Total paid members reached a <strong>record 8.5 million as of Q2 FY2026</strong> (up from 8.0 million a year earlier), and the company reports a <strong>90% tenured-member renewal rate</strong> for FY2025 — high, though it is worth noting BJ's discloses renewal only for its tenured cohort, not the blended new+tenured figure Costco reports.</li>
+          <li>Membership fee revenue growth has run <strong>+9% to +13%</strong> in every quarter since the fee increase (vs mid-single-digit growth before it), a clean multi-quarter tailwind that is still lapping through the base as of this write-up.</li>
+        </ul>
+        <p class="mb-0">This is the same flywheel logic as Costco at a smaller, more regional scale: cheap prices and a curated assortment drive the traffic that makes the membership worth renewing, and the membership fee (not the markup on the milk and paper towels) is what actually pays for the light bill.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue lines ($ thousands, FY2025)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th>What it is</th><th class="num">FY2025 $</th><th class="num">% of total revenue</th><th>Margin character</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales (merchandise + gasoline)</td><td>Warehouse clubs + BJ's Gas + e-commerce</td><td class="num">20,957,502</td><td class="num">97.7%</td><td>Thin — ~18-19% gross margin blended with gasoline</td></tr>
+              <tr><td>&nbsp;&nbsp;— of which Perishables, Grocery &amp; Sundries</td><td>Food, sundries, fresh foods</td><td class="num">72% of net sales</td><td class="num">—</td><td>Traffic driver, lower-ticket, high-frequency</td></tr>
+              <tr><td>&nbsp;&nbsp;— of which General Merchandise &amp; Services</td><td>Electronics, home, apparel, seasonal, optical, tires, etc.</td><td class="num">11% of net sales</td><td class="num">—</td><td>Higher-margin, more discretionary</td></tr>
+              <tr><td>&nbsp;&nbsp;— of which Gasoline &amp; Other</td><td>BJ's Gas stations, ancillary services</td><td class="num">17% of net sales</td><td class="num">—</td><td>Low-margin, high-volume traffic driver</td></tr>
+              <tr><td><strong>Membership fee income</strong></td><td>Annual Club / Club+ fees</td><td class="num">499,772</td><td class="num">2.3%</td><td><strong>Near-100% margin; ≈61% of operating income</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Digital, private label &amp; working capital</span></div>
+      <div class="step-body">
+        <p>BJ's does not disclose a precise e-commerce % of sales, but reports <strong>digitally-enabled comparable sales growth</strong> as its digital KPI — it ran +28% to +34% per quarter through FY2025-FY2026 (two-year stacked growth in the 57-64% range), meaningfully outgrowing total comps and signaling real share shift to omnichannel (BOPIS, same-day delivery, ship-to-home) even though the base is still a minority of sales. Wellsley Farms and Berkley Jensen are BJ's flagship private-label brands.</p>
+        <p class="mb-0"><strong>Working capital is a modest use of cash, not a source:</strong> accounts payable ($1,307M, FY2025-end) is well below merchandise inventory ($1,555M) — unlike Costco's negative-working-capital model, BJ's carries a working-capital deficit here that partly reflects its smaller scale and more concentrated supplier base. Inventory turns run <strong>~11.2×</strong>, healthy for a warehouse-format retailer, and inventory has grown slower than sales in every recent period (no markdown-risk signal).</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation (stated priority):</strong> (1) reinvest in new clubs, gas stations and digital/supply-chain capability (~$800M planned capex for FY2026, vs $702M in FY2025), (2) share repurchases — BJ's pays <strong>no dividend</strong>, returning cash entirely via buybacks: $252.4M / 2.60M shares in FY2025, and a further ~$331M / ~3.5M shares in the first half of FY2026 alone, leaving roughly <strong>$419M</strong> of authorization as of Q2 FY2026. The buyback has been the primary lever compressing share count (~135M diluted shares in FY2023 down to ~126M diluted in the most recent quarter, a ~7% reduction in under three years).</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Operations — $ thousands except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025 (52wk, 1/31/26)</th><th class="num">FY2024 (52wk, 2/1/25)</th><th class="num">FY2023 (53wk, 2/3/24)</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">20,957,502</td><td class="num">20,045,329</td><td class="num">19,548,011</td></tr>
+              <tr><td>Membership fee income</td><td class="num">499,772</td><td class="num">456,475</td><td class="num">420,678</td></tr>
+              <tr><td><strong>Total revenues</strong></td><td class="num"><strong>21,457,274</strong></td><td class="num"><strong>20,501,804</strong></td><td class="num"><strong>19,968,689</strong></td></tr>
+              <tr><td>Cost of sales</td><td class="num">17,457,652</td><td class="num">16,737,378</td><td class="num">16,326,129</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>3,999,622</strong></td><td class="num"><strong>3,764,426</strong></td><td class="num"><strong>3,642,560</strong></td></tr>
+              <tr><td>Selling, general &amp; administrative expenses</td><td class="num">3,153,577</td><td class="num">2,963,883</td><td class="num">2,822,513</td></tr>
+              <tr><td>Pre-opening expenses</td><td class="num">29,441</td><td class="num">28,337</td><td class="num">19,628</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>816,604</strong></td><td class="num"><strong>772,206</strong></td><td class="num"><strong>800,419</strong></td></tr>
+              <tr><td>Interest expense, net</td><td class="num">42,393</td><td class="num">51,359</td><td class="num">64,527</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>774,211</strong></td><td class="num"><strong>720,847</strong></td><td class="num"><strong>735,892</strong></td></tr>
+              <tr><td>Provision for income taxes</td><td class="num">195,834</td><td class="num">186,430</td><td class="num">212,240</td></tr>
+              <tr><td>Income from continuing operations</td><td class="num">578,377</td><td class="num">534,417</td><td class="num">523,652</td></tr>
+              <tr><td>Income from discontinued operations, net</td><td class="num">0</td><td class="num">0</td><td class="num">89</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>578,377</strong></td><td class="num"><strong>534,417</strong></td><td class="num"><strong>523,741</strong></td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$4.38</strong></td><td class="num">$4.00</td><td class="num">$3.88</td></tr>
+              <tr><td>Diluted weighted-avg shares (000s)</td><td class="num">132,066</td><td class="num">133,605</td><td class="num">135,118</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; returns</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Gross margin % (of total revenue)</td><td class="num">18.64%</td><td class="num">18.36%</td><td class="num">18.24%</td></tr>
+              <tr><td>SG&amp;A % of total revenue</td><td class="num">14.70%</td><td class="num">14.46%</td><td class="num">14.13%</td></tr>
+              <tr><td>Operating margin %</td><td class="num">3.81%</td><td class="num">3.77%</td><td class="num">4.01%</td></tr>
+              <tr><td>Net margin %</td><td class="num">2.70%</td><td class="num">2.61%</td><td class="num">2.62%</td></tr>
+              <tr><td>Return on invested capital (ROIC, NOPAT / (debt+equity−cash))</td><td class="num">~22.8%</td><td class="num">~23.9%</td><td class="num">— <span class="text-muted small">(prior-year BS not in this analysis)</span></td></tr>
+              <tr><td>Effective tax rate</td><td class="num">25.3%</td><td class="num">25.9%</td><td class="num">28.8%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> revenue growth is entirely organic (comps + new clubs + membership fee increase; no acquisitions). Total revenue grew <strong>+4.7% in FY2025</strong> vs +2.7% in FY2024 — but the FY2024 comparison is against a <strong>53-week FY2023</strong> (ended Feb 3, 2024), so on a like-for-like 52-week basis FY2024's true growth was closer to +4.6%, not +2.7%; always read BJ's y/y growth next to the week count. <strong>Gross margin has expanded every year</strong> (18.24% → 18.64%), a genuine positive on merchandising/pricing discipline. But <strong>SG&amp;A has grown faster than sales in every year</strong> (14.13% → 14.70% of revenue) on labor, occupancy and new-club pre-opening costs, which is why operating margin actually <em>declined</em> from FY2023's 4.01% to FY2025's 3.81% even as gross margin improved. Net income growth over the period (from $523.7M to $578.4M, +10.4% over two years) has been helped as much by a <strong>falling effective tax rate</strong> (28.8% → 25.3%) and a <strong>shrinking share count</strong> (buybacks) as by core operating leverage — a quality-of-earnings nuance worth keeping in mind.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K Note 15, "Segment Reporting")</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p>BJ's confirms in its 10-K XBRL data that it has <strong>one operating segment and one reportable segment</strong> — unlike Costco's three geographic segments, there is no further disaggregation by region, since BJ's operates a single warehouse-club format concentrated in the eastern U.S. The <strong>CODM</strong> evaluates performance using consolidated net income; assets are not reviewed on a segment basis separate from the consolidated balance sheet.</p>
+        <p class="mb-0">Under the newer ASC 280 "significant segment expense" disclosure (ASU 2023-07), BJ's Note 15 does provide a reconciliation of total revenue down to net income through two disclosed expense categories — useful even in a single-segment company:</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Single-segment reconciliation ($ thousands)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Total revenues</td><td class="num">21,457,274</td><td class="num">20,501,804</td><td class="num">19,968,689</td></tr>
+              <tr><td>Less: Merchandise cost of sales</td><td class="num">(14,185,462)</td><td class="num">(13,377,543)</td><td class="num">(13,024,569)</td></tr>
+              <tr><td>Less: SG&amp;A + pre-opening expenses</td><td class="num">(3,183,018)</td><td class="num">(2,992,220)</td><td class="num">(2,842,141)</td></tr>
+              <tr><td>Less: Other segment expenses <span class="text-muted small">(gasoline &amp; remaining cost of sales, interest, taxes)</span></td><td class="num">(3,510,417)</td><td class="num">(3,597,624)</td><td class="num">(3,578,238)</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>578,377</strong></td><td class="num"><strong>534,417</strong></td><td class="num"><strong>523,741</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Net sales by category (% of net sales)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Category</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Perishables, Grocery, and Sundries</td><td class="num">72%</td><td class="num">71%</td><td class="num">70%</td></tr>
+              <tr><td>General Merchandise and Services</td><td class="num">11%</td><td class="num">11%</td><td class="num">11%</td></tr>
+              <tr><td>Gasoline and Other</td><td class="num">17%</td><td class="num">18%</td><td class="num">19%</td></tr>
+              <tr><td><strong>Total net sales</strong></td><td class="num"><strong>100%</strong></td><td class="num"><strong>100%</strong></td><td class="num"><strong>100%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> BJ's has a genuinely single reportable segment — there is no acquired "Other" bucket diluting margin the way many diversified retailers show, so the income statement in Section 2 <em>is</em> the segment story. The category mix has been drifting toward Perishables/Grocery (70%→72% over three years) and away from Gasoline (19%→17%), consistent with gas-price deflation in most of that window and steady grocery/general-merchandise share gains. The "other segment expenses" plug (gasoline cost of sales + interest + taxes) has been roughly flat to declining in dollar terms even as revenue grew — a function of falling interest expense (debt paydown) and a falling effective tax rate more than gasoline-cost swings.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; YTD (10-Q, period ended Aug 1, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 — 13 weeks — $ thousands except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026 (8/1/26)</th><th class="num">Q2 FY2025 (8/2/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">6,090,975</td><td class="num">5,256,907</td><td class="num">+15.9%</td></tr>
+              <tr><td>Membership fee income</td><td class="num">135,604</td><td class="num">123,333</td><td class="num">+9.9%</td></tr>
+              <tr><td><strong>Total revenues</strong></td><td class="num"><strong>6,226,579</strong></td><td class="num"><strong>5,380,240</strong></td><td class="num">+15.7%</td></tr>
+              <tr><td>Cost of sales</td><td class="num">5,116,580</td><td class="num">4,374,065</td><td class="num">+17.0%</td></tr>
+              <tr><td>SG&amp;A</td><td class="num">851,206</td><td class="num">786,358</td><td class="num">+8.2%</td></tr>
+              <tr><td>Pre-opening expenses</td><td class="num">6,436</td><td class="num">3,287</td><td class="num">+96%</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>252,357</strong></td><td class="num"><strong>216,530</strong></td><td class="num">+16.5%</td></tr>
+              <tr><td>Interest expense, net</td><td class="num">13,083</td><td class="num">10,393</td><td class="num">—</td></tr>
+              <tr><td><strong>Income before taxes</strong></td><td class="num"><strong>239,274</strong></td><td class="num"><strong>206,137</strong></td><td class="num">+16.1%</td></tr>
+              <tr><td>Provision for income taxes</td><td class="num">65,407</td><td class="num">55,432</td><td class="num">+18.0%</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>173,867</strong></td><td class="num"><strong>150,705</strong></td><td class="num">+15.4%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num"><strong>$1.36</strong></td><td class="num">$1.14</td><td class="num">+19.3%</td></tr>
+              <tr><td>Diluted shares (000s)</td><td class="num">127,738</td><td class="num">132,517</td><td class="num">−3.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">YTD — 26 weeks</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">26 wks FY2026</th><th class="num">26 wks FY2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Net sales</td><td class="num">11,620,120</td><td class="num">10,290,001</td><td class="num">+12.9%</td></tr>
+              <tr><td>Membership fee income</td><td class="num">267,959</td><td class="num">243,722</td><td class="num">+9.9%</td></tr>
+              <tr><td>Total revenues</td><td class="num">11,888,079</td><td class="num">10,533,723</td><td class="num">+12.9%</td></tr>
+              <tr><td>Operating income</td><td class="num">460,270</td><td class="num">420,175</td><td class="num">+9.5%</td></tr>
+              <tr><td>Net income</td><td class="num">316,593</td><td class="num">300,473</td><td class="num">+5.4%</td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$2.46</td><td class="num">$2.27</td><td class="num">+8.4%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Quarterly commentary (from MD&amp;A / earnings release)</p>
+        <ul class="mb-0">
+          <li><strong>Comparable club sales +11.9%</strong> total company in Q2 — but <strong>only +3.1% excluding gasoline</strong>. Gasoline price/volume inflation is doing most of the heavy lifting on the headline number; the ex-gas figure is the better read on underlying demand, and it is the best ex-gas print in over a year (vs +1.5% in Q1 FY2026 and +2.6% in Q4 FY2025).</li>
+          <li><strong>Digitally-enabled comparable sales +30%</strong> (two-year stacked +64%) — digital continues to outgrow the store base by a wide margin.</li>
+          <li>Merchandise gross margin rate <strong>decreased ~20 bps</strong> year-over-year, "primarily driven by continued investments in pricing" — a deliberate trade-off to defend traffic/comps, not a cost-control problem.</li>
+          <li>SG&amp;A grew <strong>+8.2%, slower than total revenue's +15.7%</strong> — but management attributes the SG&amp;A increase specifically to "increased labor, occupancy, and operational costs...as a result of new club and gas station openings," i.e. growth investment rather than base-business cost creep.</li>
+          <li>Membership fee income +9.9% to $135.6M; <strong>total members hit a record 8.5 million</strong> (from 8.0 million a year earlier).</li>
+          <li><strong>3 new clubs and 1 new gas station</strong> opened in Q2, bringing the network to 267 clubs. <strong>Adjusted EBITDA</strong> was $347.2M for the quarter, $645.3M YTD.</li>
+          <li><strong>FY2026 guidance raised</strong>: adjusted EPS to <strong>$4.60-$4.80</strong> (from $4.40-$4.60 previously); comparable club sales ex-gasoline guidance held at +2.0% to +3.0%; capex held at ~$800M.</li>
+          <li><strong>$124.1M</strong> of stock repurchased in Q2 (1.38M shares).</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through Aug 1, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − 26wk FY2025 + 26wk FY2026</span></div>
+<pre><code>Total revenues .......... ~$22.81B
+Net sales ................ ~$22.29B
+Membership fee income .... ~$524.0M
+Operating income ......... ~$856.7M   (op margin ~3.76%)
+Net income ................ ~$594.5M
+Diluted EPS ............... ~$4.57
+Free cash flow ............ ~$358M</code></pre>
+    </div>
+    <p class="small text-muted">TTM diluted EPS derived as FY2025 $4.38 − 26wk-FY2025 $2.27 + 26wk-FY2026 $2.46 = $4.57 (matches independent net-income/TTM-share-count check within a few cents). TTM FCF = TTM operating cash flow (~$1,113.5M) − TTM capex (~$755.3M).</p>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ thousands</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Jan 31, 2026<br><span class="fw-normal small">FY2025</span></th><th class="num">Feb 1, 2025<br><span class="fw-normal small">FY2024</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash and cash equivalents</td><td class="num">$46,245</td><td class="num">$28,272</td><td class="num">+$17,973</td></tr>
+                  <tr><td>Accounts receivable, net</td><td class="num">$252,789</td><td class="num">$277,326</td><td class="num">−$24,537</td></tr>
+                  <tr><td>Merchandise inventories</td><td class="num">$1,555,471</td><td class="num">$1,508,988</td><td class="num">+$46,483</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$1,990,089</td><td class="num">$1,878,960</td><td class="num">+$111,129</td></tr>
+                  <tr><td>Operating lease ROU assets, net</td><td class="num">$1,976,013</td><td class="num">$2,100,257</td><td class="num">−$124,244</td></tr>
+                  <tr><td>Property &amp; equipment, net</td><td class="num">$2,364,552</td><td class="num">$1,897,604</td><td class="num">+$466,948</td></tr>
+                  <tr><td>Goodwill</td><td class="num">$1,008,816</td><td class="num">$1,008,816</td><td class="num">—</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$7,510,475</strong></td><td class="num"><strong>$7,065,305</strong></td><td class="num"><strong>+$445,170</strong></td></tr>
+                  <tr><td>Short-term debt</td><td class="num">$120,000</td><td class="num">$175,000</td><td class="num">−$55,000</td></tr>
+                  <tr><td>Current operating lease liabilities</td><td class="num">$209,249</td><td class="num">$192,528</td><td class="num">+$16,721</td></tr>
+                  <tr><td>Accounts payable</td><td class="num">$1,307,405</td><td class="num">$1,253,512</td><td class="num">+$53,893</td></tr>
+                  <tr><td>Total current liabilities</td><td class="num">$2,670,233</td><td class="num">$2,534,082</td><td class="num">+$136,151</td></tr>
+                  <tr><td>Long-term operating lease liabilities</td><td class="num">$1,880,383</td><td class="num">$2,013,962</td><td class="num">−$133,579</td></tr>
+                  <tr><td>Long-term debt</td><td class="num">$399,099</td><td class="num">$398,807</td><td class="num">+$292</td></tr>
+                  <tr><td><strong>Total liabilities</strong></td><td class="num"><strong>$5,312,816</strong></td><td class="num"><strong>$5,217,851</strong></td><td class="num"><strong>+$94,965</strong></td></tr>
+                  <tr><td><strong>Total stockholders' equity</strong></td><td class="num"><strong>$2,197,659</strong></td><td class="num"><strong>$1,847,454</strong></td><td class="num"><strong>+$350,205</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="small text-muted">By Q2 FY2026 (Aug 1, 2026), cash had fallen to <strong>$29,982K</strong>, short-term debt had risen to <strong>$230,000K</strong>, and total equity was roughly flat at <strong>$2,197,432K</strong> — the balance sheet is funding accelerated club growth (PP&amp;E up to $2,589,472K) and buybacks (equity growth paused) rather than building cash.</p>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow — $ thousands</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$1,030,056</td><td class="num">$900,872</td><td class="num">+$129,184</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$702,048</td><td class="num">$587,983</td><td class="num">+$114,065</td></tr>
+                  <tr><td>Free cash flow (OCF − capex)</td><td class="num">$328,008</td><td class="num">$312,889</td><td class="num">+$15,119</td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$0</td><td class="num">$0</td><td class="num">—</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$286,787</td><td class="num">$219,632</td><td class="num">+$67,155</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>No dividend.</strong> BJ's returns cash entirely through buybacks — an important difference from Costco. All of the FCF (and then some, funded by revolver draws) has gone to repurchases in recent periods.</li>
+              <li><strong>Buyback:</strong> $252.4M / 2.60M shares repurchased in full-year FY2025; a further ~$331M / ~3.5M shares in H1 FY2026 alone (per earnings releases) — an accelerated pace. Roughly <strong>$419M</strong> of authorization remained as of Q2 FY2026.</li>
+              <li><strong>Capex stepping up:</strong> ~$800M planned for FY2026 vs $702M in FY2025, funding new club/gas-station openings and digital investment — this is why FCF is thin relative to net income right now (heavy growth-investment phase).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Leverage is low and improving:</strong> net debt (short + long-term debt less cash) was <strong>$472.9M</strong> at FY2025-end, down from $545.5M a year earlier. Net debt / TTM EBITDA (EBITDA ≈ operating income + D&amp;A ≈ $1,105.2M for FY2025) ≈ <strong>0.43×</strong> — very low. Because BJ's leases most of its real estate, a <strong>lease-adjusted</strong> view is more meaningful: adding total operating lease liabilities (~$2,089.6M) to net debt and operating lease cost (~$370.7M) to EBITDA gives a lease-adjusted leverage of roughly <strong>1.7×</strong> — still comfortable for a mature retailer.</li>
+          <li><strong>Equity is rebuilding</strong> as retained earnings grow faster than buybacks shrink additional paid-in capital — total equity rose $350.2M in FY2025, even after $286.8M of repurchases, because net income ($578.4M) outran the buyback spend.</li>
+          <li><strong>Working capital is healthy:</strong> merchandise inventory grew just <strong>+3.1%</strong> in FY2025 vs net sales growth of <strong>+4.6%</strong> (and inventory grew only +6.3% in H1 FY2026 vs net sales growth of +12.9%) — inventory is not outrunning demand, so there is no near-term markdown-risk signal. Inventory turns are steady to modestly improving at ~11.2×.</li>
+          <li><strong>FCF bridge:</strong> FCF rose modestly to $328.0M in FY2025 (from $312.9M) as a $129.2M OCF improvement was mostly offset by a $114.1M step-up in capex for new clubs. With FY2026 capex guided even higher (~$800M) against a growing but still-thin FCF base, buybacks are increasingly being funded partly by revolver draws, not solely organic cash generation — worth monitoring.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>KPI</th><th class="num">FY2024</th><th class="num">FY2025</th><th class="num">Q2 FY2026</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Comparable club sales — total / ex-gasoline</td><td class="num">n/a / n/a</td><td class="num">+1.0% / +2.6%</td><td class="num">+11.9% / +3.1%</td><td><strong>Ex-gas is the quality read; total swings with fuel prices</strong></td></tr>
+              <tr><td>Digitally-enabled comparable sales growth</td><td class="num">—</td><td class="num">+31% (Q4)</td><td class="num">+30%</td><td>Two-year stacked ~57-64%</td></tr>
+              <tr><td>Club count (period-end)</td><td class="num">~255-257</td><td class="num">263</td><td class="num">267</td><td>+7 clubs in FY2025; 21 states</td></tr>
+              <tr><td>Gas station count</td><td class="num">~190</td><td class="num">199</td><td class="num">~200</td><td></td></tr>
+              <tr><td>Total paid members (M)</td><td class="num">~8.0</td><td class="num">~8.2-8.3</td><td class="num">8.5 (record)</td><td>Growing steadily</td></tr>
+              <tr><td>Tenured-member renewal rate</td><td class="num">—</td><td class="num">90%</td><td class="num">—</td><td>Annual disclosure, not quarterly</td></tr>
+              <tr><td>Membership fee income growth</td><td class="num">+8.5%</td><td class="num">+9.5%</td><td class="num">+9.9%</td><td>Lapping Jan-2025 fee increase</td></tr>
+              <tr><td>Inventory turns (COGS / ending inventory)</td><td class="num">~11.1×</td><td class="num">~11.2×</td><td class="num">~11.5× (TTM)</td><td>Stable to improving</td></tr>
+              <tr><td>Adjusted EPS guidance (in-year, as issued)</td><td class="num">—</td><td class="num">$4.20-4.35 → $4.40 actual</td><td class="num">$4.60-4.80 (current FY2026 guide)</td><td>Raised three times over the past year</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> BJ's basket skews toward staples (72% Perishables/Grocery/Sundries) with an eastern-U.S., middle-income membership base — a demographic that tends to be trade-down-resistant but also price-sensitive, which is consistent with management's explicit "continued investments in pricing" commentary compressing merchandise gross margin even as traffic (ex-gas comps) has picked up. The swing in headline comps from -0.3% (Q2 FY2025) to +11.9% (Q2 FY2026) is overwhelmingly a gasoline-price/volume story, not a step-change in underlying demand — ex-gas comps have moved in a much narrower +1.5% to +3.1% band over the same window.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="card shadow-sm accent-bj mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>The headline: it's been flat.</strong> The stock was ~$97 a year ago (September 2025) and is ~$93 today — essentially unchanged, a modest ~4% pullback, over a year in which guided adjusted EPS was raised three separate times ($4.20-4.35 → $4.30-4.40 → $4.40-4.60 → $4.60-4.80) and delivered FY2025 EPS of $4.38-4.40 beat the original guide. That combination — rising, beaten-and-raised earnings guidance next to a flat-to-down stock — is itself the story: a modest multiple de-rating has offset genuine (if unspectacular) earnings growth.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$97, ~22× TTM EPS)</span></div>
+      <div class="step-body">
+        <p class="mb-0">Q2 FY2025 had just been reported (Aug 22, 2025): total comparable club sales <strong>-0.3%</strong> (negative headline, on gasoline deflation), but ex-gasoline comps a healthy <strong>+2.3%</strong>. Diluted EPS was $1.14, membership hit a then-record 8.0 million, and management guided FY2025 adjusted EPS to just $4.20-4.35 — a conservative-sounding range. At ~$97 and TTM EPS of roughly $4.36, the stock traded near <strong>22× trailing earnings</strong>, pricing in continued steady (not spectacular) execution.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— A soft patch, offset by a beat-and-raise (Nov 2025 - Mar 2026)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2025 (reported Nov 21, 2025):</strong> total comp improved to +1.1% as gas prices firmed, but the more important ex-gas comp <em>decelerated</em> to +1.8% (from +2.3% in Q2) — a "quality of comp" concern even as the headline looked better. EPS of $1.15/$1.16 adjusted was in line; guidance nudged up only slightly to $4.30-4.40.</li>
+          <li><strong>Q4 &amp; Full-Year FY2025 (reported Mar 5, 2026):</strong> Q4 comp +1.6% / ex-gas +2.6% (re-acceleration); full-year FY2025 EPS came in at $4.38 reported / $4.40 adjusted — a genuine beat of the original $4.20-4.35 guide. But initial FY2026 guidance of $4.40-4.60 implied only modest ~5% growth off that base, and Q4 merchandise gross margin fell ~50 bps on mix — enough uncertainty to keep the multiple from re-rating higher even on a "beat" quarter.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Reacceleration, but the market wants to see it sustained (Apr - Sept 2026)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q1 FY2026 (reported May 22, 2026):</strong> total comp jumped to +6.3% on returning gasoline inflation, but ex-gas comp actually <em>decelerated further</em> to +1.5% — the weakest underlying quarter of the year. EPS of $1.10 was in line; guidance held at $4.40-4.60. This is plausibly the low point of sentiment in the window — strong headline, weak underlying, no incremental confidence built.</li>
+          <li><strong>Q2 FY2026 (reported Aug 21, 2026):</strong> the best print of the year on both metrics — total comp +11.9% (large gas tailwind) <em>and</em> ex-gas comp re-accelerated to +3.1%, the best underlying comp in over a year. EPS of $1.36 beat, membership hit a record 8.5 million, and management raised FY2026 adjusted EPS guidance to $4.60-4.80.</li>
+          <li>Yet the stock has not meaningfully re-rated on this print — as of this write-up (Sept 5, 2026) it sits around $93, roughly where it was trading through much of the summer and still below the ~$97 level of a year ago.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> "flat" here means the market has spent a year oscillating between reassurance (steady EPS beats, a durable fee-increase tailwind, record membership, ongoing buybacks) and mild concern (an ex-gas comp trend that spent three of the last four quarters decelerating before finally reaccelerating in Q2 FY2026, plus gross-margin give-backs from "investments in pricing"). Net effect: a wash. The live debate is whether Q2 FY2026's +3.1% ex-gas comp is the start of a genuine reacceleration or a one-quarter blip — the market has clearly chosen not to pay up for a single data point, and the next one or two prints (particularly whether ex-gas comps hold above +2.5-3%) will likely decide whether the multiple re-rates or the stock keeps drifting sideways.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (at ~$93, TTM diluted EPS ~$4.57, FY2026E adjusted EPS $4.60-4.80)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>~$93</td></tr>
+              <tr><td>TTM P/E (TTM EPS $4.57)</td><td>~20.3×</td></tr>
+              <tr><td>FY2026E P/E (on adj. EPS guide midpoint $4.70)</td><td>~19.8×</td></tr>
+              <tr><td>Dividend yield</td><td>0% — BJ's pays no dividend</td></tr>
+              <tr><td>FCF yield (TTM FCF ~$358M / ~$11.75B cap)</td><td>~3.0%</td></tr>
+              <tr><td>Historical forward-P/E range <span class="text-muted small">(approximate, since 2018 IPO — assumption, not a disclosed figure)</span></td><td>roughly ~10-12× at 2022's post-pandemic demand-normalization trough to ~20-22× at 2024-2025 highs; "normal" range approximately ~14-17×</td></tr>
+              <tr><td>Price ~12 months ago (Sept 2025)</td><td>~$97 (~22.2× TTM EPS $4.36 at the time)</td></tr>
+              <tr><td>Net debt / TTM EBITDA (lease-adjusted)</td><td>~0.43× (~1.7× lease-adjusted)</td></tr>
+              <tr><td>52-week high/low and sell-side targets</td><td>Not independently verified for this playbook — consult a live quote / current sell-side notes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">BJ's has <strong>~126.3M shares outstanding</strong> (per the Q2 FY2026 10-Q cover, Aug 25, 2026), so <strong>market cap ($B) ≈ share price ($) × 0.1263</strong> — e.g. at <strong>$93 → ~$11.75B</strong>, which reconciles closely with the ~$11.77B figure this playbook was framed around. The buyback is active and running ahead of prior years (~$331M / ~3.5M shares in H1 FY2026 alone), so this multiplier will drift down somewhat faster than a company with a paused buyback.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$57</td><td class="num">~$7.2B</td><td>Bear-case low</td></tr>
+              <tr><td class="num">$61</td><td class="num">~$7.7B</td><td>Bear-case high</td></tr>
+              <tr><td class="num">$70</td><td class="num">~$8.8B</td><td>Low-base low</td></tr>
+              <tr><td class="num">$74</td><td class="num">~$9.3B</td><td>Low-base high</td></tr>
+              <tr><td class="num">$90</td><td class="num">~$11.4B</td><td>Base-case low</td></tr>
+              <tr><td class="num">$93</td><td class="num">~$11.75B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$95</td><td class="num">~$12.0B</td><td>Base-case high</td></tr>
+              <tr><td class="num">$97</td><td class="num">~$12.25B</td><td>12-mo-ago level</td></tr>
+              <tr><td class="num">$102</td><td class="num">~$12.9B</td><td>Bull-case low</td></tr>
+              <tr><td class="num">$107</td><td class="num">~$13.5B</td><td>Bull-case high</td></tr>
+              <tr><td class="num">$120</td><td class="num">~$15.2B</td><td>Blue-sky range</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption <span class="text-muted small">(assumption)</span></th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $93</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — ex-gas comps turn negative as pricing investments erode traffic gains, gasoline deflation removes the headline-comp tailwind, multiple compresses to its post-IPO trough</td><td>FY2027E EPS ~$4.35 (a rare EPS decline)</td><td class="num">13-14×</td><td class="num"><strong>$57-$61</strong></td><td class="num">−39% to −34%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — ex-gas comps grind along near +1%, fee-increase tailwind fully laps, EPS growth stalls near the low end of guidance</td><td>FY2027E EPS ~$4.65</td><td class="num">15-16×</td><td class="num"><strong>$70-$74</strong></td><td class="num">−25% to −20%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — FY2026 guidance is delivered, ex-gas comps hold ~2-3%, SG&amp;A growth roughly tracks sales, membership keeps growing</td><td>FY2027E EPS ~$5.00</td><td class="num">18-19×</td><td class="num"><strong>$90-$95</strong></td><td class="num">−3% to +2%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — ex-gas comps re-accelerate to 3-4%+ and hold, digital penetration keeps compounding, new-club ramp outperforms, buyback keeps shrinking share count</td><td>FY2027E EPS ~$5.35</td><td class="num">19-20×</td><td class="num"><strong>$102-$107</strong></td><td class="num">+10% to +15%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — multi-year unit growth accelerates, margin structurally improves as SG&amp;A leverage returns, multiple re-rates back toward its 2024-2025 peak</td><td>FY2027E EPS ~$5.70</td><td class="num">21-22×</td><td class="num"><strong>$120-$125</strong></td><td class="num">+29% to +34%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $93 ≈ 34-39%</strong> to the bear zone (~$57-$61); a nearer, softer floor sits at the low-base zone (~$70-$74, ≈ −20% to −25%).</li>
+          <li><strong>Upside potential from $93 ≈ 10-34%</strong> over 1-2 years if ex-gas comps hold above ~3% and the fee-increase/membership-growth engine keeps compounding, with no dividend to cushion the wait — the entire return case is earnings growth plus multiple re-rating.</li>
+          <li><strong>Skew: unfavorable</strong> near-term — the bear case (−34% to −39%) is meaningfully deeper than the base-to-bull range (−3% to +15%), and the base case itself implies the stock is already priced close to fair value for "guidance delivered, nothing more." The skew turns roughly symmetric-to-favorable over a 2+ year horizon only if the blue-sky unit-growth-and-margin story plays out (+29% to +34%). On FCF yield alone (~3.0%, with capex stepping up), BJ's is not conventionally cheap despite the flat year.</li>
+          <li><strong>Better entry:</strong> risk/reward improves meaningfully in the <strong>$70s</strong> (~15-16× on low-base estimates) — a level that would likely require a genuine ex-gas comp deceleration or a broad market drawdown to reach.</li>
+          <li><strong>Trim / avoid zone:</strong> above <strong>$105-$110</strong> without a confirmed, multi-quarter re-acceleration in ex-gas comps — that level re-rates the stock back toward its historical peak multiple on a single good print.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Ex-gas comps reaccelerated to +3.1% in Q2 FY2026, the best underlying print in over a year, with digitally-enabled comps running +30%+</td><td>Headline comp growth (+11.9% in Q2) is overwhelmingly a gasoline price/volume effect, not demand — ex-gas comps spent 3 of the last 4 quarters decelerating before this one print</td></tr>
+              <tr><td>Membership fee income growing 9-13%/quarter on a durable Jan-2025 fee increase, now ≈61% of operating income and rising, with a record 8.5M members</td><td>Merchandise gross margin has been giving back ~10-50 bps/quarter to fund "continued investments in pricing" — a direct trade-off against the margin story</td></tr>
+              <tr><td>Guidance has been raised in three consecutive quarters ($4.20-4.35 → $4.40-4.60 → $4.60-4.80) — a real, ongoing beat-and-raise cadence</td><td>Much of the EPS growth has come from a falling tax rate and a shrinking share count rather than pure operating leverage — operating margin is actually below its FY2023 level</td></tr>
+              <tr><td>Very low leverage (net debt/EBITDA ~0.4×, ~1.7× lease-adjusted) with an active, accelerating buyback ($331M in H1 FY2026 alone)</td><td>No dividend — the entire return case depends on EPS growth and multiple expansion, with no yield cushion while waiting</td></tr>
+              <tr><td>Inventory discipline is clean (inventory growing well below sales growth), no markdown-risk signal, ~11.2× turns</td><td>SG&amp;A has grown faster than sales in every one of the last three fiscal years — new-club labor/occupancy costs are a real, ongoing margin drag</td></tr>
+              <tr><td>Single, clean reportable segment with no acquired "Other" bucket diluting margin or adding intangible amortization risk</td><td>Heavy capex ramp (~$800M guided FY2026 vs $702M FY2025) for new clubs is compressing free cash flow even as net income grows, funding buybacks partly via the revolver</td></tr>
+              <tr><td>Stock has been flat/de-rated for a year (22.2× → 20.3× TTM) despite real earnings growth — arguably a reset entry point if the Q2 reacceleration holds</td><td>Eastern-U.S. concentration (21 states) means less geographic diversification than a national or international peer — regional economic or weather shocks hit harder</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Ex-gasoline comparable club sales</strong> — the real yardstick; needs to hold above ~2.5-3% for at least another quarter to confirm Q2 FY2026's reacceleration wasn't a one-off. Next prints: Q3 FY2026 (~late Nov 2026), Q4/FY2026 (~early Mar 2027).</li>
+          <li><strong>Merchandise gross margin trend</strong> — has given back 10-50 bps/quarter to fund pricing investment; watch whether that stabilizes (margin bottoms as comps repay the investment) or keeps eroding.</li>
+          <li><strong>SG&amp;A leverage vs. sales growth</strong> — SG&amp;A has deleveraged in every recent fiscal year; a quarter where SG&amp;A finally grows slower than total revenue (not just slower than the gas-inflated headline) would be a genuine positive inflection.</li>
+          <li><strong>Membership fee growth as the Jan-2025 increase fully laps</strong> — watch for normalization from the current 9-11%/quarter pace toward a more organic mid-single-digit rate by early-to-mid FY2027, and whether renewal rate (next disclosed with FY2026 results) holds near 90%.</li>
+          <li><strong>Capex vs. free cash flow</strong> — ~$800M guided FY2026 capex against thin FCF (~$358M TTM); watch whether OCF growth catches up or the revolver balance keeps building to fund both growth capex and buybacks.</li>
+          <li><strong>Buyback pace</strong> — running well ahead of FY2025's rate; a slowdown would signal balance-sheet caution, while continued acceleration is a mechanical EPS tailwind (share count down ~3.6% y/y already).</li>
+          <li><strong>New club/gas-station cadence</strong> — 7 clubs opened in FY2025, 4 more through H1 FY2026; the pace and payback on these new units drives both the top-line and the SG&amp;A/pre-opening-cost story.</li>
+          <li><strong>Next full-year guidance (~March 2027, with Q4/FY2026 results)</strong> — the market's real referendum on whether the current reacceleration is durable.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1531152/000153115226000057/bj-20260801.htm">10-Q, 13 &amp; 26 weeks ended Aug 1, 2026 (Q2 FY2026)</a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1531152/000153115226000007/bj-20260131.htm">10-K, fiscal year ended Jan 31, 2026 (FY2025)</a> — segment data: Note 15</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1531152/000153115224000135/bj-20240803.htm">10-Q, 13 &amp; 26 weeks ended Aug 3, 2024 (Q2 FY2024)</a> — used to derive the 12-months-ago TTM EPS anchor</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1531152/000153115226000053/bj-2026080126x8kex991.htm">Q2 FY2026 earnings release</a> (Aug 21, 2026, 8-K Ex. 99.1)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1531152/000153115226000026/bj-2026050226x8kex991.htm">Q1 FY2026 earnings release</a> (May 22, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1531152/000153115226000003/bj-202601312025x8kex991.htm">Q4 &amp; Full-Year FY2025 earnings release</a> (Mar 5, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1531152/000153115225000127/bj-2025110125x8kex991.htm">Q3 FY2025 earnings release</a> (Nov 21, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1531152/000153115225000097/bj-2025080225x8kex991.htm">Q2 FY2025 earnings release</a> (Aug 22, 2025)</li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001531152&type=10-K">SEC EDGAR — all BJ's Wholesale Club filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from BJ's Wholesale Club Holdings SEC filings and earnings releases; fiscal year ends the Saturday nearest Jan 31 (FY2025 ended Jan 31, 2026, 52 weeks). Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

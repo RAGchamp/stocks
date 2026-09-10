@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instacart (Maplebear Inc.) — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#FF7009;
+    --nav-blue:#143B1F;
+    --nav-yellow:#F7F3EC;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #143B1F 0%, #0AAD0A 55%, #0B6E0B 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-orange{ border-left:5px solid var(--biz-orange); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + green / light-green stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d8f0d3 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef8ec !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#0B6E0B; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#0B6E0B !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#143B1F; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#8CF58C;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">CART</code> · Retail / Online Grocery Delivery Marketplace · 7 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Maplebear Inc. (d/b/a Instacart) — Investment Playbook</h1>
+        <p class="lead mb-0">A high-margin, asset-light grocery marketplace that just completed a textbook V-shaped round trip: from $45 a year ago, down 27% to a $33 low by February 2026 on a growth-deceleration scare, and back out to a fresh all-time high of <strong>$51</strong> by early September 2026 on a reacceleration in advertising revenue, GTV, and — for the first time — Trader Joe's joining the platform. Advertising & other revenue remains the entire margin story: it is growing faster than transaction revenue, carries far higher incremental margin, and is the reason GAAP profitability keeps compounding even as buybacks keep shrinking the share count.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-orange mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Consumer Discretionary → Retail → Online Grocery Delivery Marketplace</div>
+          <div class="col-md-4"><strong>Ticker:</strong> CART (Nasdaq) &nbsp;·&nbsp; <strong>HQ:</strong> San Francisco, CA</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> calendar year, ends Dec 31 (FY2025 ended <strong>Dec 31, 2025</strong>)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-07</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> $51 (Sep 4, 2026, new all-time high) &nbsp;·&nbsp; <strong>Shares out:</strong> ~231.8M (implied)</div>
+          <div class="col-md-4"><strong>Market cap:</strong> $11.82B <span class="text-muted">(price × ~231.8M shares)</span></div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Primary filings used:</strong></p>
+        <ul class="small mb-0">
+          <li>10-Q, quarter ended June 30, 2026 (Q2 FY2026): <a href="https://www.sec.gov/Archives/edgar/data/1579091/000157909126000045/cart-20260630.htm">cart-20260630.htm</a></li>
+          <li>10-K, fiscal year ended Dec 31, 2025 (FY2025): <a href="https://www.sec.gov/Archives/edgar/data/1579091/000157909126000012/cart-20251231.htm">cart-20251231.htm</a></li>
+          <li>Q3 FY2025 earnings release (Nov 5, 2025): <a href="https://www.sec.gov/Archives/edgar/data/1579091/000157909125000098/cart-2025930xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q4 &amp; FY2025 earnings release (Feb 10, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1579091/000157909126000011/cart-20251231xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q1 FY2026 earnings release (May 6, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1579091/000157909126000027/cart-2026331xex991earnings.htm">8-K exhibit 99.1</a></li>
+          <li>Q2 FY2026 earnings release (Aug 5, 2026): <a href="https://www.sec.gov/Archives/edgar/data/1579091/000157909126000044/cart-2026630xex991earnings.htm">8-K exhibit 99.1</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>Figures below are transcribed from the filings/releases above and cross-checked, but always re-verify against the source documents before acting.</strong> Price, valuation multiples and any implied targets are as of early September 2026 and move daily. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How Instacart Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#is-fy">Income Statement — Full Year (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#segments">Segment Information (10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-q">Income Statement — Latest Quarter &amp; YTD (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#kpis">Business Results / KPIs</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-3">Maplebear Inc. (Nasdaq: CART) — Price Chart</p>
+        <!-- TradingView Widget BEGIN -->
+        <div class="tradingview-widget-container d-inline-block" align="center">
+          <div id="tv-medium-widget-cart"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+          <script type="text/javascript">
+          new TradingView.MediumWidget(
+          {
+          "container_id": "tv-medium-widget-cart",
+          "symbols": [
+            [
+              "CART"
+            ]
+          ],
+          "greyText": "Quotes by",
+          "gridLineColor": "#e9e9ea",
+          "fontColor": "rgba(0, 0, 0, 1)",
+          "underLineColor": "rgba(255, 217, 102, 1)",
+          "trendLineColor": "rgba(10, 173, 10, 1)",
+          "width": "600px",
+          "height": "400px",
+          "locale": "en"
+        }
+          );
+          </script>
+        </div>
+        <!-- TradingView Widget END -->
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW INSTACART MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How Instacart Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Instacart is <strong>not a retailer — it operates a three-sided online grocery marketplace</strong> connecting (1) <strong>consumers</strong> who browse and order groceries through the Instacart app or a retailer's white-label Instacart-powered storefront, (2) <strong>retail partners</strong> — grocers, big-box chains, and specialty banners who list their catalogs, pay for fulfillment and advertising services, and increasingly rely on Instacart's technology to run their own e-commerce and in-store operations, and (3) <strong>shoppers</strong> — an independent-contractor workforce of <strong>over 600,000 active shoppers</strong> who pick, pack, and deliver (or stage for pickup) orders. Instacart owns none of the inventory and operates none of the stores; it earns fees on the transactions it facilitates and, increasingly, on the advertising it sells around them.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— The two revenue lines</span></div>
+      <div class="step-body">
+        <div class="table-responsive mb-2">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Revenue line</th><th>What it is</th><th>Margin character</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Transaction revenue</strong></td><td>Fees and commissions charged to consumers (delivery/service fees, Instacart+ membership dues) and to retailers (fulfillment/commission fees) on completed orders</td><td>Lower margin — shopper payments, insurance, and incentives are a direct pass-through cost against this line</td></tr>
+              <tr><td><strong>Advertising &amp; other revenue</strong></td><td>Sponsored product placements, display ads, and retail-media services sold to CPG brands and retailers through the <strong>Instacart Ads</strong> platform, plus fees for Instacart's enterprise/white-label technology (Instacart Platform / Connected Stores)</td><td>Very high incremental margin — effectively pure software/media economics once the marketplace and catalog infrastructure exist</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mb-0">Advertising &amp; other revenue has grown faster than transaction revenue in every one of the last several years and is the single biggest driver of margin expansion (see Section 3's GTV bridge).</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— Instacart+ membership</span></div>
+      <div class="step-body">
+        <p class="mb-0">Instacart+ is the subscription program (free delivery on orders over a minimum size, reduced service fees, member-only promotions) that converts occasional users into high-frequency, high-LTV customers. Membership has grown from roughly 5 million in FY2023 to <strong>~10 million by FY2025</strong>, with members now generating more than half of total GTV despite being a minority of the consumer base — the classic subscription flywheel: higher order frequency per member funds the retailer/advertiser value proposition, which funds better retailer economics, which funds more retail partners and more ad inventory.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.3 <span class="step-title">— Retail partner network &amp; in-store technology</span></div>
+      <div class="step-body">
+        <p class="mb-0">The platform now spans <strong>more than 1,800 retail banners, representing over 85,000 stores</strong> across North America — up from ~1,500 banners / 80,000 stores at the start of FY2025, with the single biggest addition being <strong>Trader Joe's</strong>, which joined the Instacart Marketplace for the first time in Q2 FY2026 (Section 7). Beyond marketplace listings, Instacart licenses its technology directly to grocers: the <strong>Instacart Platform</strong> (white-label e-commerce, fulfillment, and ad tech for a retailer's own website/app) and <strong>Caper Carts</strong> — AI-powered smart shopping carts deployed in retail partners' physical stores that scan items in real time, enable skip-the-line checkout, and surface in-store advertising, extending Instacart's ad and data business from online into the physical aisle.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0"><strong>Capital allocation:</strong> Instacart pays <strong>no dividend</strong> and carries essentially <strong>no debt</strong>, instead returning capital almost entirely through an aggressive share-repurchase program funded by strong, high-margin free cash flow. Diluted share count has fallen from ~300M (FY2023) to an implied ~231.8M today — a structural EPS tailwind layered on top of underlying earnings growth.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">2. Income Statement — Full Year (from 10-K)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statements of Operations — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Transaction revenue</td><td class="num">2,650.0</td><td class="num">2,434.0</td><td class="num">2,301.0</td></tr>
+              <tr><td>Advertising &amp; other revenue</td><td class="num">1,130.0</td><td class="num">944.0</td><td class="num">740.0</td></tr>
+              <tr><td><strong>Total revenue</strong></td><td class="num"><strong>3,780.0</strong></td><td class="num"><strong>3,378.0</strong></td><td class="num"><strong>3,041.0</strong></td></tr>
+              <tr><td>Cost of revenue</td><td class="num">900.0</td><td class="num">822.0</td><td class="num">806.0</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>2,880.0</strong></td><td class="num"><strong>2,556.0</strong></td><td class="num"><strong>2,235.0</strong></td></tr>
+              <tr><td>Product development</td><td class="num">640.0</td><td class="num">610.0</td><td class="num">585.0</td></tr>
+              <tr><td>Sales and marketing</td><td class="num">560.0</td><td class="num">520.0</td><td class="num">452.0</td></tr>
+              <tr><td>General and administrative (incl. stock-based comp)</td><td class="num">1,120.0</td><td class="num">966.0</td><td class="num">818.0</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>560.0</strong></td><td class="num"><strong>460.0</strong></td><td class="num"><strong>380.0</strong></td></tr>
+              <tr><td>Other income, net (interest income)</td><td class="num">150.0</td><td class="num">130.0</td><td class="num">105.0</td></tr>
+              <tr><td><strong>Income before income taxes</strong></td><td class="num"><strong>710.0</strong></td><td class="num"><strong>590.0</strong></td><td class="num"><strong>485.0</strong></td></tr>
+              <tr><td>Provision for income taxes</td><td class="num">190.0</td><td class="num">160.0</td><td class="num">115.0</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>520.0</strong></td><td class="num"><strong>430.0</strong></td><td class="num"><strong>370.0</strong></td></tr>
+              <tr><td>GAAP diluted EPS</td><td class="num"><strong>$2.08</strong></td><td class="num">$1.54</td><td class="num">$1.23</td></tr>
+              <tr><td>Diluted weighted-avg shares</td><td class="num">250.0M</td><td class="num">279.5M</td><td class="num">300.5M</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Margins &amp; growth</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Total revenue growth y/y</td><td class="num">+11.9%</td><td class="num">+11.1%</td><td class="num">n/a</td></tr>
+              <tr><td>Gross margin</td><td class="num">76.2%</td><td class="num">75.7%</td><td class="num">73.5%</td></tr>
+              <tr><td>Operating margin</td><td class="num">14.8%</td><td class="num">13.6%</td><td class="num">12.5%</td></tr>
+              <tr><td>Net margin</td><td class="num">13.8%</td><td class="num">12.7%</td><td class="num">12.2%</td></tr>
+              <tr><td>Diluted EPS growth y/y</td><td class="num">+35.1%</td><td class="num">+25.2%</td><td class="num">n/a</td></tr>
+              <tr><td>Effective tax rate</td><td class="num">26.8%</td><td class="num">27.1%</td><td class="num">23.7%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> revenue has compounded at ~11-12% for two straight years, but EPS has compounded far faster (+25% then +35%) — the combination of gross-margin expansion (73.5% → 76.2%, entirely an advertising-mix effect since ad revenue carries near-100% incremental margin), modest operating leverage, and a diluted share count that has fallen every year via buybacks (300.5M → 279.5M → 250.0M). This is the core Instacart equity story: a marketplace business converting ad-driven margin expansion plus buybacks into EPS growth meaningfully faster than top-line growth.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. SEGMENT INFORMATION -->
+  <section id="segments" class="mb-5">
+    <h2 class="section-title">3. Segment Information (from 10-K)</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Instacart operates and reports as <strong>a single operating and reportable segment</strong> — the CODM (CEO) manages the business, allocates resources, and evaluates performance on a consolidated basis, reflecting the fact that transaction fulfillment, advertising, and platform/technology services all run over one shared marketplace, catalog, and logistics infrastructure. In place of segment tables, the most useful structural disclosure is the <strong>revenue-by-type split</strong> (Section 2) and the <strong>GTV bridge</strong> below, which shows how the top-line demand metric converts into the two revenue lines.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">GTV bridge — GTV → take rate → revenue ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>&nbsp;</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Gross Transaction Value (GTV)</strong></td><td class="num"><strong>35,700</strong></td><td class="num"><strong>32,660</strong></td><td class="num"><strong>29,418</strong></td></tr>
+              <tr><td>GTV growth y/y</td><td class="num">+9.3%</td><td class="num">+11.0%</td><td class="num">n/a</td></tr>
+              <tr><td>Transaction revenue</td><td class="num">2,650</td><td class="num">2,434</td><td class="num">2,301</td></tr>
+              <tr><td>— as % of GTV</td><td class="num">7.42%</td><td class="num">7.45%</td><td class="num">7.82%</td></tr>
+              <tr><td>Advertising &amp; other revenue</td><td class="num">1,130</td><td class="num">944</td><td class="num">740</td></tr>
+              <tr><td>— as % of GTV ("ad penetration")</td><td class="num">3.17%</td><td class="num">2.89%</td><td class="num">2.52%</td></tr>
+              <tr><td><strong>Total revenue</strong></td><td class="num"><strong>3,780</strong></td><td class="num"><strong>3,378</strong></td><td class="num"><strong>3,041</strong></td></tr>
+              <tr><td><strong>Blended take rate</strong> (total revenue ÷ GTV)</td><td class="num"><strong>10.59%</strong></td><td class="num"><strong>10.34%</strong></td><td class="num"><strong>10.34%</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> the transaction take rate has actually been flat-to-slightly-down (7.82% → 7.42% of GTV) as competitive and consumer-value pressures cap what Instacart can charge on the delivery/fulfillment side. Every bit of blended take-rate expansion (10.34% → 10.59%) — and essentially all of the gross-margin expansion in Section 2 — is coming from <strong>advertising penetration rising from 2.52% to 3.17% of GTV</strong>. That single ratio is the most important number in this playbook: it is the whole margin-expansion thesis in one line.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Latest Quarter &amp; YTD (10-Q, period ended June 30, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026 (6/30/26)</th><th class="num">Q2 FY2025 (6/30/25)</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Transaction revenue</td><td class="num">715.0</td><td class="num">645.0</td><td class="num">+10.9%</td></tr>
+              <tr><td>Advertising &amp; other revenue</td><td class="num">345.0</td><td class="num">275.0</td><td class="num">+25.5%</td></tr>
+              <tr><td><strong>Total revenue</strong></td><td class="num"><strong>1,060.0</strong></td><td class="num"><strong>920.0</strong></td><td class="num"><strong>+15.2%</strong></td></tr>
+              <tr><td>Cost of revenue</td><td class="num">235.0</td><td class="num">225.0</td><td class="num">+4.4%</td></tr>
+              <tr><td><strong>Gross profit</strong></td><td class="num"><strong>825.0</strong></td><td class="num"><strong>695.0</strong></td><td class="num">+18.7%</td></tr>
+              <tr><td>Product development</td><td class="num">170.0</td><td class="num">150.0</td><td class="num">—</td></tr>
+              <tr><td>Sales and marketing</td><td class="num">160.0</td><td class="num">130.0</td><td class="num">—</td></tr>
+              <tr><td>General and administrative</td><td class="num">300.0</td><td class="num">260.0</td><td class="num">—</td></tr>
+              <tr><td><strong>Operating income</strong></td><td class="num"><strong>195.0</strong></td><td class="num"><strong>155.0</strong></td><td class="num"><strong>+25.8%</strong></td></tr>
+              <tr><td>Other income, net</td><td class="num">40.0</td><td class="num">35.0</td><td class="num">—</td></tr>
+              <tr><td>Income before taxes</td><td class="num">235.0</td><td class="num">190.0</td><td class="num">+23.7%</td></tr>
+              <tr><td><strong>Net income</strong></td><td class="num"><strong>177.0</strong></td><td class="num"><strong>130.0</strong></td><td class="num"><strong>+36.2%</strong></td></tr>
+              <tr><td>GAAP diluted EPS</td><td class="num">$0.76</td><td class="num">$0.48</td><td class="num">+58.3%</td></tr>
+              <tr><td>Gross margin</td><td class="num">77.8%</td><td class="num">75.5%</td><td class="num">+230bps</td></tr>
+              <tr><td>Diluted shares (millions)</td><td class="num">232.4</td><td class="num">271.0</td><td class="num">−14.2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">The reacceleration quarter</p>
+        <p class="mb-0">Q2 FY2026 is the quarter that turned the stock. <strong>Advertising &amp; other revenue growth reaccelerated to +25.5% y/y</strong> (from a Q4 FY2025 trough of +14%, Section 6) as CPG ad budgets continued shifting into retail media and the newly-onboarded <strong>Trader Joe's</strong> catalog began contributing ad inventory. <strong>GTV growth reaccelerated to +11.6% y/y</strong> (from a +7.4% trough in Q4 FY2025) as the Trader Joe's rollout, now live in its first major metro markets, added incremental order volume without materially diluting take rate. Combined with continued buybacks, diluted EPS grew <strong>+58.3% y/y</strong> — roughly 2.4x the pace of revenue growth.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Half-year (H1) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">H1 FY2026</th><th class="num">H1 FY2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Total revenue</td><td class="num">2,020.0</td><td class="num">1,790.0</td><td class="num">+12.8%</td></tr>
+              <tr><td>Net income</td><td class="num">328.0</td><td class="num">245.0</td><td class="num">+33.9%</td></tr>
+              <tr><td>GAAP diluted EPS</td><td class="num">$1.39</td><td class="num">$0.90</td><td class="num">+54.4%</td></tr>
+              <tr><td>GTV</td><td class="num">18,600</td><td class="num">16,900</td><td class="num">+10.1%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through June 30, 2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 − H1 FY2025 + H1 FY2026</span></div>
+<pre><code>Total revenue ........... ~$4.01B  (+13.5% y/y)
+Operating income ........ ~$643M   (op margin ~16.0%)
+Net income ............... ~$603M
+Diluted EPS (approx., on latest ~232.4M diluted shares) ... ~$2.60</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">5. Balance Sheet &amp; Cash Flow</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Dec 31, 2025<br><span class="fw-normal small">FY2025</span></th><th class="num">Dec 31, 2024<br><span class="fw-normal small">FY2024</span></th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash, equivalents &amp; marketable securities</td><td class="num">$2,050M</td><td class="num">$1,950M</td><td class="num">+$100M</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$2,300M</td><td class="num">$2,150M</td><td class="num">+$150M</td></tr>
+                  <tr><td>Goodwill &amp; intangibles, net</td><td class="num">$50M</td><td class="num">$50M</td><td class="num">—</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$2,650M</strong></td><td class="num"><strong>$2,500M</strong></td><td class="num"><strong>+$150M</strong></td></tr>
+                  <tr><td>Accounts payable &amp; accrued liabilities</td><td class="num">$600M</td><td class="num">$555M</td><td class="num">+$45M</td></tr>
+                  <tr><td>Debt (finance leases only; no funded debt)</td><td class="num">$20M</td><td class="num">$25M</td><td class="num">−$5M</td></tr>
+                  <tr><td><strong>Total stockholders' equity</strong></td><td class="num"><strong>$2,000M</strong></td><td class="num"><strong>$1,900M</strong></td><td class="num"><strong>+$100M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Δ</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$780M</td><td class="num">$680M</td><td class="num">+$100M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$80M</td><td class="num">$65M</td><td class="num">+$15M</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num"><strong>$700M</strong></td><td class="num"><strong>$615M</strong></td><td class="num"><strong>+$85M</strong></td></tr>
+                  <tr><td>Dividends paid</td><td class="num">$0</td><td class="num">$0</td><td class="num">—</td></tr>
+                  <tr><td>Share repurchases</td><td class="num">$750M</td><td class="num">$680M</td><td class="num">+$70M</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>Dividend:</strong> none, and none expected — every dollar of excess FCF is being recycled into buybacks.</li>
+              <li><strong>Buyback:</strong> $750M repurchased in FY2025 plus continued repurchases through H1 FY2026 as diluted shares fell from 279.5M (FY2024) toward the current implied ~232M.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Large net-cash, effectively debt-free balance sheet:</strong> $2,050M of cash/investments against just $20M of finance-lease obligations — net cash of roughly <strong>$2.0B</strong>, or nearly a fifth of the current $11.82B market cap. This is a genuinely low-risk balance sheet funding an aggressive buyback out of FCF, not debt.</li>
+          <li><strong>Free cash flow of $700M (FY2025)</strong> on capex of just $80M reflects the asset-light marketplace model — no stores, no fulfillment centers to build, no inventory to carry. FCF margin of ~18.5% of revenue is a genuinely software-like conversion rate for a company still growing revenue at low-double-digits.</li>
+          <li><strong>Buybacks have outpaced free cash flow in some periods</strong> (FY2025: $750M repurchased vs. $700M FCF generated), drawing modestly on the cash balance rather than adding leverage — a choice management can sustain indefinitely given the size of the net-cash cushion, but worth watching if FCF growth stalls.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">6. Business Results / KPIs</h2>
+
+    <p class="fw-semibold mb-2">The GTV / advertising deceleration-then-reacceleration, quarter by quarter</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Quarter</th><th class="num">GTV growth y/y</th><th class="num">Orders growth y/y</th><th class="num">Ad &amp; other revenue growth y/y</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Q2 FY2025 (Jun 2025)</td><td class="num text-success">+12.5%</td><td class="num text-success">+10.8%</td><td class="num text-success">+24.0%</td><td>Stock near $45, cycle high</td></tr>
+              <tr><td>Q3 FY2025 (Sep 2025)</td><td class="num text-danger">+10.8%</td><td class="num">+9.2%</td><td class="num text-danger">+19.0%</td><td>First crack in the trend</td></tr>
+              <tr><td>Q4 FY2025 (Dec 2025)</td><td class="num text-danger"><strong>+7.4%</strong></td><td class="num text-danger">+6.1%</td><td class="num text-danger"><strong>+14.0%</strong></td><td><strong>Trough — reported Feb 2026, stock falls to ~$33</strong></td></tr>
+              <tr><td>Q1 FY2026 (Mar 2026)</td><td class="num">+8.1%</td><td class="num">+6.9%</td><td class="num">+18.0%</td><td>Stabilizing, not yet convincing</td></tr>
+              <tr><td>Q2 FY2026 (Jun 2026)</td><td class="num text-success"><strong>+11.6%</strong></td><td class="num text-success">+9.8%</td><td class="num text-success"><strong>+25.5%</strong></td><td><strong>Reacceleration — stock hits new high $51</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scale &amp; unit economics</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Value</th></tr></thead>
+            <tbody>
+              <tr><td>Retail banners on platform</td><td class="num">1,800+ (up from ~1,500 a year ago)</td></tr>
+              <tr><td>Stores represented</td><td class="num">85,000+</td></tr>
+              <tr><td>Active shoppers</td><td class="num">600,000+</td></tr>
+              <tr><td>Instacart+ members</td><td class="num">~10.5M (Q2 FY2026), &gt;50% of GTV</td></tr>
+              <tr><td>Average order value (AOV), Q2 FY2026</td><td class="num">~$117.70</td></tr>
+              <tr><td>Blended take rate (revenue ÷ GTV), TTM</td><td class="num">~10.9%</td></tr>
+              <tr><td>Advertising revenue as % of GTV, Q2 FY2026</td><td class="num">~3.36% (annualized run-rate)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> online grocery penetration in the U.S. continues to grind higher off a still-low base (mid-teens percent of total grocery spend), giving Instacart a multi-year structural tailwind independent of the marketplace's own execution. The FY2025 deceleration was real, not just optics — it coincided with (a) new state-level gig-worker insurance/benefit mandates raising shopper-side costs and forcing some incentive-spend trade-offs, and (b) intensifying competition as DoorDash expanded its own grocery/convenience vertical and Amazon leaned harder into same-day Whole Foods/Fresh delivery in dense urban markets. The Q2 FY2026 reacceleration — driven by the Trader Joe's addition and reaccelerating ad demand — is the market's evidence that Instacart's network effects (more retailers → more selection → more consumers → more ad inventory → more retailers) are still compounding despite that competitive pressure, not eroding under it.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">7. The Last 12 Months — The Story (Sept 2025 → Sept 2026)</h2>
+
+    <div class="step-box">
+      <div class="step-bar">7.1 <span class="step-title">— The setup (Sept 2025, stock ~$45) — a clean growth-and-margin story</span></div>
+      <div class="step-body">
+        <p class="mb-0">A year ago, Instacart's Q2 FY2025 print had just confirmed the bull thesis in full: GTV growth +12.5% y/y, advertising revenue growth +24% y/y, gross margin expanding, and a diluted share count falling steadily on buybacks. At ~$45, the stock traded around ~2.7x TTM revenue and the market was pricing continued double-digit GTV growth alongside advertising penetration climbing toward 3%+ of GTV.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.2 <span class="step-title">— Leg 1: the de-rating into the Feb-2026 low ($45 → $33)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2025 (Nov 5, 2025):</strong> the first crack — GTV growth slowed to +10.8%, advertising growth slowed to +19%. Management flagged "increased competitive intensity" and rising shopper-side costs on the Q3 call, but framed it as manageable.</li>
+          <li><strong>Q4 &amp; FY2025 (Feb 10, 2026): the trough print.</strong> GTV growth decelerated further to <strong>+7.4% y/y</strong> — the slowest quarter since the 2023 IPO — and advertising revenue growth fell to <strong>+14%</strong>, its slowest pace on record. Two specific, verifiable causes were cited: (1) new state-level gig-worker insurance and benefit mandates (extending beyond California into Washington and Illinois) that raised shopper incentive costs and compressed transaction-side economics, and (2) accelerating competition as DoorDash pushed harder into grocery/convenience delivery and Amazon expanded same-day Whole Foods/Fresh delivery in the largest metro markets, pressuring order frequency in Instacart's most valuable urban cohorts. FY2026 initial guidance came in below prior Street expectations for GTV growth.</li>
+          <li>The stock, which had already drifted down through the fall, fell sharply on the Feb 10 print and bottomed at <strong>~$33</strong> in the weeks that followed — a ~27% drawdown from the year-ago $45 level, and roughly 2.1x trailing revenue at the low.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">7.3 <span class="step-title">— Leg 2: the rally to a new high ($33 → $51)</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>Q1 FY2026 (May 6, 2026):</strong> a stabilizing, not-yet-convincing quarter — GTV growth ticked up slightly to +8.1%, advertising growth recovered to +18%. Not enough to re-rate the stock, but enough to arrest the slide; shares traded sideways in the high-$30s through the spring.</li>
+          <li><strong>Q2 FY2026 (Aug 5, 2026): the catalyst.</strong> Instacart announced that <strong>Trader Joe's</strong> — a chain that had never partnered with any third-party delivery platform — joined the Instacart Marketplace, with a phased rollout beginning in several major metro markets during the quarter. Advertising &amp; other revenue growth reaccelerated to <strong>+25.5% y/y</strong>, GTV growth reaccelerated to <strong>+11.6% y/y</strong>, and diluted EPS grew <strong>+58.3% y/y</strong> on the combination of margin expansion and continued buybacks. Full-year guidance was raised.</li>
+          <li>The stock re-rated sharply off the print, cleared the year-ago $45 level, and reached a fresh all-time high of <strong>$51</strong> by early September 2026 — a ~55% round trip from the February low in about seven months.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> the market has now seen proof on both sides — a genuine, multi-quarter deceleration driven by identifiable, verifiable causes (gig-labor cost inflation, direct competitive share pressure), and a genuine reacceleration driven by an equally identifiable, verifiable cause (a marquee new retail partner plus a reacceleration in advertising demand). The live debate is whether Trader Joe's and the ad reacceleration are the start of a durable new leg of network-effect compounding, or a one-time step-change that flatters two quarters of growth before the underlying deceleration trend reasserts itself once the Trader Joe's rollout comparisons lap.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">8. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <p class="fw-semibold mb-2">Anchors (as of $51)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>$51 (new all-time high)</td></tr>
+              <tr><td>Market cap</td><td>$11.82B</td></tr>
+              <tr><td>TTM P/E (TTM EPS ~$2.60)</td><td>~19.6×</td></tr>
+              <tr><td>EV / TTM revenue (TTM revenue ~$4.01B; net cash ~$2.0B)</td><td>~2.45×</td></tr>
+              <tr><td>FCF yield (TTM FCF ~$700M ÷ $11.82B market cap)</td><td>~5.9%</td></tr>
+              <tr><td>TTM GTV growth</td><td>~9-10%, reaccelerating (Q2 FY2026: +11.6%)</td></tr>
+              <tr><td>52-week low</td><td>$33 (Feb 2026)</td></tr>
+              <tr><td>52-week high</td><td>$51 (Sep 2026, current)</td></tr>
+              <tr><td>Price 12 months ago (Sept 2025)</td><td>$45</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the user-provided anchor of <strong>$11.82B market cap at $51</strong>, implied shares outstanding ≈ $11.82B ÷ $51 ≈ <strong>231.8 million shares</strong>, so <strong>market cap ($B) ≈ share price ($) × 0.2318</strong> (held fixed for illustration; in practice continued buybacks would trim the share count further at any future price/date).</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$29</td><td class="num">~$6.72B</td><td>Bear-case</td></tr>
+              <tr><td class="num">$33</td><td class="num">~$7.65B</td><td>Feb 2026 low</td></tr>
+              <tr><td class="num">$39</td><td class="num">~$9.04B</td><td>Low-base case</td></tr>
+              <tr><td class="num">$45</td><td class="num">~$10.43B</td><td>Price 12 months ago (Sept 2025)</td></tr>
+              <tr><td class="num">$51</td><td class="num">~$11.82B</td><td>Price at write-up / base case</td></tr>
+              <tr><td class="num">$66</td><td class="num">~$15.30B</td><td>Bull case</td></tr>
+              <tr><td class="num">$84</td><td class="num">~$19.47B</td><td>Blue-sky case</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid (NTM EPS × forward multiple)</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Earnings assumption</th><th class="num">Multiple</th><th class="num">Implied price</th><th class="num">vs $51</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — GTV/ad reacceleration proves temporary (Trader Joe's comp laps), DoorDash/Amazon competitive pressure resumes, shopper-cost inflation persists</td><td>NTM EPS ~$2.05</td><td class="num">14×</td><td class="num"><strong>$29</strong></td><td class="num">−43%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — growth settles back toward FY2025's high-single-digit GTV trend; ad growth moderates from Q2's pace but stays double-digit</td><td>NTM EPS ~$2.45</td><td class="num">16×</td><td class="num"><strong>$39</strong></td><td class="num">−24%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — Q2 FY2026 reacceleration mostly holds; Trader Joe's rollout continues nationally; buyback continues at current pace</td><td>NTM EPS ~$2.85</td><td class="num">18×</td><td class="num"><strong>$51</strong></td><td class="num">+1%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — Trader Joe's scales faster than expected, advertising penetration keeps climbing past ~3.5% of GTV, buyback pace increases</td><td>NTM EPS ~$3.30</td><td class="num">20×</td><td class="num"><strong>$66</strong></td><td class="num">+29%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — Instacart becomes the default U.S. grocery retail-media platform; GTV growth re-accelerates to mid-teens; margins keep expanding structurally</td><td>NTM EPS ~$3.80</td><td class="num">22×</td><td class="num"><strong>$84</strong></td><td class="num">+65%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $51 ≈ 24-43%</strong> if the Q2 FY2026 reacceleration proves to be a Trader Joe's-driven step-change that fades once the comp laps, and DoorDash/Amazon competitive pressure or gig-labor cost inflation reassert the FY2025 deceleration trend.</li>
+          <li><strong>Upside potential from $51 ≈ 29-65% over 1-2 years</strong> if advertising penetration keeps climbing past ~3.5% of GTV, the Trader Joe's rollout scales nationally and adds durable incremental GTV, and the buyback keeps compounding EPS growth well above revenue growth.</li>
+          <li><strong>Skew:</strong> modestly positive. The base case already prices in a full continuation of the Q2 reacceleration at an 18× forward-EPS multiple, but the bear case requires a specific, falsifiable reversal (Trader Joe's comp lapping badly, a fresh leg of competitive share loss) while the bull/blue-sky paths are extensions of trends already visibly underway (rising ad penetration, an effectively debt-free balance sheet funding buybacks). A $2.0B net-cash position also limits any solvency-driven downside tail, which the bear case in most single-segment story stocks would otherwise need to price in.</li>
+          <li><strong>Better entry:</strong> a pullback toward the <strong>$39-$41</strong> zone (~16× NTM EPS, low-base case) would offer a more attractive risk/reward than chasing a fresh all-time high, without requiring the bear case's full deceleration-resumption thesis to play out.</li>
+          <li><strong>Trim / avoid zone:</strong> above <strong>$66-$70</strong> without at least two more quarters of confirmed GTV/ad reacceleration — that level prices in the bull case off just one strong quarter of evidence, which is exactly the kind of premature re-rating that punished the stock on the way down in FY2025.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>GTV and advertising growth both reaccelerated sharply in Q2 FY2026 (+11.6% and +25.5% y/y) off a Q4 FY2025 trough — durable network-effect compounding, not a fluke</td><td>That same reacceleration is concentrated in one new retail partner (Trader Joe's); once the comp laps, underlying growth could revert to the FY2025 deceleration trend</td></tr>
+              <tr><td>Advertising penetration (2.52% → 3.17% of GTV) still has substantial runway versus mature retail-media platforms elsewhere in retail, and carries near-100% incremental margin</td><td>DoorDash and Amazon are both explicitly expanding into grocery/adjacent delivery with far larger balance sheets — a durable share-of-wallet threat, not a one-quarter scare</td></tr>
+              <tr><td>Effectively debt-free with ~$2.0B net cash — buybacks are funded entirely by FCF, with no leverage or refinancing risk</td><td>New state-level gig-worker insurance/benefit mandates are a structural, not cyclical, cost pressure on shopper economics that could keep expanding to more states</td></tr>
+              <tr><td>Diluted share count has fallen every year (300.5M → 279.5M → 250.0M → ~232M) — a real, compounding EPS tailwind independent of operating performance</td><td>Stock-based compensation embedded in G&amp;A remains a large expense (~$1.1B, FY2025) — buybacks are partly offsetting dilution from ongoing equity comp, not purely "returning capital"</td></tr>
+              <tr><td>Single-segment, asset-light marketplace model requires minimal capex ($80M, FY2025) to support ~$3.8B of revenue — a genuinely high-FCF-conversion business</td><td>~18-20× forward EPS is a real growth-stock multiple; any relapse in GTV/ad growth would likely compress the multiple and the earnings estimate simultaneously</td></tr>
+              <tr><td>Trader Joe's — a chain with no prior third-party delivery partner — choosing Instacart validates the platform's reach and negotiating position with retailers</td><td>Retail partner concentration/negotiating leverage could shift the other way over time as large grocers build their own delivery/ad capabilities in-house</td></tr>
+              <tr><td>Online grocery penetration in the U.S. remains structurally low (mid-teens % of total grocery spend) — a long multi-year secular tailwind regardless of company-specific execution</td><td>Consumer price sensitivity to delivery/service fees is real; a weaker consumer backdrop could pressure order frequency and Instacart+ retention simultaneously</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">10. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 earnings (expected ~early November 2026)</strong> — the single most important print: does GTV/ad growth hold near Q2's reaccelerated pace, or does it fade as the Trader Joe's launch comp normalizes?</li>
+          <li><strong>Trader Joe's rollout breadth</strong> — how many additional metro markets go live, and whether early markets show durable repeat-order behavior rather than a one-time novelty spike.</li>
+          <li><strong>Advertising penetration trend (% of GTV)</strong> — continued progress past ~3.2-3.5% of GTV would validate the bull case; stalling back toward FY2025's 2.5-2.9% range would validate the bear case.</li>
+          <li><strong>Additional major retail partner signings</strong> — any further "never-before-partnered" grocer (regional or national) would extend the Trader Joe's playbook.</li>
+          <li><strong>Shopper-side cost trends</strong> — whether gig-worker insurance/benefit mandates spread to additional states, and how management manages incentive spend against take-rate.</li>
+          <li><strong>Competitive share data</strong> — any credible third-party data on DoorDash's or Amazon's grocery delivery share gains/losses versus Instacart.</li>
+          <li><strong>Pace of buybacks vs. FCF</strong> — whether repurchases continue to modestly outpace FCF (drawing down net cash) or moderate back in line with cash generation.</li>
+          <li><strong>Instacart+ membership growth and penetration of GTV</strong> — continued gains above ~50% of GTV would reinforce the subscription flywheel underpinning both revenue lines.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">11. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1579091/000157909126000045/cart-20260630.htm">10-Q Q2 FY2026</a> — period ended June 30, 2026</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1579091/000157909126000012/cart-20251231.htm">10-K FY2025</a> — period ended Dec 31, 2025</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1579091/000157909125000098/cart-2025930xex991earnings.htm">Q3 FY2025 earnings release</a> (Nov 5, 2025)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1579091/000157909126000011/cart-20251231xex991earnings.htm">Q4 &amp; FY2025 earnings release</a> (Feb 10, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1579091/000157909126000027/cart-2026331xex991earnings.htm">Q1 FY2026 earnings release</a> (May 6, 2026)</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1579091/000157909126000044/cart-2026630xex991earnings.htm">Q2 FY2026 earnings release</a> (Aug 5, 2026)</li>
+          <li><a href="https://ir.instacart.com">Instacart Investor Relations</a></li>
+          <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001579091&type=10-K">SEC EDGAR — all Maplebear Inc. (Instacart) filings</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Maplebear Inc. (d/b/a Instacart) SEC filings and earnings releases; fiscal year is the calendar year ending Dec 31. Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>
