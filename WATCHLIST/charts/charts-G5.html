@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Group-5 - Hotels — Stock Charts</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#e35205;
+    --nav-blue:#04264d;
+    --nav-yellow:#ffd166;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:#04264d;
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #4a0a0a 0%, #c8340f 55%, #7a1305 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border:1px solid #cfd8e3; }
+  .accent-green{ border:1px solid #cfd8e3; }
+  .accent-red{ border:1px solid #cfd8e3; }
+  .accent-yellow{ border:1px solid #cfd8e3; }
+  .accent-purple{ border:1px solid #cfd8e3; }
+  .accent-orange{ border:1px solid #cfd8e3; }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:var(--nav-blue); color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+
+  /* Market tables */
+  table.mkt-table td.pos{ color:#146c43; font-weight:600; }
+  table.mkt-table td.neg{ color:#b02a37; font-weight:600; }
+  main table.mkt-table tbody tr.period-row > *{ color:#084298; font-weight:700; font-size:.9rem; }
+  table.mkt-table .period-cagr{ font-weight:600; color:#0d6efd; font-size:.8rem; }
+  main table.mkt-table tbody tr.cum-row > *{ background:#fff8e1 !important; font-size:.8rem; }
+  table.mkt-table .ytd{ font-size:.7rem; background:var(--biz-yellow); color:#212529; border-radius:.25rem; padding:0 .3rem; font-weight:700; }
+  table.mkt-table a{ text-decoration:none; color:#212529; }
+  .card-title{ font-weight:700; }
+
+  /* ---------- Responsive tables ---------- */
+  main .table-responsive{ overflow-x:visible; }
+  main table.table{ font-size:.85rem; width:100%; }
+  main table.table th{ white-space:normal !important; vertical-align:bottom; line-height:1.15; }
+  main table.mkt-table th, main table.mkt-table td{ padding:.3rem .45rem; }
+  .th-sub{ display:block; font-weight:500; font-size:.7rem; color:#5a4a00; }
+  .rolling-box{ max-height:640px; overflow-y:auto !important; }
+  .rolling-box thead th{ position:sticky; top:0; z-index:2; }
+  @media (max-width:1199.98px){ main table.table{ font-size:.8rem; } }
+  @media (max-width:991.98px){ .col-hide-md{ display:none; } }
+  @media (max-width:767.98px){
+    main table.table.stack thead{ display:none; }
+    main table.table.stack, main table.table.stack tbody, main table.table.stack tr, main table.table.stack td{ display:block; width:100%; }
+    main table.table.stack tr{ margin-bottom:.6rem; border:1px solid #c9d6ea; border-radius:.4rem; overflow:hidden; }
+    main table.table.stack td{ border:none; border-bottom:1px solid #dfe7f3; white-space:normal; }
+    main table.stack-num td{ text-align:right; position:relative; padding-left:50% !important; }
+    main table.stack-num td::before{ content:attr(data-label); position:absolute; left:.6rem; width:45%; text-align:left; font-weight:600; color:#084298; }
+    main table.stack-text td::before{ content:attr(data-label); display:block; font-weight:700; color:#084298; font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; }
+    main table.stack-num tr.period-row td, main table.stack-num td[colspan]{ text-align:left; padding-left:.6rem !important; }
+    main table.stack-num tr.period-row td::before, main table.stack-num td[colspan]::before{ content:none; }
+    .rolling-box{ max-height:none; }
+    .code-window pre{ white-space:pre-wrap; word-break:break-word; }
+    .code-window code, .code-window code *{ font-size:.72rem; }
+    .section-title{ font-size:1.2rem; display:flex; }
+    .hero h1{ font-size:1.5rem; }
+    .hero .lead{ font-size:1rem; }
+    .hero .badge{ white-space:normal; text-align:left; }
+  }
+
+
+  .crumbs{ font-size:.9rem; margin-bottom:1.5rem; color:#495057; }
+  .crumbs a{ color:#0d6efd; } .crumbs .sep{ margin:0 .45rem; color:#adb5bd; }
+  .filter-bar{ display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin-bottom:.8rem; }
+  .filter-bar input, .filter-bar select{ border:1px solid #cfd8e3; border-radius:6px; padding:.45rem .7rem; font-size:.95rem; }
+  .filter-bar input{ flex:1 1 260px; } .filter-bar select{ flex:0 1 260px; }
+  .filter-count{ font-size:.85rem; color:#6c757d; }
+  tr.value-pick td{ background:#fff8c5 !important; }
+  .pick-badge{ display:inline-block; font-size:.7rem; font-weight:700; background:#ffe066; color:#5a4a00; border-radius:4px; padding:.05rem .35rem; margin-left:.35rem; }
+  .link-table td{ width:33.33%; }
+  .chart-card{ border:1px solid #cfd8e3; border-radius:8px; background:#fff; padding:.6rem; height:100%; }
+  .chart-card h6{ margin:0 0 .4rem; color:#04264d; font-weight:700; }
+  .tv-box{ width:100%; height:400px; }
+  .grp-nav{ display:flex; justify-content:space-between; gap:.5rem; flex-wrap:wrap; margin:1rem 0; }
+  .list-card{ border:1px solid #cfd8e3; border-radius:8px; background:#fff; padding:1rem; height:100%; }
+  .list-card .big{ font-size:1.8rem; font-weight:700; color:#04264d; line-height:1; }
+
+</style>
+
+</head>
+<body>
+
+<div class="topnav">
+  <a class="brand" href="../../index.html"><img class="brand-logo" src="../../logo.svg" alt="RAG Champ"></a>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<header class="hero py-5">
+  <div class="container"><div class="row align-items-center"><div class="col-lg-9">
+    <span class="badge rounded-pill bg-warning text-dark mb-3">Charts · Group-5 - Hotels · 8 charts</span>
+    <h1 class="display-6 fw-bold">Group-5 - Hotels</h1>
+    <p class="lead mb-0">Price charts for 8 companies in this group, for comparing their trends side by side.</p>
+  </div></div></div>
+</header>
+
+<main class="container my-5">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span class="sep">›</span><a href="../watchlist.html">Watchlist</a><span class="sep">›</span><a href="charts.html">Charts</a><span class="sep">›</span><strong>Group-5 - Hotels</strong></nav>
+  <div class="card shadow-sm accent-yellow mb-3"><div class="card-body"><p class="mb-0"><strong>Companies:</strong> Marriott , Host Hotels , Hyatt , Wyndham Hotels , Hilton , Intercontinental Hotels , Choice Hotels , Airbnb.</p></div></div><div class="grp-nav"><a class="btn btn-sm btn-outline-primary" href="charts-G4.html">← Group-4 - Airlines</a><a class="btn btn-sm btn-primary" href="charts.html">All chart groups</a><a class="btn btn-sm btn-outline-primary" href="charts-G6.html">Group-6 - Casinos, Cruises and Entertainment →</a></div><div class="row g-3"><div class="col-lg-6"><div class="chart-card"><h6>1. MAR</h6><div class="tv-box" id="tv1"></div></div></div><div class="col-lg-6"><div class="chart-card"><h6>2. HST</h6><div class="tv-box" id="tv2"></div></div></div><div class="col-lg-6"><div class="chart-card"><h6>3. H</h6><div class="tv-box" id="tv3"></div></div></div><div class="col-lg-6"><div class="chart-card"><h6>4. WH</h6><div class="tv-box" id="tv4"></div></div></div><div class="col-lg-6"><div class="chart-card"><h6>5. HLT</h6><div class="tv-box" id="tv5"></div></div></div><div class="col-lg-6"><div class="chart-card"><h6>6. IHG</h6><div class="tv-box" id="tv6"></div></div></div><div class="col-lg-6"><div class="chart-card"><h6>7. CHH</h6><div class="tv-box" id="tv7"></div></div></div><div class="col-lg-6"><div class="chart-card"><h6>8. ABNB</h6><div class="tv-box" id="tv8"></div></div></div></div><div class="grp-nav"><a class="btn btn-sm btn-outline-primary" href="charts-G4.html">← Group-4 - Airlines</a><a class="btn btn-sm btn-primary" href="charts.html">All chart groups</a><a class="btn btn-sm btn-outline-primary" href="charts-G6.html">Group-6 - Casinos, Cruises and Entertainment →</a></div>
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">Stock Investment Playbook — Watchlist. Links open company filings on SEC EDGAR and quotes on Google. Research aid only, not investment advice.</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+(function(){ var S=["MAR", "HST", "H", "WH", "HLT", "IHG", "CHH", "ABNB"]; if(!window.TradingView) return;
+ S.forEach(function(s,i){ new TradingView.MediumWidget({ container_id:"tv"+(i+1), symbols:[[s]], greyText:"Quotes by", gridLineColor:"#e9e9ea",
+   fontColor:"rgba(0,0,0,1)", underLineColor:"rgba(255,217,102,1)", trendLineColor:"rgba(4,38,77,1)", width:"100%", height:"400px", locale:"en" }); });
+})();
+</script>
+</body>
+</html>

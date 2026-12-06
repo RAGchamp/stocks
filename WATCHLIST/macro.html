@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Macroeconomic Links — Watchlist</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#e35205;
+    --nav-blue:#04264d;
+    --nav-yellow:#ffd166;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:#04264d;
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #4a0a0a 0%, #c8340f 55%, #7a1305 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border:1px solid #cfd8e3; }
+  .accent-green{ border:1px solid #cfd8e3; }
+  .accent-red{ border:1px solid #cfd8e3; }
+  .accent-yellow{ border:1px solid #cfd8e3; }
+  .accent-purple{ border:1px solid #cfd8e3; }
+  .accent-orange{ border:1px solid #cfd8e3; }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:var(--nav-blue); color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+
+  /* Market tables */
+  table.mkt-table td.pos{ color:#146c43; font-weight:600; }
+  table.mkt-table td.neg{ color:#b02a37; font-weight:600; }
+  main table.mkt-table tbody tr.period-row > *{ color:#084298; font-weight:700; font-size:.9rem; }
+  table.mkt-table .period-cagr{ font-weight:600; color:#0d6efd; font-size:.8rem; }
+  main table.mkt-table tbody tr.cum-row > *{ background:#fff8e1 !important; font-size:.8rem; }
+  table.mkt-table .ytd{ font-size:.7rem; background:var(--biz-yellow); color:#212529; border-radius:.25rem; padding:0 .3rem; font-weight:700; }
+  table.mkt-table a{ text-decoration:none; color:#212529; }
+  .card-title{ font-weight:700; }
+
+  /* ---------- Responsive tables ---------- */
+  main .table-responsive{ overflow-x:visible; }
+  main table.table{ font-size:.85rem; width:100%; }
+  main table.table th{ white-space:normal !important; vertical-align:bottom; line-height:1.15; }
+  main table.mkt-table th, main table.mkt-table td{ padding:.3rem .45rem; }
+  .th-sub{ display:block; font-weight:500; font-size:.7rem; color:#5a4a00; }
+  .rolling-box{ max-height:640px; overflow-y:auto !important; }
+  .rolling-box thead th{ position:sticky; top:0; z-index:2; }
+  @media (max-width:1199.98px){ main table.table{ font-size:.8rem; } }
+  @media (max-width:991.98px){ .col-hide-md{ display:none; } }
+  @media (max-width:767.98px){
+    main table.table.stack thead{ display:none; }
+    main table.table.stack, main table.table.stack tbody, main table.table.stack tr, main table.table.stack td{ display:block; width:100%; }
+    main table.table.stack tr{ margin-bottom:.6rem; border:1px solid #c9d6ea; border-radius:.4rem; overflow:hidden; }
+    main table.table.stack td{ border:none; border-bottom:1px solid #dfe7f3; white-space:normal; }
+    main table.stack-num td{ text-align:right; position:relative; padding-left:50% !important; }
+    main table.stack-num td::before{ content:attr(data-label); position:absolute; left:.6rem; width:45%; text-align:left; font-weight:600; color:#084298; }
+    main table.stack-text td::before{ content:attr(data-label); display:block; font-weight:700; color:#084298; font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; }
+    main table.stack-num tr.period-row td, main table.stack-num td[colspan]{ text-align:left; padding-left:.6rem !important; }
+    main table.stack-num tr.period-row td::before, main table.stack-num td[colspan]::before{ content:none; }
+    .rolling-box{ max-height:none; }
+    .code-window pre{ white-space:pre-wrap; word-break:break-word; }
+    .code-window code, .code-window code *{ font-size:.72rem; }
+    .section-title{ font-size:1.2rem; display:flex; }
+    .hero h1{ font-size:1.5rem; }
+    .hero .lead{ font-size:1rem; }
+    .hero .badge{ white-space:normal; text-align:left; }
+  }
+
+
+  .crumbs{ font-size:.9rem; margin-bottom:1.5rem; color:#495057; }
+  .crumbs a{ color:#0d6efd; } .crumbs .sep{ margin:0 .45rem; color:#adb5bd; }
+  .filter-bar{ display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin-bottom:.8rem; }
+  .filter-bar input, .filter-bar select{ border:1px solid #cfd8e3; border-radius:6px; padding:.45rem .7rem; font-size:.95rem; }
+  .filter-bar input{ flex:1 1 260px; } .filter-bar select{ flex:0 1 260px; }
+  .filter-count{ font-size:.85rem; color:#6c757d; }
+  tr.value-pick td{ background:#fff8c5 !important; }
+  .pick-badge{ display:inline-block; font-size:.7rem; font-weight:700; background:#ffe066; color:#5a4a00; border-radius:4px; padding:.05rem .35rem; margin-left:.35rem; }
+  .link-table td{ width:33.33%; }
+  .chart-card{ border:1px solid #cfd8e3; border-radius:8px; background:#fff; padding:.6rem; height:100%; }
+  .chart-card h6{ margin:0 0 .4rem; color:#04264d; font-weight:700; }
+  .tv-box{ width:100%; height:400px; }
+  .grp-nav{ display:flex; justify-content:space-between; gap:.5rem; flex-wrap:wrap; margin:1rem 0; }
+  .list-card{ border:1px solid #cfd8e3; border-radius:8px; background:#fff; padding:1rem; height:100%; }
+  .list-card .big{ font-size:1.8rem; font-weight:700; color:#04264d; line-height:1; }
+
+</style>
+
+</head>
+<body>
+
+<div class="topnav">
+  <a class="brand" href="../index.html"><img class="brand-logo" src="../logo.svg" alt="RAG Champ"></a>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<header class="hero py-5">
+  <div class="container"><div class="row align-items-center"><div class="col-lg-9">
+    <span class="badge rounded-pill bg-warning text-dark mb-3">Watchlist · Macroeconomics · 76 data sources</span>
+    <h1 class="display-6 fw-bold">Macroeconomic Data Links</h1>
+    <p class="lead mb-0">Primary sources for the US and global economy: jobs, GDP and inflation, Federal Reserve and Treasury data, bonds, forex, commodities, energy, bitcoin, and the world's central banks.</p>
+  </div></div></div>
+</header>
+
+<main class="container my-5">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="sep">›</span><a href="watchlist.html">Watchlist</a><span class="sep">›</span><strong>Macroeconomics</strong></nav>
+  <section id="toc" class="mb-5"><div class="card shadow-sm accent-yellow"><div class="card-body"><h2 class="h4 mb-3">Table of Contents</h2><div class="row toc-list"><div class="col-md-6"><div class="toc-item"><span class="toc-num">1</span><a href="#usa-job-market-economy">USA Job Market &amp; Economy</a></div><div class="toc-item"><span class="toc-num">2</span><a href="#usa-treasury-fed-links">USA Treasury &amp; Fed Links</a></div><div class="toc-item"><span class="toc-num">3</span><a href="#bond-quotes">Bond Quotes</a></div><div class="toc-item"><span class="toc-num">4</span><a href="#forex-data">Forex Data</a></div><div class="toc-item"><span class="toc-num">5</span><a href="#commodities">Commodities</a></div><div class="toc-item"><span class="toc-num">6</span><a href="#energy">Energy</a></div></div><div class="col-md-6"><div class="toc-item"><span class="toc-num">7</span><a href="#educational">Educational</a></div><div class="toc-item"><span class="toc-num">8</span><a href="#bitcoin">Bitcoin</a></div><div class="toc-item"><span class="toc-num">9</span><a href="#other-economic-links">Other Economic Links</a></div><div class="toc-item"><span class="toc-num">10</span><a href="#top-funds-to-track">Top Funds To Track</a></div><div class="toc-item"><span class="toc-num">11</span><a href="#top-international-financial-institutions">Top International Financial Institutions</a></div></div></div></div></div></section>
+  <section id="usa-job-market-economy" class="mb-5">
+    <h2 class="section-title">1. USA Job Market &amp; Economy</h2>
+    <div class="table-responsive"><table class="table table-sm table-bordered align-middle link-table stack stack-text"><tbody><tr><td><a href="https://www.bls.gov/bls/news-release/empsit.htm" target="_blank" rel="noopener">BLS - Job figures</a></td><td><a href="https://www.bea.gov/" target="_blank" rel="noopener">BEA</a></td><td><a href="https://fred.stlouisfed.org/series/GDPC1" target="_blank" rel="noopener">GDP</a></td></tr><tr><td><a href="https://fred.stlouisfed.org/categories/9" target="_blank" rel="noopener">Consumer Price Index</a></td><td></td><td></td></tr></tbody></table></div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+  <section id="usa-treasury-fed-links" class="mb-5">
+    <h2 class="section-title">2. USA Treasury &amp; Fed Links</h2>
+    <div class="table-responsive"><table class="table table-sm table-bordered align-middle link-table stack stack-text"><tbody><tr><td><a href="https://www.federalreserve.gov/data.htm" target="_blank" rel="noopener">Federal Reserve Data</a></td><td><a href="https://www.financialresearch.gov/money-market-funds/" target="_blank" rel="noopener">Total Money Market Funds</a></td><td><a href="https://www.treasurydirect.gov/govt/reports/pd/mspd/mspd.htm" target="_blank" rel="noopener">Monthly Report of US Treasury debt</a></td></tr><tr><td><a href="https://ticdata.treasury.gov/Publish/mfh.txt" target="_blank" rel="noopener">US Treasury Debt - Held by foreign countries : CURRENT</a></td><td><a href="https://www.treasury.gov/resource-center/data-chart-center/tic/Pages/ticpress.aspx#2" target="_blank" rel="noopener">US Treasury Debt - Held by foreign countries : HISTORICAL</a></td><td><a href="https://fred.stlouisfed.org/series/DPSACBW027SBOG" target="_blank" rel="noopener">Current Deposits of all US Banks</a></td></tr><tr><td><a href="https://www.frbdiscountwindow.org/" target="_blank" rel="noopener">Federal Reserve Discount Window</a></td><td><a href="https://www.fiscal.treasury.gov/reports-statements/" target="_blank" rel="noopener">US Treasury - Annual / Daily Reports</a></td><td><a href="https://www.fiscal.treasury.gov/reports-statements/treasury-bulletin/current.html" target="_blank" rel="noopener">US Treasury Bulletin</a></td></tr><tr><td><a href="https://www.federalreserve.gov/aboutthefed/audited-annual-financial-statements.htm" target="_blank" rel="noopener">Federal Reserve Annual Reports</a></td><td><a href="https://fraser.stlouisfed.org/title/annual-report-board-governors-federal-reserve-system-117?browse=1910s#2472" target="_blank" rel="noopener">Historic Federal Reserve Annual Reports since 1914</a></td><td><a href="https://www.treasury.gov/resource-center/data-chart-center/tic/Pages/ticsec.aspx" target="_blank" rel="noopener">US - Treasury Holdings by Foreign countries - Historical</a></td></tr><tr><td><a href="https://www.newyorkfed.org/markets/data-hub" target="_blank" rel="noopener">NY Fed - Markets Data Dashboard</a></td><td><a href="https://www.federalreserve.gov/releases/h41/current/h41.htm" target="_blank" rel="noopener">Federal Reserve Balance Sheet - As of last Thursday</a></td><td><a href="https://www.federalreserve.gov/releases/h41/" target="_blank" rel="noopener">Federal Reserve Balance Sheet - Historical</a></td></tr><tr><td><a href="https://fred.stlouisfed.org/categories/22" target="_blank" rel="noopener">Interest Rates</a></td><td><a href="https://www.treasurydirect.gov/govt/reports/pd/feddebt/feddebt.htm" target="_blank" rel="noopener">Schedule of Federal Debt</a></td><td><a href="https://www.newyorkfed.org/markets/quar_reports.html" target="_blank" rel="noopener">Treasury and Federal Reserve Foreign Exchange Operations: Quarterly Reports</a></td></tr><tr><td><a href="https://www.newyorkfed.org/markets/soma/sysopen_accholdings.html" target="_blank" rel="noopener">NY Fed - SOMA (System Open Market Account Holdings)</a></td><td><a href="https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements" target="_blank" rel="noopener">NY Fed - Repo</a></td><td><a href="https://www.treasurydirect.gov/instit/annceresult/press/press_auctionresults.htm" target="_blank" rel="noopener">Treasury - Auction Results</a></td></tr><tr><td><a href="https://home.treasury.gov/data/investor-class-auction-allotments" target="_blank" rel="noopener">Treasury - Auction Allotment details</a></td><td><a href="https://www.newyorkfed.org/markets/primarydealers" target="_blank" rel="noopener">Treasury - Primary Dealers info</a></td><td><a href="https://www.federalreserve.gov/apps/FOF/FOFTables.aspx" target="_blank" rel="noopener">US Financial Accounts</a></td></tr></tbody></table></div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+  <section id="bond-quotes" class="mb-5">
+    <h2 class="section-title">3. Bond Quotes</h2>
+    <div class="table-responsive"><table class="table table-sm table-bordered align-middle link-table stack stack-text"><tbody><tr><td><a href="https://www.hennionandwalsh.com/" target="_blank" rel="noopener">Hennion and Walsh</a></td><td></td><td></td></tr></tbody></table></div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+  <section id="forex-data" class="mb-5">
+    <h2 class="section-title">4. Forex Data</h2>
+    <div class="table-responsive"><table class="table table-sm table-bordered align-middle link-table stack stack-text"><tbody><tr><td><a href="https://www.globalfxc.org/" target="_blank" rel="noopener">Global FXC</a></td><td><a href="https://www.newyorkfed.org/fxc/volumesurvey/index.html" target="_blank" rel="noopener">Forex data from NY Fed</a></td><td><a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm" target="_blank" rel="noopener">Forex COT Report</a></td></tr><tr><td><a href="https://tradingeconomics.com/country-list/rating" target="_blank" rel="noopener">Country Credit Ratings</a></td><td></td><td></td></tr></tbody></table></div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+  <section id="commodities" class="mb-5">
+    <h2 class="section-title">5. Commodities</h2>
+    <div class="table-responsive"><table class="table table-sm table-bordered align-middle link-table stack stack-text"><tbody><tr><td><a href="https://www.lme.com/Metals" target="_blank" rel="noopener">London Metal Exchange</a></td><td></td><td></td></tr></tbody></table></div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+  <section id="energy" class="mb-5">
+    <h2 class="section-title">6. Energy</h2>
+    <div class="table-responsive"><table class="table table-sm table-bordered align-middle link-table stack stack-text"><tbody><tr><td><a href="https://www.eia.gov/" target="_blank" rel="noopener">EIA</a></td><td><a href="https://www.eia.gov/state/maps.php" target="_blank" rel="noopener">US Energy Maps</a></td><td><a href="https://www.eia.gov/petroleum/weekly/" target="_blank" rel="noopener">This week in Petroleum</a></td></tr><tr><td><a href="https://www.eia.gov/petroleum/supply/weekly/" target="_blank" rel="noopener">Weekly Petroleum Status report</a></td><td><a href="https://rigcount.bakerhughes.com/na-rig-count" target="_blank" rel="noopener">Baker Hughes Rig Count</a></td><td><a href="https://www.argusmedia.com/en/methodology/key-prices" target="_blank" rel="noopener">Argus Global Prices</a></td></tr><tr><td><a href="https://www.rrc.state.tx.us/" target="_blank" rel="noopener">Texas Railroad commission</a></td><td><a href="https://www.ferc.gov/" target="_blank" rel="noopener">FERC</a></td><td><a href="https://www.doi.gov/" target="_blank" rel="noopener">Dept of Interior</a></td></tr><tr><td><a href="https://www.blm.gov/" target="_blank" rel="noopener">Bureau of Land Management - Govern the Minerals of USA</a></td><td><a href="https://www.boem.gov/" target="_blank" rel="noopener">BOEM - Bureau of Ocean Energy Management</a></td><td><a href="https://www.bsee.gov/" target="_blank" rel="noopener">BSEE - Offshore Oil Regulator</a></td></tr><tr><td><a href="https://www.cer-rec.gc.ca/index-eng.html" target="_blank" rel="noopener">Canada Energy Regulator</a></td><td><a href="https://pgjonline.com/" target="_blank" rel="noopener">Pipeline &amp; Gas Journal</a></td><td></td></tr></tbody></table></div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+  <section id="educational" class="mb-5">
+    <h2 class="section-title">7. Educational</h2>
+    <div class="table-responsive"><table class="table table-sm table-bordered align-middle link-table stack stack-text"><tbody><tr><td><a href="https://www.sec.gov/reportspubs/investor-publications/investorpubstradexechtm.html" target="_blank" rel="noopener">How Stock is Traded?</a></td><td><a href="https://markets.cboe.com/us/equities/market_statistics/" target="_blank" rel="noopener">CBOE - Daily Stocks Traded</a></td><td><a href="https://www.sec.gov/news/studies/ordpay.htm" target="_blank" rel="noopener">Payment for Order Flow</a></td></tr></tbody></table></div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+  <section id="bitcoin" class="mb-5">
+    <h2 class="section-title">8. Bitcoin</h2>
+    <div class="table-responsive"><table class="table table-sm table-bordered align-middle link-table stack stack-text"><tbody><tr><td><a href="https://data.bitcoinity.org/markets/volume/30d?c=e&amp;t=b" target="_blank" rel="noopener">Bitcoin Trading Data</a></td><td><a href="https://www.blockchain.com/btc/blocks?page=1" target="_blank" rel="noopener">Bitcoin Mining Details</a></td><td><a href="https://www.investopedia.com/tech/how-does-bitcoin-mining-work/" target="_blank" rel="noopener">How Bitcoin Mining works</a></td></tr></tbody></table></div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+  <section id="other-economic-links" class="mb-5">
+    <h2 class="section-title">9. Other Economic Links</h2>
+    <div class="table-responsive"><table class="table table-sm table-bordered align-middle link-table stack stack-text"><tbody><tr><td><a href="https://www.tradingview.com/markets/cfds/quotes-interest-rates/" target="_blank" rel="noopener">Global Govt Bond Rates</a></td><td><a href="https://www.sifma.org/" target="_blank" rel="noopener">SIFMA</a></td><td><a href="https://www.fcc.gov/" target="_blank" rel="noopener">FCC</a></td></tr><tr><td><a href="https://www.occ.treas.gov/" target="_blank" rel="noopener">OCC</a></td><td><a href="https://www.ams.usda.gov/market-news/custom-reports" target="_blank" rel="noopener">USA Agriculture News</a></td><td><a href="https://www.fdic.gov/" target="_blank" rel="noopener">FDIC</a></td></tr><tr><td><a href="https://www.bis.org/" target="_blank" rel="noopener">BIS</a></td><td><a href="https://www.cftc.gov/" target="_blank" rel="noopener">CFTC</a></td><td><a href="https://www.msrb.org/" target="_blank" rel="noopener">MSRB - Muni Securities</a></td></tr><tr><td><a href="https://www.aar.org/data-center/rail-traffic-data/" target="_blank" rel="noopener">Railroad</a></td><td><a href="https://www.isda.org/" target="_blank" rel="noopener">ISDA</a></td><td><a href="https://www.ssa.gov/finance/" target="_blank" rel="noopener">Social Security Administration</a></td></tr></tbody></table></div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+  <section id="top-funds-to-track" class="mb-5">
+    <h2 class="section-title">10. Top Funds To Track</h2>
+    <div class="table-responsive"><table class="table table-sm table-bordered align-middle link-table stack stack-text"><tbody><tr><td><a href="https://www.baronfunds.com/" target="_blank" rel="noopener">Baron Funds</a></td><td></td><td></td></tr></tbody></table></div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+  <section id="top-international-financial-institutions" class="mb-5">
+    <h2 class="section-title">11. Top International Financial Institutions</h2>
+    <div class="table-responsive"><table class="table table-sm table-bordered align-middle link-table stack stack-text"><tbody><tr><td><a href="https://www.imf.org/" target="_blank" rel="noopener">IMF</a></td><td><a href="https://www.ecb.europa.eu/home/html/index.en.html" target="_blank" rel="noopener">ECB</a></td><td><a href="https://www.bankofcanada.ca/" target="_blank" rel="noopener">Canada</a></td></tr><tr><td><a href="https://www.bankofengland.co.uk/" target="_blank" rel="noopener">UK</a></td><td><a href="http://www.pbc.gov.cn/en/3688006/index.html" target="_blank" rel="noopener">China</a></td><td><a href="https://www.hkma.gov.hk/eng/" target="_blank" rel="noopener">Hong Kong</a></td></tr><tr><td><a href="https://www.rbi.org.in/" target="_blank" rel="noopener">India</a></td><td><a href="https://www.boj.or.jp/en/index.htm/" target="_blank" rel="noopener">Japan</a></td><td><a href="https://www.rba.gov.au/" target="_blank" rel="noopener">Australia</a></td></tr></tbody></table></div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">Stock Investment Playbook — Watchlist. Links open company filings on SEC EDGAR and quotes on Google. Research aid only, not investment advice.</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

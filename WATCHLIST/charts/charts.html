@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Charts Index — Watchlist</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#e35205;
+    --nav-blue:#04264d;
+    --nav-yellow:#ffd166;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:#04264d;
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #4a0a0a 0%, #c8340f 55%, #7a1305 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border:1px solid #cfd8e3; }
+  .accent-green{ border:1px solid #cfd8e3; }
+  .accent-red{ border:1px solid #cfd8e3; }
+  .accent-yellow{ border:1px solid #cfd8e3; }
+  .accent-purple{ border:1px solid #cfd8e3; }
+  .accent-orange{ border:1px solid #cfd8e3; }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:var(--nav-blue); color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+
+  /* Market tables */
+  table.mkt-table td.pos{ color:#146c43; font-weight:600; }
+  table.mkt-table td.neg{ color:#b02a37; font-weight:600; }
+  main table.mkt-table tbody tr.period-row > *{ color:#084298; font-weight:700; font-size:.9rem; }
+  table.mkt-table .period-cagr{ font-weight:600; color:#0d6efd; font-size:.8rem; }
+  main table.mkt-table tbody tr.cum-row > *{ background:#fff8e1 !important; font-size:.8rem; }
+  table.mkt-table .ytd{ font-size:.7rem; background:var(--biz-yellow); color:#212529; border-radius:.25rem; padding:0 .3rem; font-weight:700; }
+  table.mkt-table a{ text-decoration:none; color:#212529; }
+  .card-title{ font-weight:700; }
+
+  /* ---------- Responsive tables ---------- */
+  main .table-responsive{ overflow-x:visible; }
+  main table.table{ font-size:.85rem; width:100%; }
+  main table.table th{ white-space:normal !important; vertical-align:bottom; line-height:1.15; }
+  main table.mkt-table th, main table.mkt-table td{ padding:.3rem .45rem; }
+  .th-sub{ display:block; font-weight:500; font-size:.7rem; color:#5a4a00; }
+  .rolling-box{ max-height:640px; overflow-y:auto !important; }
+  .rolling-box thead th{ position:sticky; top:0; z-index:2; }
+  @media (max-width:1199.98px){ main table.table{ font-size:.8rem; } }
+  @media (max-width:991.98px){ .col-hide-md{ display:none; } }
+  @media (max-width:767.98px){
+    main table.table.stack thead{ display:none; }
+    main table.table.stack, main table.table.stack tbody, main table.table.stack tr, main table.table.stack td{ display:block; width:100%; }
+    main table.table.stack tr{ margin-bottom:.6rem; border:1px solid #c9d6ea; border-radius:.4rem; overflow:hidden; }
+    main table.table.stack td{ border:none; border-bottom:1px solid #dfe7f3; white-space:normal; }
+    main table.stack-num td{ text-align:right; position:relative; padding-left:50% !important; }
+    main table.stack-num td::before{ content:attr(data-label); position:absolute; left:.6rem; width:45%; text-align:left; font-weight:600; color:#084298; }
+    main table.stack-text td::before{ content:attr(data-label); display:block; font-weight:700; color:#084298; font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; }
+    main table.stack-num tr.period-row td, main table.stack-num td[colspan]{ text-align:left; padding-left:.6rem !important; }
+    main table.stack-num tr.period-row td::before, main table.stack-num td[colspan]::before{ content:none; }
+    .rolling-box{ max-height:none; }
+    .code-window pre{ white-space:pre-wrap; word-break:break-word; }
+    .code-window code, .code-window code *{ font-size:.72rem; }
+    .section-title{ font-size:1.2rem; display:flex; }
+    .hero h1{ font-size:1.5rem; }
+    .hero .lead{ font-size:1rem; }
+    .hero .badge{ white-space:normal; text-align:left; }
+  }
+
+
+  .crumbs{ font-size:.9rem; margin-bottom:1.5rem; color:#495057; }
+  .crumbs a{ color:#0d6efd; } .crumbs .sep{ margin:0 .45rem; color:#adb5bd; }
+  .filter-bar{ display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin-bottom:.8rem; }
+  .filter-bar input, .filter-bar select{ border:1px solid #cfd8e3; border-radius:6px; padding:.45rem .7rem; font-size:.95rem; }
+  .filter-bar input{ flex:1 1 260px; } .filter-bar select{ flex:0 1 260px; }
+  .filter-count{ font-size:.85rem; color:#6c757d; }
+  tr.value-pick td{ background:#fff8c5 !important; }
+  .pick-badge{ display:inline-block; font-size:.7rem; font-weight:700; background:#ffe066; color:#5a4a00; border-radius:4px; padding:.05rem .35rem; margin-left:.35rem; }
+  .link-table td{ width:33.33%; }
+  .chart-card{ border:1px solid #cfd8e3; border-radius:8px; background:#fff; padding:.6rem; height:100%; }
+  .chart-card h6{ margin:0 0 .4rem; color:#04264d; font-weight:700; }
+  .tv-box{ width:100%; height:400px; }
+  .grp-nav{ display:flex; justify-content:space-between; gap:.5rem; flex-wrap:wrap; margin:1rem 0; }
+  .list-card{ border:1px solid #cfd8e3; border-radius:8px; background:#fff; padding:1rem; height:100%; }
+  .list-card .big{ font-size:1.8rem; font-weight:700; color:#04264d; line-height:1; }
+
+</style>
+
+</head>
+<body>
+
+<div class="topnav">
+  <a class="brand" href="../../index.html"><img class="brand-logo" src="../../logo.svg" alt="RAG Champ"></a>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<header class="hero py-5">
+  <div class="container"><div class="row align-items-center"><div class="col-lg-9">
+    <span class="badge rounded-pill bg-warning text-dark mb-3">Watchlist · Charts · 79 groups · 728 charts</span>
+    <h1 class="display-6 fw-bold">Stock Charts by Group</h1>
+    <p class="lead mb-0">Price charts of similar companies grouped together, from the Big-8 tech giants to retailers, restaurants, airlines, banks, energy and more.</p>
+  </div></div></div>
+</header>
+
+<main class="container my-5">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span class="sep">›</span><a href="../watchlist.html">Watchlist</a><span class="sep">›</span><strong>Charts</strong></nav>
+  <section id="toc" class="mb-5"><div class="card shadow-sm accent-yellow"><div class="card-body"><h2 class="h4 mb-3">Table of Contents</h2><div class="row toc-list"><div class="col-md-6"><div class="toc-item"><span class="toc-num">1</span><a href="#about">About the Charts</a></div></div><div class="col-md-6"><div class="toc-item"><span class="toc-num">2</span><a href="#groups">All 79 Chart Groups</a></div></div></div></div></div></section>
+  <section id="about" class="mb-5">
+    <h2 class="section-title">1. About the Charts</h2>
+    <div class="card shadow-sm accent-yellow mb-3"><div class="card-body"><p class="mb-0">Each group puts the stock charts of similar companies on one page, so you can compare their price trends side by side. There are 79 groups and 728 charts in all. Search for a company to find its group. Charts are live TradingView widgets and need an internet connection.</p></div></div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+  <section id="groups" class="mb-5">
+    <h2 class="section-title">2. All 79 Chart Groups</h2>
+    <div class="filter-bar"><input id="cg-q" type="search" placeholder="Search for a company or group…" oninput="wlFilter('cg')" aria-label="Search"><span class="filter-count" id="cg-n">79 shown</span></div><div class="table-responsive"><table class="table table-sm table-bordered align-middle  stack stack-text" id="cg"><thead><tr><th style="width:28%">Group</th><th style="width:8%">Charts</th><th style="width:64%">Companies</th></tr></thead><tbody><tr><td data-label="Group"><a href="charts-G1.html"><strong>Group-1 - Big-8</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">Apple, Microsoft, Amazon, Google, Facebook, Nvidia, Tesla, Berkshire Hathaway</td></tr><tr><td data-label="Group"><a href="charts-G2a.html"><strong>Group-2a - Retail Part-1</strong></a></td><td data-label="Charts">15</td><td data-label="Companies">Walmart, Home Depot, Lowes , Target , PDD (Temu). Alibaba, Costco , BJs, Ulta Beauty , Ross Stores , Williams-Sanoma , Tractor Supply , Dollar Tree , Dollar General , Dicks Sporting</td></tr><tr><td data-label="Group"><a href="charts-G2b.html"><strong>Group-2b - Retail Part-2</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">Kohls , Bath and Body works , Victoria&#x27;s Secret , Capri Holdings , American Eagle , Levi Strauss &amp; Co , TJX , Gap-Old Navy , Louis Vuitton , Designer Brands</td></tr><tr><td data-label="Group"><a href="charts-G2c.html"><strong>Group-2c - Retail Part-3</strong></a></td><td data-label="Charts">12</td><td data-label="Companies">Best Buy , Kroger , Albertsons , Shopify , Overstock , Liquidity Services , Bed Bath and Beyond , Qurate Retail , 1800-Flowers, Instacart (Maplebear), Performance food group</td></tr><tr><td data-label="Group"><a href="charts-G3a.html"><strong>Group-3a - Restaurant - Part-1</strong></a></td><td data-label="Charts">7</td><td data-label="Companies">McDonald&#x27;s , Yum , Starbucks , Krispy Kreme , Dominos , Chipotle , Darden</td></tr><tr><td data-label="Group"><a href="charts-G3b.html"><strong>Group-3b - Restaurant - Part-2</strong></a></td><td data-label="Charts">8</td><td data-label="Companies">Cracker Barrel , Texas Roadhouse , DutchBros , Wendys , Shake Shack , Dine Brands , Doordash , Toast</td></tr><tr><td data-label="Group"><a href="charts-G4.html"><strong>Group-4 - Airlines</strong></a></td><td data-label="Charts">9</td><td data-label="Companies">Delta Airlines , American Airlines , United , Alaska Air , Southwest Airlines , Spirit , JetBlue , Frontier Airlines , Air Lease</td></tr><tr><td data-label="Group"><a href="charts-G5.html"><strong>Group-5 - Hotels</strong></a></td><td data-label="Charts">8</td><td data-label="Companies">Marriott , Host Hotels , Hyatt , Wyndham Hotels , Hilton , Intercontinental Hotels , Choice Hotels , Airbnb</td></tr><tr><td data-label="Group"><a href="charts-G6.html"><strong>Group-6 - Casinos, Cruises and Entertainment</strong></a></td><td data-label="Charts">11</td><td data-label="Companies">Carnival Cruises , Royal Caribbean Cruises , World Wrestling Entertainment - WWE , SeaWorld , SixFlags , LasVegas Sands , MGM Grand , Wynn Resorts , Draft Kings , Penn National Gaming , Boyd Gaming</td></tr><tr><td data-label="Group"><a href="charts-G7a.html"><strong>Group-7a - Media and Entertainment Part-1</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">Disney, Live Nation , Dave &amp; Busters , Netflix , Sony , IHeart Media , Spotify , Dish , Comcast</td></tr><tr><td data-label="Group"><a href="charts-G7b.html"><strong>Group-7b - Media and Entertainment Part-2</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">Paramount , Warner Bros Media , Charter , Fox , Lions Gate , Tegna , Nexstar Media Group , EW Scripps , Gray Television inc , Sinclair Broadcast</td></tr><tr><td data-label="Group"><a href="charts-G7c.html"><strong>Group-7c - Media and Entertainment Part-3</strong></a></td><td data-label="Charts">9</td><td data-label="Companies">Echostar, IAC Interactive , Endeavor Group , Thomson Reuters , New York Times , Roku , IMAX , Cinemark , Sirius XM</td></tr><tr><td data-label="Group"><a href="charts-G8.html"><strong>Group-8 - Travel, Space and Satellite</strong></a></td><td data-label="Charts">7</td><td data-label="Companies">Expedia , Booking Holdings , Trip Advisor , Virgin Galactic , Iridium , Echostar , Maxar</td></tr><tr><td data-label="Group"><a href="charts-G9.html"><strong>Group-9 - Consumer-Household Products</strong></a></td><td data-label="Charts">7</td><td data-label="Companies">P&amp;G , Colgate , Church &amp; Dwight , Clorox , Kimberly Clark , Newell Brands , Estee Lauder</td></tr><tr><td data-label="Group"><a href="charts-G10.html"><strong>Group-10 - Consumer-Beverages</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">Coca Cola , Pepsi , Celcius Holdings , Monster Beverage , Molson Coors , Anheuser-Busch , Boston Beer , Brown-Forman , Constellation Brands , Diageo</td></tr><tr><td data-label="Group"><a href="charts-G11.html"><strong>Group-11 - Consumer-Sports Goods and Toys</strong></a></td><td data-label="Charts">9</td><td data-label="Companies">Nike , Skechers , Under Armour , LuLu , Columbia Sportswear , Peloton , Callaway Golf , Hasbro , Mattel</td></tr><tr><td data-label="Group"><a href="charts-G12a.html"><strong>Group-12a - Consumer-Food and Agri Part-1</strong></a></td><td data-label="Charts">11</td><td data-label="Companies">Kellogg , Hershey , Mondelez , General Mills , Campbell Soup , Conagra , Lamb Weston , Hormel , Tyson Foods , Beyond Meat , JM Smucker</td></tr><tr><td data-label="Group"><a href="charts-G12b.html"><strong>Group-12b - Consumer-Food and Agri Part-2</strong></a></td><td data-label="Charts">11</td><td data-label="Companies">McCormick , Intl Flavors , Sysco , Archer Daniels , CF Industries , FMC Corp , Mosaic , Bunge , Calmine Foods , Fresh Delmonte , Calavo Growers</td></tr><tr><td data-label="Group"><a href="charts-G12c.html"><strong>Group-12c - Consumer-Pets</strong></a></td><td data-label="Charts">3</td><td data-label="Companies">Chewy , Freshpet , Trupanion</td></tr><tr><td data-label="Group"><a href="charts-G12d.html"><strong>Group-12d - Consumer-Apparel</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">Foot Locker, Hanesbrands, Polo Ralph Lauren, PVH, Tapestry, VF Corp, Stich Fix, Crocs, Caleres, Etsy</td></tr><tr><td data-label="Group"><a href="charts-G13.html"><strong>Group-13 - Trucking and Railroads</strong></a></td><td data-label="Charts">9</td><td data-label="Companies">JB Hunt , Old Dominion , Landstar , knight-Swift , Werner , Heartland , CSX , Norfolk Southern , Union Pacific</td></tr><tr><td data-label="Group"><a href="charts-G14.html"><strong>Group-14 - Taxi, Logistics and Courier services</strong></a></td><td data-label="Charts">7</td><td data-label="Companies">Uber , Lyft , Expeditors , CH Robinson , XPO Logistics , UPS , Fedex</td></tr><tr><td data-label="Group"><a href="charts-G15a.html"><strong>Group-15a - Ent Tech-Part-1</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">Salesforce, Adobe, Oracle, SAP, IBM, Kyndryl Holdings, VMware, Ebay, Global Payments, Workday</td></tr><tr><td data-label="Group"><a href="charts-G15b.html"><strong>Group-15b - Ent Tech-Part-2</strong></a></td><td data-label="Charts">8</td><td data-label="Companies">Ansys, Autodesk, Akamai, Verisign, NetApp, Fortinet, Atlassian, Digital Ocean</td></tr><tr><td data-label="Group"><a href="charts-G15c.html"><strong>Group-15c - Ent Tech-Part-3</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">CGI Accenture, Cognizant, Infosys, EPAM, DXC Tech, Gartner, OpenText, Progress Software, HP Enterprises</td></tr><tr><td data-label="Group"><a href="charts-G15d.html"><strong>Group-15d - Ent Tech-Part-4</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">Dropbox, Splunk, Docusign, Hubspot, Servicenow, Snowflake, Informatica, Teradata, Upwork, Jfrog</td></tr><tr><td data-label="Group"><a href="charts-G15e.html"><strong>Group-15e - Ent Tech-Part-5</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">MongoDB, Twilio, Crowd Strike, RogersCommunications, Fastly, Fiverr, Hashicorp, Godaddy, Trade Desk</td></tr><tr><td data-label="Group"><a href="charts-G15f.html"><strong>Group-15f - Ent Tech-Part-6</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">Booz Allen Hamilton, Gitlab, Pagerduty, Sumologic, CDW Corp, Confluent, NCR, Samsara, UI Path, Data dog, Motorola Solutions</td></tr><tr><td data-label="Group"><a href="charts-G16.html"><strong>Group-16 - Telecom</strong></a></td><td data-label="Charts">12</td><td data-label="Companies">Verizon, AT&amp;T, T-Mobile, US Cellular, Telephone and Data systems, American Tower, Ciena, Lumen Tech, Crown Castle, Digital Reality, Equinix, SBA Comm</td></tr><tr><td data-label="Group"><a href="charts-G17.html"><strong>Group-17 - Tech - Social media ,gaming and other</strong></a></td><td data-label="Charts">8</td><td data-label="Companies">Snapchat, Pinterest, Zoom, Ring Central, Roblox, Norton Lifelock, Take two interactive, Electronic Arts</td></tr><tr><td data-label="Group"><a href="charts-G18a.html"><strong>Group-18a - Tech-Semiconductors Part-1</strong></a></td><td data-label="Charts">8</td><td data-label="Companies">Arm Holdings, Intel, AMD, Taiwan Semi, Broadcom, Qualcomm, Applied Materials, KLA-Tencor,</td></tr><tr><td data-label="Group"><a href="charts-G18b.html"><strong>Group-18b - Tech-Semiconductors Part-2</strong></a></td><td data-label="Charts">9</td><td data-label="Companies">LAM Research, NXP Semiconductor, Analog Devices, Microchip, Micron, Skyworks, Texas Instruments, ASML</td></tr><tr><td data-label="Group"><a href="charts-G19.html"><strong>Group-19 - Tech-Networking</strong></a></td><td data-label="Charts">5</td><td data-label="Companies">Cisco, Juniper, F5, Arista, Palo Alto Networks,</td></tr><tr><td data-label="Group"><a href="charts-G20a.html"><strong>Group-20a - Tech-Hardware and Misc Part-1</strong></a></td><td data-label="Charts">9</td><td data-label="Companies">HPQ, Xerox, Western Digital, Seagate Tech, Amphenol, IPG Photonics, Agilent Tech, Bruker, Ametek</td></tr><tr><td data-label="Group"><a href="charts-G20b.html"><strong>Group-20b - Tech-Hardware and Misc Part-2</strong></a></td><td data-label="Charts">9</td><td data-label="Companies">Arrow Electronics, Vishay Intertechnology, Vishay Precision, Dell, Logitech, TD Synnex, Clearfield, IQvia, Sanmina</td></tr><tr><td data-label="Group"><a href="charts-G21a.html"><strong>Group-21a - Auto Mfg Part-1</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">GM, Ford, Toyota, Honda, Stellantis, Volkswagen, BYD, Mercedez, Porsche, BMW,</td></tr><tr><td data-label="Group"><a href="charts-G21b.html"><strong>Group-21b - Auto Mfg Part-2</strong></a></td><td data-label="Charts">5</td><td data-label="Companies">Ferrari, Harley Davidson, Brunswick, Polaris, Paccar</td></tr><tr><td data-label="Group"><a href="charts-G22.html"><strong>Group-22 - Car dealerships and Auto parts</strong></a></td><td data-label="Charts">9</td><td data-label="Companies">Carmax, Carvana, Cars.com, Autozone, Advance Auto, Genuine Parts, O&#x27;Rely Auto, Carparts, LKQ</td></tr><tr><td data-label="Group"><a href="charts-G23a.html"><strong>Group-23a - Auto parts mfg Part-1</strong></a></td><td data-label="Charts">8</td><td data-label="Companies">Magna International, Allison Transmission, American Axle, Aptiv, Autoliv, Borgwarner, Dana, Douglas Dynamics</td></tr><tr><td data-label="Group"><a href="charts-G23b.html"><strong>Group-23b - Auto parts mfg Part-2</strong></a></td><td data-label="Charts">6</td><td data-label="Companies">Garrett Motion, Gentex, Gentherm, Lear, Superior Ind, Visteon</td></tr><tr><td data-label="Group"><a href="charts-G24.html"><strong>Group-24 - Tyres and EV</strong></a></td><td data-label="Charts">4</td><td data-label="Companies">Goodyear, Blink Charging, Chargepoint, Evgo</td></tr><tr><td data-label="Group"><a href="charts-G25.html"><strong>Group-25 - Aerospace and Defense</strong></a></td><td data-label="Charts">14</td><td data-label="Companies">Boeing, Airbus, Bombardier, Arconic, Joby Aviation, General Dynamics, BAE Systems, Viasat, Lockheed Martin, L3 Harris, Northrop Grumman, Raytheon, Textron, Transdigm</td></tr><tr><td data-label="Group"><a href="charts-G26a.html"><strong>Group-26a - Industrial Part-1</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">Otis, Carrier, GE, Deere, Caterpillar, Agco, Roper Industries, Ametek, Eaton, Emerson Electric</td></tr><tr><td data-label="Group"><a href="charts-G26b.html"><strong>Group-26b - Industrial Part-2</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">Rockwell Automation, Whirlpool, 3M, Honeywell, Cummins, Dover, Flowserve, Grainger, Illinois Tool Works, Ingressol Rand</td></tr><tr><td data-label="Group"><a href="charts-G26c.html"><strong>Group-26c - Industrial Part-3</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">Westrock, Vontier, Trane, Parker-Hannifin, Generac Holdings, Pentair, Snap-on, Stanley Black and Decker, Xylem, Ball</td></tr><tr><td data-label="Group"><a href="charts-G26d.html"><strong>Group-26d - Industrial Part-4</strong></a></td><td data-label="Charts">8</td><td data-label="Companies">Avery Dennison, International Paper, Packaging corp of America, Sylvamo, Sealed Air, Rogers Corp, Timken</td></tr><tr><td data-label="Group"><a href="charts-G27.html"><strong>Group-27 - Real Estate and Homefurnishings</strong></a></td><td data-label="Charts">11</td><td data-label="Companies">DR Horton, Pulte, Lennar, NVR, Madison Square Garden, TexasPacland, Zillow, American Homes, Mohawk Industries, Leggett, Ethan Allen</td></tr><tr><td data-label="Group"><a href="charts-G28.html"><strong>Group-28 - Real Estate REIT</strong></a></td><td data-label="Charts">7</td><td data-label="Companies">Apt Inv, Avalon Bay, Equity Residential, Essex Property, Mid America Apartments, UDR inc, Realty inc</td></tr><tr><td data-label="Group"><a href="charts-G29.html"><strong>Group-29 - Paints and Home products</strong></a></td><td data-label="Charts">13</td><td data-label="Companies">Sherwin Williams, PPG Industries, Johnson Controls, AO Smith, ADT, Masco, Fortune Brands, Fastenel, Pool, Wayerhaeuser, Restoration Hardware, Floor and Decor, Lumber Liquidator</td></tr><tr><td data-label="Group"><a href="charts-G30.html"><strong>Group-30 - Title Insurance</strong></a></td><td data-label="Charts">5</td><td data-label="Companies">Fidelity National Financial, First American, Old Republic, Stewart Information</td></tr><tr><td data-label="Group"><a href="charts-G31a.html"><strong>Group-31a - Energy- Oil &amp; Gas Part-1</strong></a></td><td data-label="Charts">9</td><td data-label="Companies">Exxon, Cheveron, Conoco Phillips, Apache, Ovintiv, Conterra, Devon, EOG, Marathon Oil, Marathon Petroleum</td></tr><tr><td data-label="Group"><a href="charts-G31b.html"><strong>Group-31b - Energy- Oil &amp; Gas Part-2</strong></a></td><td data-label="Charts">8</td><td data-label="Companies">CVR Energy, Occidental, Pioneer, Valero, Hess, HF Sinclair, Phillips 66, Cheniere Energy</td></tr><tr><td data-label="Group"><a href="charts-G32.html"><strong>Group-32 - Energy- Pipelines</strong></a></td><td data-label="Charts">4</td><td data-label="Companies">Kinder Morgan, Oneok, Williams, Energy Transfer</td></tr><tr><td data-label="Group"><a href="charts-G33.html"><strong>Group-33 - Energy services</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">Baker Hughes, Halliburton, National Oilwell, Schlumberger, Technip, Helmerich Payne, Murphy Oil, MurphyUSA, New Fortress Energy, ChampionX</td></tr><tr><td data-label="Group"><a href="charts-G34.html"><strong>Group-34 - Health Insurance and Drug stores</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">United Health, Elevance (formerly Anthem), Cigna, Humana, Centene, Molina, CVS (also owns Aetna), Walgreens, Cencora (former Amerisource Bergen), GoodRX</td></tr><tr><td data-label="Group"><a href="charts-G35a.html"><strong>Group-35a - Pharma mfg Part-1</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">Bristol Myers, Cardinal Health, McKesson, Waters, Tenet Healthcare, Abbott, Agilent, Baxter, Beckton Dickinson, Boston Scientific</td></tr><tr><td data-label="Group"><a href="charts-G35b.html"><strong>Group-35b - Pharma mfg Part-2</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">Danaher, Edward Life, Hologic, Idexx Lab, Intutive Surgical, Johnson and Johnson, Kenvue (J and J spinoff), Medtronic, Perkin Elmer(Revvity), Resmed</td></tr><tr><td data-label="Group"><a href="charts-G35c.html"><strong>Group-35c - Pharma mfg Part-3</strong></a></td><td data-label="Charts">8</td><td data-label="Companies">Stryker, Teleflex, Thermo Fisher, Align Tech, Dentsupply, The Cooper cos, Mettler Toledo, Illumina</td></tr><tr><td data-label="Group"><a href="charts-G36.html"><strong>Group-36 - Healthcare services</strong></a></td><td data-label="Charts">9</td><td data-label="Companies">Labcorp, Quest Diag, HCA inc, Healthpeak prop, Ventas, Welltower, DaVita, Universal Health Services inc, Hims and Hers</td></tr><tr><td data-label="Group"><a href="charts-G37a.html"><strong>Group-37a Banks Part-1</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">JPMorgan Chase Co. , Bank of America Corp , Wells Fargo Co , Citigroup Inc , U.S. Bancorp , PNC Financial Services Group Inc , Truist Financial Corp , Bank of New York Mellon Corp , Capital One Financial Corp. , State Street Corp</td></tr><tr><td data-label="Group"><a href="charts-G37b.html"><strong>Group-37b Banks Part-2</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">M T Bank Corp. , Northern Trust Corporation , Regions Financial Corp , Huntington Bancshares Incorporated , Fifth Third Bancorp , Citizens Financial Group Inc , KeyCorp , First Horizon Corp (Tennessee) , Commerce Bancshares, Inc. , Ally Financial Inc</td></tr><tr><td data-label="Group"><a href="charts-G38a.html"><strong>Group-38a - Insurance Part-1</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">Chubb, Travellers, Allstate, Progressive, AIG, Hartford Insurance, Arch Capital, MGIC, Radian Group, WR Berkley</td></tr><tr><td data-label="Group"><a href="charts-G38b.html"><strong>Group-38b - Insurance Part-2</strong></a></td><td data-label="Charts">11</td><td data-label="Companies">Sirius Point, Selective Insurance, Torchmark, Lincoln National, Cincinnati Financial, Loews, Everest Re, Metlife, Prudential, Unum, Aflac</td></tr><tr><td data-label="Group"><a href="charts-G38c.html"><strong>Group-38c - Insurance Part-3</strong></a></td><td data-label="Charts">7</td><td data-label="Companies">Aon, Arthur J Gallagher, Marsh and McMellan, Goosehead Insurance, Guidewire, Lemonade, Verisk analytics</td></tr><tr><td data-label="Group"><a href="charts-G39.html"><strong>Group-39 - Credit Cards</strong></a></td><td data-label="Charts">9</td><td data-label="Companies">Visa, American Express, Discover, Mastercard, Synchrony Financial, Capital one, Ally Financial, Ameriprise, Bread Financial</td></tr><tr><td data-label="Group"><a href="charts-G40a.html"><strong>Group-40a - Financial services Part-1</strong></a></td><td data-label="Charts">9</td><td data-label="Companies">Principal Financial, Voya Financial, Broadridge Financial, Paypal, Square, Fiserv, Factset, Intuit, HR Block</td></tr><tr><td data-label="Group"><a href="charts-G40b.html"><strong>Group-40b - Financial services Part-2</strong></a></td><td data-label="Charts">14</td><td data-label="Companies">ADP, Paychex, Global Payments, Evercore, Goldman Sachs, Morgan Stanley, Bank of NY Mellon, Charles Schwab, Affiliated Managers, Blackrock, Blackstone, Carlyle, KKR, Apollo Group</td></tr><tr><td data-label="Group"><a href="charts-G40c.html"><strong>Group-40c - Financial services Part-3</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">Raymond James, Janus Henderson, Allianz, Franklin Resources, Invesco, Northern Trust, State Street, T. Rowe Price, Jeffries, Interactive group</td></tr><tr><td data-label="Group"><a href="charts-G40d.html"><strong>Group-40d - Financial services Part-4</strong></a></td><td data-label="Charts">9</td><td data-label="Companies">Tradeweb, CBOE Global markets, CME Group, Intercontinental Exchange, London Stock Exchange, MSCI, Nasdaq, SP Global, Relix Group</td></tr><tr><td data-label="Group"><a href="charts-G40e.html"><strong>Group-40e - Financial services Part-5</strong></a></td><td data-label="Charts">14</td><td data-label="Companies">Equifax, Transunion, Moodys, Fair Isaac, Morningstar, Chegg, SSC Tech, Rocket, Upstart, Loan Depot, Sofi Tech, Gamco, Associated Capital, Fidelity National Information,</td></tr><tr><td data-label="Group"><a href="charts-G41a.html"><strong>Group-41a - Utilities Part-1</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">AES, NRG, Ameren, Centerpoint Energy, CMS Energy, DTE Energy, Eversource, Exelon Corp, Nextera Energy, Nicource</td></tr><tr><td data-label="Group"><a href="charts-G41b.html"><strong>Group-41b - Utilities Part-2</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">Pinnacle West Capital, Sempra Energy, Xcel Energy, American Water works, Alliant Energy Corp, AMerican Electric Power, Consolidated Edison, Dominion Energy, Duke Energy, Edison International</td></tr><tr><td data-label="Group"><a href="charts-G41c.html"><strong>Group-41c - Utilities Part-3</strong></a></td><td data-label="Charts">7</td><td data-label="Companies">Entergy, FirstEnergy, PPL Corp, Public Service Enterprise Group, Southern Co, WEC Energy, Southwest Gas</td></tr><tr><td data-label="Group"><a href="charts-G42.html"><strong>Group-42 - Steel</strong></a></td><td data-label="Charts">7</td><td data-label="Companies">Arcelor Mittal, Nucor, US Steel, Commercial Metals, Steel Dynamics, Allegheney, Cleveland Cliffs</td></tr><tr><td data-label="Group"><a href="charts-G43.html"><strong>Group-43 - Mining</strong></a></td><td data-label="Charts">12</td><td data-label="Companies">Rio Tinto, BHP, Newmont, Southern Copper, Freeport-McMoran, Royal Gold, Alcoa, Peabody, Lithium Americas, Livent, Sociedad Quimica, Piedont Lithium</td></tr><tr><td data-label="Group"><a href="charts-G44.html"><strong>Group-44 - Chemicals</strong></a></td><td data-label="Charts">9</td><td data-label="Companies">Mosaic, DowDupont, Eastman Chemicals, Albermale, Celanese, Ecolab, Lyondell Bessel, Air Products, Koppers Holdings</td></tr><tr><td data-label="Group"><a href="charts-G45.html"><strong>Group-45 - Construction and Storage</strong></a></td><td data-label="Charts">8</td><td data-label="Companies">Fluor, Jacobs Engineering, Quanta Services, Martin Marietta, Vulcan Materials, Public Storage, Extra Space Storage, Cubesmart</td></tr><tr><td data-label="Group"><a href="charts-G46a.html"><strong>Group-46a - Misc - Part-1</strong></a></td><td data-label="Charts">13</td><td data-label="Companies">Waste management, Stericycle, Iron Mountain, Prologis, Interpublic Group, Clean Harbour, Omnicom Group, Lamar advertising, Cintas corp, Copart inc, Republic Services, Rollins, Robert Half Intl</td></tr><tr><td data-label="Group"><a href="charts-G46b.html"><strong>Group-46b - Misc - Part-2</strong></a></td><td data-label="Charts">10</td><td data-label="Companies">CBRE Group, United Rentals, Crance co, First Solar, Gamestop, Angi Homeservices, Icahn Ent, Planet Fitness, Zip recruiter, Biglari Holdings</td></tr></tbody></table></div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">Stock Investment Playbook — Watchlist. Links open company filings on SEC EDGAR and quotes on Google. Research aid only, not investment advice.</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function wlFilter(tid){
+  var t=document.getElementById(tid); if(!t) return;
+  var q=(document.getElementById(tid+'-q')||{}).value||''; q=q.toLowerCase().trim();
+  var sel=document.getElementById(tid+'-ind'); var ind=sel?sel.value:'';
+  var n=0; [].forEach.call(t.tBodies[0].rows,function(r){
+    var ok=(!q||r.innerText.toLowerCase().indexOf(q)>-1)&&(!ind||r.getAttribute('data-ind')===ind);
+    r.style.display=ok?'':'none'; if(ok) n++; });
+  var c=document.getElementById(tid+'-n'); if(c) c.textContent=n+' shown';
+}
+</script>
+</body>
+</html>
