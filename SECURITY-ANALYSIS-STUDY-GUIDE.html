@@ -50,12 +50,12 @@
     color:#fff;
   }
   .hero code{ color:#fff; background:rgba(255,255,255,.15); }
-  .accent-blue{ border-left:5px solid var(--biz-blue); }
-  .accent-green{ border-left:5px solid var(--biz-green); }
-  .accent-red{ border-left:5px solid var(--biz-red); }
-  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
-  .accent-purple{ border-left:5px solid var(--biz-purple); }
-  .accent-orange{ border-left:5px solid var(--biz-orange); }
+  .accent-blue{ border:1px solid #cfd8e3; }
+  .accent-green{ border:1px solid #cfd8e3; }
+  .accent-red{ border:1px solid #cfd8e3; }
+  .accent-yellow{ border:1px solid #cfd8e3; }
+  .accent-purple{ border:1px solid #cfd8e3; }
+  .accent-orange{ border:1px solid #cfd8e3; }
 
   .section-title{
     display:inline-flex; align-items:center; gap:.6rem;
@@ -166,8 +166,8 @@
 
 
   /* ---------- Study-guide Q&A ---------- */
-  .qa { border:1px solid #dbe3ee; border-left:4px solid #0d6efd; border-radius:8px; background:#fff; margin-bottom:.6rem; }
-  .qa.is-ref { border-left-color:#f0ad00; }
+  .qa { border:1px solid #cfd8e3; border-radius:6px; background:#fff; margin-bottom:.6rem; }
+  .qa.is-ref > summary { background:#fff8e1; }
   .qa > summary { cursor:pointer; list-style:none; padding:.65rem .9rem; font-weight:600; color:#04264d; display:flex; gap:.6rem; align-items:flex-start; }
   .qa > summary::-webkit-details-marker { display:none; }
   .qa > summary::after { content:"＋"; margin-left:auto; color:#0d6efd; font-weight:700; }
@@ -221,7 +221,7 @@
       <li>Read a chapter of the book.</li>
       <li>Try to answer its questions here <strong>before</strong> opening the answers.</li>
       <li>Click a question to reveal the answer, or use <em>Show all answers</em> to review a whole part.</li>
-      <li>For a <span class="legend-dot" style="background:#f0ad00"></span>yellow-edged question, the answer is best read in the original. Go to the page reference given, in the <strong>1940 second edition</strong> (Kindle edition).</li>
+      <li>For a question with a <span class="legend-dot" style="background:#fff8e1;border:1px solid #f5d77a"></span>pale-yellow heading, the answer is best read in the original. Go to the page reference given, in the <strong>1940 second edition</strong> (Kindle edition).</li>
     </ol>
     <p class="small text-muted mb-0">196 questions are answered here in plain English. 36 point to the book's own text, because the authors explain them best or the answer depends on financial tables in the original.</p>
   </div></div></div>
