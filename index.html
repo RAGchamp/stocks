@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Investment Playbook — Articles</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-dark:#084298;
+    --nav-blue:#04264d;
+    --nav-yellow:#ffd60a;
+    --biz-yellow:#ffc107;
+    --pink-bg:#ffe0ec;
+    --pink-border:#e83e8c;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav: deep blue background, yellow font */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{
+    display:inline-flex; align-items:center;
+    font-weight:700; font-size:2.2rem; letter-spacing:.03em;
+    color:var(--nav-yellow); text-decoration:none;
+  }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.15rem; padding:.75rem 1rem; }
+  }
+
+  /* Article overview: pink box */
+  .article-box{
+    background:var(--pink-bg);
+    border:1px solid var(--pink-border);
+    border-radius:.5rem;
+    padding:1.1rem 1.35rem;
+    margin-bottom:1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.08);
+  }
+  .article-meta{
+    font-size:.85rem; font-weight:700; letter-spacing:.05em;
+    color:#8a1a4f; margin-bottom:.35rem;
+  }
+  .article-title{
+    font-weight:700; font-size:1.25rem; color:var(--nav-blue);
+    text-decoration:none;
+  }
+  .article-title:hover{ text-decoration:underline; color:var(--biz-blue-dark); }
+  .article-summary{ margin:.6rem 0 .5rem; color:#212529; }
+  .read-more{ font-weight:700; font-size:.9rem; text-decoration:none; color:var(--pink-border); }
+  .read-more:hover{ text-decoration:underline; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <a class="brand" href="index.html"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></a>
+  <div class="tagline">Stock Investment Playbook</div>
+</div>
+
+<main class="container my-5">
+
+  <section id="articles">
+
+    <!--
+      HOW TO PUBLISH A NEW ARTICLE
+      Add a new <article> block directly BELOW this comment, ABOVE the previous newest one,
+      so the list always reads newest first (e.g. ARTICLE#5, then #4, #3, #2, #1).
+      Keep the summary to about 500 characters.
+    -->
+
+    <!-- ARTICLE#5 -->
+    <article class="article-box">
+      <div class="article-meta">ARTICLE#5 &middot; December 6, 2026</div>
+      <a class="article-title" href="BRK-INVESTMENTS.html" target="_blank" rel="noopener">Berkshire Hathaway's Stock Investments: The Q3-2026 13F</a>
+      <p class="article-summary">All 27 of Berkshire's US-listed stock holdings ($304.2B) from its latest 13F, for the quarter ended 30 September 2026. It shows what changed in the quarter, the mix by industry, and the quarter-by-quarter history of every position since end-2023: Apple cut by three-quarters, Bank of America sold down, Alphabet built into the #3 holding, the 2026 clear-out under Greg Abel, and the 28 stocks sold out along the way.</p>
+      <a class="read-more" href="BRK-INVESTMENTS.html" target="_blank" rel="noopener">Read the article &rarr;</a>
+    </article>
+
+    <!-- ARTICLE#4 -->
+    <article class="article-box">
+      <div class="article-meta">ARTICLE#4 &middot; December 6, 2026</div>
+      <a class="article-title" href="SECURITY-ANALYSIS-STUDY-GUIDE.html" target="_blank" rel="noopener">Security Analysis Study Guide: 232 Questions on Graham &amp; Dodd</a>
+      <p class="article-summary">A chapter-by-chapter quiz on Benjamin Graham and David Dodd's <em>Security Analysis</em> (1940 edition): 7 parts, 52 chapters and 232 questions with answers you reveal one at a time. It includes a cheat sheet of the book's key standards and formulas (earnings coverage, railroad tests, conversion parity, the 20× P/E ceiling, book and liquidating value) and an index of page references for the questions best read in the authors' own words.</p>
+      <a class="read-more" href="SECURITY-ANALYSIS-STUDY-GUIDE.html" target="_blank" rel="noopener">Read the article &rarr;</a>
+    </article>
+
+    <!-- ARTICLE#3 -->
+    <article class="article-box">
+      <div class="article-meta">ARTICLE#3 &middot; December 6, 2026</div>
+      <a class="article-title" href="MARKETS-2027-2029.html" target="_blank" rel="noopener">Markets 2027–2029: Bull Case vs. Bear Case for the USA and India</a>
+      <p class="article-summary">Where could the Dow, S&amp;P 500, NASDAQ, Sensex and Nifty be at the end of 2029? Starting from December 2026's oil shock, rate hikes and AI boom, it sets out bull, base and bear cases for each market, with end-2029 index levels, year-by-year paths, macro assumptions, sector winners and losers, the rupee's effect for dollar investors, historical analogues, a 2027–2029 events calendar and a dashboard of signposts to watch.</p>
+      <a class="read-more" href="MARKETS-2027-2029.html" target="_blank" rel="noopener">Read the article &rarr;</a>
+    </article>
+
+    <!-- ARTICLE#2 -->
+    <article class="article-box">
+      <div class="article-meta">ARTICLE#2 &middot; December 6, 2026</div>
+      <a class="article-title" href="MARKETS-1996-2026.html" target="_blank" rel="noopener">Markets 1996–2026: Thirty Years of US and Indian Stocks in Seven Eras</a>
+      <p class="article-summary">Every year-end close and annual return for the Dow, S&amp;P 500, NASDAQ, BSE Sensex and Nifty 50 from 1996 to 2026, then seven eras explained: the dot-com boom and bust, India's 2003–07 boom, the global financial crisis, QE and taper tantrums, tax cuts and trade wars, and the pandemic, inflation and AI years. Each era compares the two markets and the macro forces behind them, ending with a period scorecard and five lessons from three decades.</p>
+      <a class="read-more" href="MARKETS-1996-2026.html" target="_blank" rel="noopener">Read the article &rarr;</a>
+    </article>
+
+    <!-- ARTICLE#1 -->
+    <article class="article-box">
+      <div class="article-meta">ARTICLE#1 &middot; December 6, 2026</div>
+      <a class="article-title" href="BUFFETT-YEARS-ANALYSIS.html" target="_blank" rel="noopener">The Buffett Years, 1956–2026: Seventy Years of the US Stock Market</a>
+      <p class="article-summary">What happened to $1,000 given to Warren Buffett in 1957? It follows one investor through the Buffett Partnerships (24.6% a year after fees, with no down year) and then Berkshire Hathaway, growing to about $354 million by 2026 against about $1.15 million in the S&amp;P 500. Along the way it covers six US market eras and their macro drivers, Berkshire's milestones, a year-by-year table, decade scorecards, 10-year rolling returns and the lessons of seven decades.</p>
+      <a class="read-more" href="BUFFETT-YEARS-ANALYSIS.html" target="_blank" rel="noopener">Read the article &rarr;</a>
+    </article>
+
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — research notes for education only, not investment advice.
+  </div>
+</footer>
+
+</body>
+</html>
