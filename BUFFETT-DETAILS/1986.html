@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1986 — How Buffett Did It</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#e35205;
+    --nav-blue:#04264d;
+    --nav-yellow:#ffd166;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:#04264d;
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #4a0a0a 0%, #c8340f 55%, #7a1305 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border:1px solid #cfd8e3; }
+  .accent-green{ border:1px solid #cfd8e3; }
+  .accent-red{ border:1px solid #cfd8e3; }
+  .accent-yellow{ border:1px solid #cfd8e3; }
+  .accent-purple{ border:1px solid #cfd8e3; }
+  .accent-orange{ border:1px solid #cfd8e3; }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:var(--nav-blue); color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+
+  /* Market tables */
+  table.mkt-table td.pos{ color:#146c43; font-weight:600; }
+  table.mkt-table td.neg{ color:#b02a37; font-weight:600; }
+  main table.mkt-table tbody tr.period-row > *{ color:#084298; font-weight:700; font-size:.9rem; }
+  table.mkt-table .period-cagr{ font-weight:600; color:#0d6efd; font-size:.8rem; }
+  main table.mkt-table tbody tr.cum-row > *{ background:#fff8e1 !important; font-size:.8rem; }
+  table.mkt-table .ytd{ font-size:.7rem; background:var(--biz-yellow); color:#212529; border-radius:.25rem; padding:0 .3rem; font-weight:700; }
+  table.mkt-table a{ text-decoration:none; color:#212529; }
+  .card-title{ font-weight:700; }
+
+  /* ---------- Responsive tables ---------- */
+  main .table-responsive{ overflow-x:visible; }
+  main table.table{ font-size:.85rem; width:100%; }
+  main table.table th{ white-space:normal !important; vertical-align:bottom; line-height:1.15; }
+  main table.mkt-table th, main table.mkt-table td{ padding:.3rem .45rem; }
+  .th-sub{ display:block; font-weight:500; font-size:.7rem; color:#5a4a00; }
+  .rolling-box{ max-height:640px; overflow-y:auto !important; }
+  .rolling-box thead th{ position:sticky; top:0; z-index:2; }
+  @media (max-width:1199.98px){ main table.table{ font-size:.8rem; } }
+  @media (max-width:991.98px){ .col-hide-md{ display:none; } }
+  @media (max-width:767.98px){
+    main table.table.stack thead{ display:none; }
+    main table.table.stack, main table.table.stack tbody, main table.table.stack tr, main table.table.stack td{ display:block; width:100%; }
+    main table.table.stack tr{ margin-bottom:.6rem; border:1px solid #c9d6ea; border-radius:.4rem; overflow:hidden; }
+    main table.table.stack td{ border:none; border-bottom:1px solid #dfe7f3; white-space:normal; }
+    main table.stack-num td{ text-align:right; position:relative; padding-left:50% !important; }
+    main table.stack-num td::before{ content:attr(data-label); position:absolute; left:.6rem; width:45%; text-align:left; font-weight:600; color:#084298; }
+    main table.stack-text td::before{ content:attr(data-label); display:block; font-weight:700; color:#084298; font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; }
+    main table.stack-num tr.period-row td, main table.stack-num td[colspan]{ text-align:left; padding-left:.6rem !important; }
+    main table.stack-num tr.period-row td::before, main table.stack-num td[colspan]::before{ content:none; }
+    .rolling-box{ max-height:none; }
+    .code-window pre{ white-space:pre-wrap; word-break:break-word; }
+    .code-window code, .code-window code *{ font-size:.72rem; }
+    .section-title{ font-size:1.2rem; display:flex; }
+    .hero h1{ font-size:1.5rem; }
+    .hero .lead{ font-size:1rem; }
+    .hero .badge{ white-space:normal; text-align:left; }
+  }
+
+
+  .st-table td{ font-variant-numeric: tabular-nums; }
+  .st-table tr.st-h td{ background:#eef3fb; color:#04264d; }
+  .st-table tr.st-tot td{ font-weight:700; border-top:2px solid #9fb3cf; }
+  .st-table tr.st-sub td{ font-weight:600; border-top:1px solid #9fb3cf; }
+  .yr-nav a{ min-width:6rem; }
+  .kpi{ border:1px solid #cfd8e3; border-radius:.5rem; background:#fff; padding:.8rem 1rem; height:100%; }
+  .kpi .v{ font-size:1.35rem; font-weight:700; color:#04264d; }
+  .kpi .l{ font-size:.8rem; color:#5b6b80; }
+  @media (max-width:767.98px){ main table.stack-num tr.st-h td{ background:#eef3fb; } }
+
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <a class="brand" href="../index.html"><img class="brand-logo" src="../logo.svg" alt="RAG Champ"></a>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<header class="hero py-5">
+  <div class="container"><div class="row align-items-center"><div class="col-lg-9">
+    <span class="badge rounded-pill bg-warning text-dark mb-3">How Buffett Did It · 1986 · Berkshire Hathaway</span>
+    <h1 class="display-6 fw-bold">1986: Berkshire Hathaway</h1>
+    <p class="lead mb-0">Berkshire Hathaway's balance sheet, earnings statement and cash-flow statement as printed in its report.</p>
+  </div></div></div>
+</header>
+
+<main class="container my-5">
+<nav class="small mb-3"><a href="../index.html">Home</a> › <a href="../BUFFETT-HOW-HE-DID-IT.html">How Buffett Did It</a> › <strong>1986</strong></nav><div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 yr-nav"><a class="btn btn-sm btn-outline-primary" href="1985.html">← 1985</a><a class="btn btn-sm btn-primary" href="../BUFFETT-HOW-HE-DID-IT.html">All years</a><a class="btn btn-sm btn-outline-primary" href="1987.html">1987 →</a></div>
+  <section id="berkshire" class="mb-5">
+    <h2 class="section-title">Berkshire Hathaway — Financial statements, 1986</h2>
+    <div class="row g-3 mb-4"><div class="col-6 col-lg-3"><div class="kpi"><div class="v">$4.4B</div><div class="l">Total assets</div></div></div><div class="col-6 col-lg-3"><div class="kpi"><div class="v">$2.4B</div><div class="l">Shareholders' equity</div></div></div><div class="col-6 col-lg-3"><div class="kpi"><div class="v">$282.4M</div><div class="l">Net earnings</div></div></div></div><h5 class='mt-4 mb-2'>Consolidated Balance Sheets</h5><p class='small text-muted mb-1'>Amounts in thousands · source page(s) 25 (printed page 27)</p><div class='table-responsive'><table class='table table-sm table-bordered align-middle mkt-table st-table'><thead><tr><th>Item</th><th class='text-end'>Dec 31, 1986</th><th class='text-end'>Dec 28, 1985</th></tr></thead><tbody><tr class='period-row st-h'><td colspan='3'><strong>Assets</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Cash and temporary cash investments</td><td class='text-end'>292,473</td><td class='text-end'>1,017,667</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Investments, other than investments in affiliates:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Obligations with fixed maturities, principally bonds — at cost (market value: Dec. 31, 1986 — $1,274,342; Dec. 28, 1985 — $543,101)</td><td class='text-end'>1,124,389</td><td class='text-end'>475,216</td></tr><tr class=''><td style='padding-left:2.25rem'>Marketable equity securities (Notes 3, 4 and 5)</td><td class='text-end'>1,871,933</td><td class='text-end'>1,183,476</td></tr><tr class=''><td style='padding-left:1.35rem'>Accounts receivable from customers, agents and others (Note 6)</td><td class='text-end'>434,703</td><td class='text-end'>156,362</td></tr><tr class=''><td style='padding-left:1.35rem'>Inventories (Note 7)</td><td class='text-end'>159,660</td><td class='text-end'>37,386</td></tr><tr class=''><td style='padding-left:1.35rem'>Properties and equipment (Note 8)</td><td class='text-end'>212,211</td><td class='text-end'>69,369</td></tr><tr class=''><td style='padding-left:1.35rem'>Deferred insurance premium acquisition costs</td><td class='text-end'>79,146</td><td class='text-end'>51,368</td></tr><tr class=''><td style='padding-left:1.35rem'>Goodwill of acquired businesses</td><td class='text-end'>126,957</td><td class='text-end'>75,169</td></tr><tr class=''><td style='padding-left:1.35rem'>Other assets (Notes 9 and 10)</td><td class='text-end'>140,183</td><td class='text-end'>114,705</td></tr><tr class='st-tot'><td>Total assets</td><td class='text-end'>4,441,655</td><td class='text-end'>3,180,718</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Liabilities and Stockholders' Equity</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Losses and loss adjustment expenses</td><td class='text-end'>860,228</td><td class='text-end'>411,305</td></tr><tr class=''><td style='padding-left:1.35rem'>Unearned premiums</td><td class='text-end'>414,986</td><td class='text-end'>229,440</td></tr><tr class=''><td style='padding-left:1.35rem'>Accounts payable, accruals and other liabilities</td><td class='text-end'>236,157</td><td class='text-end'>120,823</td></tr><tr class=''><td style='padding-left:1.35rem'>Income taxes, principally deferred (Note 11)</td><td class='text-end'>414,275</td><td class='text-end'>381,581</td></tr><tr class=''><td style='padding-left:1.35rem'>Term debt and other borrowings (Note 12)</td><td class='text-end'>94,923</td><td class='text-end'>117,879</td></tr><tr class='st-tot'><td style='padding-left:1.35rem'>Total liabilities</td><td class='text-end'>2,020,569</td><td class='text-end'>1,261,028</td></tr><tr class=''><td style='padding-left:1.35rem'>Minority shareholders' interests</td><td class='text-end'>43,289</td><td class='text-end'>34,360</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Stockholders' equity (Notes 13 and 14):</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Common stock of $5 par value. Authorized 1,500,000 shares; issued 1,375,183 shares, including shares held in treasury</td><td class='text-end'>6,876</td><td class='text-end'>6,876</td></tr><tr class=''><td style='padding-left:1.35rem'>Capital in excess of par value</td><td class='text-end'>157,377</td><td class='text-end'>157,377</td></tr><tr class=''><td style='padding-left:1.35rem'>Unrealized appreciation of marketable equity securities, net</td><td class='text-end'>874,813</td><td class='text-end'>664,707</td></tr><tr class=''><td style='padding-left:1.35rem'>Retained earnings</td><td class='text-end'>1,379,669</td><td class='text-end'>1,097,308</td></tr><tr class='st-sub'><td></td><td class='text-end'>2,418,735</td><td class='text-end'>1,926,268</td></tr><tr class=''><td style='padding-left:1.35rem'>Less common stock in treasury, at cost (228,274 shares)</td><td class='text-end'>40,938</td><td class='text-end'>40,938</td></tr><tr class='st-tot'><td style='padding-left:2.25rem'>Total stockholders' equity</td><td class='text-end'>2,377,797</td><td class='text-end'>1,885,330</td></tr><tr class='st-tot'><td>Total liabilities and stockholders' equity</td><td class='text-end'>4,441,655</td><td class='text-end'>3,180,718</td></tr></tbody></table></div><ul class='small text-muted'><li>Scott Fetzer (bought January 1986) and Fechheimer are consolidated from 1986. The 1985 column is condensed in this report (Mutual Savings, Scott &amp; Fetzer advance and trading-stamp liability are folded into other lines). Marketable equity securities (1,871,933) and accounts receivable (434,703) are blurred in this scan; the figures are taken from the clearer comparative column of the 1987 report.</li></ul><h5 class='mt-4 mb-2'>Consolidated Statements of Earnings</h5><p class='small text-muted mb-1'>Amounts in thousands · source page(s) 26 (printed page 28)</p><div class='table-responsive'><table class='table table-sm table-bordered align-middle mkt-table st-table'><thead><tr><th>Item</th><th class='text-end'>1986</th><th class='text-end'>1985</th><th class='text-end'>1984</th></tr></thead><tbody><tr class='period-row st-h'><td colspan='4'><strong>Income items:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Sales and service revenues</td><td class='text-end'>1,225,290</td><td class='text-end'>508,764</td><td class='text-end'>500,219</td></tr><tr class=''><td style='padding-left:1.35rem'>Insurance premiums earned</td><td class='text-end'>823,884</td><td class='text-end'>317,059</td><td class='text-end'>140,242</td></tr><tr class=''><td style='padding-left:1.35rem'>Interest and dividend income (Note 15)</td><td class='text-end'>118,429</td><td class='text-end'>107,662</td><td class='text-end'>84,161</td></tr><tr class=''><td style='padding-left:1.35rem'>Equity in earnings excluding realized investment gain of unconsolidated subsidiaries</td><td class='text-end'>9,062</td><td class='text-end'>6,379</td><td class='text-end'>4,557</td></tr><tr class='st-sub'><td></td><td class='text-end'>2,176,665</td><td class='text-end'>939,864</td><td class='text-end'>729,179</td></tr><tr class='period-row st-h'><td colspan='4'><strong>Cost and expense items:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Cost of products and services sold</td><td class='text-end'>651,717</td><td class='text-end'>285,925</td><td class='text-end'>296,770</td></tr><tr class=''><td style='padding-left:1.35rem'>Insurance losses and loss adjustment expenses</td><td class='text-end'>655,758</td><td class='text-end'>280,249</td><td class='text-end'>141,550</td></tr><tr class=''><td style='padding-left:1.35rem'>Insurance underwriting expenses</td><td class='text-end'>223,970</td><td class='text-end'>81,040</td><td class='text-end'>46,752</td></tr><tr class=''><td style='padding-left:1.35rem'>Selling, general and administrative expenses</td><td class='text-end'>425,562</td><td class='text-end'>150,423</td><td class='text-end'>138,875</td></tr><tr class=''><td style='padding-left:1.35rem'>Interest and financing costs</td><td class='text-end'>23,892</td><td class='text-end'>14,415</td><td class='text-end'>14,734</td></tr><tr class='st-sub'><td></td><td class='text-end'>1,980,899</td><td class='text-end'>812,052</td><td class='text-end'>638,681</td></tr><tr class='st-tot'><td>Earnings from operations including minority interest in consolidated subsidiaries, before applicable income taxes and before realized investment gain</td><td class='text-end'>195,766</td><td class='text-end'>127,812</td><td class='text-end'>90,498</td></tr><tr class=''><td style='padding-left:1.35rem'>Income taxes applicable to above (Note 11)</td><td class='text-end'>59,152</td><td class='text-end'>31,271</td><td class='text-end'>16,420</td></tr><tr class='st-sub'><td></td><td class='text-end'>136,614</td><td class='text-end'>96,541</td><td class='text-end'>74,078</td></tr><tr class=''><td style='padding-left:1.35rem'>Minority interest applicable to above</td><td class='text-end'>5,150</td><td class='text-end'>3,593</td><td class='text-end'>3,877</td></tr><tr class='st-tot'><td>Earnings before realized investment gain</td><td class='text-end'>131,464</td><td class='text-end'>92,948</td><td class='text-end'>70,201</td></tr><tr class=''><td style='padding-left:1.35rem'>Realized investment gain, net (Note 16)</td><td class='text-end'>150,897</td><td class='text-end'>342,867</td><td class='text-end'>78,694</td></tr><tr class='st-tot'><td>Net earnings</td><td class='text-end'>282,361</td><td class='text-end'>435,815</td><td class='text-end'>148,895</td></tr><tr class=''><td style='padding-left:1.35rem'>Average shares outstanding</td><td class='text-end'>1,146,909</td><td class='text-end'>1,146,909</td><td class='text-end'>1,146,909</td></tr><tr class='period-row st-h'><td colspan='4'><strong>Per share:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Earnings before realized investment gain</td><td class='text-end'>114.62</td><td class='text-end'>81.04</td><td class='text-end'>61.21</td></tr><tr class='st-tot'><td style='padding-left:1.35rem'>Net earnings per share</td><td class='text-end'>246.19</td><td class='text-end'>379.99</td><td class='text-end'>129.82</td></tr></tbody></table></div><ul class='small text-muted'><li>1986 is the year ended December 31; earlier years ended on the Saturday nearest December 31. The share count is in shares.</li></ul><h5 class='mt-4 mb-2'>Consolidated Statements of Changes in Financial Position</h5><p class='small text-muted mb-1'>Amounts in thousands · source page(s) 27 (printed page 29)</p><div class='table-responsive'><table class='table table-sm table-bordered align-middle mkt-table st-table'><thead><tr><th>Item</th><th class='text-end'>1986</th><th class='text-end'>1985</th><th class='text-end'>1984</th></tr></thead><tbody><tr class=''><td style='padding-left:1.35rem'>Consolidated assets at beginning of year</td><td class='text-end'>3,180,718</td><td class='text-end'>2,035,203</td><td class='text-end'>1,837,543</td></tr><tr class='period-row st-h'><td colspan='4'><strong>Changes during the year resulted from:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Net earnings</td><td class='text-end'>282,361</td><td class='text-end'>435,815</td><td class='text-end'>148,895</td></tr><tr class=''><td style='padding-left:2.25rem'>Net increase in losses, loss adjustment expenses and unearned premiums of insurance subsidiaries</td><td class='text-end'>634,469</td><td class='text-end'>348,348</td><td class='text-end'>23,908</td></tr><tr class=''><td style='padding-left:2.25rem'>Net increase (decrease) in other consolidated liabilities</td><td class='text-end'>(76,999)</td><td class='text-end'>109,779</td><td class='text-end'>19,858</td></tr><tr class='st-tot'><td style='padding-left:1.35rem'>Increases essentially from operations</td><td class='text-end'>839,831</td><td class='text-end'>893,942</td><td class='text-end'>192,661</td></tr><tr class=''><td style='padding-left:2.25rem'>Net increase in unrealized appreciation included in carrying value of marketable securities</td><td class='text-end'>291,811</td><td class='text-end'>248,810</td><td class='text-end'>2,612</td></tr><tr class=''><td style='padding-left:2.25rem'>Repayment of debt</td><td class='text-end'>(69,097)</td><td class='text-end'>(9,298)</td><td class='text-end'>(1,922)</td></tr><tr class=''><td style='padding-left:2.25rem'>Net increase in minority interests</td><td class='text-end'>5,682</td><td class='text-end'>12,061</td><td class='text-end'>4,309</td></tr><tr class='period-row st-h'><td colspan='4'><strong>Obligations to which assets of purchased businesses were subject, when acquired:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Term debt and other borrowings</td><td class='text-end'>46,141</td><td class='text-end'>—</td><td class='text-end'>—</td></tr><tr class=''><td style='padding-left:2.25rem'>Other liabilities</td><td class='text-end'>146,569</td><td class='text-end'>—</td><td class='text-end'>—</td></tr><tr class='st-tot'><td style='padding-left:1.35rem'>Total changes</td><td class='text-end'>1,260,937</td><td class='text-end'>1,145,515</td><td class='text-end'>197,660</td></tr><tr class='st-tot'><td>Consolidated assets at end of year</td><td class='text-end'>4,441,655</td><td class='text-end'>3,180,718</td><td class='text-end'>2,035,203</td></tr></tbody></table></div><p class='small text-muted mt-3 mb-0'>Source: Berkshire Hathaway annual report — BRK-1986.pdf (scanned; transcribed from page images). Figures as printed, including prior-year comparative columns.</p>
+  </section><div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 yr-nav"><a class="btn btn-sm btn-outline-primary" href="1985.html">← 1985</a><a class="btn btn-sm btn-primary" href="../BUFFETT-HOW-HE-DID-IT.html">All years</a><a class="btn btn-sm btn-outline-primary" href="1987.html">1987 →</a></div>
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">Stock Investment Playbook — figures extracted from the Buffett Partnership letters and Berkshire Hathaway annual reports. Research aid only, not investment advice.</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

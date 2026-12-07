@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1968 — How Buffett Did It</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#e35205;
+    --nav-blue:#04264d;
+    --nav-yellow:#ffd166;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:#04264d;
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #4a0a0a 0%, #c8340f 55%, #7a1305 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border:1px solid #cfd8e3; }
+  .accent-green{ border:1px solid #cfd8e3; }
+  .accent-red{ border:1px solid #cfd8e3; }
+  .accent-yellow{ border:1px solid #cfd8e3; }
+  .accent-purple{ border:1px solid #cfd8e3; }
+  .accent-orange{ border:1px solid #cfd8e3; }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:var(--nav-blue); color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+
+  /* Market tables */
+  table.mkt-table td.pos{ color:#146c43; font-weight:600; }
+  table.mkt-table td.neg{ color:#b02a37; font-weight:600; }
+  main table.mkt-table tbody tr.period-row > *{ color:#084298; font-weight:700; font-size:.9rem; }
+  table.mkt-table .period-cagr{ font-weight:600; color:#0d6efd; font-size:.8rem; }
+  main table.mkt-table tbody tr.cum-row > *{ background:#fff8e1 !important; font-size:.8rem; }
+  table.mkt-table .ytd{ font-size:.7rem; background:var(--biz-yellow); color:#212529; border-radius:.25rem; padding:0 .3rem; font-weight:700; }
+  table.mkt-table a{ text-decoration:none; color:#212529; }
+  .card-title{ font-weight:700; }
+
+  /* ---------- Responsive tables ---------- */
+  main .table-responsive{ overflow-x:visible; }
+  main table.table{ font-size:.85rem; width:100%; }
+  main table.table th{ white-space:normal !important; vertical-align:bottom; line-height:1.15; }
+  main table.mkt-table th, main table.mkt-table td{ padding:.3rem .45rem; }
+  .th-sub{ display:block; font-weight:500; font-size:.7rem; color:#5a4a00; }
+  .rolling-box{ max-height:640px; overflow-y:auto !important; }
+  .rolling-box thead th{ position:sticky; top:0; z-index:2; }
+  @media (max-width:1199.98px){ main table.table{ font-size:.8rem; } }
+  @media (max-width:991.98px){ .col-hide-md{ display:none; } }
+  @media (max-width:767.98px){
+    main table.table.stack thead{ display:none; }
+    main table.table.stack, main table.table.stack tbody, main table.table.stack tr, main table.table.stack td{ display:block; width:100%; }
+    main table.table.stack tr{ margin-bottom:.6rem; border:1px solid #c9d6ea; border-radius:.4rem; overflow:hidden; }
+    main table.table.stack td{ border:none; border-bottom:1px solid #dfe7f3; white-space:normal; }
+    main table.stack-num td{ text-align:right; position:relative; padding-left:50% !important; }
+    main table.stack-num td::before{ content:attr(data-label); position:absolute; left:.6rem; width:45%; text-align:left; font-weight:600; color:#084298; }
+    main table.stack-text td::before{ content:attr(data-label); display:block; font-weight:700; color:#084298; font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; }
+    main table.stack-num tr.period-row td, main table.stack-num td[colspan]{ text-align:left; padding-left:.6rem !important; }
+    main table.stack-num tr.period-row td::before, main table.stack-num td[colspan]::before{ content:none; }
+    .rolling-box{ max-height:none; }
+    .code-window pre{ white-space:pre-wrap; word-break:break-word; }
+    .code-window code, .code-window code *{ font-size:.72rem; }
+    .section-title{ font-size:1.2rem; display:flex; }
+    .hero h1{ font-size:1.5rem; }
+    .hero .lead{ font-size:1rem; }
+    .hero .badge{ white-space:normal; text-align:left; }
+  }
+
+
+  .st-table td{ font-variant-numeric: tabular-nums; }
+  .st-table tr.st-h td{ background:#eef3fb; color:#04264d; }
+  .st-table tr.st-tot td{ font-weight:700; border-top:2px solid #9fb3cf; }
+  .st-table tr.st-sub td{ font-weight:600; border-top:1px solid #9fb3cf; }
+  .yr-nav a{ min-width:6rem; }
+  .kpi{ border:1px solid #cfd8e3; border-radius:.5rem; background:#fff; padding:.8rem 1rem; height:100%; }
+  .kpi .v{ font-size:1.35rem; font-weight:700; color:#04264d; }
+  .kpi .l{ font-size:.8rem; color:#5b6b80; }
+  @media (max-width:767.98px){ main table.stack-num tr.st-h td{ background:#eef3fb; } }
+
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <a class="brand" href="../index.html"><img class="brand-logo" src="../logo.svg" alt="RAG Champ"></a>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<header class="hero py-5">
+  <div class="container"><div class="row align-items-center"><div class="col-lg-9">
+    <span class="badge rounded-pill bg-warning text-dark mb-3">How Buffett Did It · 1968 · Buffett Partnership & Berkshire Hathaway</span>
+    <h1 class="display-6 fw-bold">1968: Buffett Partnership & Berkshire Hathaway</h1>
+    <p class="lead mb-0">Best year: +58.8%, a gain of $40.0M; net assets reach $104M. Berkshire Hathaway's balance sheet, earnings statement and cash-flow statement as printed in its report.</p>
+  </div></div></div>
+</header>
+
+<main class="container my-5">
+<nav class="small mb-3"><a href="../index.html">Home</a> › <a href="../BUFFETT-HOW-HE-DID-IT.html">How Buffett Did It</a> › <strong>1968</strong></nav><div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 yr-nav"><a class="btn btn-sm btn-outline-primary" href="1967.html">← 1967</a><a class="btn btn-sm btn-primary" href="../BUFFETT-HOW-HE-DID-IT.html">All years</a><a class="btn btn-sm btn-outline-primary" href="1969.html">1969 →</a></div>
+  <section id="partnership" class="mb-5">
+    <h2 class="section-title">Buffett Partnership — Best year: +58.8%, a gain of $40.0M; net assets reach $104M</h2>
+    <div class="row g-3 mb-4"><div class="col-6 col-lg-3"><div class="kpi"><div class="v">+58.8%</div><div class="l">Partnership (before GP allocation)</div></div></div><div class="col-6 col-lg-3"><div class="kpi"><div class="v">+45.6%</div><div class="l">Limited partners</div></div></div><div class="col-6 col-lg-3"><div class="kpi"><div class="v">+7.7%</div><div class="l">Dow Jones (with dividends)</div></div></div><div class="col-6 col-lg-3"><div class="kpi"><div class="v">$68.1M</div><div class="l">Net assets, 1 Jan 1968</div></div></div></div><div class='table-responsive'><table class='table table-sm table-bordered align-middle '><thead><tr><th>Item</th><th>Figure</th></tr></thead><tbody><tr><td>Net assets, 1 Jan 1968</td><td>$68,108,088</td></tr><tr><td>Overall gain 1968</td><td>$40,032,691</td></tr><tr><td>Net assets, 1 Jan 1969</td><td>$104,429,431</td></tr><tr><td>Office group and families</td><td>Over $27 million in BPL at 1 Jan 1969</td></tr></tbody></table></div><h5 class='mt-4 mb-2'>1968 results by category</h5><div class='table-responsive'><table class='table table-sm table-bordered align-middle mkt-table'><thead><tr><th>Category</th><th>Average investment</th><th>Overall gain</th></tr></thead><tbody><tr><td>Controls</td><td>$24,996,998</td><td>$5,886,109</td></tr><tr><td>Generals — Private Owner</td><td>$16,363,100</td><td>$21,994,736</td></tr><tr><td>Generals — Relatively Undervalued</td><td>$8,766,878</td><td>$4,271,825</td></tr><tr><td>Workouts</td><td>$18,980,602</td><td>$7,317,128</td></tr><tr><td>Miscellaneous, primarily US Treasury bills</td><td>$12,744,973</td><td>$839,496</td></tr><tr><td><strong>Total income</strong></td><td></td><td><strong>$40,309,294</strong></td></tr><tr><td>Less: general expense, incl. interest</td><td></td><td>$276,603</td></tr><tr><td><strong>Overall gain</strong></td><td></td><td><strong>$40,032,691</strong></td></tr></tbody></table></div><p class='small mb-2'><strong>Cumulative since 1957:</strong> Partnership +2,610.6% · Limited partners +1,403.5% · Dow +185.7%</p><ul class='small'><li>From 7 partners and $105,100 in 1956 to $104.4M in 1969; rent rose only from $3,947 (1963) to $5,823.</li></ul><p class='small text-muted mb-0'>Source: Buffett Partnership letters — Letter of 24 Jan 1969.</p>
+  </section>
+  <section id="berkshire" class="mb-5">
+    <h2 class="section-title">Berkshire Hathaway — Financial statements, 1968</h2>
+    <div class="row g-3 mb-4"><div class="col-6 col-lg-3"><div class="kpi"><div class="v">$43.7M</div><div class="l">Total assets</div></div></div><div class="col-6 col-lg-3"><div class="kpi"><div class="v">$36.2M</div><div class="l">Shareholders' equity</div></div></div><div class="col-6 col-lg-3"><div class="kpi"><div class="v">$4.7M</div><div class="l">Net earnings</div></div></div></div><h5 class='mt-4 mb-2'>Consolidated Balance Sheet</h5><p class='small text-muted mb-1'>Amounts in dollars · source page(s) 7</p><div class='table-responsive'><table class='table table-sm table-bordered align-middle mkt-table st-table'><thead><tr><th>Item</th><th class='text-end'>Dec 28, 1968</th></tr></thead><tbody><tr class='period-row st-h'><td colspan='2'><strong>Assets</strong></td></tr><tr class='period-row st-h'><td colspan='2'><strong>Current assets:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Cash</td><td class='text-end'>1,605,600</td></tr><tr class=''><td style='padding-left:1.35rem'>Marketable securities, at cost (note 2)</td><td class='text-end'>5,421,384</td></tr><tr class=''><td style='padding-left:1.35rem'>Accounts receivable — trade, including $1,029 due from officers, net of allowance for doubtful accounts ($281,418)</td><td class='text-end'>7,563,123</td></tr><tr class=''><td style='padding-left:1.35rem'>Inventories, at the lower of cost (first-in, first-out) or market (note 3)</td><td class='text-end'>12,332,943</td></tr><tr class=''><td style='padding-left:1.35rem'>Prepaid and deferred charges (including mortgage note of approximately $15,200 due from officer)</td><td class='text-end'>199,501</td></tr><tr class='st-tot'><td style='padding-left:2.25rem'>Total current assets</td><td class='text-end'>27,122,551</td></tr><tr class='period-row st-h'><td colspan='2'><strong>Properties, plants and equipment, at cost (note 4):</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Land</td><td class='text-end'>106,555</td></tr><tr class=''><td style='padding-left:1.35rem'>Buildings</td><td class='text-end'>3,715,838</td></tr><tr class=''><td style='padding-left:1.35rem'>Machinery and equipment</td><td class='text-end'>15,651,551</td></tr><tr class=''><td style='padding-left:1.35rem'>Furniture and fixtures</td><td class='text-end'>428,094</td></tr><tr class=''><td style='padding-left:1.35rem'>Leasehold improvements</td><td class='text-end'>94,232</td></tr><tr class=''><td style='padding-left:1.35rem'>Motor vehicle</td><td class='text-end'>2,423</td></tr><tr class='st-sub'><td></td><td class='text-end'>19,998,693</td></tr><tr class=''><td style='padding-left:1.35rem'>Less accumulated depreciation and amortization</td><td class='text-end'>16,136,069</td></tr><tr class='st-tot'><td style='padding-left:2.25rem'>Net properties, plants and equipment</td><td class='text-end'>3,862,624</td></tr><tr class=''><td style='padding-left:1.35rem'>Investment in unconsolidated subsidiaries (note 5)</td><td class='text-end'>12,754,985</td></tr><tr class='st-tot'><td>Total assets</td><td class='text-end'>43,740,160</td></tr><tr class='period-row st-h'><td colspan='2'><strong>Liabilities and Stockholders' Equity</strong></td></tr><tr class='period-row st-h'><td colspan='2'><strong>Current liabilities:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Note payable — bank, unsecured</td><td class='text-end'>2,000,000</td></tr><tr class=''><td style='padding-left:1.35rem'>Accounts payable and accrued expenses</td><td class='text-end'>3,717,188</td></tr><tr class=''><td style='padding-left:1.35rem'>Accrued payroll</td><td class='text-end'>319,260</td></tr><tr class=''><td style='padding-left:1.35rem'>Accrued interest</td><td class='text-end'>32,536</td></tr><tr class=''><td style='padding-left:1.35rem'>Accrued payroll taxes</td><td class='text-end'>187,546</td></tr><tr class=''><td style='padding-left:1.35rem'>Accrued Federal, State, and local taxes (note 6)</td><td class='text-end'>637,059</td></tr><tr class='st-tot'><td style='padding-left:2.25rem'>Total current liabilities</td><td class='text-end'>6,893,589</td></tr><tr class='period-row st-h'><td colspan='2'><strong>Long-term debt:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>7½% subordinated debentures (note 7)</td><td class='text-end'>641,300</td></tr><tr class='period-row st-h'><td colspan='2'><strong>Stockholders' equity:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Common stock, $5 par value. Authorized 1,722,983 shares; issued 1,017,547 shares</td><td class='text-end'>5,087,735</td></tr><tr class=''><td style='padding-left:1.35rem'>Retained earnings</td><td class='text-end'>31,694,706</td></tr><tr class='st-sub'><td></td><td class='text-end'>36,782,441</td></tr><tr class=''><td style='padding-left:1.35rem'>Less 32,065 shares of common stock in treasury, at cost</td><td class='text-end'>577,170</td></tr><tr class='st-tot'><td style='padding-left:2.25rem'>Total stockholders' equity</td><td class='text-end'>36,205,271</td></tr><tr class='st-tot'><td>Total liabilities and stockholders' equity</td><td class='text-end'>43,740,160</td></tr></tbody></table></div><ul class='small text-muted'><li>The insurance subsidiaries (National Indemnity, over 99% owned, and National Fire &amp; Marine, 100%, bought in March 1967) are not consolidated; they are carried at cost plus equity in earnings (note 1).</li></ul><h5 class='mt-4 mb-2'>Consolidated Statement of Earnings and Retained Earnings</h5><p class='small text-muted mb-1'>Amounts in dollars · source page(s) 9 (printed page)</p><div class='table-responsive'><table class='table table-sm table-bordered align-middle mkt-table st-table'><thead><tr><th>Item</th><th class='text-end'>Year ended Dec 28, 1968</th></tr></thead><tbody><tr class='period-row st-h'><td colspan='2'><strong>Operating income:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Net sales of textile products</td><td class='text-end'>46,002,417</td></tr><tr class=''><td style='padding-left:1.35rem'>Equity in earnings of unconsolidated subsidiary insurance companies (notes 5 and 6)</td><td class='text-end'>1,789,402</td></tr><tr class=''><td style='padding-left:1.35rem'>Dividends from marketable securities</td><td class='text-end'>223,024</td></tr><tr class=''><td style='padding-left:1.35rem'>Interest from marketable securities</td><td class='text-end'>131,558</td></tr><tr class=''><td style='padding-left:1.35rem'>Interest — other</td><td class='text-end'>34,456</td></tr><tr class='st-sub'><td></td><td class='text-end'>48,180,857</td></tr><tr class='period-row st-h'><td colspan='2'><strong>Operating costs:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Cost of sales (note 3)</td><td class='text-end'>41,321,747</td></tr><tr class=''><td style='padding-left:1.35rem'>Administrative and selling expenses</td><td class='text-end'>3,110,628</td></tr><tr class=''><td style='padding-left:1.35rem'>Interest on long-term debt</td><td class='text-end'>47,746</td></tr><tr class=''><td style='padding-left:1.35rem'>Interest on note payable — bank</td><td class='text-end'>254,106</td></tr><tr class=''><td style='padding-left:1.35rem'>Amortization of bond discount</td><td class='text-end'>3,196</td></tr><tr class=''><td style='padding-left:1.35rem'>Other interest</td><td class='text-end'>61,035</td></tr><tr class=''><td style='padding-left:1.35rem'>Federal income taxes (note 6)</td><td class='text-end'>728,000</td></tr><tr class='st-sub'><td></td><td class='text-end'>45,526,458</td></tr><tr class='st-tot'><td>Earnings from operations</td><td class='text-end'>2,654,399</td></tr><tr class='period-row st-h'><td colspan='2'><strong>Investment gains, net of taxes on gains (note 6):</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Gains realized by Parent Company (first-in, first-out)</td><td class='text-end'>1,467,752</td></tr><tr class=''><td style='padding-left:1.35rem'>Gains realized by unconsolidated insurance subsidiaries (notes 5 and 6)</td><td class='text-end'>706,504</td></tr><tr class='st-tot'><td style='padding-left:1.35rem'>Total investment gains</td><td class='text-end'>2,174,256</td></tr><tr class='st-tot'><td>Earnings before extraordinary items</td><td class='text-end'>4,828,655</td></tr><tr class='period-row st-h'><td colspan='2'><strong>Extraordinary items:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Loss on liquidation of mill properties, net of $372,000 income tax benefit</td><td class='text-end'>(332,319)</td></tr><tr class=''><td style='padding-left:1.35rem'>Reduction in Federal income taxes (note 8)</td><td class='text-end'>166,000</td></tr><tr class='st-sub'><td></td><td class='text-end'>(166,319)</td></tr><tr class='st-tot'><td>Net earnings</td><td class='text-end'>4,662,336</td></tr><tr class=''><td style='padding-left:1.35rem'>Retained earnings, beginning</td><td class='text-end'>27,032,370</td></tr><tr class='st-tot'><td>Retained earnings, ending</td><td class='text-end'>31,694,706</td></tr><tr class='period-row st-h'><td colspan='2'><strong>Per share of outstanding common stock:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Earnings from operations</td><td class='text-end'>2.69</td></tr><tr class=''><td style='padding-left:1.35rem'>Investment gains</td><td class='text-end'>2.21</td></tr><tr class=''><td style='padding-left:1.35rem'>Extraordinary items</td><td class='text-end'>(.17)</td></tr><tr class='st-tot'><td style='padding-left:1.35rem'>Net earnings per share</td><td class='text-end'>4.73</td></tr></tbody></table></div><ul class='small text-muted'><li>The 1968 report has no statement of changes in financial position (funds statement); this statement became required in 1971 (APB Opinion 19). The report shows a single year without comparative figures.</li></ul><p class='small text-muted mt-3 mb-0'>Source: Berkshire Hathaway annual report — BRK-1968.pdf (scanned; transcribed from page images). Figures as printed, including prior-year comparative columns.</p>
+  </section><div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 yr-nav"><a class="btn btn-sm btn-outline-primary" href="1967.html">← 1967</a><a class="btn btn-sm btn-primary" href="../BUFFETT-HOW-HE-DID-IT.html">All years</a><a class="btn btn-sm btn-outline-primary" href="1969.html">1969 →</a></div>
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">Stock Investment Playbook — figures extracted from the Buffett Partnership letters and Berkshire Hathaway annual reports. Research aid only, not investment advice.</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

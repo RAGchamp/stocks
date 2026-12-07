@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2014 — How Buffett Did It</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#e35205;
+    --nav-blue:#04264d;
+    --nav-yellow:#ffd166;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:#04264d;
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #4a0a0a 0%, #c8340f 55%, #7a1305 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border:1px solid #cfd8e3; }
+  .accent-green{ border:1px solid #cfd8e3; }
+  .accent-red{ border:1px solid #cfd8e3; }
+  .accent-yellow{ border:1px solid #cfd8e3; }
+  .accent-purple{ border:1px solid #cfd8e3; }
+  .accent-orange{ border:1px solid #cfd8e3; }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:var(--nav-blue); color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+
+  /* Market tables */
+  table.mkt-table td.pos{ color:#146c43; font-weight:600; }
+  table.mkt-table td.neg{ color:#b02a37; font-weight:600; }
+  main table.mkt-table tbody tr.period-row > *{ color:#084298; font-weight:700; font-size:.9rem; }
+  table.mkt-table .period-cagr{ font-weight:600; color:#0d6efd; font-size:.8rem; }
+  main table.mkt-table tbody tr.cum-row > *{ background:#fff8e1 !important; font-size:.8rem; }
+  table.mkt-table .ytd{ font-size:.7rem; background:var(--biz-yellow); color:#212529; border-radius:.25rem; padding:0 .3rem; font-weight:700; }
+  table.mkt-table a{ text-decoration:none; color:#212529; }
+  .card-title{ font-weight:700; }
+
+  /* ---------- Responsive tables ---------- */
+  main .table-responsive{ overflow-x:visible; }
+  main table.table{ font-size:.85rem; width:100%; }
+  main table.table th{ white-space:normal !important; vertical-align:bottom; line-height:1.15; }
+  main table.mkt-table th, main table.mkt-table td{ padding:.3rem .45rem; }
+  .th-sub{ display:block; font-weight:500; font-size:.7rem; color:#5a4a00; }
+  .rolling-box{ max-height:640px; overflow-y:auto !important; }
+  .rolling-box thead th{ position:sticky; top:0; z-index:2; }
+  @media (max-width:1199.98px){ main table.table{ font-size:.8rem; } }
+  @media (max-width:991.98px){ .col-hide-md{ display:none; } }
+  @media (max-width:767.98px){
+    main table.table.stack thead{ display:none; }
+    main table.table.stack, main table.table.stack tbody, main table.table.stack tr, main table.table.stack td{ display:block; width:100%; }
+    main table.table.stack tr{ margin-bottom:.6rem; border:1px solid #c9d6ea; border-radius:.4rem; overflow:hidden; }
+    main table.table.stack td{ border:none; border-bottom:1px solid #dfe7f3; white-space:normal; }
+    main table.stack-num td{ text-align:right; position:relative; padding-left:50% !important; }
+    main table.stack-num td::before{ content:attr(data-label); position:absolute; left:.6rem; width:45%; text-align:left; font-weight:600; color:#084298; }
+    main table.stack-text td::before{ content:attr(data-label); display:block; font-weight:700; color:#084298; font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; }
+    main table.stack-num tr.period-row td, main table.stack-num td[colspan]{ text-align:left; padding-left:.6rem !important; }
+    main table.stack-num tr.period-row td::before, main table.stack-num td[colspan]::before{ content:none; }
+    .rolling-box{ max-height:none; }
+    .code-window pre{ white-space:pre-wrap; word-break:break-word; }
+    .code-window code, .code-window code *{ font-size:.72rem; }
+    .section-title{ font-size:1.2rem; display:flex; }
+    .hero h1{ font-size:1.5rem; }
+    .hero .lead{ font-size:1rem; }
+    .hero .badge{ white-space:normal; text-align:left; }
+  }
+
+
+  .st-table td{ font-variant-numeric: tabular-nums; }
+  .st-table tr.st-h td{ background:#eef3fb; color:#04264d; }
+  .st-table tr.st-tot td{ font-weight:700; border-top:2px solid #9fb3cf; }
+  .st-table tr.st-sub td{ font-weight:600; border-top:1px solid #9fb3cf; }
+  .yr-nav a{ min-width:6rem; }
+  .kpi{ border:1px solid #cfd8e3; border-radius:.5rem; background:#fff; padding:.8rem 1rem; height:100%; }
+  .kpi .v{ font-size:1.35rem; font-weight:700; color:#04264d; }
+  .kpi .l{ font-size:.8rem; color:#5b6b80; }
+  @media (max-width:767.98px){ main table.stack-num tr.st-h td{ background:#eef3fb; } }
+
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <a class="brand" href="../index.html"><img class="brand-logo" src="../logo.svg" alt="RAG Champ"></a>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<header class="hero py-5">
+  <div class="container"><div class="row align-items-center"><div class="col-lg-9">
+    <span class="badge rounded-pill bg-warning text-dark mb-3">How Buffett Did It · 2014 · Berkshire Hathaway</span>
+    <h1 class="display-6 fw-bold">2014: Berkshire Hathaway</h1>
+    <p class="lead mb-0">Berkshire Hathaway's balance sheet, earnings statement and cash-flow statement as printed in its report.</p>
+  </div></div></div>
+</header>
+
+<main class="container my-5">
+<nav class="small mb-3"><a href="../index.html">Home</a> › <a href="../BUFFETT-HOW-HE-DID-IT.html">How Buffett Did It</a> › <strong>2014</strong></nav><div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 yr-nav"><a class="btn btn-sm btn-outline-primary" href="2013.html">← 2013</a><a class="btn btn-sm btn-primary" href="../BUFFETT-HOW-HE-DID-IT.html">All years</a><a class="btn btn-sm btn-outline-primary" href="2015.html">2015 →</a></div>
+  <section id="berkshire" class="mb-5">
+    <h2 class="section-title">Berkshire Hathaway — Financial statements, 2014</h2>
+    <div class="row g-3 mb-4"><div class="col-6 col-lg-3"><div class="kpi"><div class="v">$526.2B</div><div class="l">Total assets</div></div></div><div class="col-6 col-lg-3"><div class="kpi"><div class="v">$240.2B</div><div class="l">Shareholders' equity</div></div></div><div class="col-6 col-lg-3"><div class="kpi"><div class="v">$19.9B</div><div class="l">Net earnings</div></div></div></div><h5 class='mt-4 mb-2'>Consolidated Balance Sheet</h5><p class='small text-muted mb-1'>Amounts in dollars in millions · source page(s) 50</p><div class='table-responsive'><table class='table table-sm table-bordered align-middle mkt-table st-table'><thead><tr><th>Item</th><th class='text-end'>Dec 31, 2014</th><th class='text-end'>Dec 31, 2013</th></tr></thead><tbody><tr class='period-row st-h'><td colspan='3'><strong>Insurance and Other:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Cash and cash equivalents</td><td class='text-end'>57,974</td><td class='text-end'>42,433</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Investments:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Fixed maturity securities</td><td class='text-end'>27,397</td><td class='text-end'>28,785</td></tr><tr class=''><td style='padding-left:2.25rem'>Equity securities</td><td class='text-end'>115,529</td><td class='text-end'>115,464</td></tr><tr class=''><td style='padding-left:2.25rem'>Other</td><td class='text-end'>16,346</td><td class='text-end'>12,334</td></tr><tr class=''><td style='padding-left:2.25rem'>Investments in H.J. Heinz Holding Corporation</td><td class='text-end'>11,660</td><td class='text-end'>12,111</td></tr><tr class=''><td style='padding-left:2.25rem'>Receivables</td><td class='text-end'>21,852</td><td class='text-end'>20,280</td></tr><tr class=''><td style='padding-left:2.25rem'>Inventories</td><td class='text-end'>10,236</td><td class='text-end'>9,860</td></tr><tr class=''><td style='padding-left:2.25rem'>Property, plant and equipment</td><td class='text-end'>14,153</td><td class='text-end'>13,623</td></tr><tr class=''><td style='padding-left:2.25rem'>Goodwill</td><td class='text-end'>34,959</td><td class='text-end'>33,067</td></tr><tr class=''><td style='padding-left:2.25rem'>Other</td><td class='text-end'>23,763</td><td class='text-end'>19,113</td></tr><tr class='st-sub'><td></td><td class='text-end'>333,869</td><td class='text-end'>307,070</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Railroad, Utilities and Energy:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Cash and cash equivalents</td><td class='text-end'>3,001</td><td class='text-end'>3,400</td></tr><tr class=''><td style='padding-left:2.25rem'>Property, plant and equipment</td><td class='text-end'>115,054</td><td class='text-end'>102,482</td></tr><tr class=''><td style='padding-left:2.25rem'>Goodwill</td><td class='text-end'>24,418</td><td class='text-end'>22,603</td></tr><tr class=''><td style='padding-left:2.25rem'>Other</td><td class='text-end'>16,343</td><td class='text-end'>16,149</td></tr><tr class='st-sub'><td></td><td class='text-end'>158,816</td><td class='text-end'>144,634</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Finance and Financial Products:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Cash and cash equivalents</td><td class='text-end'>2,294</td><td class='text-end'>2,353</td></tr><tr class=''><td style='padding-left:2.25rem'>Investments in equity and fixed maturity securities</td><td class='text-end'>1,299</td><td class='text-end'>1,506</td></tr><tr class=''><td style='padding-left:2.25rem'>Other investments</td><td class='text-end'>5,978</td><td class='text-end'>5,617</td></tr><tr class=''><td style='padding-left:2.25rem'>Loans and finance receivables</td><td class='text-end'>12,566</td><td class='text-end'>12,826</td></tr><tr class=''><td style='padding-left:2.25rem'>Property, plant and equipment and assets held for lease</td><td class='text-end'>8,037</td><td class='text-end'>7,700</td></tr><tr class=''><td style='padding-left:2.25rem'>Goodwill</td><td class='text-end'>1,337</td><td class='text-end'>1,341</td></tr><tr class=''><td style='padding-left:2.25rem'>Other</td><td class='text-end'>1,990</td><td class='text-end'>1,884</td></tr><tr class='st-sub'><td></td><td class='text-end'>33,501</td><td class='text-end'>33,227</td></tr><tr class='st-sub'><td></td><td class='text-end'>$526,186</td><td class='text-end'>$484,931</td></tr><tr class='period-row st-h'><td colspan='3'><strong>LIABILITIES AND SHAREHOLDERS' EQUITY</strong></td></tr><tr class='period-row st-h'><td colspan='3'><strong>Insurance and Other:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Losses and loss adjustment expenses</td><td class='text-end'>71,477</td><td class='text-end'>64,866</td></tr><tr class=''><td style='padding-left:2.25rem'>Unearned premiums</td><td class='text-end'>11,944</td><td class='text-end'>10,770</td></tr><tr class=''><td style='padding-left:2.25rem'>Life, annuity and health insurance benefits</td><td class='text-end'>13,261</td><td class='text-end'>11,681</td></tr><tr class=''><td style='padding-left:2.25rem'>Accounts payable, accruals and other liabilities</td><td class='text-end'>23,307</td><td class='text-end'>21,979</td></tr><tr class=''><td style='padding-left:2.25rem'>Notes payable and other borrowings</td><td class='text-end'>11,894</td><td class='text-end'>12,440</td></tr><tr class='st-sub'><td></td><td class='text-end'>131,883</td><td class='text-end'>121,736</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Railroad, Utilities and Energy:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Accounts payable, accruals and other liabilities</td><td class='text-end'>15,595</td><td class='text-end'>14,557</td></tr><tr class=''><td style='padding-left:2.25rem'>Notes payable and other borrowings</td><td class='text-end'>55,579</td><td class='text-end'>46,655</td></tr><tr class='st-sub'><td></td><td class='text-end'>71,174</td><td class='text-end'>61,212</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Finance and Financial Products:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Accounts payable, accruals and other liabilities</td><td class='text-end'>1,321</td><td class='text-end'>1,299</td></tr><tr class=''><td style='padding-left:2.25rem'>Derivative contract liabilities</td><td class='text-end'>4,810</td><td class='text-end'>5,331</td></tr><tr class=''><td style='padding-left:2.25rem'>Notes payable and other borrowings</td><td class='text-end'>12,736</td><td class='text-end'>13,129</td></tr><tr class='st-sub'><td></td><td class='text-end'>18,867</td><td class='text-end'>19,759</td></tr><tr class=''><td>Income taxes, principally deferred</td><td class='text-end'>61,235</td><td class='text-end'>57,739</td></tr><tr class='st-tot'><td style='padding-left:3.15rem'>Total liabilities</td><td class='text-end'>283,159</td><td class='text-end'>260,446</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Shareholders' equity:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Common stock</td><td class='text-end'>8</td><td class='text-end'>8</td></tr><tr class=''><td style='padding-left:2.25rem'>Capital in excess of par value</td><td class='text-end'>35,573</td><td class='text-end'>35,472</td></tr><tr class=''><td style='padding-left:2.25rem'>Accumulated other comprehensive income</td><td class='text-end'>42,732</td><td class='text-end'>44,025</td></tr><tr class=''><td style='padding-left:2.25rem'>Retained earnings</td><td class='text-end'>163,620</td><td class='text-end'>143,748</td></tr><tr class=''><td style='padding-left:2.25rem'>Treasury stock, at cost</td><td class='text-end'>(1,763)</td><td class='text-end'>(1,363)</td></tr><tr class=''><td style='padding-left:3.15rem'>Berkshire Hathaway shareholders' equity</td><td class='text-end'>240,170</td><td class='text-end'>221,890</td></tr><tr class=''><td style='padding-left:2.25rem'>Noncontrolling interests</td><td class='text-end'>2,857</td><td class='text-end'>2,595</td></tr><tr class='st-tot'><td style='padding-left:3.15rem'>Total shareholders' equity</td><td class='text-end'>243,027</td><td class='text-end'>224,485</td></tr><tr class='st-sub'><td></td><td class='text-end'>$526,186</td><td class='text-end'>$484,931</td></tr></tbody></table></div><h5 class='mt-4 mb-2'>Consolidated Statement of Earnings</h5><p class='small text-muted mb-1'>Amounts in dollars in millions except per-share amounts · source page(s) 51</p><div class='table-responsive'><table class='table table-sm table-bordered align-middle mkt-table st-table'><thead><tr><th>Item</th><th class='text-end'>2014</th><th class='text-end'>2013</th><th class='text-end'>2012</th></tr></thead><tbody><tr class='period-row st-h'><td colspan='4'><strong>Revenues:</strong></td></tr><tr class='period-row st-h'><td colspan='4'><strong>Insurance and Other:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Insurance premiums earned</td><td class='text-end'>41,253</td><td class='text-end'>36,684</td><td class='text-end'>34,545</td></tr><tr class=''><td style='padding-left:2.25rem'>Sales and service revenues</td><td class='text-end'>97,097</td><td class='text-end'>92,993</td><td class='text-end'>81,447</td></tr><tr class=''><td style='padding-left:2.25rem'>Interest, dividend and other investment income</td><td class='text-end'>5,026</td><td class='text-end'>4,934</td><td class='text-end'>4,532</td></tr><tr class=''><td style='padding-left:2.25rem'>Investment gains/losses</td><td class='text-end'>3,503</td><td class='text-end'>3,881</td><td class='text-end'>990</td></tr><tr class='st-sub'><td></td><td class='text-end'>146,879</td><td class='text-end'>138,492</td><td class='text-end'>121,514</td></tr><tr class='period-row st-h'><td colspan='4'><strong>Railroad, Utilities and Energy:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Revenues</td><td class='text-end'>40,690</td><td class='text-end'>34,757</td><td class='text-end'>32,582</td></tr><tr class='period-row st-h'><td colspan='4'><strong>Finance and Financial Products:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Sales and service revenues</td><td class='text-end'>5,094</td><td class='text-end'>4,635</td><td class='text-end'>4,358</td></tr><tr class=''><td style='padding-left:2.25rem'>Interest, dividend and other investment income</td><td class='text-end'>1,432</td><td class='text-end'>1,474</td><td class='text-end'>1,574</td></tr><tr class=''><td style='padding-left:2.25rem'>Investment gains/losses</td><td class='text-end'>72</td><td class='text-end'>184</td><td class='text-end'>472</td></tr><tr class=''><td style='padding-left:2.25rem'>Derivative gains/losses</td><td class='text-end'>506</td><td class='text-end'>2,608</td><td class='text-end'>1,963</td></tr><tr class='st-sub'><td></td><td class='text-end'>7,104</td><td class='text-end'>8,901</td><td class='text-end'>8,367</td></tr><tr class='st-sub'><td></td><td class='text-end'>194,673</td><td class='text-end'>182,150</td><td class='text-end'>162,463</td></tr><tr class='period-row st-h'><td colspan='4'><strong>Costs and expenses:</strong></td></tr><tr class='period-row st-h'><td colspan='4'><strong>Insurance and Other:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Insurance losses and loss adjustment expenses</td><td class='text-end'>26,406</td><td class='text-end'>21,275</td><td class='text-end'>20,113</td></tr><tr class=''><td style='padding-left:2.25rem'>Life, annuity and health insurance benefits</td><td class='text-end'>5,181</td><td class='text-end'>5,072</td><td class='text-end'>5,114</td></tr><tr class=''><td style='padding-left:2.25rem'>Insurance underwriting expenses</td><td class='text-end'>6,998</td><td class='text-end'>7,248</td><td class='text-end'>7,693</td></tr><tr class=''><td style='padding-left:2.25rem'>Cost of sales and services</td><td class='text-end'>78,873</td><td class='text-end'>75,953</td><td class='text-end'>66,419</td></tr><tr class=''><td style='padding-left:2.25rem'>Selling, general and administrative expenses</td><td class='text-end'>12,198</td><td class='text-end'>11,732</td><td class='text-end'>10,307</td></tr><tr class=''><td style='padding-left:2.25rem'>Interest expense</td><td class='text-end'>419</td><td class='text-end'>395</td><td class='text-end'>363</td></tr><tr class='st-sub'><td></td><td class='text-end'>130,075</td><td class='text-end'>121,675</td><td class='text-end'>110,009</td></tr><tr class='period-row st-h'><td colspan='4'><strong>Railroad, Utilities and Energy:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Cost of sales and operating expenses</td><td class='text-end'>29,378</td><td class='text-end'>25,157</td><td class='text-end'>23,816</td></tr><tr class=''><td style='padding-left:2.25rem'>Interest expense</td><td class='text-end'>2,378</td><td class='text-end'>1,865</td><td class='text-end'>1,745</td></tr><tr class='st-sub'><td></td><td class='text-end'>31,756</td><td class='text-end'>27,022</td><td class='text-end'>25,561</td></tr><tr class='period-row st-h'><td colspan='4'><strong>Finance and Financial Products:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Cost of sales and services</td><td class='text-end'>2,758</td><td class='text-end'>2,566</td><td class='text-end'>2,458</td></tr><tr class=''><td style='padding-left:2.25rem'>Selling, general and administrative expenses</td><td class='text-end'>1,523</td><td class='text-end'>1,550</td><td class='text-end'>1,563</td></tr><tr class=''><td style='padding-left:2.25rem'>Interest expense</td><td class='text-end'>456</td><td class='text-end'>541</td><td class='text-end'>636</td></tr><tr class='st-sub'><td></td><td class='text-end'>4,737</td><td class='text-end'>4,657</td><td class='text-end'>4,657</td></tr><tr class='st-sub'><td></td><td class='text-end'>166,568</td><td class='text-end'>153,354</td><td class='text-end'>140,227</td></tr><tr class='st-tot'><td>Earnings before income taxes</td><td class='text-end'>28,105</td><td class='text-end'>28,796</td><td class='text-end'>22,236</td></tr><tr class=''><td style='padding-left:2.25rem'>Income tax expense</td><td class='text-end'>7,935</td><td class='text-end'>8,951</td><td class='text-end'>6,924</td></tr><tr class='st-tot'><td>Net earnings</td><td class='text-end'>20,170</td><td class='text-end'>19,845</td><td class='text-end'>15,312</td></tr><tr class=''><td style='padding-left:2.25rem'>Less: Earnings attributable to noncontrolling interests</td><td class='text-end'>298</td><td class='text-end'>369</td><td class='text-end'>488</td></tr><tr class='st-tot'><td>Net earnings attributable to Berkshire Hathaway shareholders</td><td class='text-end'>19,872</td><td class='text-end'>19,476</td><td class='text-end'>14,824</td></tr><tr class=''><td style='padding-left:2.25rem'>Average common shares outstanding *</td><td class='text-end'>1,643,456</td><td class='text-end'>1,643,613</td><td class='text-end'>1,651,294</td></tr><tr class='st-tot'><td>Net earnings per share attributable to Berkshire Hathaway shareholders *</td><td class='text-end'>12,092</td><td class='text-end'>11,850</td><td class='text-end'>8,977</td></tr></tbody></table></div><ul class='small text-muted'><li>* Average shares outstanding include average Class A common shares and average Class B common shares determined on an equivalent Class A common stock basis. Net earnings per common share attributable to Berkshire Hathaway shown above represents net earnings per equivalent Class A common share. Net earnings per Class B common share is equal to one-fifteen-hundredth (1/1,500) of such amount or $8.06 per share for 2014, $7.90 per share for 2013 and $5.98 per share for 2012.</li></ul><h5 class='mt-4 mb-2'>Consolidated Statement of Cash Flows</h5><p class='small text-muted mb-1'>Amounts in dollars in millions · source page(s) 53</p><div class='table-responsive'><table class='table table-sm table-bordered align-middle mkt-table st-table'><thead><tr><th>Item</th><th class='text-end'>2014</th><th class='text-end'>2013</th><th class='text-end'>2012</th></tr></thead><tbody><tr class='period-row st-h'><td colspan='4'><strong>Cash flows from operating activities:</strong></td></tr><tr class='st-tot'><td style='padding-left:2.25rem'>Net earnings</td><td class='text-end'>20,170</td><td class='text-end'>19,845</td><td class='text-end'>15,312</td></tr><tr class='period-row st-h'><td colspan='4'><strong>Adjustments to reconcile net earnings to operating cash flows:</strong></td></tr><tr class=''><td style='padding-left:3.15rem'>Investment gains/losses</td><td class='text-end'>(3,575)</td><td class='text-end'>(4,065)</td><td class='text-end'>(1,462)</td></tr><tr class=''><td style='padding-left:3.15rem'>Depreciation and amortization</td><td class='text-end'>7,370</td><td class='text-end'>6,508</td><td class='text-end'>6,154</td></tr><tr class=''><td style='padding-left:3.15rem'>Other</td><td class='text-end'>(341)</td><td class='text-end'>373</td><td class='text-end'>(213)</td></tr><tr class='period-row st-h'><td colspan='4'><strong>Changes in operating assets and liabilities before business acquisitions:</strong></td></tr><tr class=''><td style='padding-left:3.15rem'>Losses and loss adjustment expenses</td><td class='text-end'>7,404</td><td class='text-end'>578</td><td class='text-end'>(421)</td></tr><tr class=''><td style='padding-left:3.15rem'>Deferred charges reinsurance assumed</td><td class='text-end'>(3,413)</td><td class='text-end'>(340)</td><td class='text-end'>121</td></tr><tr class=''><td style='padding-left:3.15rem'>Unearned premiums</td><td class='text-end'>1,159</td><td class='text-end'>519</td><td class='text-end'>1,134</td></tr><tr class=''><td style='padding-left:3.15rem'>Receivables and originated loans</td><td class='text-end'>(1,890)</td><td class='text-end'>1,035</td><td class='text-end'>(1,610)</td></tr><tr class=''><td style='padding-left:3.15rem'>Derivative contract assets and liabilities</td><td class='text-end'>(520)</td><td class='text-end'>(2,430)</td><td class='text-end'>(2,183)</td></tr><tr class=''><td style='padding-left:3.15rem'>Income taxes</td><td class='text-end'>4,905</td><td class='text-end'>3,514</td><td class='text-end'>1,710</td></tr><tr class=''><td style='padding-left:3.15rem'>Other</td><td class='text-end'>741</td><td class='text-end'>2,167</td><td class='text-end'>2,408</td></tr><tr class='st-tot'><td style='padding-left:2.25rem'>Net cash flows from operating activities</td><td class='text-end'>32,010</td><td class='text-end'>27,704</td><td class='text-end'>20,950</td></tr><tr class='period-row st-h'><td colspan='4'><strong>Cash flows from investing activities:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Purchases of fixed maturity securities</td><td class='text-end'>(7,774)</td><td class='text-end'>(7,546)</td><td class='text-end'>(8,250)</td></tr><tr class=''><td style='padding-left:2.25rem'>Purchases of equity securities</td><td class='text-end'>(7,014)</td><td class='text-end'>(8,558)</td><td class='text-end'>(7,376)</td></tr><tr class=''><td style='padding-left:2.25rem'>Investments in H.J. Heinz Holding Corp. and other investments</td><td class='text-end'>(3,000)</td><td class='text-end'>(12,250)</td><td class='text-end'>—</td></tr><tr class=''><td style='padding-left:2.25rem'>Sales of fixed maturity securities</td><td class='text-end'>1,697</td><td class='text-end'>4,311</td><td class='text-end'>2,982</td></tr><tr class=''><td style='padding-left:2.25rem'>Redemptions and maturities of fixed maturity securities</td><td class='text-end'>6,795</td><td class='text-end'>11,203</td><td class='text-end'>6,064</td></tr><tr class=''><td style='padding-left:2.25rem'>Sales and redemptions of equity securities</td><td class='text-end'>8,896</td><td class='text-end'>3,869</td><td class='text-end'>8,088</td></tr><tr class=''><td style='padding-left:2.25rem'>Purchases of loans and finance receivables</td><td class='text-end'>(181)</td><td class='text-end'>(490)</td><td class='text-end'>(650)</td></tr><tr class=''><td style='padding-left:2.25rem'>Collections of loans and finance receivables</td><td class='text-end'>885</td><td class='text-end'>654</td><td class='text-end'>1,714</td></tr><tr class=''><td style='padding-left:2.25rem'>Acquisitions of businesses, net of cash acquired</td><td class='text-end'>(4,824)</td><td class='text-end'>(6,431)</td><td class='text-end'>(3,188)</td></tr><tr class=''><td style='padding-left:2.25rem'>Purchases of property, plant and equipment</td><td class='text-end'>(15,185)</td><td class='text-end'>(11,087)</td><td class='text-end'>(9,775)</td></tr><tr class=''><td style='padding-left:2.25rem'>Other</td><td class='text-end'>336</td><td class='text-end'>(1,210)</td><td class='text-end'>(183)</td></tr><tr class='st-tot'><td style='padding-left:2.25rem'>Net cash flows from investing activities</td><td class='text-end'>(19,369)</td><td class='text-end'>(27,535)</td><td class='text-end'>(10,574)</td></tr><tr class='period-row st-h'><td colspan='4'><strong>Cash flows from financing activities:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Proceeds from borrowings of insurance and other businesses</td><td class='text-end'>845</td><td class='text-end'>2,622</td><td class='text-end'>1,820</td></tr><tr class=''><td style='padding-left:2.25rem'>Proceeds from borrowings of railroad, utilities and energy businesses</td><td class='text-end'>5,765</td><td class='text-end'>7,491</td><td class='text-end'>4,707</td></tr><tr class=''><td style='padding-left:2.25rem'>Proceeds from borrowings of finance businesses</td><td class='text-end'>1,148</td><td class='text-end'>3,462</td><td class='text-end'>2,352</td></tr><tr class=''><td style='padding-left:2.25rem'>Repayments of borrowings of insurance and other businesses</td><td class='text-end'>(1,289)</td><td class='text-end'>(2,750)</td><td class='text-end'>(1,999)</td></tr><tr class=''><td style='padding-left:2.25rem'>Repayments of borrowings of railroad, utilities and energy businesses</td><td class='text-end'>(1,862)</td><td class='text-end'>(1,596)</td><td class='text-end'>(2,119)</td></tr><tr class=''><td style='padding-left:2.25rem'>Repayments of borrowings of finance businesses</td><td class='text-end'>(1,543)</td><td class='text-end'>(3,927)</td><td class='text-end'>(3,210)</td></tr><tr class=''><td style='padding-left:2.25rem'>Changes in short term borrowings, net</td><td class='text-end'>932</td><td class='text-end'>(1,317)</td><td class='text-end'>(309)</td></tr><tr class=''><td style='padding-left:2.25rem'>Acquisitions of noncontrolling interests and treasury stock</td><td class='text-end'>(1,287)</td><td class='text-end'>(2,890)</td><td class='text-end'>(2,096)</td></tr><tr class=''><td style='padding-left:2.25rem'>Other</td><td class='text-end'>22</td><td class='text-end'>(134)</td><td class='text-end'>48</td></tr><tr class='st-tot'><td style='padding-left:2.25rem'>Net cash flows from financing activities</td><td class='text-end'>2,731</td><td class='text-end'>961</td><td class='text-end'>(806)</td></tr><tr class=''><td>Effects of foreign currency exchange rate changes</td><td class='text-end'>(289)</td><td class='text-end'>64</td><td class='text-end'>123</td></tr><tr class='st-tot'><td>Increase in cash and cash equivalents</td><td class='text-end'>15,083</td><td class='text-end'>1,194</td><td class='text-end'>9,693</td></tr><tr class='st-tot'><td>Cash and cash equivalents at beginning of year</td><td class='text-end'>48,186</td><td class='text-end'>46,992</td><td class='text-end'>37,299</td></tr><tr class='st-tot'><td>Cash and cash equivalents at end of year *</td><td class='text-end'>63,269</td><td class='text-end'>48,186</td><td class='text-end'>46,992</td></tr><tr class=''><td style='padding-left:2.25rem'>Insurance and Other</td><td class='text-end'>57,974</td><td class='text-end'>42,433</td><td class='text-end'>42,186</td></tr><tr class=''><td style='padding-left:2.25rem'>Railroad, Utilities and Energy</td><td class='text-end'>3,001</td><td class='text-end'>3,400</td><td class='text-end'>2,570</td></tr><tr class=''><td style='padding-left:2.25rem'>Finance and Financial Products</td><td class='text-end'>2,294</td><td class='text-end'>2,353</td><td class='text-end'>2,236</td></tr><tr class='st-sub'><td></td><td class='text-end'>63,269</td><td class='text-end'>48,186</td><td class='text-end'>46,992</td></tr></tbody></table></div><p class='small text-muted mt-3 mb-0'>Source: Berkshire Hathaway annual report — BRK-2014.pdf. Figures as printed, including prior-year comparative columns.</p>
+  </section><div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 yr-nav"><a class="btn btn-sm btn-outline-primary" href="2013.html">← 2013</a><a class="btn btn-sm btn-primary" href="../BUFFETT-HOW-HE-DID-IT.html">All years</a><a class="btn btn-sm btn-outline-primary" href="2015.html">2015 →</a></div>
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">Stock Investment Playbook — figures extracted from the Buffett Partnership letters and Berkshire Hathaway annual reports. Research aid only, not investment advice.</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1978 — How Buffett Did It</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#e35205;
+    --nav-blue:#04264d;
+    --nav-yellow:#ffd166;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:#04264d;
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #4a0a0a 0%, #c8340f 55%, #7a1305 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border:1px solid #cfd8e3; }
+  .accent-green{ border:1px solid #cfd8e3; }
+  .accent-red{ border:1px solid #cfd8e3; }
+  .accent-yellow{ border:1px solid #cfd8e3; }
+  .accent-purple{ border:1px solid #cfd8e3; }
+  .accent-orange{ border:1px solid #cfd8e3; }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:var(--nav-blue); color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+
+  /* Market tables */
+  table.mkt-table td.pos{ color:#146c43; font-weight:600; }
+  table.mkt-table td.neg{ color:#b02a37; font-weight:600; }
+  main table.mkt-table tbody tr.period-row > *{ color:#084298; font-weight:700; font-size:.9rem; }
+  table.mkt-table .period-cagr{ font-weight:600; color:#0d6efd; font-size:.8rem; }
+  main table.mkt-table tbody tr.cum-row > *{ background:#fff8e1 !important; font-size:.8rem; }
+  table.mkt-table .ytd{ font-size:.7rem; background:var(--biz-yellow); color:#212529; border-radius:.25rem; padding:0 .3rem; font-weight:700; }
+  table.mkt-table a{ text-decoration:none; color:#212529; }
+  .card-title{ font-weight:700; }
+
+  /* ---------- Responsive tables ---------- */
+  main .table-responsive{ overflow-x:visible; }
+  main table.table{ font-size:.85rem; width:100%; }
+  main table.table th{ white-space:normal !important; vertical-align:bottom; line-height:1.15; }
+  main table.mkt-table th, main table.mkt-table td{ padding:.3rem .45rem; }
+  .th-sub{ display:block; font-weight:500; font-size:.7rem; color:#5a4a00; }
+  .rolling-box{ max-height:640px; overflow-y:auto !important; }
+  .rolling-box thead th{ position:sticky; top:0; z-index:2; }
+  @media (max-width:1199.98px){ main table.table{ font-size:.8rem; } }
+  @media (max-width:991.98px){ .col-hide-md{ display:none; } }
+  @media (max-width:767.98px){
+    main table.table.stack thead{ display:none; }
+    main table.table.stack, main table.table.stack tbody, main table.table.stack tr, main table.table.stack td{ display:block; width:100%; }
+    main table.table.stack tr{ margin-bottom:.6rem; border:1px solid #c9d6ea; border-radius:.4rem; overflow:hidden; }
+    main table.table.stack td{ border:none; border-bottom:1px solid #dfe7f3; white-space:normal; }
+    main table.stack-num td{ text-align:right; position:relative; padding-left:50% !important; }
+    main table.stack-num td::before{ content:attr(data-label); position:absolute; left:.6rem; width:45%; text-align:left; font-weight:600; color:#084298; }
+    main table.stack-text td::before{ content:attr(data-label); display:block; font-weight:700; color:#084298; font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; }
+    main table.stack-num tr.period-row td, main table.stack-num td[colspan]{ text-align:left; padding-left:.6rem !important; }
+    main table.stack-num tr.period-row td::before, main table.stack-num td[colspan]::before{ content:none; }
+    .rolling-box{ max-height:none; }
+    .code-window pre{ white-space:pre-wrap; word-break:break-word; }
+    .code-window code, .code-window code *{ font-size:.72rem; }
+    .section-title{ font-size:1.2rem; display:flex; }
+    .hero h1{ font-size:1.5rem; }
+    .hero .lead{ font-size:1rem; }
+    .hero .badge{ white-space:normal; text-align:left; }
+  }
+
+
+  .st-table td{ font-variant-numeric: tabular-nums; }
+  .st-table tr.st-h td{ background:#eef3fb; color:#04264d; }
+  .st-table tr.st-tot td{ font-weight:700; border-top:2px solid #9fb3cf; }
+  .st-table tr.st-sub td{ font-weight:600; border-top:1px solid #9fb3cf; }
+  .yr-nav a{ min-width:6rem; }
+  .kpi{ border:1px solid #cfd8e3; border-radius:.5rem; background:#fff; padding:.8rem 1rem; height:100%; }
+  .kpi .v{ font-size:1.35rem; font-weight:700; color:#04264d; }
+  .kpi .l{ font-size:.8rem; color:#5b6b80; }
+  @media (max-width:767.98px){ main table.stack-num tr.st-h td{ background:#eef3fb; } }
+
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <a class="brand" href="../index.html"><img class="brand-logo" src="../logo.svg" alt="RAG Champ"></a>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<header class="hero py-5">
+  <div class="container"><div class="row align-items-center"><div class="col-lg-9">
+    <span class="badge rounded-pill bg-warning text-dark mb-3">How Buffett Did It · 1978 · Berkshire Hathaway</span>
+    <h1 class="display-6 fw-bold">1978: Berkshire Hathaway</h1>
+    <p class="lead mb-0">Berkshire Hathaway's balance sheet, earnings statement and cash-flow statement as printed in its report.</p>
+  </div></div></div>
+</header>
+
+<main class="container my-5">
+<nav class="small mb-3"><a href="../index.html">Home</a> › <a href="../BUFFETT-HOW-HE-DID-IT.html">How Buffett Did It</a> › <strong>1978</strong></nav><div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 yr-nav"><a class="btn btn-sm btn-outline-primary" href="1977.html">← 1977</a><a class="btn btn-sm btn-primary" href="../BUFFETT-HOW-HE-DID-IT.html">All years</a><a class="btn btn-sm btn-outline-primary" href="1979.html">1979 →</a></div>
+  <section id="berkshire" class="mb-5">
+    <h2 class="section-title">Berkshire Hathaway — Financial statements, 1978</h2>
+    <div class="row g-3 mb-4"><div class="col-6 col-lg-3"><div class="kpi"><div class="v">$670.6M</div><div class="l">Total assets</div></div></div><div class="col-6 col-lg-3"><div class="kpi"><div class="v">$193.2M</div><div class="l">Shareholders' equity</div></div></div><div class="col-6 col-lg-3"><div class="kpi"><div class="v">$39.2M</div><div class="l">Net earnings</div></div></div></div><h5 class='mt-4 mb-2'>Consolidated Balance Sheets</h5><p class='small text-muted mb-1'>Amounts in thousands · source page(s) 39 (F-2)</p><div class='table-responsive'><table class='table table-sm table-bordered align-middle mkt-table st-table'><thead><tr><th>Item</th><th class='text-end'>Dec 30, 1978</th><th class='text-end'>Dec 31, 1977 (restated)</th></tr></thead><tbody><tr class='period-row st-h'><td colspan='3'><strong>Assets</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Cash (notes 11 and 12)</td><td class='text-end'>13,001</td><td class='text-end'>13,996</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Investments, other than investments in affiliates:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Bonds, at amortized cost (note 5)</td><td class='text-end'>157,651</td><td class='text-end'>132,929</td></tr><tr class=''><td style='padding-left:2.25rem'>Marketable equity securities, at cost (note 5)</td><td class='text-end'>196,161</td><td class='text-end'>163,294</td></tr><tr class=''><td style='padding-left:2.25rem'>Invested cash, U.S. Treasury Bills and other short-term investments, at cost which approximates market</td><td class='text-end'>61,056</td><td class='text-end'>35,730</td></tr><tr class='st-tot'><td style='padding-left:2.25rem'>Total investments, other than affiliates</td><td class='text-end'>414,868</td><td class='text-end'>331,953</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Investments in affiliates:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>The Illinois National Bank &amp; Trust Co. of Rockford (note 6)</td><td class='text-end'>27,146</td><td class='text-end'>25,839</td></tr><tr class=''><td style='padding-left:2.25rem'>Wesco Financial Corporation (note 7)</td><td class='text-end'>49,370</td><td class='text-end'>43,892</td></tr><tr class=''><td style='padding-left:2.25rem'>Other unconsolidated subsidiaries</td><td class='text-end'>1,477</td><td class='text-end'>1,627</td></tr><tr class='st-tot'><td style='padding-left:2.25rem'>Total investments in affiliates</td><td class='text-end'>77,993</td><td class='text-end'>71,358</td></tr><tr class=''><td style='padding-left:1.35rem'>Accounts receivable from customers, agents and others (note 8)</td><td class='text-end'>45,283</td><td class='text-end'>38,009</td></tr><tr class=''><td style='padding-left:1.35rem'>Inventories (note 9)</td><td class='text-end'>23,029</td><td class='text-end'>23,776</td></tr><tr class=''><td style='padding-left:1.35rem'>Real estate, equipment, furniture and leasehold improvements, at cost less allowance for depreciation and amortization (note 10)</td><td class='text-end'>47,877</td><td class='text-end'>47,106</td></tr><tr class=''><td style='padding-left:1.35rem'>Deferred insurance premium acquisition costs</td><td class='text-end'>13,846</td><td class='text-end'>10,852</td></tr><tr class=''><td style='padding-left:1.35rem'>Other assets</td><td class='text-end'>34,691</td><td class='text-end'>35,093</td></tr><tr class='st-tot'><td>Total assets</td><td class='text-end'>670,588</td><td class='text-end'>572,143</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Liabilities and Stockholders' Equity</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Losses and loss adjustment expenses</td><td class='text-end'>180,870</td><td class='text-end'>139,461</td></tr><tr class=''><td style='padding-left:1.35rem'>Unearned premiums</td><td class='text-end'>69,368</td><td class='text-end'>57,128</td></tr><tr class=''><td style='padding-left:1.35rem'>Liability for unredeemed trading stamps</td><td class='text-end'>66,832</td><td class='text-end'>66,209</td></tr><tr class=''><td style='padding-left:1.35rem'>Accounts payable, accruals and other liabilities</td><td class='text-end'>33,983</td><td class='text-end'>35,466</td></tr><tr class=''><td style='padding-left:1.35rem'>Note payable to bank</td><td class='text-end'>—</td><td class='text-end'>2,000</td></tr><tr class=''><td style='padding-left:1.35rem'>Current income taxes</td><td class='text-end'>10,768</td><td class='text-end'>6,492</td></tr><tr class=''><td style='padding-left:1.35rem'>Deferred income taxes</td><td class='text-end'>9,885</td><td class='text-end'>7,793</td></tr><tr class=''><td style='padding-left:1.35rem'>Term loan payable to bank (note 12)</td><td class='text-end'>13,500</td><td class='text-end'>13,500</td></tr><tr class=''><td style='padding-left:1.35rem'>Senior notes payable (note 13)</td><td class='text-end'>27,000</td><td class='text-end'>27,000</td></tr><tr class=''><td style='padding-left:1.35rem'>Other notes and debentures payable (note 14)</td><td class='text-end'>16,571</td><td class='text-end'>14,604</td></tr><tr class=''><td style='padding-left:1.35rem'>Minority shareholders' interest</td><td class='text-end'>48,579</td><td class='text-end'>47,926</td></tr><tr class='st-tot'><td style='padding-left:1.35rem'>Total liabilities and minority interest</td><td class='text-end'>477,356</td><td class='text-end'>417,579</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Stockholders' equity:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Common stock of $5 par value. Authorized 1,250,000 shares; issued 1,214,286 shares</td><td class='text-end'>6,071</td><td class='text-end'>6,071</td></tr><tr class=''><td style='padding-left:1.35rem'>Capital in excess of par value</td><td class='text-end'>3,517</td><td class='text-end'>3,517</td></tr><tr class=''><td style='padding-left:1.35rem'>Retained earnings (note 13)</td><td class='text-end'>195,515</td><td class='text-end'>156,273</td></tr><tr class='st-sub'><td></td><td class='text-end'>205,103</td><td class='text-end'>165,861</td></tr><tr class=''><td style='padding-left:1.35rem'>Less common stock in treasury, at cost (187,138 shares December 30, 1978; 183,606 shares December 31, 1977)</td><td class='text-end'>11,871</td><td class='text-end'>11,297</td></tr><tr class='st-tot'><td style='padding-left:2.25rem'>Total stockholders' equity</td><td class='text-end'>193,232</td><td class='text-end'>154,564</td></tr><tr class='st-tot'><td>Total liabilities and stockholders' equity</td><td class='text-end'>670,588</td><td class='text-end'>572,143</td></tr></tbody></table></div><ul class='small text-muted'><li>From 1978 Berkshire reports in thousands of dollars. The 1977 column is restated for the merger with Diversified Retailing Company (accounted for as a pooling of interests), which brought in Blue Chip Stamps (consolidated, hence the trading-stamp liability and minority interest), See's Candies and the Buffalo Evening News through Blue Chip. The restated 1977 equity of $154.6M is therefore larger than the $141.8M originally reported.</li></ul><h5 class='mt-4 mb-2'>Consolidated Statements of Earnings</h5><p class='small text-muted mb-1'>Amounts in thousands · source page(s) 40 (F-3)</p><div class='table-responsive'><table class='table table-sm table-bordered align-middle mkt-table st-table'><thead><tr><th>Item</th><th class='text-end'>Year to Dec 30, 1978</th><th class='text-end'>Year to Dec 31, 1977 (restated)</th></tr></thead><tbody><tr class='period-row st-h'><td colspan='3'><strong>Income items:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Insurance premiums earned</td><td class='text-end'>186,073</td><td class='text-end'>143,087</td></tr><tr class=''><td style='padding-left:1.35rem'>Net sales and operating revenues of manufacturing, merchandising and service operations</td><td class='text-end'>235,576</td><td class='text-end'>203,752</td></tr><tr class=''><td style='padding-left:1.35rem'>Interest and dividend income</td><td class='text-end'>24,293</td><td class='text-end'>16,796</td></tr><tr class='st-sub'><td></td><td class='text-end'>445,942</td><td class='text-end'>363,635</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Cost and expense items:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Insurance losses and loss adjustment expenses</td><td class='text-end'>132,263</td><td class='text-end'>96,869</td></tr><tr class=''><td style='padding-left:1.35rem'>Cost of products and services sold</td><td class='text-end'>151,521</td><td class='text-end'>130,647</td></tr><tr class=''><td style='padding-left:1.35rem'>Insurance underwriting expenses</td><td class='text-end'>50,810</td><td class='text-end'>40,417</td></tr><tr class=''><td style='padding-left:1.35rem'>Selling, general and administrative expenses</td><td class='text-end'>71,172</td><td class='text-end'>60,698</td></tr><tr class=''><td style='padding-left:1.35rem'>Interest and financing costs</td><td class='text-end'>5,058</td><td class='text-end'>4,789</td></tr><tr class='st-sub'><td></td><td class='text-end'>410,824</td><td class='text-end'>333,420</td></tr><tr class='st-tot'><td>Earnings from consolidated operations including minority interests, before applicable income taxes, equity in earnings of unconsolidated subsidiaries and realized investment gain</td><td class='text-end'>35,118</td><td class='text-end'>30,215</td></tr><tr class=''><td style='padding-left:1.35rem'>Income taxes applicable to above (note 16)</td><td class='text-end'>10,442</td><td class='text-end'>9,487</td></tr><tr class='st-tot'><td>Earnings from consolidated operations including minority interests, before equity in earnings of unconsolidated subsidiaries and realized investment gain</td><td class='text-end'>24,676</td><td class='text-end'>20,728</td></tr><tr class=''><td style='padding-left:1.35rem'>Minority interest in above</td><td class='text-end'>2,709</td><td class='text-end'>3,489</td></tr><tr class='st-tot'><td>Earnings before equity in earnings of unconsolidated subsidiaries and realized investment gain</td><td class='text-end'>21,967</td><td class='text-end'>17,239</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Equity of Berkshire Hathaway Inc. in earnings of unconsolidated subsidiaries:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>The Illinois National Bank &amp; Trust Co. of Rockford</td><td class='text-end'>4,242</td><td class='text-end'>3,550</td></tr><tr class=''><td style='padding-left:2.25rem'>Wesco Financial Corporation</td><td class='text-end'>3,775</td><td class='text-end'>2,683</td></tr><tr class='st-tot'><td>Earnings before realized investment gain</td><td class='text-end'>29,984</td><td class='text-end'>23,472</td></tr><tr class=''><td style='padding-left:1.35rem'>Realized investment gain</td><td class='text-end'>13,987</td><td class='text-end'>13,310</td></tr><tr class=''><td style='padding-left:2.25rem'>Applicable income taxes</td><td class='text-end'>(4,416)</td><td class='text-end'>(4,448)</td></tr><tr class=''><td style='padding-left:2.25rem'>Applicable minority interest</td><td class='text-end'>(313)</td><td class='text-end'>(1,941)</td></tr><tr class='st-tot'><td style='padding-left:1.35rem'>Realized investment gain, net of income taxes and minority interest</td><td class='text-end'>9,258</td><td class='text-end'>6,921</td></tr><tr class='st-tot'><td>Net earnings</td><td class='text-end'>39,242</td><td class='text-end'>30,393</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Earnings per share of common stock based on weighted average outstanding shares:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Earnings before realized investment gain</td><td class='text-end'>29.15</td><td class='text-end'>22.62</td></tr><tr class=''><td style='padding-left:1.35rem'>Realized investment gain</td><td class='text-end'>9.00</td><td class='text-end'>6.67</td></tr><tr class='st-tot'><td style='padding-left:1.35rem'>Net earnings per share</td><td class='text-end'>38.15</td><td class='text-end'>29.29</td></tr></tbody></table></div><ul class='small text-muted'><li>As printed: net unrealized appreciation in market value of marketable equity securities of $14,665 thousand in 1978 and $12,964 thousand in 1977 is not included in net earnings. A separate statement of stockholders' equity (page 41) carries the retained-earnings roll-forward.</li></ul><h5 class='mt-4 mb-2'>Consolidated Statements of Changes in Financial Position</h5><p class='small text-muted mb-1'>Amounts in thousands · source page(s) 42 (F-5)</p><div class='table-responsive'><table class='table table-sm table-bordered align-middle mkt-table st-table'><thead><tr><th>Item</th><th class='text-end'>Year to Dec 30, 1978</th><th class='text-end'>Year to Dec 31, 1977 (restated)</th></tr></thead><tbody><tr class='period-row st-h'><td colspan='3'><strong>Funds provided — from operations:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Net earnings</td><td class='text-end'>39,242</td><td class='text-end'>30,393</td></tr><tr class=''><td style='padding-left:1.35rem'>Minority interest in earnings</td><td class='text-end'>6,371</td><td class='text-end'>8,255</td></tr><tr class='st-tot'><td style='padding-left:1.35rem'>Earnings before minority interest</td><td class='text-end'>45,613</td><td class='text-end'>38,648</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Charges (credits) to earnings not requiring (providing) funds:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Equity in undistributed earnings of unconsolidated subsidiaries, net of dividends received</td><td class='text-end'>(6,712)</td><td class='text-end'>(1,107)</td></tr><tr class=''><td style='padding-left:2.25rem'>Accretion of discount on bonds</td><td class='text-end'>(1,000)</td><td class='text-end'>(929)</td></tr><tr class=''><td style='padding-left:2.25rem'>Depreciation and amortization of property, plant and equipment, including leaseholds</td><td class='text-end'>4,602</td><td class='text-end'>3,308</td></tr><tr class=''><td style='padding-left:2.25rem'>Increase in deferred insurance premium acquisition costs</td><td class='text-end'>(2,994)</td><td class='text-end'>(3,659)</td></tr><tr class=''><td style='padding-left:2.25rem'>Increase in accounts receivable</td><td class='text-end'>(7,274)</td><td class='text-end'>(2,654)</td></tr><tr class=''><td style='padding-left:2.25rem'>Decrease (increase) in inventories</td><td class='text-end'>747</td><td class='text-end'>(1,319)</td></tr><tr class=''><td style='padding-left:2.25rem'>Increase in unpaid insurance losses and loss adjustment expenses</td><td class='text-end'>41,409</td><td class='text-end'>36,875</td></tr><tr class=''><td style='padding-left:2.25rem'>Increase in unearned insurance premiums</td><td class='text-end'>12,240</td><td class='text-end'>15,617</td></tr><tr class=''><td style='padding-left:2.25rem'>Increase in income tax liability</td><td class='text-end'>6,368</td><td class='text-end'>1,884</td></tr><tr class=''><td style='padding-left:2.25rem'>Increase (decrease) in liability for unredeemed trading stamps</td><td class='text-end'>623</td><td class='text-end'>(658)</td></tr><tr class=''><td style='padding-left:2.25rem'>Increase (decrease) in accounts payable</td><td class='text-end'>(1,001)</td><td class='text-end'>7,207</td></tr><tr class=''><td style='padding-left:2.25rem'>Other</td><td class='text-end'>(339)</td><td class='text-end'>435</td></tr><tr class='st-sub'><td></td><td class='text-end'>46,669</td><td class='text-end'>54,999</td></tr><tr class='st-tot'><td style='padding-left:1.35rem'>Funds provided from operations</td><td class='text-end'>92,282</td><td class='text-end'>93,648</td></tr><tr class=''><td style='padding-left:1.35rem'>Proceeds from issuance of debt</td><td class='text-end'>4,791</td><td class='text-end'>39,000</td></tr><tr class=''><td style='padding-left:1.35rem'>Decrease in cash</td><td class='text-end'>995</td><td class='text-end'>—</td></tr><tr class='st-sub'><td></td><td class='text-end'>98,068</td><td class='text-end'>132,648</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Funds used — net assets of acquired businesses:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Investments</td><td class='text-end'>—</td><td class='text-end'>15,527</td></tr><tr class=''><td style='padding-left:2.25rem'>Property, plant and equipment (of Buffalo Evening News)</td><td class='text-end'>—</td><td class='text-end'>31,900</td></tr><tr class=''><td style='padding-left:2.25rem'>Other assets</td><td class='text-end'>—</td><td class='text-end'>10,663</td></tr><tr class=''><td style='padding-left:2.25rem'>Loss and loss adjustment expenses</td><td class='text-end'>—</td><td class='text-end'>(12,807)</td></tr><tr class=''><td style='padding-left:2.25rem'>Other liabilities</td><td class='text-end'>—</td><td class='text-end'>(7,761)</td></tr><tr class='st-sub'><td></td><td class='text-end'>—</td><td class='text-end'>37,522</td></tr><tr class=''><td style='padding-left:1.35rem'>Additions to property, plant and equipment, net of disposals</td><td class='text-end'>5,450</td><td class='text-end'>3,906</td></tr><tr class=''><td style='padding-left:1.35rem'>Repayment of debt</td><td class='text-end'>4,824</td><td class='text-end'>23,275</td></tr><tr class=''><td style='padding-left:1.35rem'>Purchase of treasury stock</td><td class='text-end'>574</td><td class='text-end'>1,476</td></tr><tr class=''><td style='padding-left:1.35rem'>Dividends paid to minority stockholders</td><td class='text-end'>564</td><td class='text-end'>613</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Cost of net purchases of investments:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>U.S. Treasury Bills and short-term obligations</td><td class='text-end'>25,326</td><td class='text-end'>5,016</td></tr><tr class=''><td style='padding-left:2.25rem'>Bonds</td><td class='text-end'>23,722</td><td class='text-end'>24,656</td></tr><tr class=''><td style='padding-left:2.25rem'>Marketable equity securities</td><td class='text-end'>32,867</td><td class='text-end'>22,630</td></tr><tr class=''><td style='padding-left:2.25rem'>Common stock of Blue Chip Stamps</td><td class='text-end'>4,891</td><td class='text-end'>2,728</td></tr><tr class=''><td style='padding-left:2.25rem'>Unconsolidated subsidiaries</td><td class='text-end'>(150)</td><td class='text-end'>5,978</td></tr><tr class='st-tot'><td style='padding-left:2.25rem'>Total purchase of investments</td><td class='text-end'>86,656</td><td class='text-end'>61,008</td></tr><tr class=''><td style='padding-left:1.35rem'>Increase in cash</td><td class='text-end'>—</td><td class='text-end'>4,848</td></tr><tr class='st-sub'><td></td><td class='text-end'>98,068</td><td class='text-end'>132,648</td></tr></tbody></table></div><ul class='small text-muted'><li>The 1977 detail lines add to 55,000 against the printed 54,999 (a rounding difference in the original).</li></ul><p class='small text-muted mt-3 mb-0'>Source: Berkshire Hathaway annual report — BRK-1978.pdf (scanned; transcribed from page images). Figures as printed, including prior-year comparative columns.</p>
+  </section><div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 yr-nav"><a class="btn btn-sm btn-outline-primary" href="1977.html">← 1977</a><a class="btn btn-sm btn-primary" href="../BUFFETT-HOW-HE-DID-IT.html">All years</a><a class="btn btn-sm btn-outline-primary" href="1979.html">1979 →</a></div>
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">Stock Investment Playbook — figures extracted from the Buffett Partnership letters and Berkshire Hathaway annual reports. Research aid only, not investment advice.</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

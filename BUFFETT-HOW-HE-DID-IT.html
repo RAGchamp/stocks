@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Buffett Did It — Partnership Letters 1956–69 and Berkshire Financials 1968–2026</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#e35205;
+    --nav-blue:#04264d;
+    --nav-yellow:#ffd166;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:#04264d;
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #4a0a0a 0%, #c8340f 55%, #7a1305 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border:1px solid #cfd8e3; }
+  .accent-green{ border:1px solid #cfd8e3; }
+  .accent-red{ border:1px solid #cfd8e3; }
+  .accent-yellow{ border:1px solid #cfd8e3; }
+  .accent-purple{ border:1px solid #cfd8e3; }
+  .accent-orange{ border:1px solid #cfd8e3; }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:var(--nav-blue); color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+
+  /* Market tables */
+  table.mkt-table td.pos{ color:#146c43; font-weight:600; }
+  table.mkt-table td.neg{ color:#b02a37; font-weight:600; }
+  main table.mkt-table tbody tr.period-row > *{ color:#084298; font-weight:700; font-size:.9rem; }
+  table.mkt-table .period-cagr{ font-weight:600; color:#0d6efd; font-size:.8rem; }
+  main table.mkt-table tbody tr.cum-row > *{ background:#fff8e1 !important; font-size:.8rem; }
+  table.mkt-table .ytd{ font-size:.7rem; background:var(--biz-yellow); color:#212529; border-radius:.25rem; padding:0 .3rem; font-weight:700; }
+  table.mkt-table a{ text-decoration:none; color:#212529; }
+  .card-title{ font-weight:700; }
+
+  /* ---------- Responsive tables ---------- */
+  main .table-responsive{ overflow-x:visible; }
+  main table.table{ font-size:.85rem; width:100%; }
+  main table.table th{ white-space:normal !important; vertical-align:bottom; line-height:1.15; }
+  main table.mkt-table th, main table.mkt-table td{ padding:.3rem .45rem; }
+  .th-sub{ display:block; font-weight:500; font-size:.7rem; color:#5a4a00; }
+  .rolling-box{ max-height:640px; overflow-y:auto !important; }
+  .rolling-box thead th{ position:sticky; top:0; z-index:2; }
+  @media (max-width:1199.98px){ main table.table{ font-size:.8rem; } }
+  @media (max-width:991.98px){ .col-hide-md{ display:none; } }
+  @media (max-width:767.98px){
+    main table.table.stack thead{ display:none; }
+    main table.table.stack, main table.table.stack tbody, main table.table.stack tr, main table.table.stack td{ display:block; width:100%; }
+    main table.table.stack tr{ margin-bottom:.6rem; border:1px solid #c9d6ea; border-radius:.4rem; overflow:hidden; }
+    main table.table.stack td{ border:none; border-bottom:1px solid #dfe7f3; white-space:normal; }
+    main table.stack-num td{ text-align:right; position:relative; padding-left:50% !important; }
+    main table.stack-num td::before{ content:attr(data-label); position:absolute; left:.6rem; width:45%; text-align:left; font-weight:600; color:#084298; }
+    main table.stack-text td::before{ content:attr(data-label); display:block; font-weight:700; color:#084298; font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; }
+    main table.stack-num tr.period-row td, main table.stack-num td[colspan]{ text-align:left; padding-left:.6rem !important; }
+    main table.stack-num tr.period-row td::before, main table.stack-num td[colspan]::before{ content:none; }
+    .rolling-box{ max-height:none; }
+    .code-window pre{ white-space:pre-wrap; word-break:break-word; }
+    .code-window code, .code-window code *{ font-size:.72rem; }
+    .section-title{ font-size:1.2rem; display:flex; }
+    .hero h1{ font-size:1.5rem; }
+    .hero .lead{ font-size:1rem; }
+    .hero .badge{ white-space:normal; text-align:left; }
+  }
+
+
+  .st-table td{ font-variant-numeric: tabular-nums; }
+  .st-table tr.st-h td{ background:#eef3fb; color:#04264d; }
+  .st-table tr.st-tot td{ font-weight:700; border-top:2px solid #9fb3cf; }
+  .st-table tr.st-sub td{ font-weight:600; border-top:1px solid #9fb3cf; }
+  .yr-nav a{ min-width:6rem; }
+  .kpi{ border:1px solid #cfd8e3; border-radius:.5rem; background:#fff; padding:.8rem 1rem; height:100%; }
+  .kpi .v{ font-size:1.35rem; font-weight:700; color:#04264d; }
+  .kpi .l{ font-size:.8rem; color:#5b6b80; }
+  @media (max-width:767.98px){ main table.stack-num tr.st-h td{ background:#eef3fb; } }
+
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <a class="brand" href="index.html"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></a>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<header class="hero py-5">
+  <div class="container"><div class="row align-items-center"><div class="col-lg-9">
+    <span class="badge rounded-pill bg-warning text-dark mb-3">Buffett · Partnership letters 1956–69 · Berkshire Hathaway 1968–2026</span>
+    <h1 class="display-6 fw-bold">How Buffett Did It</h1>
+    <p class="lead mb-0">The numbers behind Warren Buffett's record: how the Buffett Partnership grew from $105,100 in 1956 to $104 million by 1969, then Berkshire Hathaway's balance sheet, earnings and cash flows for every year from 1968 to the third quarter of 2026, one page per year.</p>
+  </div></div></div>
+</header>
+
+<main class="container my-5">
+
+  <section id="toc" class="mb-5"><div class="card shadow-sm accent-yellow mb-3"><div class="card-body"><h2 class='h5 mb-2'>Jump to a year</h2><a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1956.html'>1956</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1957.html'>1957</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1958.html'>1958</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1959.html'>1959</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1960.html'>1960</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1961.html'>1961</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1962.html'>1962</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1963.html'>1963</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1964.html'>1964</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1965.html'>1965</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1966.html'>1966</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1967.html'>1967</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1968.html'>1968</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1969.html'>1969</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1970.html'>1970</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1971.html'>1971</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1972.html'>1972</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1973.html'>1973</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1974.html'>1974</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1975.html'>1975</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1976.html'>1976</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1977.html'>1977</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1978.html'>1978</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1979.html'>1979</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1980.html'>1980</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1981.html'>1981</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1982.html'>1982</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1983.html'>1983</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1984.html'>1984</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1985.html'>1985</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1986.html'>1986</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1987.html'>1987</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1988.html'>1988</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1989.html'>1989</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1990.html'>1990</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1991.html'>1991</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1992.html'>1992</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1993.html'>1993</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1994.html'>1994</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1995.html'>1995</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1996.html'>1996</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1997.html'>1997</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1998.html'>1998</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/1999.html'>1999</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2000.html'>2000</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2001.html'>2001</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2002.html'>2002</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2003.html'>2003</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2004.html'>2004</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2005.html'>2005</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2006.html'>2006</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2007.html'>2007</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2008.html'>2008</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2009.html'>2009</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2010.html'>2010</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2011.html'>2011</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2012.html'>2012</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2013.html'>2013</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2014.html'>2014</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2015.html'>2015</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2016.html'>2016</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2017.html'>2017</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2018.html'>2018</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2019.html'>2019</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2020.html'>2020</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2021.html'>2021</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2022.html'>2022</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2023.html'>2023</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2024.html'>2024</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2025.html'>2025</a> <a class='btn btn-sm btn-outline-primary m-1' href='BUFFETT-DETAILS/2026.html'>2026</a></div></div></section>
+  
+  <section id="partnership" class="mb-5">
+    <h2 class="section-title">1. The Buffett Partnership, 1956–1969</h2>
+    <div class="card shadow-sm accent-yellow mb-3"><div class="card-body"><p class='mb-0'>From seven partners and <strong>$105,100</strong> in May 1956 to <strong>$104.4 million</strong> of net assets on 1 January 1969. Over 1957–68 the partnership compounded at <strong>31.6% a year</strong> before Buffett's share, limited partners at <strong>25.3%</strong>, and the Dow at <strong>9.1%</strong>. Buffett took no fee: he received one quarter of the gains above 6% a year.</p></div></div><div class='table-responsive'><table class='table table-sm table-bordered align-middle mkt-table'><thead><tr><th>Year</th><th>Partnership</th><th>Limited partners</th><th>Dow</th><th>Net assets, 1 Jan</th><th>Dollar gain</th><th>What happened</th></tr></thead><tbody><tr><td><a href='BUFFETT-DETAILS/1956.html'><strong>1956</strong></a></td><td>partial year</td><td>—</td><td>—</td><td>$105,100 (May)</td><td>—</td><td>Buffett Associates, Ltd. is formed on 5 May 1956 with $105,100</td></tr><tr><td><a href='BUFFETT-DETAILS/1957.html'><strong>1957</strong></a></td><td>+10.4%</td><td>+9.3%</td><td>-8.4%</td><td>$304K</td><td>$32K</td><td>First full year: +10.4% while the Dow fell 8.4%</td></tr><tr><td><a href='BUFFETT-DETAILS/1958.html'><strong>1958</strong></a></td><td>+40.9%</td><td>+32.2%</td><td>+38.5%</td><td>—</td><td>—</td><td>+40.9% vs Dow +38.5% in a booming market</td></tr><tr><td><a href='BUFFETT-DETAILS/1959.html'><strong>1959</strong></a></td><td>+25.9%</td><td>+20.9%</td><td>+20.0%</td><td>—</td><td>—</td><td>+25.9% vs Dow +20.0%</td></tr><tr><td><a href='BUFFETT-DETAILS/1960.html'><strong>1960</strong></a></td><td>+22.8%</td><td>+18.6%</td><td>-6.2%</td><td>—</td><td>—</td><td>+22.8% while the Dow fell 6.2%</td></tr><tr><td><a href='BUFFETT-DETAILS/1961.html'><strong>1961</strong></a></td><td>+45.9%</td><td>+35.9%</td><td>+22.4%</td><td>—</td><td>—</td><td>+45.9% vs Dow +22.4%; the predecessor partnerships are about to merge</td></tr><tr><td><a href='BUFFETT-DETAILS/1962.html'><strong>1962</strong></a></td><td>+13.9%</td><td>+11.9%</td><td>-7.6%</td><td>$7.2M</td><td>—</td><td>Partnerships merge into Buffett Partnership, Ltd. (BPL): +13.9% vs Dow -7.6%</td></tr><tr><td><a href='BUFFETT-DETAILS/1963.html'><strong>1963</strong></a></td><td>+38.7%</td><td>+30.5%</td><td>+20.6%</td><td>$9.4M</td><td>$3.6M</td><td>+38.7%, a gain of $3.6M; Dempster turned into cash and securities</td></tr><tr><td><a href='BUFFETT-DETAILS/1964.html'><strong>1964</strong></a></td><td>+27.8%</td><td>+22.3%</td><td>+18.7%</td><td>$17.5M</td><td>$4.8M</td><td>+27.8%, a gain of $4.8M; net assets pass $26M</td></tr><tr><td><a href='BUFFETT-DETAILS/1965.html'><strong>1965</strong></a></td><td>+47.2%</td><td>+36.9%</td><td>+14.2%</td><td>$26.1M</td><td>$12.3M</td><td>+47.2%: $12.3M gain; Berkshire Hathaway becomes a control</td></tr><tr><td><a href='BUFFETT-DETAILS/1966.html'><strong>1966</strong></a></td><td>+20.4%</td><td>+16.8%</td><td>-15.6%</td><td>$43.6M</td><td>$8.9M</td><td>+20.4% while the Dow fell 15.6%</td></tr><tr><td><a href='BUFFETT-DETAILS/1967.html'><strong>1967</strong></a></td><td>+35.9%</td><td>+28.4%</td><td>+19.0%</td><td>$54.1M</td><td>$19.4M</td><td>+35.9%, a gain of $19.4M; objectives lowered in October</td></tr><tr><td><a href='BUFFETT-DETAILS/1968.html'><strong>1968</strong></a></td><td>+58.8%</td><td>+45.6%</td><td>+7.7%</td><td>$68.1M</td><td>$40.0M</td><td>Best year: +58.8%, a gain of $40.0M; net assets reach $104M</td></tr><tr><td><a href='BUFFETT-DETAILS/1969.html'><strong>1969</strong></a></td><td>~+6% (est.)</td><td>—</td><td>—</td><td>$104.4M</td><td>—</td><td>The partnership winds up; partners receive cash plus Berkshire and DRC shares</td></tr></tbody></table></div>
+  </section>
+  
+  <section id="berkshire" class="mb-5">
+    <h2 class="section-title">2. Berkshire Hathaway, 1968–2026</h2>
+    <div class="card shadow-sm accent-blue mb-3"><div class="card-body"><p class='mb-0'>Shareholders' equity grew from <strong>$36.2M</strong> at the end of 1968 to <strong>$717.4B</strong> at the end of 2025, a compound rate of about <strong>19.0% a year</strong> over 57 years (book value in total, not per share; it includes new shares issued in acquisitions).</p></div></div><div class='table-responsive'><table class='table table-sm table-bordered align-middle mkt-table'><thead><tr><th>Year</th><th>Total assets</th><th>Shareholders' equity</th><th>Net earnings</th><th>Source</th></tr></thead><tbody><tr><td><a href='BUFFETT-DETAILS/1968.html'><strong>1968</strong></a></td><td>$43.7M</td><td>$36.2M</td><td>$4.7M</td><td>BRK-1968.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1969.html'><strong>1969</strong></a></td><td>$56.6M</td><td>$43.9M</td><td>$8.0M</td><td>BRK-1969.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1970.html'><strong>1970</strong></a></td><td>$56.6M</td><td>$48.5M</td><td>$4.6M</td><td>BRK-1970.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1971.html'><strong>1971</strong></a></td><td>$69.3M</td><td>$56.2M</td><td>$7.7M</td><td>BRK-1971.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1972.html'><strong>1972</strong></a></td><td>$81.6M</td><td>$68.3M</td><td>$12.1M</td><td>BRK-1972.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1973.html'><strong>1973</strong></a></td><td>$196.1M</td><td>$81.2M</td><td>$12.9M</td><td>BRK-1973.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1974.html'><strong>1974</strong></a></td><td>$216.2M</td><td>$88.2M</td><td>$7.0M</td><td>BRK-1974.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1975.html'><strong>1975</strong></a></td><td>$225.7M</td><td>$92.9M</td><td>$4.7M</td><td>BRK-1975.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1976.html'><strong>1976</strong></a></td><td>$283.0M</td><td>$115.3M</td><td>$22.8M</td><td>BRK-1976.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1977.html'><strong>1977</strong></a></td><td>$379.2M</td><td>$141.8M</td><td>$26.7M</td><td>BRK-1977.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1978.html'><strong>1978</strong></a></td><td>$670.6M</td><td>$193.2M</td><td>$39.2M</td><td>BRK-1978.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1979.html'><strong>1979</strong></a></td><td>$892.3M</td><td>$345.0M</td><td>$42.8M</td><td>BRK-1979.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1980.html'><strong>1980</strong></a></td><td>$1.0B</td><td>$395.2M</td><td>$53.1M</td><td>BRK-1980.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1981.html'><strong>1981</strong></a></td><td>$1.2B</td><td>$519.5M</td><td>$62.6M</td><td>BRK-1981.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1982.html'><strong>1982</strong></a></td><td>$1.5B</td><td>$727.5M</td><td>$46.4M</td><td>BRK-1982.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1983.html'><strong>1983</strong></a></td><td>$1.9B</td><td>$1.1B</td><td>$113.5M</td><td>BRK-1983.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1984.html'><strong>1984</strong></a></td><td>$2.0B</td><td>$1.3B</td><td>$148.9M</td><td>BRK-1984.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1985.html'><strong>1985</strong></a></td><td>$3.2B</td><td>$1.9B</td><td>$435.8M</td><td>BRK-1985.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1986.html'><strong>1986</strong></a></td><td>$4.4B</td><td>$2.4B</td><td>$282.4M</td><td>BRK-1986.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1987.html'><strong>1987</strong></a></td><td>$5.4B</td><td>$2.8B</td><td>$234.6M</td><td>BRK-1987.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1988.html'><strong>1988</strong></a></td><td>$6.8B</td><td>$3.4B</td><td>$399.3M</td><td>BRK-1988.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1989.html'><strong>1989</strong></a></td><td>$9.5B</td><td>$4.9B</td><td>$447.5M</td><td>BRK-1989.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1990.html'><strong>1990</strong></a></td><td>$10.7B</td><td>$5.3B</td><td>$394.1M</td><td>BRK-1990.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1991.html'><strong>1991</strong></a></td><td>$14.5B</td><td>$7.4B</td><td>$439.9M</td><td>BRK-1991.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1992.html'><strong>1992</strong></a></td><td>$16.9B</td><td>$8.9B</td><td>$407.3M</td><td>BRK-1992.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1993.html'><strong>1993</strong></a></td><td>$19.5B</td><td>$10.4B</td><td>$688.1M</td><td>BRK-1993.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1994.html'><strong>1994</strong></a></td><td>$21.3B</td><td>$11.9B</td><td>$494.8M</td><td>BRK-1994.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1995.html'><strong>1995</strong></a></td><td>$29.9B</td><td>$17.2B</td><td>$725.2M</td><td>BRK-1995.html</td></tr><tr><td><a href='BUFFETT-DETAILS/1996.html'><strong>1996</strong></a></td><td>$43.4B</td><td>$23.4B</td><td>$2.5B</td><td>BRK-1997-part3.html</td></tr><tr><td><a href='BUFFETT-DETAILS/1997.html'><strong>1997</strong></a></td><td>$56.1B</td><td>$31.5B</td><td>$1.9B</td><td>BRK-1997-part3.html</td></tr><tr><td><a href='BUFFETT-DETAILS/1998.html'><strong>1998</strong></a></td><td>$122.2B</td><td>$57.4B</td><td>$2.8B</td><td>BRK-1998.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/1999.html'><strong>1999</strong></a></td><td>$131.4B</td><td>$57.8B</td><td>$1.6B</td><td>BRK-1999.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2000.html'><strong>2000</strong></a></td><td>$135.8B</td><td>$61.7B</td><td>$3.3B</td><td>BRK-2000.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2001.html'><strong>2001</strong></a></td><td>$162.8B</td><td>$58.0B</td><td>$795.0M</td><td>BRK-2001.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2002.html'><strong>2002</strong></a></td><td>$169.5B</td><td>$64.0B</td><td>$4.3B</td><td>BRK-2002.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2003.html'><strong>2003</strong></a></td><td>$180.6B</td><td>$77.6B</td><td>$8.2B</td><td>BRK-2003.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2004.html'><strong>2004</strong></a></td><td>$188.9B</td><td>$85.9B</td><td>$7.3B</td><td>BRK-2004.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2005.html'><strong>2005</strong></a></td><td>$214.4B</td><td>$91.5B</td><td>$8.5B</td><td>BRK-2005.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2006.html'><strong>2006</strong></a></td><td>$248.4B</td><td>$108.4B</td><td>$11.0B</td><td>BRK-2006.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2007.html'><strong>2007</strong></a></td><td>$273.2B</td><td>$120.7B</td><td>$13.2B</td><td>BRK-2007.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2008.html'><strong>2008</strong></a></td><td>$267.4B</td><td>$109.3B</td><td>$5.0B</td><td>BRK-2008.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2009.html'><strong>2009</strong></a></td><td>$297.1B</td><td>$131.1B</td><td>$8.4B</td><td>BRK-2009.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2010.html'><strong>2010</strong></a></td><td>$372.2B</td><td>$157.3B</td><td>$13.5B</td><td>BRK-2010.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2011.html'><strong>2011</strong></a></td><td>$392.6B</td><td>$164.8B</td><td>$10.7B</td><td>BRK-2011.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2012.html'><strong>2012</strong></a></td><td>$427.5B</td><td>$187.6B</td><td>$14.8B</td><td>BRK-2012.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2013.html'><strong>2013</strong></a></td><td>$484.9B</td><td>$221.9B</td><td>$19.5B</td><td>BRK-2013.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2014.html'><strong>2014</strong></a></td><td>$526.2B</td><td>$240.2B</td><td>$19.9B</td><td>BRK-2014.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2015.html'><strong>2015</strong></a></td><td>$552.3B</td><td>$255.6B</td><td>$24.1B</td><td>BRK-2015.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2016.html'><strong>2016</strong></a></td><td>$620.9B</td><td>$283.0B</td><td>$24.1B</td><td>BRK-2016.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2017.html'><strong>2017</strong></a></td><td>$702.1B</td><td>$348.3B</td><td>$44.9B</td><td>BRK-2017.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2018.html'><strong>2018</strong></a></td><td>$707.8B</td><td>$348.7B</td><td>$4.0B</td><td>BRK-2018.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2019.html'><strong>2019</strong></a></td><td>$817.7B</td><td>$424.8B</td><td>$81.4B</td><td>BRK-2019.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2020.html'><strong>2020</strong></a></td><td>$873.7B</td><td>$443.2B</td><td>$42.5B</td><td>BRK-2020.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2021.html'><strong>2021</strong></a></td><td>$958.8B</td><td>$506.2B</td><td>$89.8B</td><td>BRK-2021.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2022.html'><strong>2022</strong></a></td><td>$948.5B</td><td>$472.4B</td><td>-$22.8B</td><td>BRK-2022.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2023.html'><strong>2023</strong></a></td><td>$1,070.0B</td><td>$561.3B</td><td>$96.2B</td><td>BRK-2023.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2024.html'><strong>2024</strong></a></td><td>$1,153.9B</td><td>$649.4B</td><td>$89.0B</td><td>BRK-2024.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2025.html'><strong>2025</strong></a></td><td>$1,222.2B</td><td>$717.4B</td><td>$67.0B</td><td>BRK-2025.pdf</td></tr><tr><td><a href='BUFFETT-DETAILS/2026.html'><strong>2026</strong></a></td><td>$1,303.9B</td><td>$761.4B</td><td>$57.9B (9 mo)</td><td>BRK-2026-3q.pdf</td></tr></tbody></table></div><p class='small text-muted'>Totals are taken from each year's own report, as first published; later reports sometimes restate them. Year-end figures; 2026 is at 30 September.</p>
+  </section>
+  
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">3. Sources and method</h2>
+    <div class="card shadow-sm accent-yellow mb-3"><div class="card-body"><ul class='small mb-0'><li><strong>Partnership 1956–1969:</strong> Buffett's letters to partners (consolidated 1957–1970). Each year's page lists returns, net assets, gains and the figures Buffett gave on positions such as Dempster Mill and Berkshire Hathaway.</li><li><strong>Berkshire 1993–2026:</strong> balance sheet, statement of earnings and statement of cash flows extracted from the text of each annual report (and the Q3-2026 Form 10-Q).</li><li><strong>Berkshire 1968–1992:</strong> these reports are scanned images. The statements were transcribed from the page images and checked against the printed totals. Before 1988 companies published a statement of changes in financial position instead of a cash-flow statement.</li></ul></div></div>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">Stock Investment Playbook — figures extracted from the Buffett Partnership letters and Berkshire Hathaway annual reports. Research aid only, not investment advice.</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

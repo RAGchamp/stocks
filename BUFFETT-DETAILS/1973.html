@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1973 — How Buffett Did It</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#e35205;
+    --nav-blue:#04264d;
+    --nav-yellow:#ffd166;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:#04264d;
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #4a0a0a 0%, #c8340f 55%, #7a1305 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border:1px solid #cfd8e3; }
+  .accent-green{ border:1px solid #cfd8e3; }
+  .accent-red{ border:1px solid #cfd8e3; }
+  .accent-yellow{ border:1px solid #cfd8e3; }
+  .accent-purple{ border:1px solid #cfd8e3; }
+  .accent-orange{ border:1px solid #cfd8e3; }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:var(--nav-blue); color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+
+  /* Market tables */
+  table.mkt-table td.pos{ color:#146c43; font-weight:600; }
+  table.mkt-table td.neg{ color:#b02a37; font-weight:600; }
+  main table.mkt-table tbody tr.period-row > *{ color:#084298; font-weight:700; font-size:.9rem; }
+  table.mkt-table .period-cagr{ font-weight:600; color:#0d6efd; font-size:.8rem; }
+  main table.mkt-table tbody tr.cum-row > *{ background:#fff8e1 !important; font-size:.8rem; }
+  table.mkt-table .ytd{ font-size:.7rem; background:var(--biz-yellow); color:#212529; border-radius:.25rem; padding:0 .3rem; font-weight:700; }
+  table.mkt-table a{ text-decoration:none; color:#212529; }
+  .card-title{ font-weight:700; }
+
+  /* ---------- Responsive tables ---------- */
+  main .table-responsive{ overflow-x:visible; }
+  main table.table{ font-size:.85rem; width:100%; }
+  main table.table th{ white-space:normal !important; vertical-align:bottom; line-height:1.15; }
+  main table.mkt-table th, main table.mkt-table td{ padding:.3rem .45rem; }
+  .th-sub{ display:block; font-weight:500; font-size:.7rem; color:#5a4a00; }
+  .rolling-box{ max-height:640px; overflow-y:auto !important; }
+  .rolling-box thead th{ position:sticky; top:0; z-index:2; }
+  @media (max-width:1199.98px){ main table.table{ font-size:.8rem; } }
+  @media (max-width:991.98px){ .col-hide-md{ display:none; } }
+  @media (max-width:767.98px){
+    main table.table.stack thead{ display:none; }
+    main table.table.stack, main table.table.stack tbody, main table.table.stack tr, main table.table.stack td{ display:block; width:100%; }
+    main table.table.stack tr{ margin-bottom:.6rem; border:1px solid #c9d6ea; border-radius:.4rem; overflow:hidden; }
+    main table.table.stack td{ border:none; border-bottom:1px solid #dfe7f3; white-space:normal; }
+    main table.stack-num td{ text-align:right; position:relative; padding-left:50% !important; }
+    main table.stack-num td::before{ content:attr(data-label); position:absolute; left:.6rem; width:45%; text-align:left; font-weight:600; color:#084298; }
+    main table.stack-text td::before{ content:attr(data-label); display:block; font-weight:700; color:#084298; font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; }
+    main table.stack-num tr.period-row td, main table.stack-num td[colspan]{ text-align:left; padding-left:.6rem !important; }
+    main table.stack-num tr.period-row td::before, main table.stack-num td[colspan]::before{ content:none; }
+    .rolling-box{ max-height:none; }
+    .code-window pre{ white-space:pre-wrap; word-break:break-word; }
+    .code-window code, .code-window code *{ font-size:.72rem; }
+    .section-title{ font-size:1.2rem; display:flex; }
+    .hero h1{ font-size:1.5rem; }
+    .hero .lead{ font-size:1rem; }
+    .hero .badge{ white-space:normal; text-align:left; }
+  }
+
+
+  .st-table td{ font-variant-numeric: tabular-nums; }
+  .st-table tr.st-h td{ background:#eef3fb; color:#04264d; }
+  .st-table tr.st-tot td{ font-weight:700; border-top:2px solid #9fb3cf; }
+  .st-table tr.st-sub td{ font-weight:600; border-top:1px solid #9fb3cf; }
+  .yr-nav a{ min-width:6rem; }
+  .kpi{ border:1px solid #cfd8e3; border-radius:.5rem; background:#fff; padding:.8rem 1rem; height:100%; }
+  .kpi .v{ font-size:1.35rem; font-weight:700; color:#04264d; }
+  .kpi .l{ font-size:.8rem; color:#5b6b80; }
+  @media (max-width:767.98px){ main table.stack-num tr.st-h td{ background:#eef3fb; } }
+
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <a class="brand" href="../index.html"><img class="brand-logo" src="../logo.svg" alt="RAG Champ"></a>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<header class="hero py-5">
+  <div class="container"><div class="row align-items-center"><div class="col-lg-9">
+    <span class="badge rounded-pill bg-warning text-dark mb-3">How Buffett Did It · 1973 · Berkshire Hathaway</span>
+    <h1 class="display-6 fw-bold">1973: Berkshire Hathaway</h1>
+    <p class="lead mb-0">Berkshire Hathaway's balance sheet, earnings statement and cash-flow statement as printed in its report.</p>
+  </div></div></div>
+</header>
+
+<main class="container my-5">
+<nav class="small mb-3"><a href="../index.html">Home</a> › <a href="../BUFFETT-HOW-HE-DID-IT.html">How Buffett Did It</a> › <strong>1973</strong></nav><div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 yr-nav"><a class="btn btn-sm btn-outline-primary" href="1972.html">← 1972</a><a class="btn btn-sm btn-primary" href="../BUFFETT-HOW-HE-DID-IT.html">All years</a><a class="btn btn-sm btn-outline-primary" href="1974.html">1974 →</a></div>
+  <section id="berkshire" class="mb-5">
+    <h2 class="section-title">Berkshire Hathaway — Financial statements, 1973</h2>
+    <div class="row g-3 mb-4"><div class="col-6 col-lg-3"><div class="kpi"><div class="v">$196.1M</div><div class="l">Total assets</div></div></div><div class="col-6 col-lg-3"><div class="kpi"><div class="v">$81.2M</div><div class="l">Shareholders' equity</div></div></div><div class="col-6 col-lg-3"><div class="kpi"><div class="v">$12.9M</div><div class="l">Net earnings</div></div></div></div><h5 class='mt-4 mb-2'>Consolidated Balance Sheets</h5><p class='small text-muted mb-1'>Amounts in dollars · source page(s) 19 (F-2)</p><div class='table-responsive'><table class='table table-sm table-bordered align-middle mkt-table st-table'><thead><tr><th>Item</th><th class='text-end'>Dec 29, 1973</th><th class='text-end'>Dec 30, 1972</th></tr></thead><tbody><tr class='period-row st-h'><td colspan='3'><strong>Assets</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Cash</td><td class='text-end'>2,885,645</td><td class='text-end'>4,998,225</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Investments:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Bonds (note 2)</td><td class='text-end'>74,474,461</td><td class='text-end'>88,148,480</td></tr><tr class=''><td style='padding-left:2.25rem'>Preferred stocks (note 3)</td><td class='text-end'>2,298,348</td><td class='text-end'>2,942,252</td></tr><tr class=''><td style='padding-left:2.25rem'>Common stocks of unaffiliated companies (note 3)</td><td class='text-end'>49,756,778</td><td class='text-end'>17,411,780</td></tr><tr class=''><td style='padding-left:2.25rem'>Common stock of Blue Chip Stamps (note 4)</td><td class='text-end'>13,717,274</td><td class='text-end'>11,287,396</td></tr><tr class=''><td style='padding-left:2.25rem'>Unconsolidated bank subsidiary (note 5)</td><td class='text-end'>21,003,034</td><td class='text-end'>20,472,590</td></tr><tr class=''><td style='padding-left:2.25rem'>Other unconsolidated subsidiaries (note 5)</td><td class='text-end'>1,333,832</td><td class='text-end'>1,258,832</td></tr><tr class=''><td style='padding-left:1.35rem'>Accounts receivable from customers, agents and others (less allowance for doubtful accounts, 1973 — $332,679; 1972 — $226,530)</td><td class='text-end'>14,056,574</td><td class='text-end'>12,853,881</td></tr><tr class=''><td style='padding-left:1.35rem'>Inventories (note 6)</td><td class='text-end'>7,136,676</td><td class='text-end'>6,827,043</td></tr><tr class=''><td style='padding-left:1.35rem'>Real estate, equipment, furniture and leasehold improvements, at cost less allowance for depreciation and amortization (note 7)</td><td class='text-end'>3,668,005</td><td class='text-end'>3,640,249</td></tr><tr class=''><td style='padding-left:1.35rem'>Deferred insurance premium acquisition costs</td><td class='text-end'>5,240,000</td><td class='text-end'>5,624,000</td></tr><tr class=''><td style='padding-left:1.35rem'>Other assets</td><td class='text-end'>560,987</td><td class='text-end'>645,105</td></tr><tr class='st-tot'><td>Total assets</td><td class='text-end'>196,131,614</td><td class='text-end'>176,109,833</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Liabilities and Stockholders' Equity</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Losses and loss adjustment expenses</td><td class='text-end'>61,675,768</td><td class='text-end'>60,275,018</td></tr><tr class=''><td style='padding-left:1.35rem'>Unearned premiums</td><td class='text-end'>21,281,980</td><td class='text-end'>23,839,397</td></tr><tr class=''><td style='padding-left:1.35rem'>Funds held under reinsurance treaties</td><td class='text-end'>1,318,205</td><td class='text-end'>957,845</td></tr><tr class=''><td style='padding-left:1.35rem'>Agents' and policyholders' deposits</td><td class='text-end'>471,728</td><td class='text-end'>540,742</td></tr><tr class=''><td style='padding-left:1.35rem'>Amounts due for purchase of securities</td><td class='text-end'>459,609</td><td class='text-end'>674,123</td></tr><tr class=''><td style='padding-left:1.35rem'>Accounts payable and accrued expenses</td><td class='text-end'>4,726,609</td><td class='text-end'>4,383,758</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Income taxes:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Current</td><td class='text-end'>262,357</td><td class='text-end'>3,576,109</td></tr><tr class=''><td style='padding-left:2.25rem'>Deferred</td><td class='text-end'>3,297,368</td><td class='text-end'>3,214,084</td></tr><tr class=''><td style='padding-left:1.35rem'>7½% debentures due 1987 (note 8)</td><td class='text-end'>598,540</td><td class='text-end'>641,300</td></tr><tr class=''><td style='padding-left:1.35rem'>Notes payable to banks (note 9)</td><td class='text-end'>—</td><td class='text-end'>9,000,000</td></tr><tr class=''><td style='padding-left:1.35rem'>8% senior notes due 1993 (note 10)</td><td class='text-end'>20,000,000</td><td class='text-end'>—</td></tr><tr class=''><td style='padding-left:1.35rem'>Excess of net assets of consolidated subsidiaries over cost of investment</td><td class='text-end'>579,070</td><td class='text-end'>579,070</td></tr><tr class=''><td style='padding-left:1.35rem'>Other liabilities</td><td class='text-end'>304,914</td><td class='text-end'>133,364</td></tr><tr class='st-tot'><td style='padding-left:1.35rem'>Total liabilities</td><td class='text-end'>114,976,148</td><td class='text-end'>107,814,810</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Stockholders' equity:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Common stock of $5 par value. Authorized at December 29, 1973, 1,100,000 shares, December 30, 1972, 1,722,983 shares; issued at December 29, 1973, 979,569 shares, December 30, 1972, 1,017,547 shares</td><td class='text-end'>4,897,845</td><td class='text-end'>5,087,735</td></tr><tr class=''><td style='padding-left:1.35rem'>Retained earnings (note 10)</td><td class='text-end'>76,257,621</td><td class='text-end'>64,024,663</td></tr><tr class='st-sub'><td></td><td class='text-end'>81,155,466</td><td class='text-end'>69,112,398</td></tr><tr class=''><td style='padding-left:1.35rem'>Less, at December 30, 1972, cost of 37,978 shares of common stock in treasury</td><td class='text-end'>—</td><td class='text-end'>817,375</td></tr><tr class='st-tot'><td style='padding-left:2.25rem'>Total stockholders' equity</td><td class='text-end'>81,155,466</td><td class='text-end'>68,295,023</td></tr><tr class='st-tot'><td>Total liabilities and stockholders' equity</td><td class='text-end'>196,131,614</td><td class='text-end'>176,109,833</td></tr></tbody></table></div><ul class='small text-muted'><li>From 1973 the insurance companies are consolidated, so the balance sheet changes shape: investments and insurance reserves now appear directly. The 1972 column is restated on this basis. The Illinois National Bank stays unconsolidated (equity method).</li></ul><h5 class='mt-4 mb-2'>Consolidated Statements of Earnings and Retained Earnings</h5><p class='small text-muted mb-1'>Amounts in dollars · source page(s) 20 (F-3)</p><div class='table-responsive'><table class='table table-sm table-bordered align-middle mkt-table st-table'><thead><tr><th>Item</th><th class='text-end'>52 weeks to Dec 29, 1973</th><th class='text-end'>52 weeks to Dec 30, 1972</th></tr></thead><tbody><tr class='period-row st-h'><td colspan='3'><strong>Income items:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Insurance premiums earned</td><td class='text-end'>52,929,257</td><td class='text-end'>59,627,050</td></tr><tr class=''><td style='padding-left:1.35rem'>Net sales of textile products</td><td class='text-end'>33,410,551</td><td class='text-end'>27,741,969</td></tr><tr class=''><td style='padding-left:1.35rem'>Interest and dividend income</td><td class='text-end'>7,378,109</td><td class='text-end'>6,648,359</td></tr><tr class=''><td style='padding-left:1.35rem'>Real estate income</td><td class='text-end'>287,017</td><td class='text-end'>310,951</td></tr><tr class='st-sub'><td></td><td class='text-end'>94,004,934</td><td class='text-end'>94,328,329</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Cost and expense items:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Insurance losses and loss adjustment expenses</td><td class='text-end'>32,835,798</td><td class='text-end'>36,987,030</td></tr><tr class=''><td style='padding-left:1.35rem'>Cost of textile products sold</td><td class='text-end'>28,305,725</td><td class='text-end'>23,655,273</td></tr><tr class=''><td style='padding-left:1.35rem'>Insurance underwriting expenses</td><td class='text-end'>16,774,167</td><td class='text-end'>18,355,872</td></tr><tr class=''><td style='padding-left:1.35rem'>Selling, administrative and other expenses</td><td class='text-end'>3,363,223</td><td class='text-end'>3,119,518</td></tr><tr class=''><td style='padding-left:1.35rem'>Interest expense</td><td class='text-end'>1,606,313</td><td class='text-end'>583,724</td></tr><tr class='st-sub'><td></td><td class='text-end'>82,885,226</td><td class='text-end'>82,701,417</td></tr><tr class='st-tot'><td>Earnings from insurance underwriting and manufacturing operations before applicable income taxes</td><td class='text-end'>11,119,708</td><td class='text-end'>11,626,912</td></tr><tr class=''><td style='padding-left:1.35rem'>Income taxes applicable to operating earnings (note 11)</td><td class='text-end'>2,979,016</td><td class='text-end'>3,240,861</td></tr><tr class='st-tot'><td>Earnings before equity in net earnings of other companies and realized investment gains</td><td class='text-end'>8,140,692</td><td class='text-end'>8,386,051</td></tr><tr class=''><td style='padding-left:1.35rem'>Equity in net earnings of bank subsidiary (note 5)</td><td class='text-end'>2,781,900</td><td class='text-end'>2,700,353</td></tr><tr class=''><td style='padding-left:1.35rem'>Equity in net earnings of Blue Chip Stamps (note 4)</td><td class='text-end'>1,008,000</td><td class='text-end'>111,168</td></tr><tr class='st-tot'><td>Earnings before realized investment gains</td><td class='text-end'>11,930,592</td><td class='text-end'>11,197,572</td></tr><tr class=''><td style='padding-left:1.35rem'>Realized investment gains, net of related income taxes of $401,699 in 1973 and $430,344 in 1972</td><td class='text-end'>929,851</td><td class='text-end'>928,586</td></tr><tr class='st-tot'><td>Net earnings</td><td class='text-end'>12,860,443</td><td class='text-end'>12,126,158</td></tr><tr class=''><td style='padding-left:1.35rem'>Retained earnings at beginning of year</td><td class='text-end'>64,024,663</td><td class='text-end'>51,898,505</td></tr><tr class=''><td style='padding-left:1.35rem'>Excess of cost over par value of treasury stock retired in 1973</td><td class='text-end'>(627,485)</td><td class='text-end'>—</td></tr><tr class='st-tot'><td>Retained earnings at end of year</td><td class='text-end'>76,257,621</td><td class='text-end'>64,024,663</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Earnings per share of common stock, based on 979,569 shares outstanding:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Earnings before realized investment gains</td><td class='text-end'>12.18</td><td class='text-end'>11.43</td></tr><tr class=''><td style='padding-left:1.35rem'>Realized investment gains</td><td class='text-end'>.95</td><td class='text-end'>.95</td></tr><tr class='st-tot'><td style='padding-left:1.35rem'>Net earnings per share</td><td class='text-end'>13.13</td><td class='text-end'>12.38</td></tr></tbody></table></div><h5 class='mt-4 mb-2'>Consolidated Statements of Changes in Financial Position</h5><p class='small text-muted mb-1'>Amounts in dollars · source page(s) 21 (F-4)</p><div class='table-responsive'><table class='table table-sm table-bordered align-middle mkt-table st-table'><thead><tr><th>Item</th><th class='text-end'>52 weeks to Dec 29, 1973</th><th class='text-end'>52 weeks to Dec 30, 1972</th></tr></thead><tbody><tr class='period-row st-h'><td colspan='3'><strong>Funds provided — from operations:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Net earnings</td><td class='text-end'>12,860,443</td><td class='text-end'>12,126,158</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Charges (credits) to earnings not requiring (providing) funds:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Equity in undistributed earnings of bank subsidiary</td><td class='text-end'>(530,444)</td><td class='text-end'>(355,744)</td></tr><tr class=''><td style='padding-left:2.25rem'>Equity in undistributed earnings of Blue Chip Stamps</td><td class='text-end'>(900,000)</td><td class='text-end'>—</td></tr><tr class=''><td style='padding-left:2.25rem'>Accretion of discount on bonds</td><td class='text-end'>(481,767)</td><td class='text-end'>(538,715)</td></tr><tr class=''><td style='padding-left:2.25rem'>Depreciation and amortization</td><td class='text-end'>519,608</td><td class='text-end'>536,358</td></tr><tr class=''><td style='padding-left:2.25rem'>Increase in unpaid losses and loss expense</td><td class='text-end'>1,400,750</td><td class='text-end'>7,284,393</td></tr><tr class=''><td style='padding-left:2.25rem'>Decrease in unearned premiums</td><td class='text-end'>(2,557,417)</td><td class='text-end'>(1,676,871)</td></tr><tr class=''><td style='padding-left:2.25rem'>(Increase) decrease in accounts receivable from customers, agents and others</td><td class='text-end'>(1,202,693)</td><td class='text-end'>1,432,787</td></tr><tr class=''><td style='padding-left:2.25rem'>Increase in inventories</td><td class='text-end'>(309,633)</td><td class='text-end'>(796,396)</td></tr><tr class=''><td style='padding-left:2.25rem'>Decrease in deferred insurance premium acquisition costs</td><td class='text-end'>384,000</td><td class='text-end'>1,147,656</td></tr><tr class=''><td style='padding-left:2.25rem'>(Decrease) increase in liability for income taxes</td><td class='text-end'>(3,230,468)</td><td class='text-end'>2,344,510</td></tr><tr class=''><td style='padding-left:2.25rem'>Increase (decrease) in accounts payable and accrued expenses</td><td class='text-end'>342,851</td><td class='text-end'>(446,701)</td></tr><tr class=''><td style='padding-left:2.25rem'>Other, net</td><td class='text-end'>332,500</td><td class='text-end'>(426,112)</td></tr><tr class='st-sub'><td></td><td class='text-end'>(6,232,713)</td><td class='text-end'>8,505,165</td></tr><tr class='st-tot'><td style='padding-left:1.35rem'>Funds provided from operations</td><td class='text-end'>6,627,730</td><td class='text-end'>20,631,323</td></tr><tr class=''><td style='padding-left:1.35rem'>Proceeds from issuance of long-term debt</td><td class='text-end'>20,000,000</td><td class='text-end'>—</td></tr><tr class=''><td style='padding-left:1.35rem'>Decrease in cash</td><td class='text-end'>2,112,580</td><td class='text-end'>526,862</td></tr><tr class='st-sub'><td></td><td class='text-end'>28,740,310</td><td class='text-end'>21,158,185</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Funds used — net purchase (sale) of investments:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Bonds</td><td class='text-end'>(14,155,786)</td><td class='text-end'>4,921,043</td></tr><tr class=''><td style='padding-left:2.25rem'>Preferred stocks</td><td class='text-end'>(643,904)</td><td class='text-end'>1,959,005</td></tr><tr class=''><td style='padding-left:2.25rem'>Common stocks of unaffiliated companies</td><td class='text-end'>32,344,998</td><td class='text-end'>6,515,454</td></tr><tr class=''><td style='padding-left:2.25rem'>Common stock of Blue Chip Stamps</td><td class='text-end'>1,529,878</td><td class='text-end'>7,159,171</td></tr><tr class=''><td style='padding-left:2.25rem'>Investment in unconsolidated subsidiary</td><td class='text-end'>75,000</td><td class='text-end'>—</td></tr><tr class='st-sub'><td></td><td class='text-end'>19,150,186</td><td class='text-end'>20,554,673</td></tr><tr class=''><td style='padding-left:1.35rem'>Additions to real estate, equipment, furniture and leasehold improvements</td><td class='text-end'>547,364</td><td class='text-end'>603,512</td></tr><tr class=''><td style='padding-left:1.35rem'>Repayment of long-term debt</td><td class='text-end'>9,042,760</td><td class='text-end'>—</td></tr><tr class='st-sub'><td></td><td class='text-end'>28,740,310</td><td class='text-end'>21,158,185</td></tr></tbody></table></div><p class='small text-muted mt-3 mb-0'>Source: Berkshire Hathaway annual report — BRK-1973.pdf (scanned; transcribed from page images). Figures as printed, including prior-year comparative columns.</p>
+  </section><div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 yr-nav"><a class="btn btn-sm btn-outline-primary" href="1972.html">← 1972</a><a class="btn btn-sm btn-primary" href="../BUFFETT-HOW-HE-DID-IT.html">All years</a><a class="btn btn-sm btn-outline-primary" href="1974.html">1974 →</a></div>
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">Stock Investment Playbook — figures extracted from the Buffett Partnership letters and Berkshire Hathaway annual reports. Research aid only, not investment advice.</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

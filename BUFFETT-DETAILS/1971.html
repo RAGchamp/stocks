@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1971 — How Buffett Did It</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-orange:#e35205;
+    --nav-blue:#04264d;
+    --nav-yellow:#ffd166;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:#04264d;
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #4a0a0a 0%, #c8340f 55%, #7a1305 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border:1px solid #cfd8e3; }
+  .accent-green{ border:1px solid #cfd8e3; }
+  .accent-red{ border:1px solid #cfd8e3; }
+  .accent-yellow{ border:1px solid #cfd8e3; }
+  .accent-purple{ border:1px solid #cfd8e3; }
+  .accent-orange{ border:1px solid #cfd8e3; }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-orange);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-orange); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:var(--nav-blue); color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+
+  /* Market tables */
+  table.mkt-table td.pos{ color:#146c43; font-weight:600; }
+  table.mkt-table td.neg{ color:#b02a37; font-weight:600; }
+  main table.mkt-table tbody tr.period-row > *{ color:#084298; font-weight:700; font-size:.9rem; }
+  table.mkt-table .period-cagr{ font-weight:600; color:#0d6efd; font-size:.8rem; }
+  main table.mkt-table tbody tr.cum-row > *{ background:#fff8e1 !important; font-size:.8rem; }
+  table.mkt-table .ytd{ font-size:.7rem; background:var(--biz-yellow); color:#212529; border-radius:.25rem; padding:0 .3rem; font-weight:700; }
+  table.mkt-table a{ text-decoration:none; color:#212529; }
+  .card-title{ font-weight:700; }
+
+  /* ---------- Responsive tables ---------- */
+  main .table-responsive{ overflow-x:visible; }
+  main table.table{ font-size:.85rem; width:100%; }
+  main table.table th{ white-space:normal !important; vertical-align:bottom; line-height:1.15; }
+  main table.mkt-table th, main table.mkt-table td{ padding:.3rem .45rem; }
+  .th-sub{ display:block; font-weight:500; font-size:.7rem; color:#5a4a00; }
+  .rolling-box{ max-height:640px; overflow-y:auto !important; }
+  .rolling-box thead th{ position:sticky; top:0; z-index:2; }
+  @media (max-width:1199.98px){ main table.table{ font-size:.8rem; } }
+  @media (max-width:991.98px){ .col-hide-md{ display:none; } }
+  @media (max-width:767.98px){
+    main table.table.stack thead{ display:none; }
+    main table.table.stack, main table.table.stack tbody, main table.table.stack tr, main table.table.stack td{ display:block; width:100%; }
+    main table.table.stack tr{ margin-bottom:.6rem; border:1px solid #c9d6ea; border-radius:.4rem; overflow:hidden; }
+    main table.table.stack td{ border:none; border-bottom:1px solid #dfe7f3; white-space:normal; }
+    main table.stack-num td{ text-align:right; position:relative; padding-left:50% !important; }
+    main table.stack-num td::before{ content:attr(data-label); position:absolute; left:.6rem; width:45%; text-align:left; font-weight:600; color:#084298; }
+    main table.stack-text td::before{ content:attr(data-label); display:block; font-weight:700; color:#084298; font-size:.75rem; text-transform:uppercase; letter-spacing:.03em; }
+    main table.stack-num tr.period-row td, main table.stack-num td[colspan]{ text-align:left; padding-left:.6rem !important; }
+    main table.stack-num tr.period-row td::before, main table.stack-num td[colspan]::before{ content:none; }
+    .rolling-box{ max-height:none; }
+    .code-window pre{ white-space:pre-wrap; word-break:break-word; }
+    .code-window code, .code-window code *{ font-size:.72rem; }
+    .section-title{ font-size:1.2rem; display:flex; }
+    .hero h1{ font-size:1.5rem; }
+    .hero .lead{ font-size:1rem; }
+    .hero .badge{ white-space:normal; text-align:left; }
+  }
+
+
+  .st-table td{ font-variant-numeric: tabular-nums; }
+  .st-table tr.st-h td{ background:#eef3fb; color:#04264d; }
+  .st-table tr.st-tot td{ font-weight:700; border-top:2px solid #9fb3cf; }
+  .st-table tr.st-sub td{ font-weight:600; border-top:1px solid #9fb3cf; }
+  .yr-nav a{ min-width:6rem; }
+  .kpi{ border:1px solid #cfd8e3; border-radius:.5rem; background:#fff; padding:.8rem 1rem; height:100%; }
+  .kpi .v{ font-size:1.35rem; font-weight:700; color:#04264d; }
+  .kpi .l{ font-size:.8rem; color:#5b6b80; }
+  @media (max-width:767.98px){ main table.stack-num tr.st-h td{ background:#eef3fb; } }
+
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <a class="brand" href="../index.html"><img class="brand-logo" src="../logo.svg" alt="RAG Champ"></a>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<header class="hero py-5">
+  <div class="container"><div class="row align-items-center"><div class="col-lg-9">
+    <span class="badge rounded-pill bg-warning text-dark mb-3">How Buffett Did It · 1971 · Berkshire Hathaway</span>
+    <h1 class="display-6 fw-bold">1971: Berkshire Hathaway</h1>
+    <p class="lead mb-0">Berkshire Hathaway's balance sheet, earnings statement and cash-flow statement as printed in its report.</p>
+  </div></div></div>
+</header>
+
+<main class="container my-5">
+<nav class="small mb-3"><a href="../index.html">Home</a> › <a href="../BUFFETT-HOW-HE-DID-IT.html">How Buffett Did It</a> › <strong>1971</strong></nav><div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 yr-nav"><a class="btn btn-sm btn-outline-primary" href="1970.html">← 1970</a><a class="btn btn-sm btn-primary" href="../BUFFETT-HOW-HE-DID-IT.html">All years</a><a class="btn btn-sm btn-outline-primary" href="1972.html">1972 →</a></div>
+  <section id="berkshire" class="mb-5">
+    <h2 class="section-title">Berkshire Hathaway — Financial statements, 1971</h2>
+    <div class="row g-3 mb-4"><div class="col-6 col-lg-3"><div class="kpi"><div class="v">$69.3M</div><div class="l">Total assets</div></div></div><div class="col-6 col-lg-3"><div class="kpi"><div class="v">$56.2M</div><div class="l">Shareholders' equity</div></div></div><div class="col-6 col-lg-3"><div class="kpi"><div class="v">$7.7M</div><div class="l">Net earnings</div></div></div></div><h5 class='mt-4 mb-2'>Consolidated Balance Sheets</h5><p class='small text-muted mb-1'>Amounts in dollars · source page(s) 20</p><div class='table-responsive'><table class='table table-sm table-bordered align-middle mkt-table st-table'><thead><tr><th>Item</th><th class='text-end'>Jan 1, 1972</th><th class='text-end'>Jan 2, 1971</th></tr></thead><tbody><tr class='period-row st-h'><td colspan='3'><strong>Assets</strong></td></tr><tr class='period-row st-h'><td colspan='3'><strong>Current assets:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Cash and short-term investments, at cost which approximates market value</td><td class='text-end'>962,010</td><td class='text-end'>1,351,567</td></tr><tr class=''><td style='padding-left:1.35rem'>Accounts receivable (less allowance for doubtful accounts: 1972 — $197,708; 1971 — $215,191)</td><td class='text-end'>5,099,853</td><td class='text-end'>3,916,332</td></tr><tr class=''><td style='padding-left:1.35rem'>Inventories, at the lower of cost (first-in, first-out) or market (note 3)</td><td class='text-end'>6,030,647</td><td class='text-end'>8,471,798</td></tr><tr class=''><td style='padding-left:1.35rem'>Prepaid and deferred charges</td><td class='text-end'>110,290</td><td class='text-end'>200,341</td></tr><tr class='st-tot'><td style='padding-left:2.25rem'>Total current assets</td><td class='text-end'>12,202,800</td><td class='text-end'>13,940,038</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Property, plant, and equipment (note 4):</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Property comprising land, buildings, machinery and equipment</td><td class='text-end'>14,941,903</td><td class='text-end'>14,919,300</td></tr><tr class=''><td style='padding-left:2.25rem'>Less accumulated depreciation and amortization</td><td class='text-end'>12,732,699</td><td class='text-end'>12,425,525</td></tr><tr class='st-tot'><td style='padding-left:2.25rem'>Net property, plant and equipment</td><td class='text-end'>2,209,204</td><td class='text-end'>2,493,775</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Investment in unconsolidated subsidiaries (notes 1 and 2):</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Insurance subsidiaries</td><td class='text-end'>33,501,882</td><td class='text-end'>19,064,663</td></tr><tr class=''><td style='padding-left:1.35rem'>Bank subsidiary</td><td class='text-end'>20,116,846</td><td class='text-end'>19,877,908</td></tr><tr class=''><td style='padding-left:1.35rem'>Other subsidiaries</td><td class='text-end'>1,258,832</td><td class='text-end'>1,261,000</td></tr><tr class='st-tot'><td style='padding-left:2.25rem'>Total investment in unconsolidated subsidiaries</td><td class='text-end'>54,877,560</td><td class='text-end'>40,203,571</td></tr><tr class='st-tot'><td>Total assets</td><td class='text-end'>69,289,564</td><td class='text-end'>56,637,384</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Liabilities and Stockholders' Equity</strong></td></tr><tr class='period-row st-h'><td colspan='3'><strong>Current liabilities:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Current installments of long-term debt</td><td class='text-end'>—</td><td class='text-end'>1,500,000</td></tr><tr class=''><td style='padding-left:1.35rem'>Accounts payable and accrued expenses</td><td class='text-end'>3,305,390</td><td class='text-end'>2,014,843</td></tr><tr class=''><td style='padding-left:1.35rem'>Accrued Federal, State, and local taxes</td><td class='text-end'>174,009</td><td class='text-end'>247,908</td></tr><tr class='st-tot'><td style='padding-left:2.25rem'>Total current liabilities</td><td class='text-end'>3,479,399</td><td class='text-end'>3,762,751</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Long-term debt, excluding current installments:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Note payable to banks (note 7)</td><td class='text-end'>9,000,000</td><td class='text-end'>3,750,000</td></tr><tr class=''><td style='padding-left:1.35rem'>7½% subordinated debentures (note 8)</td><td class='text-end'>641,300</td><td class='text-end'>641,300</td></tr><tr class='st-tot'><td style='padding-left:2.25rem'>Total long-term debt</td><td class='text-end'>9,641,300</td><td class='text-end'>4,391,300</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Stockholders' equity:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Common stock, $5 par value. Authorized 1,722,983 shares; issued 1,017,547 shares</td><td class='text-end'>5,087,735</td><td class='text-end'>5,087,735</td></tr><tr class=''><td style='padding-left:1.35rem'>Retained earnings</td><td class='text-end'>51,898,505</td><td class='text-end'>44,212,973</td></tr><tr class='st-sub'><td></td><td class='text-end'>56,986,240</td><td class='text-end'>49,300,708</td></tr><tr class=''><td style='padding-left:1.35rem'>Less 37,978 shares of common stock in treasury, at cost</td><td class='text-end'>817,375</td><td class='text-end'>817,375</td></tr><tr class='st-tot'><td style='padding-left:2.25rem'>Total stockholders' equity</td><td class='text-end'>56,168,865</td><td class='text-end'>48,483,333</td></tr><tr class='st-tot'><td>Total liabilities and stockholders' equity</td><td class='text-end'>69,289,564</td><td class='text-end'>56,637,384</td></tr></tbody></table></div><ul class='small text-muted'><li>The insurance companies (National Indemnity, National Fire &amp; Marine) and the Illinois National Bank were not consolidated; they appear as one-line investments.</li></ul><h5 class='mt-4 mb-2'>Consolidated Statements of Earnings</h5><p class='small text-muted mb-1'>Amounts in dollars · source page(s) 21–22</p><div class='table-responsive'><table class="table table-sm table-bordered align-middle mkt-table st-table stack stack-num"><thead><tr><th>Item</th><th class='text-end'>1971 before taxes</th><th class='text-end'>1971 income taxes</th><th class='text-end'>1971 net</th><th class='text-end'>1970 before taxes</th><th class='text-end'>1970 income taxes</th><th class='text-end'>1970 net</th></tr></thead><tbody><tr class='period-row st-h'><td colspan='7' data-label="Item"><strong>Textile operations</strong></td></tr><tr class=''><td style='padding-left:1.35rem' data-label="Item">Net sales</td><td class='text-end' data-label="1971 before taxes">26,011,267</td><td class='text-end' data-label="1971 income taxes"></td><td class='text-end' data-label="1971 net"></td><td class='text-end' data-label="1970 before taxes">24,568,567</td><td class='text-end' data-label="1970 income taxes"></td><td class='text-end' data-label="1970 net"></td></tr><tr class=''><td style='padding-left:1.35rem' data-label="Item">Cost of sales, administrative and selling expense</td><td class='text-end' data-label="1971 before taxes">(25,777,924)</td><td class='text-end' data-label="1971 income taxes"></td><td class='text-end' data-label="1971 net"></td><td class='text-end' data-label="1970 before taxes">(24,461,279)</td><td class='text-end' data-label="1970 income taxes"></td><td class='text-end' data-label="1970 net"></td></tr><tr class='st-tot'><td style='padding-left:1.35rem' data-label="Item">Earnings from textile operations</td><td class='text-end' data-label="1971 before taxes">233,343</td><td class='text-end' data-label="1971 income taxes">(33,188)</td><td class='text-end' data-label="1971 net">200,155</td><td class='text-end' data-label="1970 before taxes">107,288</td><td class='text-end' data-label="1970 income taxes">(62,541)</td><td class='text-end' data-label="1970 net">44,747</td></tr><tr class='period-row st-h'><td colspan='7' data-label="Item"><strong>Interest and dividends</strong></td></tr><tr class=''><td style='padding-left:1.35rem' data-label="Item">Interest and dividend income</td><td class='text-end' data-label="1971 before taxes">81,273</td><td class='text-end' data-label="1971 income taxes"></td><td class='text-end' data-label="1971 net"></td><td class='text-end' data-label="1970 before taxes">60,285</td><td class='text-end' data-label="1970 income taxes"></td><td class='text-end' data-label="1970 net"></td></tr><tr class=''><td style='padding-left:1.35rem' data-label="Item">Interest (expense)</td><td class='text-end' data-label="1971 before taxes">(594,885)</td><td class='text-end' data-label="1971 income taxes"></td><td class='text-end' data-label="1971 net"></td><td class='text-end' data-label="1970 before taxes">(580,835)</td><td class='text-end' data-label="1970 income taxes"></td><td class='text-end' data-label="1970 net"></td></tr><tr class='st-tot'><td style='padding-left:1.35rem' data-label="Item">Net interest expense</td><td class='text-end' data-label="1971 before taxes">(513,612)</td><td class='text-end' data-label="1971 income taxes">—</td><td class='text-end' data-label="1971 net">(513,612)</td><td class='text-end' data-label="1970 before taxes">(520,550)</td><td class='text-end' data-label="1970 income taxes">144,910</td><td class='text-end' data-label="1970 net">(375,640)</td></tr><tr class=''><td style='padding-left:1.35rem' data-label="Item">Corporate administrative costs</td><td class='text-end' data-label="1971 before taxes">(134,676)</td><td class='text-end' data-label="1971 income taxes">—</td><td class='text-end' data-label="1971 net">(134,676)</td><td class='text-end' data-label="1970 before taxes">(63,443)</td><td class='text-end' data-label="1970 income taxes">17,557</td><td class='text-end' data-label="1970 net">(45,886)</td></tr><tr class='period-row st-h'><td colspan='7' data-label="Item"><strong>Equity in earnings (excluding realized investment gains) of unconsolidated subsidiaries</strong></td></tr><tr class=''><td style='padding-left:1.35rem' data-label="Item">Insurance subsidiaries</td><td class='text-end' data-label="1971 before taxes">6,433,482</td><td class='text-end' data-label="1971 income taxes">(1,211,620)</td><td class='text-end' data-label="1971 net">5,221,862</td><td class='text-end' data-label="1970 before taxes">2,638,710</td><td class='text-end' data-label="1970 income taxes">(586,837)</td><td class='text-end' data-label="1970 net">2,051,873</td></tr><tr class=''><td style='padding-left:1.35rem' data-label="Item">Bank subsidiary</td><td class='text-end' data-label="1971 before taxes">2,273,391</td><td class='text-end' data-label="1971 income taxes">(106,211)</td><td class='text-end' data-label="1971 net">2,167,180</td><td class='text-end' data-label="1970 before taxes">2,643,039</td><td class='text-end' data-label="1970 income taxes">(28,915)</td><td class='text-end' data-label="1970 net">2,614,124</td></tr><tr class='st-tot'><td data-label="Item">Earnings before investment gains and extraordinary item</td><td class='text-end' data-label="1971 before taxes">8,291,928</td><td class='text-end' data-label="1971 income taxes">(1,351,019)</td><td class='text-end' data-label="1971 net">6,940,909</td><td class='text-end' data-label="1970 before taxes">4,805,044</td><td class='text-end' data-label="1970 income taxes">(515,826)</td><td class='text-end' data-label="1970 net">4,289,218</td></tr><tr class='period-row st-h'><td colspan='7' data-label="Item"><strong>Investment gains</strong></td></tr><tr class=''><td style='padding-left:1.35rem' data-label="Item">Insurance subsidiaries</td><td class='text-end' data-label="1971 before taxes">1,027,287</td><td class='text-end' data-label="1971 income taxes">(308,262)</td><td class='text-end' data-label="1971 net">719,025</td><td class='text-end' data-label="1970 before taxes">(301,047)</td><td class='text-end' data-label="1970 income taxes">—</td><td class='text-end' data-label="1970 net">(301,047)</td></tr><tr class=''><td style='padding-left:1.35rem' data-label="Item">Bank subsidiary</td><td class='text-end' data-label="1971 before taxes">34,391</td><td class='text-end' data-label="1971 income taxes">(8,793)</td><td class='text-end' data-label="1971 net">25,598</td><td class='text-end' data-label="1970 before taxes">358,819</td><td class='text-end' data-label="1970 income taxes">—</td><td class='text-end' data-label="1970 net">358,819</td></tr><tr class='st-tot'><td style='padding-left:1.35rem' data-label="Item">Net investment gains</td><td class='text-end' data-label="1971 before taxes">1,061,678</td><td class='text-end' data-label="1971 income taxes">(317,055)</td><td class='text-end' data-label="1971 net">744,623</td><td class='text-end' data-label="1970 before taxes">57,772</td><td class='text-end' data-label="1970 income taxes">—</td><td class='text-end' data-label="1970 net">57,772</td></tr><tr class='st-tot'><td data-label="Item">Earnings before extraordinary item</td><td class='text-end' data-label="1971 before taxes">9,353,606</td><td class='text-end' data-label="1971 income taxes">(1,668,074)</td><td class='text-end' data-label="1971 net">7,685,532</td><td class='text-end' data-label="1970 before taxes">4,862,816</td><td class='text-end' data-label="1970 income taxes">(515,826)</td><td class='text-end' data-label="1970 net">4,346,990</td></tr><tr class=''><td style='padding-left:1.35rem' data-label="Item">Extraordinary item — gain on liquidation or retirement of textile properties</td><td class='text-end' data-label="1971 before taxes">—</td><td class='text-end' data-label="1971 income taxes">—</td><td class='text-end' data-label="1971 net">—</td><td class='text-end' data-label="1970 before taxes">281,839</td><td class='text-end' data-label="1970 income taxes">(63,351)</td><td class='text-end' data-label="1970 net">218,488</td></tr><tr class='st-tot'><td data-label="Item">Net earnings</td><td class='text-end' data-label="1971 before taxes">9,353,606</td><td class='text-end' data-label="1971 income taxes">(1,668,074)</td><td class='text-end' data-label="1971 net">7,685,532</td><td class='text-end' data-label="1970 before taxes">5,144,655</td><td class='text-end' data-label="1970 income taxes">(579,177)</td><td class='text-end' data-label="1970 net">4,565,478</td></tr><tr class='period-row st-h'><td colspan='7' data-label="Item"><strong>Net earnings per share of outstanding common stock</strong></td></tr><tr class=''><td style='padding-left:1.35rem' data-label="Item">Earnings before investment gains and extraordinary item</td><td class='text-end' data-label="1971 before taxes"></td><td class='text-end' data-label="1971 income taxes"></td><td class='text-end' data-label="1971 net">7.09</td><td class='text-end' data-label="1970 before taxes"></td><td class='text-end' data-label="1970 income taxes"></td><td class='text-end' data-label="1970 net">4.38</td></tr><tr class=''><td style='padding-left:1.35rem' data-label="Item">Investment gains</td><td class='text-end' data-label="1971 before taxes"></td><td class='text-end' data-label="1971 income taxes"></td><td class='text-end' data-label="1971 net">.76</td><td class='text-end' data-label="1970 before taxes"></td><td class='text-end' data-label="1970 income taxes"></td><td class='text-end' data-label="1970 net">.06</td></tr><tr class=''><td style='padding-left:1.35rem' data-label="Item">Extraordinary item</td><td class='text-end' data-label="1971 before taxes"></td><td class='text-end' data-label="1971 income taxes"></td><td class='text-end' data-label="1971 net">—</td><td class='text-end' data-label="1970 before taxes"></td><td class='text-end' data-label="1970 income taxes"></td><td class='text-end' data-label="1970 net">.22</td></tr><tr class='st-tot'><td style='padding-left:1.35rem' data-label="Item">Net earnings per share</td><td class='text-end' data-label="1971 before taxes"></td><td class='text-end' data-label="1971 income taxes"></td><td class='text-end' data-label="1971 net">7.85</td><td class='text-end' data-label="1970 before taxes"></td><td class='text-end' data-label="1970 income taxes"></td><td class='text-end' data-label="1970 net">4.66</td></tr></tbody></table></div><ul class='small text-muted'><li>Fiscal years of 52 weeks ended 1 January 1972 (shown as 1971) and 2 January 1971 (shown as 1970). Detail lines (net sales, costs, interest) are shown in the before-tax column.</li></ul><h5 class='mt-4 mb-2'>Consolidated Statements of Changes in Financial Position</h5><p class='small text-muted mb-1'>Amounts in dollars · source page(s) 23</p><div class='table-responsive'><table class='table table-sm table-bordered align-middle mkt-table st-table'><thead><tr><th>Item</th><th class='text-end'>52 weeks to Jan 1, 1972</th><th class='text-end'>52 weeks to Jan 2, 1971</th></tr></thead><tbody><tr class='period-row st-h'><td colspan='3'><strong>Funds provided:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Net earnings</td><td class='text-end'>7,685,532</td><td class='text-end'>4,565,478</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Nonfund items:</strong></td></tr><tr class=''><td style='padding-left:2.25rem'>Add depreciation and amortization</td><td class='text-end'>459,746</td><td class='text-end'>520,235</td></tr><tr class=''><td style='padding-left:2.25rem'>Deduct gain on liquidation or retirement of textile properties</td><td class='text-end'>—</td><td class='text-end'>(281,839)</td></tr><tr class=''><td style='padding-left:2.25rem'>Deduct equity in undistributed earnings of unconsolidated subsidiaries</td><td class='text-end'>(6,179,824)</td><td class='text-end'>(2,769,929)</td></tr><tr class='st-tot'><td style='padding-left:2.25rem'>Total nonfund items</td><td class='text-end'>(5,720,078)</td><td class='text-end'>(2,531,533)</td></tr><tr class='st-tot'><td style='padding-left:1.35rem'>Funds derived from operations</td><td class='text-end'>1,965,454</td><td class='text-end'>2,033,945</td></tr><tr class=''><td style='padding-left:1.35rem'>Long-term debt financing</td><td class='text-end'>9,000,000</td><td class='text-end'>—</td></tr><tr class=''><td style='padding-left:1.35rem'>Proceeds from sale of textile properties</td><td class='text-end'>—</td><td class='text-end'>532,477</td></tr><tr class=''><td style='padding-left:1.35rem'>Other</td><td class='text-end'>2,167</td><td class='text-end'>—</td></tr><tr class='st-sub'><td></td><td class='text-end'>10,967,621</td><td class='text-end'>2,566,422</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Funds used:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Investment in unconsolidated subsidiaries</td><td class='text-end'>8,496,332</td><td class='text-end'>1,989,271</td></tr><tr class=''><td style='padding-left:1.35rem'>Repayment of long-term debt</td><td class='text-end'>3,750,000</td><td class='text-end'>1,500,000</td></tr><tr class=''><td style='padding-left:1.35rem'>Additions to property and equipment, net</td><td class='text-end'>175,175</td><td class='text-end'>250,806</td></tr><tr class=''><td style='padding-left:1.35rem'>Purchase of treasury stock</td><td class='text-end'>—</td><td class='text-end'>205</td></tr><tr class='st-sub'><td></td><td class='text-end'>12,421,507</td><td class='text-end'>3,740,282</td></tr><tr class='st-tot'><td>(Decrease) in working capital</td><td class='text-end'>(1,453,886)</td><td class='text-end'>(1,173,860)</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Changes in working capital — increase (decrease) in current assets:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Cash and short-term investments</td><td class='text-end'>(389,557)</td><td class='text-end'>(735,433)</td></tr><tr class=''><td style='padding-left:1.35rem'>Receivables</td><td class='text-end'>1,183,521</td><td class='text-end'>(2,480,689)</td></tr><tr class=''><td style='padding-left:1.35rem'>Inventories</td><td class='text-end'>(2,441,151)</td><td class='text-end'>(797,780)</td></tr><tr class=''><td style='padding-left:1.35rem'>Prepayments, etc.</td><td class='text-end'>(90,051)</td><td class='text-end'>(144,384)</td></tr><tr class='period-row st-h'><td colspan='3'><strong>Decrease (increase) in current liabilities:</strong></td></tr><tr class=''><td style='padding-left:1.35rem'>Current installments of long-term debt</td><td class='text-end'>1,500,000</td><td class='text-end'>—</td></tr><tr class=''><td style='padding-left:1.35rem'>Accounts payable and accrued expenses</td><td class='text-end'>(1,290,547)</td><td class='text-end'>1,789,479</td></tr><tr class=''><td style='padding-left:1.35rem'>Accrued Federal, State and local taxes</td><td class='text-end'>73,899</td><td class='text-end'>1,194,947</td></tr><tr class='st-tot'><td>(Decrease) in working capital</td><td class='text-end'>(1,453,886)</td><td class='text-end'>(1,173,860)</td></tr></tbody></table></div><ul class='small text-muted'><li>Before 1988 companies reported a statement of changes in financial position (sources and uses of working capital) instead of a cash-flow statement.</li></ul><p class='small text-muted mt-3 mb-0'>Source: Berkshire Hathaway annual report — BRK-1971.pdf (scanned; transcribed from page images). Figures as printed, including prior-year comparative columns.</p>
+  </section><div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 yr-nav"><a class="btn btn-sm btn-outline-primary" href="1970.html">← 1970</a><a class="btn btn-sm btn-primary" href="../BUFFETT-HOW-HE-DID-IT.html">All years</a><a class="btn btn-sm btn-outline-primary" href="1972.html">1972 →</a></div>
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">Stock Investment Playbook — figures extracted from the Buffett Partnership letters and Berkshire Hathaway annual reports. Research aid only, not investment advice.</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
