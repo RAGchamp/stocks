@@ -137,6 +137,8 @@ one_year_story:  <2-line summary of the stock's price path over the last year>
 | COST | "Downside risk from $915 ≈ 21-24%" · "Upside potential from $915 ≈ 25-44% over 1-2 years" · Skew: "roughly symmetric... but low business risk" |
 | DKS | "Downside risk from $140 ≈ 19-45%" · "Upside potential from $140 ≈ 35-94% over 1-2 years" · Skew: "the ~12× forward multiple... already compensates" |
 
+*These are the September 2026 values the published order was built from. DKS's playbook was updated on 15 Dec 2026; see Step 10 for the re-run.*
+
 **Tunable knobs:**
 - **The scenario assumptions themselves are the single biggest lever in the whole pipeline.** Every downside/upside % above is downstream of a judgment call, per ticker, about which EPS estimate and which multiple belong in the Bear/Base/Bull rows. Change the assumed multiple compression in a Bear case, or the assumed EPS growth in a Bull case, and the ranking input for that one ticker changes — nothing else needs to be touched.
 - The exact wording of "Downside risk from $X ≈ Y%" is a fixed phrasing convention this POC relies on for machine-extraction (Step 6). If a future playbook phrases this differently, the grep-based extraction in Step 6 will silently miss it.
@@ -175,7 +177,7 @@ one_year_story:  <2-line summary of the stock's price path over the last year>
 | HD | 20-27% | **23.5%** | 20-35% | **27.5%** |
 | WMT | 16-35% | **25.5%** | 10-34% | **22.0%** |
 
-**Output:** The table above — the single shared data table every later scoring method in this document reads from.
+**Output:** The table above — the single shared data table every later scoring method in this document reads from. (September 2026 inputs. DKS's December 2026 inputs are in Step 10.)
 
 **Tunable knobs:**
 - **Midpoint is one specific choice.** A future version could use the range's low end (more conservative), high end (more aggressive), or a weighted point if a playbook implies one side of its range is more likely. Changing this one formula recomputes everything downstream without touching Steps 1-5 at all.
@@ -269,6 +271,44 @@ By Method A alone, HD beats TGT. But TGT's own playbook explicitly states a *mor
 **Tunable knobs:**
 - The 6-tier color scheme (one shade per rank) only works cleanly for a 6-stock industry. Scaling to a 20+ stock industry group means redesigning this as a small number of *bands* (e.g. top-quartile green, bottom-quartile red) rather than one unique shade per rank — a concrete, foreseeable change once Retail grows past its current 6-ticker POC.
 - The ≤100-character analysis constraint is a display choice for this specific table; a version aimed at a data export (CSV/JSON) instead of a webpage wouldn't need it.
+
+---
+
+## Step 10 — December 2026 re-run: DKS inputs refreshed
+
+**Why this is a separate step.** Steps 4-9 record how the September order was produced, so their numbers are left as they were. This step re-runs Steps 6-8 with one input changed: the DKS playbook, updated on 15 Dec 2026 for Q3 FY2026.
+
+**Input:** DKS's new §8 Valuation bullets, at $132.28 (Dec 14, 2026 close). The other five tickers keep their September values, so the comparison is not same-date.
+
+| DKS input | September 2026 | December 2026 |
+|---|--:|--:|
+| Price | ~$140 | ~$132 |
+| Downside range (midpoint) | 19-45% (32.0%) | **12-40% (26.0%)** |
+| Upside range (midpoint) | 35-94% (64.5%) | **51-115% (83.0%)** |
+| Skew | "already compensates" | **"modestly favorable"** |
+
+**Action — both methods recomputed:**
+
+| Ticker | Upside mid | Downside mid | Method A spread (rank) | Method B rank-average |
+|---|--:|--:|--:|--:|
+| **DKS** | **83.0** | **26.0** | **+57.0 (1)** | **3.0** |
+| LOW | 30.0 | 15.0 | +15.0 (2) | 2.5 |
+| COST | 34.5 | 22.5 | +12.0 (3) | 2.5 |
+| HD | 27.5 | 23.5 | +4.0 (4) | 4.0 |
+| TGT | 45.5 | 43.0 | +2.5 (5) | 4.0 |
+| WMT | 22.0 | 25.5 | −3.5 (6) | 5.0 |
+
+**Output: the 1-6 order does not change** — LOW, DKS, COST, TGT, HD, WMT.
+
+- **Method A:** DKS was already #1. Its lead over LOW widens from 17.5 to 42 points.
+- **Method B:** DKS stays 1st on upside and 5th on downside. Its 26.0% midpoint still sits just behind WMT's 25.5%.
+- **Judgment call #1 (LOW over DKS) still holds, for a different reason.** In September the concern was Foot Locker alone. Now the DICK'S comp is slowing too (+6.0% → +4.9% → +2.6%), and net debt/EBITDA has risen from ~0.3× to ~1.2×. DKS's downside range is still 28 points wide, against 6 for LOW.
+
+**What the re-run exposes.** This method reads only upside, downside and skew. It scores DKS *better* in a quarter when its debt rose sharply and its core business slowed, because neither is an input. The later 39-stock ranking fixes this by sorting on permanent-capital-loss risk first. There DKS is rank 4, unchanged, but near the upper edge of Tier 1.
+
+**Tunable knobs:**
+- The bigger spread comes largely from scenario EPS assumptions that were raised $0.25-$0.75 for a lower share count, and from a lower share price. Holding EPS at September's values would shrink it.
+- Refreshing one ticker at a time mixes dates. Re-running all six at one date would be a cleaner test.
 
 ---
 

@@ -1,8 +1,8 @@
 # The P/E Multiple Story — Retail Playbook Universe
 
-*Source: the six playbooks in `PLAYBOOKS/` (COST, WMT, HD, LOW, TGT, DKS) — no external data used. All figures as of each playbook's write-up date (early Sept 2026).*
+*Source: the six playbooks in `PLAYBOOKS/` (COST, WMT, HD, LOW, TGT, DKS) — no external data used. All figures as of each playbook's write-up date (early Sept 2026), except DKS, updated 15 Dec 2026 for Q3 FY2026.*
 
-Six retailers, six very different P/E multiples — from ~46× down to ~12×. Same industry, wildly different prices for a dollar of earnings. The gap isn't random: it tracks (1) how much of the revenue is high-margin/recurring vs. thin merchandise margin, (2) whether comps are accelerating or barely positive, (3) whether recent "growth" is organic or acquired/diluted, (4) whether the market has been burned by a recent miss, and (5) whether the trailing EPS itself is clean or inflated by a one-time item.
+Six retailers, six very different P/E multiples — from ~46× down to ~13× trailing. Same industry, wildly different prices for a dollar of earnings. The gap isn't random: it tracks (1) how much of the revenue is high-margin/recurring vs. thin merchandise margin, (2) whether comps are accelerating or barely positive, (3) whether recent "growth" is organic or acquired/diluted, (4) whether the market has been burned by a recent miss, and (5) whether the trailing EPS itself is clean or inflated by a one-time item.
 
 | Ticker | Price | Mkt cap | TTM P/E | One-line driver |
 |---|--:|--:|--:|---|
@@ -11,7 +11,7 @@ Six retailers, six very different P/E multiples — from ~46× down to ~12×. Sa
 | **HD** | ~$320 | ~$319B | **~22.4×** | Quality operator, but earnings fell and growth is now acquired |
 | **TGT** | ~$165 | ~$74B | **~17.1× GAAP / ~20.7× ex-item** | Turnaround still earning back trust after 4 down quarters |
 | **LOW** | ~$201 | ~$113B | **~17.0×** | HD's DIY-heavier cousin, discounted for weaker demand + new leverage |
-| **DKS** | ~$140 | ~$12.45B | **~15.0× TTM / ~12.2× FY26E** | Excellent core business, but Foot Locker is dragging the multiple down |
+| **DKS** | ~$132 | ~$11.0B | **~12.9× TTM / ~11.1× FY26E** | Foot Locker still loses money, and now the strong core is slowing too |
 
 ---
 
@@ -35,9 +35,11 @@ Target trades at one of the cheapest multiples here because the market spent a f
 
 Lowe's trades at a roughly five-turn discount to Home Depot for a simple reason: it is more exposed to the DIY homeowner who has stopped spending, and it has less Pro-customer business to offset that. Comparable sales barely turned positive (+0.2% in Q2 FY2026), EPS has declined for two straight years, and management just guided to the low end of its range citing "persistent DIY macro pressures." Lowe's answered with its own Pro-distribution deal — the $8.8B Foundation Building Materials acquisition — adding roughly a full turn of leverage, the same margin-dilution playbook Home Depot ran with SRS/GMS, but starting from a weaker core business and a smaller balance sheet to absorb it. The stock ran from ~$260 to ~$285 and has since fallen to ~$201. The discount to HD is the market pricing execution risk on a smaller, more DIY-dependent turnaround carrying freshly added leverage, with less evidence yet that the acquisition is paying off.
 
-## DKS — DICK'S Sporting Goods (~15.0× TTM / ~12.2× FY2026E)
+## DKS — DICK'S Sporting Goods (~12.9× TTM / ~11.1× FY2026E)
 
-DICK'S trades at the cheapest multiple in this group despite its core banner posting uninterrupted, strong comps (+5% to +6%) through the entire past year — a genuinely excellent underlying retailer. The discount is almost entirely about Foot Locker, the ~$2.5B, mostly-stock-funded acquisition DICK'S closed in September 2025. Foot Locker went from a return to profitability and a +0.6% comp in Q1 FY2026 to a $32M loss and a −3.6% comp in Q2 FY2026, forcing a steep guidance cut that erased 41% of the stock's value in under three months (from a $236 June 2026 high to ~$140). The low multiple reflects integration risk and earnings-quality concerns from one acquired, underperforming brand overshadowing an otherwise strong core company — the market is discounting the whole enterprise for a single division's volatility, and will likely keep doing so until Foot Locker shows two or three quarters of stabilizing comps.
+DICK'S still trades at the cheapest multiple in this group. It has fallen from ~15.0× in September, mostly because trailing EPS rose (to ~$10.27 GAAP) while the stock slipped from ~$140 to ~$132. Part of that EPS gain is one-time: this year's GAAP earnings include $174.5M of settlement income. The cleaner read is ~11.1×, on either TTM adjusted EPS (~$11.88) or guided FY2026 EPS of $11.45-$12.30.
+
+The discount used to be almost entirely about Foot Locker, the ~$2.5B, mostly-stock-funded acquisition closed in September 2025. Foot Locker's comp has since recovered to +0.5%, from −3.6% in Q2 FY2026, but its quarterly loss widened to $40.9M from $31.9M. Meanwhile the DICK'S banner itself has slowed, from +6.0% to +4.9% to +2.6% comps across the three quarters of FY2026. A $903M quarterly buyback, effectively funded by $1.0B of new notes, took net debt/EBITDA from ~0.3× to ~1.2×. A higher multiple probably needs two things: Foot Locker turning better sales into profit, and the DICK'S comp holding above ~2%.
 
 ---
 
@@ -46,12 +48,12 @@ DICK'S trades at the cheapest multiple in this group despite its core banner pos
 Line the six up and the P/E ladder is really answering one question for each stock: **how much of this company's earnings can I trust to repeat, and how much of it is recurring/high-margin vs. one-time or diluted?**
 
 - **Recurring, high-margin revenue mix buys the top multiples.** Costco's membership fees and Walmart's ad/e-commerce businesses are structurally higher-margin and stickier than merchandise sales — the market pays 39–46× for that mix even when headline comp growth is only middling (Walmart) or the stock itself has just been volatile (Costco).
-- **Acquired, lower-margin growth gets discounted, not credited.** Home Depot and Lowe's both bolted on Pro-distribution businesses (SRS/GMS; Foundation Building Materials) that mechanically dilute consolidated margins — the market prices the blended, lower-quality earnings stream, not the pre-deal multiple. DICK'S shows the extreme version: a struggling acquisition (Foot Locker) drags the entire company's multiple down even though the core business never slowed.
+- **Acquired, lower-margin growth gets discounted, not credited.** Home Depot and Lowe's both bolted on Pro-distribution businesses (SRS/GMS; Foundation Building Materials) that mechanically dilute consolidated margins — the market prices the blended, lower-quality earnings stream, not the pre-deal multiple. DICK'S shows the extreme version: a struggling acquisition (Foot Locker) has weighed on the entire company's multiple since the deal, at first while the core business was still growing 5-6%, and now with the core slowing as well.
 - **A recent miss or turnaround leaves a "trust discount" long after the numbers turn.** Target's comps have recovered sharply, but the stock still trades below Home Depot and Lowe's on a like-for-like basis — the market wants several more clean quarters after four consecutive comp declines before it pays up again.
 - **One-time items distort the P/E you see on a screen.** Target's tariff refund and Costco's stock-comp tax benefit both show why "TTM P/E" needs a clean-EPS adjustment before comparing tickers — the reported multiple can be meaningfully cheaper or richer than the underlying earnings power.
 - **Traffic vs. ticket matters more than headline comp growth.** Home Depot's comps turned positive on ticket alone with traffic still negative — a lower-quality comp than Costco's or Target's broad-based, transaction-driven growth — and the market's multiple reflects that quality gap, not just the headline percentage.
 
-The short version: **P/E is the market's verdict on earnings quality and durability, not just growth rate.** Costco and Walmart get paid for reliability and recurring/high-margin mix; Home Depot and Lowe's get discounted for acquired-margin dilution and soft traffic; Target is still earning back trust after a real stumble; and DICK'S shows how one weak division can cap an entire company's multiple even when its core business is firing on all cylinders.
+The short version: **P/E is the market's verdict on earnings quality and durability, not just growth rate.** Costco and Walmart get paid for reliability and recurring/high-margin mix; Home Depot and Lowe's get discounted for acquired-margin dilution and soft traffic; Target is still earning back trust after a real stumble; and DICK'S shows how one weak division can cap an entire company's multiple, and how little cushion is left when the core starts to slow too.
 
 ---
 *This document is a research aid built solely from the six HTML playbooks in `PLAYBOOKS/`. No external sources were consulted. Verify all figures against the primary SEC filings cited in each playbook before acting. Not investment advice.*

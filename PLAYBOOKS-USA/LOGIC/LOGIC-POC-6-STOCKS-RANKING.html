@@ -139,7 +139,7 @@
   <div class="container">
     <div class="row align-items-center">
       <div class="col-lg-9">
-        <span class="badge rounded-pill bg-warning text-dark mb-3">Traceability Doc · <code style="background:rgba(0,0,0,.15);">Retail</code> · 6 Stocks</span>
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Traceability Doc · <code style="background:rgba(0,0,0,.15);">Retail</code> · 6 Stocks · DKS re-run Dec 2026</span>
         <h1 class="display-6 fw-bold">Logic Trace: How the Retail 6-Stock Ranking Was Derived</h1>
         <p class="lead mb-0">A lab notebook, not a summary — every step from the first file ever created (<code style="background:rgba(0,0,0,.15);">HD-PLAYBOOK.html</code>) to the final published table in <code style="background:rgba(0,0,0,.15);">STOCK-RANKINGS-IND-RETAIL.html</code>, including the two places a mechanical formula was overridden by judgment. Each step lists Input → Action → Output and a <strong>Tunable knobs</strong> note — what to change here, and only here, to get a different final ranking. Treat this the way a data scientist treats an experiment: a sequence of swappable stages, not one black box.</p>
       </div>
@@ -183,8 +183,9 @@
             <div class="toc-item"><span class="toc-num">7</span><a href="#step7">Step 7 — Two Mechanical Scoring Methods</a></div>
             <div class="toc-item"><span class="toc-num">8</span><a href="#step8">Step 8 — The Judgment Layer</a></div>
             <div class="toc-item"><span class="toc-num">9</span><a href="#step9">Step 9 — Publish</a></div>
-            <div class="toc-item"><span class="toc-num">10</span><a href="#cookbook">How to Tweak This Experiment</a></div>
-            <div class="toc-item"><span class="toc-num">11</span><a href="#appendix">Appendix — File Lineage</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#step10">Step 10 — December 2026 Re-Run (DKS)</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#cookbook">How to Tweak This Experiment</a></div>
+            <div class="toc-item"><span class="toc-num">12</span><a href="#appendix">Appendix — File Lineage</a></div>
           </div>
         </div>
       </div>
@@ -441,6 +442,7 @@ one_year_story:  &lt;2-line summary of the stock's price path over the last year
         </div>
       </div>
     </div>
+    <p class="small text-muted mb-3">These are the September 2026 values the published order was built from. DKS's playbook was updated on 15 Dec 2026; see <a href="#step10">Step 10</a> for the re-run.</p>
     <div class="knob-box">
       <span class="knob-label">Tunable knobs</span>
       <ul class="mb-0 small">
@@ -510,6 +512,7 @@ one_year_story:  &lt;2-line summary of the stock's price path over the last year
         </div>
       </div>
     </div>
+    <p class="small text-muted mb-3">September 2026 inputs. DKS's December 2026 inputs are in <a href="#step10">Step 10</a>.</p>
     <p class="text-muted small">Output: the table above — the single shared data table every later scoring method reads from.</p>
 
     <div class="knob-box">
@@ -681,7 +684,77 @@ one_year_story:  &lt;2-line summary of the stock's price path over the last year
     <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
   </section>
 
-  <!-- 10. COOKBOOK -->
+  <!-- 10. STEP 10 -->
+  <section id="step10" class="mb-5">
+    <h2 class="section-title">Step 10 — December 2026 Re-Run: DKS Inputs Refreshed</h2>
+
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p><strong>Why this is a separate step.</strong> Steps 4-9 record how the September order was produced, so their numbers are left as they were. This step re-runs Steps 6-8 with one input changed: the DKS playbook, updated on 15 Dec 2026 for Q3 FY2026.</p>
+        <p class="mb-0"><strong>Input:</strong> DKS's new §8 Valuation bullets, at $132.28 (Dec 14, 2026 close). The other five tickers keep their September values, so the comparison is not same-date.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-3">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>DKS input</th><th class="num">September 2026</th><th class="num">December 2026</th></tr></thead>
+            <tbody>
+              <tr><td class="fw-bold">Price</td><td class="num">~$140</td><td class="num">~$132</td></tr>
+              <tr><td class="fw-bold">Downside range (midpoint)</td><td class="num">19-45% (32.0%)</td><td class="num"><strong>12-40% (26.0%)</strong></td></tr>
+              <tr><td class="fw-bold">Upside range (midpoint)</td><td class="num">35-94% (64.5%)</td><td class="num"><strong>51-115% (83.0%)</strong></td></tr>
+              <tr><td class="fw-bold">Skew</td><td class="num">"already compensates"</td><td class="num"><strong>"modestly favorable"</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Action — both methods recomputed</p>
+    <div class="card shadow-sm accent-yellow mb-3">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Ticker</th><th class="num">Upside mid</th><th class="num">Downside mid</th><th class="num">Method A spread (rank)</th><th class="num">Method B rank-average</th></tr></thead>
+            <tbody>
+              <tr><td class="fw-bold">DKS</td><td class="num fw-bold">83.0</td><td class="num fw-bold">26.0</td><td class="num fw-bold">+57.0 (1)</td><td class="num fw-bold">3.0</td></tr>
+              <tr><td class="fw-bold">LOW</td><td class="num">30.0</td><td class="num">15.0</td><td class="num">+15.0 (2)</td><td class="num">2.5</td></tr>
+              <tr><td class="fw-bold">COST</td><td class="num">34.5</td><td class="num">22.5</td><td class="num">+12.0 (3)</td><td class="num">2.5</td></tr>
+              <tr><td class="fw-bold">HD</td><td class="num">27.5</td><td class="num">23.5</td><td class="num">+4.0 (4)</td><td class="num">4.0</td></tr>
+              <tr><td class="fw-bold">TGT</td><td class="num">45.5</td><td class="num">43.0</td><td class="num">+2.5 (5)</td><td class="num">4.0</td></tr>
+              <tr><td class="fw-bold">WMT</td><td class="num">22.0</td><td class="num">25.5</td><td class="num">−3.5 (6)</td><td class="num">5.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green mb-3">
+      <div class="card-body">
+        <p><strong>Output: the 1-6 order does not change</strong> — LOW, DKS, COST, TGT, HD, WMT.</p>
+        <ul class="mb-0">
+          <li><strong>Method A:</strong> DKS was already #1. Its lead over LOW widens from 17.5 to 42 points.</li>
+          <li><strong>Method B:</strong> DKS stays 1st on upside and 5th on downside. Its 26.0% midpoint still sits just behind WMT's 25.5%.</li>
+          <li><strong>Judgment call #1 (LOW over DKS) still holds, for a different reason.</strong> In September the concern was Foot Locker alone. Now the DICK'S comp is slowing too (+6.0% → +4.9% → +2.6%), and net debt/EBITDA has risen from ~0.3× to ~1.2×. DKS's downside range is still 28 points wide, against 6 for LOW.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>What the re-run exposes.</strong> This method reads only upside, downside and skew. It scores DKS <em>better</em> in a quarter when its debt rose sharply and its core business slowed, because neither is an input. The later 39-stock ranking fixes this by sorting on permanent-capital-loss risk first. There DKS is rank 4, unchanged, but near the upper edge of Tier 1.</p>
+      </div>
+    </div>
+    <div class="knob-box">
+      <span class="knob-label">Tunable knobs</span>
+      <ul class="mb-0 small">
+        <li>The bigger spread comes largely from scenario EPS assumptions that were raised $0.25-$0.75 for a lower share count, and from a lower share price. Holding EPS at September's values would shrink it.</li>
+        <li>Refreshing one ticker at a time mixes dates. Re-running all six at one date would be a cleaner test.</li>
+      </ul>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. COOKBOOK -->
   <section id="cookbook" class="mb-5">
     <h2 class="section-title">How to Tweak This Experiment — a Cookbook</h2>
     <div class="card shadow-sm accent-yellow">
@@ -706,7 +779,7 @@ one_year_story:  &lt;2-line summary of the stock's price path over the last year
     <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
   </section>
 
-  <!-- 11. APPENDIX -->
+  <!-- 12. APPENDIX -->
   <section id="appendix" class="mb-5">
     <h2 class="section-title">Appendix — File Lineage at a Glance</h2>
     <div class="code-window">
