@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ServiceNow, Inc. (NOW) — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-now:#0f766e;
+    --nav-blue:#0a0e17;
+    --nav-yellow:#ffffff;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #03150f 0%, #06352d 55%, #0f5e50 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-now{ border-left:5px solid var(--biz-now); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-now);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-now); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#0a0e17; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#5bc8ff;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+
+  /* Price chart */
+  .price-scroll{ overflow-x:auto; max-width:960px; margin:0 auto; }
+  .price-scroll svg{ display:block; width:100%; min-width:680px; background:#0a0e17; border-radius:.5rem; }
+  .price-scroll text{ font-family:'Segoe UI',Roboto,sans-serif; fill:#cfd8e3; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15); color:#212529;">NOW</code> · Enterprise Workflow Software &amp; AI Agents · 15 Dec 2026</span>
+        <h1 class="display-6 fw-bold">ServiceNow, Inc. — Investment Playbook</h1>
+        <p class="lead mb-0">ServiceNow closed at <strong>$77.27</strong> on Dec 15, 2026, a market cap of about <strong>$80 billion</strong>. The stock is down <strong>51%</strong> from $158.96 on Oct 23, which erased roughly $85 billion of value, and it sits below where it traded five years ago. Over those five years revenue grew about <strong>2.6×</strong>. The business did not shrink; the price investors will pay for it did, from roughly 97× forward earnings in 2021 to under 18× now. Wall Street used to see a compounder that AI would help. It now sees a seat-based software company that has to prove AI won't shrink it. The first real test is the <strong>2027 guidance, expected around Jan 27, 2027</strong>.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-now mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Enterprise software — IT, employee, customer and security workflows, plus AI agents</div>
+          <div class="col-md-4"><strong>Ticker:</strong> NOW (NYSE) &nbsp;·&nbsp; <strong>HQ:</strong> Santa Clara, CA &nbsp;·&nbsp; <strong>CEO:</strong> Bill McDermott</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> calendar year, ends Dec 31</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> $77.27 (close, Dec 15, 2026) &nbsp;·&nbsp; <strong>52-week range:</strong> $75.48 – $161.93</div>
+          <div class="col-md-4"><strong>Market cap:</strong> <strong>~$80 billion</strong> ($80.2B) at $77.27, on 1,038M shares (10-Q, Sep 30, 2026)</div>
+          <div class="col-md-4"><strong>Net debt:</strong> ~$0.6B &nbsp;·&nbsp; <strong>Enterprise value:</strong> ~$80.8B</div>
+          <div class="col-md-4"><strong>2026 subscription revenue guide:</strong> $15.78B – $15.79B (+21% constant currency)</div>
+          <div class="col-md-4"><strong>2027 consensus:</strong> revenue ~$19.3B (+19%), adjusted EPS ~$4.80</div>
+          <div class="col-md-4"><strong>Dividend:</strong> none</div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>All prices are split-adjusted</strong> for the 5-for-1 split of Dec 17, 2025. A 2021 price of $123 was quoted as about $615 at the time.</p>
+        <p class="mb-0 small"><strong>One price point corrected.</strong> The brief for this playbook had the stock at $224 by Oct 2024. In October 2024 it never traded above $196. It reached $224 in early December 2024 and set its record close of $234.08 on Jan 28, 2025. Every other price point matched the daily data.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-now);"></span>Teal — ServiceNow callouts</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#moves">The Major Stock Moves, One by One</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#narrative">How Wall Street's Story Changed</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#factors">What Will Move the Stock in 2027</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#techm">The Tech Mahindra Partnership</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#makemoney">How ServiceNow Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#is-fy">Income Statement — Full Year</a></div>
+            <div class="toc-item"><span class="toc-num">7</span><a href="#is-q">Income Statement — Latest Quarter</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">8</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#kpis">Business Results / KPIs</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">12</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">13</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center">
+        <p class="fw-semibold mb-1">ServiceNow (NYSE: NOW) — Weekly Close, Dec 2021 to Dec 15, 2026</p>
+        <p class="small text-muted mb-3">Split-adjusted, in US dollars. Hover or tap for any week. Labels mark the turning points discussed in Section 1.</p>
+        <div class="price-scroll"><svg id="px" viewBox="0 0 960 350" role="img" aria-label="ServiceNow weekly closing price from December 2021 to December 2026">
+<line x1="46" x2="930" y1="320.0" y2="320.0" stroke="#263247"/><text x="38" y="324.0" font-size="12" text-anchor="end">$0</text>
+<line x1="46" x2="930" y1="261.2" y2="261.2" stroke="#263247"/><text x="38" y="265.2" font-size="12" text-anchor="end">$50</text>
+<line x1="46" x2="930" y1="202.4" y2="202.4" stroke="#263247"/><text x="38" y="206.4" font-size="12" text-anchor="end">$100</text>
+<line x1="46" x2="930" y1="143.6" y2="143.6" stroke="#263247"/><text x="38" y="147.6" font-size="12" text-anchor="end">$150</text>
+<line x1="46" x2="930" y1="84.8" y2="84.8" stroke="#263247"/><text x="38" y="88.8" font-size="12" text-anchor="end">$200</text>
+<line x1="46" x2="930" y1="26.0" y2="26.0" stroke="#263247"/><text x="38" y="30.0" font-size="12" text-anchor="end">$250</text>
+<line x1="60.8" x2="60.8" y1="320" y2="325" stroke="#5a6a85"/><text x="147.0" y="340" font-size="12" text-anchor="middle">2022</text>
+<line x1="234.6" x2="234.6" y1="320" y2="325" stroke="#5a6a85"/><text x="320.8" y="340" font-size="12" text-anchor="middle">2023</text>
+<line x1="408.5" x2="408.5" y1="320" y2="325" stroke="#5a6a85"/><text x="495.1" y="340" font-size="12" text-anchor="middle">2024</text>
+<line x1="582.8" x2="582.8" y1="320" y2="325" stroke="#5a6a85"/><text x="669.0" y="340" font-size="12" text-anchor="middle">2025</text>
+<line x1="756.6" x2="756.6" y1="320" y2="325" stroke="#5a6a85"/><text x="842.8" y="340" font-size="12" text-anchor="middle">2026</text>
+<polyline fill="none" stroke="#5bc8ff" stroke-width="2" stroke-linejoin="round" points="47.0,175.8 50.3,167.8 53.6,175.2 56.5,167.5 60.3,167.3 63.6,186.8 67.0,195.1 70.3,200.6 73.6,188.0 77.0,184.2 80.3,182.7 83.6,189.2 87.0,183.5 90.3,191.3 93.6,199.5 97.0,183.6 100.3,187.8 103.6,190.9 107.0,198.7 109.8,200.7 113.6,209.1 117.0,207.6 120.3,212.6 123.6,213.5 127.0,218.2 130.3,208.0 133.6,204.2 137.0,208.7 140.3,215.6 143.6,201.4 147.0,206.1 150.3,203.8 153.6,217.5 157.0,214.9 160.3,214.9 163.6,203.6 167.0,200.9 170.3,208.0 173.6,215.4 177.0,217.8 180.3,209.4 183.6,219.9 187.0,231.3 190.3,231.2 193.7,225.6 197.0,239.6 200.3,235.2 203.7,221.1 207.0,234.9 210.3,223.6 213.7,226.1 217.0,224.2 220.3,222.9 223.7,227.4 227.0,227.2 230.3,230.2 233.7,228.7 237.0,233.8 240.3,222.4 243.7,216.1 247.0,212.1 250.3,208.9 253.7,212.2 257.0,216.7 260.3,219.9 263.7,215.6 267.0,222.4 270.3,216.3 273.7,218.2 277.0,210.7 279.9,208.7 283.7,211.1 287.0,208.7 290.3,211.9 293.7,217.7 297.0,212.9 300.3,200.0 303.7,193.6 307.0,191.1 310.3,194.4 313.7,187.0 317.0,192.3 320.3,187.8 323.7,189.9 327.0,183.5 330.3,183.1 333.7,186.0 337.0,190.3 340.3,188.9 343.7,192.6 347.0,187.4 350.4,181.0 353.7,178.9 357.0,183.7 360.4,189.7 363.7,188.5 367.0,188.1 370.4,190.7 373.7,192.4 377.0,189.7 380.4,177.3 383.7,170.7 387.0,166.1 390.4,161.5 393.7,157.5 397.0,155.6 400.4,155.8 403.7,155.9 407.0,153.8 410.4,161.0 413.7,148.5 417.0,143.8 420.4,139.0 423.7,136.2 427.0,128.8 430.4,140.1 433.7,138.7 437.0,138.0 440.4,141.8 443.7,145.0 447.0,137.9 449.9,140.7 453.7,135.7 457.0,139.2 460.4,152.1 463.7,149.8 467.0,151.4 470.4,148.4 473.7,140.1 477.0,146.3 480.4,165.5 483.7,155.6 487.0,148.6 490.4,143.8 493.7,135.0 497.0,130.3 500.4,141.6 503.7,143.3 507.1,125.3 510.4,134.0 513.7,129.2 517.1,125.4 520.4,125.2 523.7,118.9 527.1,126.0 530.4,113.3 533.7,99.5 537.1,112.6 540.4,104.2 543.7,99.2 547.1,103.2 550.4,96.4 553.7,98.1 557.1,82.9 560.4,82.1 563.7,70.5 567.1,73.2 570.4,55.6 573.7,56.3 577.1,63.3 580.4,65.6 583.7,67.4 587.1,79.0 590.4,68.0 593.7,55.4 597.1,80.5 600.4,82.9 603.7,87.9 607.1,99.3 610.4,101.3 613.7,119.9 617.1,121.4 620.4,125.3 623.7,132.4 627.1,150.3 630.4,135.2 633.3,138.4 637.1,97.7 640.4,90.1 643.7,89.5 647.1,75.3 650.4,83.8 653.8,82.2 657.1,77.7 660.4,87.5 663.8,91.5 667.1,79.5 669.9,74.3 673.8,99.2 677.1,93.4 680.4,92.1 683.8,104.9 687.1,114.8 690.4,116.0 693.8,111.4 697.1,104.2 700.4,105.1 703.8,101.5 707.1,93.9 710.4,99.9 713.8,105.4 717.1,111.0 720.4,107.5 723.8,101.2 727.1,103.8 730.4,117.3 733.8,120.0 737.1,128.7 740.4,128.9 743.8,119.1 747.1,116.5 750.4,137.4 753.8,139.0 757.1,146.6 760.4,153.2 763.8,170.3 767.1,163.5 770.4,182.4 773.8,201.5 777.1,194.1 780.4,197.4 783.8,193.0 787.1,173.8 790.4,186.4 793.8,190.2 797.1,203.1 800.0,200.0 803.8,222.4 807.1,206.3 810.5,214.0 813.8,212.8 817.1,212.8 820.5,208.2 823.8,199.9 827.1,173.7 830.5,187.8 833.8,199.9 836.6,208.2 840.5,204.4 843.3,195.0 847.1,193.3 850.5,198.6 853.8,203.8 857.1,189.2 860.5,173.1 863.8,174.2 867.1,168.9 870.5,149.8 873.8,153.9 877.1,164.1 880.5,160.7 883.8,160.5 887.1,162.0 890.5,154.3 893.8,153.0 897.1,133.1 900.5,196.4 903.8,200.1 907.1,199.8 910.5,217.0 913.8,210.9 917.1,220.7 920.5,231.2 922.4,229.1"/>
+<circle cx="53.6" cy="175.2" r="5" fill="#ffc107" stroke="#0a0e17" stroke-width="2"/><text x="63.6" y="141.2" font-size="13" font-weight="600" text-anchor="start">Dec-21: $123</text>
+<circle cx="200.3" cy="235.2" r="5" fill="#ff6b7a" stroke="#0a0e17" stroke-width="2"/><text x="200.3" y="261.2" font-size="13" font-weight="600" text-anchor="middle">Oct-22: $72</text>
+<circle cx="571.8" cy="56.5" r="5" fill="#3ecf8e" stroke="#0a0e17" stroke-width="2"/><text x="559.8" y="50.5" font-size="13" font-weight="600" text-anchor="end">Dec-24: $224</text>
+<circle cx="627.1" cy="150.3" r="5" fill="#ff6b7a" stroke="#0a0e17" stroke-width="2"/><text x="627.1" y="176.3" font-size="13" font-weight="600" text-anchor="middle">Apr-25: $144</text>
+<circle cx="662.8" cy="89.0" r="5" fill="#3ecf8e" stroke="#0a0e17" stroke-width="2"/><text x="674.8" y="59.0" font-size="13" font-weight="600" text-anchor="start">Jun-25: $197</text>
+<circle cx="806.6" cy="206.6" r="5" fill="#ff6b7a" stroke="#0a0e17" stroke-width="2"/><text x="792.6" y="240.6" font-size="13" font-weight="600" text-anchor="end">Apr-26: $96</text>
+<circle cx="897.1" cy="133.1" r="5" fill="#3ecf8e" stroke="#0a0e17" stroke-width="2"/><text x="897.1" y="117.1" font-size="13" font-weight="600" text-anchor="middle">Oct 23: $158</text>
+<circle cx="922.4" cy="229.1" r="5" fill="#ff6b7a" stroke="#0a0e17" stroke-width="2"/><text x="934.4" y="255.1" font-size="13" font-weight="600" text-anchor="end">Dec 15: $77</text>
+<g id="pxh" style="display:none;pointer-events:none"><line id="pxl" y1="26" y2="320" stroke="#8fa3bf"/><circle id="pxc" r="4.5" fill="#5bc8ff" stroke="#fff" stroke-width="1.5"/><rect id="pxr" width="156" height="26" rx="4" fill="#fff"/><text id="pxt" font-size="13" font-weight="600" style="fill:#212529"></text></g></svg></div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. MOVES -->
+  <section id="moves" class="mb-5">
+    <h2 class="section-title">1. The Major Stock Moves, One by One</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Move</th><th class="num">From → To</th><th class="num">Change</th><th>Main driver</th><th>Did the business change?</th></tr></thead>
+            <tbody>
+              <tr><td>1. Dec 2021 → Oct 2022</td><td class="num">$123 → $72</td><td class="num text-danger">−41%</td><td>Interest rates and the strong dollar</td><td>Slightly: guidance trimmed</td></tr>
+              <tr><td>2. Oct 2022 → Dec 2024</td><td class="num">$72 → $224</td><td class="num text-success">+211%</td><td>Steady 22–24% growth, then the AI premium</td><td>Yes, for the better</td></tr>
+              <tr><td>3. Dec 2024 → Apr 2025</td><td class="num">$224 → $144</td><td class="num text-danger">−36%</td><td>Soft 2025 guide, federal cuts, tariffs</td><td>Little</td></tr>
+              <tr><td>4. Apr → Jun 2025</td><td class="num">$144 → $197</td><td class="num text-success">+37%</td><td>Strong Q1; federal fears eased</td><td>No: fears proved wrong</td></tr>
+              <tr><td>5. Jun 2025 → Apr 2026</td><td class="num">$197 → $96</td><td class="num text-danger">−51%</td><td>AI-disruption fear and big acquisitions</td><td>Yes: margins, debt, deal-making</td></tr>
+              <tr><td>6. Apr → Oct 2026</td><td class="num">$96 → $158</td><td class="num text-success">+65%</td><td>$30B 2030 target, $1B of AI contracts</td><td>AI sales became measurable</td></tr>
+              <tr><td>7. Oct 23 → Dec 15, 2026</td><td class="num">$158 → $77</td><td class="num text-danger">−51%</td><td>Weak backlog guide, then a software rout</td><td>Early signs of slower growth</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.1 <span class="step-title">— The rate shock: $123 → $72 (Dec 2021 – Oct 2022)</span></div>
+      <div class="step-body">
+        <p>This fall was mostly about the price of money. ServiceNow averaged about 97× forward earnings in 2021, and a multiple like that cannot survive a fast rise in interest rates. High-growth software fell together.</p>
+        <p>ServiceNow added one wound of its own. On Jul 12, 2022, CEO Bill McDermott warned on CNBC that no tech company would outrun the strong dollar, and the stock fell 12.7% that day. Two weeks later the company missed on Q2 revenue and trimmed its full-year subscription forecast.</p>
+        <p><strong>What Wall Street thought:</strong> great company, wrong price. Revenue still grew 23% in 2022. The closing low was $68.35 on Oct 14.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.2 <span class="step-title">— The AI winner: $72 → $224 (Oct 2022 – Dec 2024)</span></div>
+      <div class="step-body">
+        <p>The turn came on Oct 27, 2022, when the stock jumped 13.4% after Q3 results that held up in a terrible week for tech earnings. Revenue then grew 24% in 2023 and 22% in 2024 while GAAP operating margin climbed from 4.9% to 12.4%.</p>
+        <p>From 2023 a second engine started. ServiceNow launched its Now Assist generative-AI products, and investors decided that companies would buy AI through the workflow software they already ran. In Q3 2024, contracted next-12-month revenue (cRPO, explained in Section 5) grew 26%.</p>
+        <p><strong>What Wall Street thought:</strong> the safest way to own AI in software. There was one early warning: on May 30, 2024 the stock fell 12% in a software selloff that followed a weak Salesforce report. That pattern returned in December 2026.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.3 <span class="step-title">— The first crack: $224 → $144 (Dec 2024 – Apr 2025)</span></div>
+      <div class="step-body">
+        <p>Two days after its record close, ServiceNow's 2025 subscription guide of $12.64–12.68B missed a $12.83B consensus, and the stock fell 11.4% on Jan 30. The company cited a $175M currency hit. Analysts also pushed out their AI revenue assumptions while usage-based pricing took shape.</p>
+        <p>Next came worry that federal spending cuts (DOGE) would hit a company with a large US government business, then the April tariff selloff. The closing low was $144.33 on Apr 4.</p>
+        <p><strong>What Wall Street thought:</strong> the AI payoff is real but later than hoped. This was the first time the AI story cost the stock something.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.4 <span class="step-title">— Relief: $144 → $197 (Apr – Jun 2025)</span></div>
+      <div class="step-body">
+        <p>The stock rose 13.5% on Apr 9 as tariffs were paused, then 15.5% on Apr 24 after Q1 results. cRPO grew 22% against a 20.5% guide, the US public-sector business grew more than 30%, and deals for the AI-inclusive Pro Plus tier more than quadrupled.</p>
+        <p><strong>What Wall Street thought:</strong> the federal scare was overdone. But the stock peaked near $209 in early July, below January's record, even though results were good. Investors had stopped paying more for good news.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.5 <span class="step-title">— The story breaks: $197 → $96 (Jun 2025 – Apr 2026)</span></div>
+      <div class="step-body">
+        <p>This is the leg where the narrative flipped. Two worries fed each other.</p>
+        <p><strong>AI as a threat.</strong> KeyBanc downgraded the stock to Underweight in mid-December 2025, arguing that weak hiring in IT back offices could mean AI was replacing the people who use ServiceNow. Then Anthropic's Claude Cowork and its plugins set off a sector-wide selloff in late January and February 2026, nicknamed the "SaaSpocalypse." If AI agents do the work, the argument went, customers need fewer software seats.</p>
+        <p><strong>Acquisitions as a tell.</strong> ServiceNow bought Moveworks ($2.85B), Veza, and Armis ($7.75B in cash). The stock fell 11.5% on Dec 15, 2025, when Armis talks were reported alongside the KeyBanc downgrade. Analysts asked whether the company was buying growth it could no longer produce itself.</p>
+        <p>The numbers then gave the bears something to hold. Shares fell 9.9% on Jan 29, 2026 despite a beat, and 17.7% on Apr 23 after Q1. Armis was set to cut 2026 free-cash-flow margin by 2 points and operating margin by 0.75 points, and delayed Middle East deals cost 0.75 points of growth. The closing low was $83.00 on Apr 10.</p>
+        <p><strong>What Wall Street thought:</strong> from "AI winner" to "AI casualty until proven otherwise."</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.6 <span class="step-title">— The comeback: $96 → $158 (Apr – Oct 2026)</span></div>
+      <div class="step-body">
+        <p>At its May investor day ServiceNow targeted more than $30B of subscription revenue by 2030, well above the roughly $26B analysts expected. The stock rose about 41% in May, reportedly its best month since the 2012 IPO.</p>
+        <p>The path was rough. After closing at $135.86 on Jun 1, the stock dropped to $89.52 by Jun 25 as software weakened again and the company disclosed a security flaw that had exposed some customer data tables. July's Q2 report steadied it: AI contracts passed $1B in annual value and growth reached 23% in constant currency. In August money rotated back into software, and Salesforce's AI results lifted the group on Aug 27.</p>
+        <p><strong>What Wall Street thought:</strong> maybe AI adds to this business after all. That set a high bar for the October report.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">1.7 <span class="step-title">— The collapse: $158 → $77 (Oct 23 – Dec 15, 2026)</span></div>
+      <div class="step-body">
+        <p>The Q3 report on Oct 28 beat company guidance on revenue, backlog and margin. Then came one number: Q4 cRPO growth would slow to <strong>18.5%</strong>, against the 19.4% analysts expected and the 21% just reported. The stock fell <strong>26.9%</strong> on Oct 29, its worst day ever.</p>
+        <p>Management's explanation is mostly about timing:</p>
+        <ul>
+          <li>Early renewals moved from Q4 into Q3 and made up about half of the Q3 backlog beat. Press reports tie this to a July 1 pricing change.</li>
+          <li>More on-premise government deals, which add to revenue but not to cRPO (a 0.25-point drag).</li>
+          <li>More contracts that customers can cancel at will, which cRPO excludes (about 0.5 points).</li>
+        </ul>
+        <p>Those reasons are plausible, but they also mean Q3 was flattered. Adjusted EPS missed too, at $1.00 against $1.02, partly because the Armis debt raised interest costs.</p>
+        <p>The slide after that came largely from outside. Salesforce guided to 8–10% growth on Dec 2, and Adobe's 2027 outlook fell short on Dec 9. ServiceNow lost another 10% over the next two sessions and closed at $75.55 on Dec 11.</p>
+        <p><strong>What Wall Street thought:</strong> if backlog is slowing even with acquisitions helping, the AI bears may be right.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Where the last $82 went (closing prices)</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">$158.96 (Oct 23) → $77.27 (Dec 15)</span></div>
+<pre><code class="language-plaintext">Before the report (Oct 23-28) .......... -$8.83    11% of the fall
+Earnings reaction (Oct 29) ............. -$40.46    49% of the fall
+After, mostly sector-wide (Oct 30 on) .. -$32.40    40% of the fall
+
+2027 EPS consensus over the same period: $5.01 → $4.80  (-4%)</code></pre>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <p class="mb-0"><strong>The key point:</strong> the price halved while 2027 earnings estimates fell about 4%. Nearly all of this decline is a lower multiple, not lower profits. That creates the opportunity if growth holds, and it is also how markets behave before estimates get cut. January should show which.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. NARRATIVE -->
+  <section id="narrative" class="mb-5">
+    <h2 class="section-title">2. How Wall Street's Story Changed</h2>
+    <div class="card shadow-sm accent-now mb-4">
+      <div class="card-body">
+        <p class="mb-0">ServiceNow has had four identities in five years. The results changed far less than the label did.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Period</th><th>The label</th><th>The question investors asked</th><th class="num">Forward P/E</th></tr></thead>
+            <tbody>
+              <tr><td>2021 – 2022</td><td><strong>Premium compounder</strong></td><td>What is 20%+ growth worth when rates rise?</td><td class="num">~97× (2021 avg.)</td></tr>
+              <tr><td>2023 – Jan 2025</td><td><strong>AI winner</strong></td><td>How much extra will customers pay for AI?</td><td class="num">not found</td></tr>
+              <tr><td>2025</td><td><strong>Good company, slow AI payoff</strong></td><td>When does the AI revenue arrive?</td><td class="num">~53× (2025 avg.)</td></tr>
+              <tr><td>2026</td><td><strong>AI casualty until proven otherwise</strong></td><td>Will agents shrink the number of seats? Is growth being bought?</td><td class="num">30× (Sep 30) → 17.7× (Dec 10)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Is the bear story right? The evidence so far</p>
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="card shadow-sm accent-green mb-4"><div class="card-body">
+          <p class="fw-semibold mb-2">Evidence against it</p>
+          <ul class="mb-0">
+            <li>Renewal rate of 98%. Customers are not leaving.</li>
+            <li>680 customers above $5M a year, up 23%.</li>
+            <li>The 2026 AI contract target went from $1.0B to $1.5B to $1.7B within the year.</li>
+            <li>The CFO says half of net new contract value is no longer tied to seats.</li>
+            <li>OpenAI, Anthropic and Google have signed on as partners. ServiceNow charges for the work agents do inside its system, whichever AI starts it.</li>
+          </ul>
+        </div></div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card shadow-sm accent-red mb-4"><div class="card-body">
+          <p class="fw-semibold mb-2">Evidence for it</p>
+          <ul class="mb-0">
+            <li>AI contracts are growing fast, yet total growth is not accelerating. AI may be replacing spending as well as adding to it.</li>
+            <li>About 2.25 points of 2026's 21% growth comes from Armis and Moveworks. Without them growth is <strong>under 19%</strong>, before any Veza effect.</li>
+            <li>Adjusted subscription gross margin fell from 83% to 80% in a year. AI and acquired products appear to cost more to run.</li>
+            <li>Adjusted EPS grew only about 5% in Q3 on 20.5% revenue growth.</li>
+            <li>Oppenheimer, which rates the stock a Buy, says AI momentum does not yet show a clear path to organic reacceleration.</li>
+          </ul>
+        </div></div>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>This playbook's read:</strong> the market is right that growth is slowing and wrong, so far, to price ServiceNow like a business in decline. Nothing in the results shows customers leaving or seats collapsing. What they show is a company growing in the high teens on its own, at lower gross margins, that spent about $9B on deals this year. That deserves a lower multiple than 2025's 53×. Whether it deserves 16× next year's earnings depends on 2027 growth.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. FACTORS -->
+  <section id="factors" class="mb-5">
+    <h2 class="section-title">3. What Will Move the Stock in 2027</h2>
+    <div class="card shadow-sm accent-now mb-4">
+      <div class="card-body">
+        <p class="mb-0">Ranked by likely effect on the price. The first two probably matter more than the rest combined. The thresholds are this playbook's judgment, not company guidance.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>#</th><th>Factor</th><th>Why it matters</th><th>Good for the stock</th><th>Bad for the stock</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><strong>2027 growth guide</strong> (about Jan 27)</td><td>Sets the tone for the year. Consensus is about 19% revenue growth.</td><td>19% or more in constant currency, with the acquired part stated</td><td>17% or less</td></tr>
+              <tr><td>2</td><td><strong>cRPO growth</strong> (each quarter)</td><td>The number that broke the stock. Shows whether Q4 was timing or a trend.</td><td>Back to 19–20% by Q2, once the renewal shift washes out</td><td>Below 18% in Q1, with no timing excuse left</td></tr>
+              <tr><td>3</td><td><strong>AI revenue that adds up</strong></td><td>Management says the "true acceleration" comes in 2027 as customers use more AI.</td><td>AI contracts well above $1.7B <em>and</em> total growth holding</td><td>AI up, total growth down: a sign of substitution</td></tr>
+              <tr><td>4</td><td><strong>Seats vs. usage</strong></td><td>Fewer employees means fewer seats. Usage fees have to outrun that.</td><td>Non-seat share of new business keeps rising above half; renewals stay at 98%</td><td>Customers cut seats at renewal; renewal rate slips</td></tr>
+              <tr><td>5</td><td><strong>Margins</strong></td><td>2027 EPS estimates of about +20% need wider margins. Management has promised 1 point more on both operating and free-cash-flow margin.</td><td>Operating margin of 32.5% or more; gross margin steady at 81%</td><td>Gross margin below 80%</td></tr>
+              <tr><td>6</td><td><strong>Software sentiment</strong></td><td>Salesforce and Adobe drove much of the December fall. New AI-lab products have hit the stock before.</td><td>Peers stabilize; money rotates back, as in May and August 2026</td><td>More weak peer guides; another AI product shock</td></tr>
+              <tr><td>7</td><td><strong>Capital use</strong></td><td>No buybacks in Q2 or Q3 after $2.2B in Q1. About $4.2B was still authorized at the end of Q1.</td><td>Large buyback near these prices; no big deals</td><td>Another multibillion-dollar acquisition</td></tr>
+              <tr><td>8</td><td><strong>Government &amp; Middle East</strong></td><td>Federal deals above $1M grew over 30% in Q3. Middle East deals slipped early in 2026.</td><td>Federal strength continues; delayed deals close</td><td>Budget fights or more conflict delays</td></tr>
+              <tr><td>9</td><td><strong>Legal &amp; security</strong></td><td>A shareholder law firm is investigating the cRPO disclosures. June's security flaw hurts more now that ServiceNow sells security.</td><td>Both fade</td><td>A class action that survives; a serious breach</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">The trap inside the 19% consensus</p>
+        <p class="mb-2">2026 growth of 21% includes about 2.25 points from Armis and Moveworks. Moveworks closed in December 2025 and Armis in April 2026, so in 2027 that help falls to roughly half a point (this playbook's estimate). A 19% year would therefore need organic growth to stay near 18.5%, which is about what 2026 delivered.</p>
+        <p class="mb-0">But the Q4 backlog guide is 18.5% <em>including</em> acquisitions. Unless the CFO's timing explanation holds, <strong>consensus for 2027 looks a point or two too high</strong>. That is the main risk of buying before the January report. The other side is that a guide near 19% would undercut the bear case directly.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. TECH MAHINDRA -->
+  <section id="techm" class="mb-5">
+    <h2 class="section-title">4. The Tech Mahindra Partnership</h2>
+    <div class="card shadow-sm accent-now mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Short answer:</strong> it helps ServiceNow sell and install AI, especially in telecom, and gives it a large reference customer. It looks too small to move the stock, and neither company has published a dollar value that would show otherwise.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">What the partnership is</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>When</th><th>What happened</th></tr></thead>
+            <tbody>
+              <tr><td>2018</td><td>Tech Mahindra reaches ServiceNow's "Elite" partner level.</td></tr>
+              <tr><td>Apr 3, 2025</td><td>Joint broadband product for telecom operators. Tech Mahindra's <strong>netOps.now</strong> is built on ServiceNow's telecom suite and brings orders, operations and customer care into one system.</td></tr>
+              <tr><td>Aug 20, 2026</td><td>Expanded multi-year deal to move enterprise AI from pilots into production. Tech Mahindra will grow its ServiceNow practice and open an AI &amp; Innovation Center of Excellence to speed up deployment of ServiceNow AI, including <strong>AI Control Tower</strong> (oversight of AI agents) and <strong>EmployeeWorks</strong> (an AI assistant for staff).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">How it helps ServiceNow</p>
+    <div class="card shadow-sm accent-green mb-4">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>A large proving ground.</strong> Under the "Client Zero" plan, Tech Mahindra and the Mahindra Group run ServiceNow's AI internally before it goes to other customers. Tech Mahindra handles more than 100,000 cases a month across 90 countries on the platform, for about 150,000 employees.</li>
+          <li><strong>A result to show buyers.</strong> ServiceNow's CEO says first-level IT support at Tech Mahindra has been optimized by about 25%.</li>
+          <li><strong>Delivery capacity.</strong> ServiceNow's 2027 case depends on customers actually switching on the AI they bought. Integrators do much of that work, so ServiceNow does not have to hire for all of it.</li>
+          <li><strong>Telecom reach.</strong> At one unnamed German fiber company, the two companies say rollout time fell 20% and 22 older systems were folded into one.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Why not to overrate it</p>
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>It is one partner among many.</strong> Cognizant and Infosys hold the higher "Global Elite" tier, HCLTech won 2026 Partner of the Year awards, and Accenture runs a joint engineering program with ServiceNow. Tech Mahindra's edge is telecom, not scale.</li>
+          <li><strong>Every figure comes from the two companies.</strong> None is independently verified, and the "up to 50%" efficiency claim for telecom operators is a projection.</li>
+          <li><strong>The 25% figure cuts both ways.</strong> If AI takes over a quarter of support work, customers may need fewer support seats. This is the bear case in miniature, and it is why usage-based pricing matters.</li>
+          <li><strong>The stock-price link is thin.</strong> Shares rose 2.0% on the day of the August announcement, during a broad software rally. Some coverage also listed the deal behind the 10% jump on Aug 27, but Salesforce's results are the better explanation.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Who gains more?</strong> Probably Tech Mahindra: a growing AI practice on a leading platform matters more to an IT services firm than one extra channel does to a $15B software company. <strong>What would change this view:</strong> a disclosed contract value, named customers live on AI Control Tower through Tech Mahindra, or ServiceNow management citing the partnership's results on an earnings call.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. HOW IT MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">5. How ServiceNow Makes Money</h2>
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">ServiceNow sells a cloud platform that routes work through large organizations: fixing IT problems, onboarding employees, handling customer cases, managing security risks. When a laptop breaks or an employee joins, the request, approvals and follow-up often run on ServiceNow. About <strong>97% of revenue is subscriptions</strong>. The rest is consulting and training, currently run at a small loss.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>How it charges</th><th>What the customer pays for</th><th>What AI does to it</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Seats</strong></td><td>Each employee who works in the system</td><td>At risk if companies need fewer people</td></tr>
+              <tr><td><strong>AI tiers</strong></td><td>A higher price per seat for AI features</td><td>Raises revenue per seat</td></tr>
+              <tr><td><strong>Usage ("assists")</strong></td><td>Work that AI completes in the system</td><td>Grows as agents do more; harder to predict</td></tr>
+              <tr><td><strong>Other non-seat</strong></td><td>For example, assets tracked or devices secured</td><td>Less exposed to headcount, and grows with Armis</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Three terms used throughout</p>
+        <ul class="mb-0">
+          <li><strong>cRPO</strong> (current remaining performance obligations): signed contract revenue due in the next 12 months, also called backlog here. The market treats it as the best early sign of growth.</li>
+          <li><strong>ACV</strong> (annual contract value): what a contract is worth per year.</li>
+          <li><strong>Constant currency:</strong> growth with exchange-rate swings removed.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. IS FY -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">6. Income Statement — Full Year</h2>
+    <p class="fw-semibold mb-2">Five-year record — $ millions (SEC filings)</p>
+    <div class="card shadow-sm accent-yellow mb-2">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2021</th><th class="num">FY2022</th><th class="num">FY2023</th><th class="num">FY2024</th><th class="num">FY2025</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Revenue</strong></td><td class="num">5,896</td><td class="num">7,245</td><td class="num">8,971</td><td class="num">10,984</td><td class="num"><strong>13,278</strong></td></tr>
+              <tr><td>Growth</td><td class="num">+30.5%</td><td class="num">+22.9%</td><td class="num">+23.8%</td><td class="num">+22.4%</td><td class="num">+20.9%</td></tr>
+              <tr><td><strong>GAAP operating income</strong></td><td class="num">257</td><td class="num">355</td><td class="num">762</td><td class="num">1,364</td><td class="num"><strong>1,824</strong></td></tr>
+              <tr><td>GAAP operating margin</td><td class="num">4.4%</td><td class="num">4.9%</td><td class="num">8.5%</td><td class="num">12.4%</td><td class="num">13.7%</td></tr>
+              <tr><td>GAAP net income</td><td class="num">230</td><td class="num">325</td><td class="num">1,731*</td><td class="num">1,425</td><td class="num">1,748</td></tr>
+              <tr><td>Stock-based compensation</td><td class="num">1,131</td><td class="num">1,401</td><td class="num">1,604</td><td class="num">1,746</td><td class="num">1,955</td></tr>
+              <tr><td>Operating cash flow − capex</td><td class="num">1,799</td><td class="num">2,173</td><td class="num">2,704</td><td class="num">3,415</td><td class="num">4,576</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted mb-4">* 2023 net income was lifted by a large one-time tax benefit.</p>
+
+    <p class="fw-semibold mb-2">FY2025 vs FY2024 in detail — $ millions except per share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">Change</th></tr></thead>
+            <tbody>
+              <tr><td>Subscription revenue</td><td class="num">12,883</td><td class="num">10,646</td><td class="num">+21.0%</td></tr>
+              <tr><td>Professional services &amp; other</td><td class="num">395</td><td class="num">338</td><td class="num">+16.9%</td></tr>
+              <tr><td><strong>Total revenue</strong></td><td class="num"><strong>13,278</strong></td><td class="num"><strong>10,984</strong></td><td class="num">+20.9%</td></tr>
+              <tr><td>Gross profit</td><td class="num">10,295</td><td class="num">8,697</td><td class="num">+18.4%</td></tr>
+              <tr><td>Sales &amp; marketing</td><td class="num">4,388</td><td class="num">3,854</td><td class="num">+13.9%</td></tr>
+              <tr><td>Research &amp; development</td><td class="num">2,960</td><td class="num">2,543</td><td class="num">+16.4%</td></tr>
+              <tr><td>General &amp; administrative</td><td class="num">1,123</td><td class="num">936</td><td class="num">+20.0%</td></tr>
+              <tr><td><strong>GAAP operating income</strong></td><td class="num"><strong>1,824</strong></td><td class="num"><strong>1,364</strong></td><td class="num">+33.7%</td></tr>
+              <tr><td>GAAP diluted EPS</td><td class="num">$1.67</td><td class="num">$1.37</td><td class="num">+21.9%</td></tr>
+              <tr><td>Adjusted operating margin</td><td class="num">31%</td><td class="num">29.5%</td><td class="num">+1.5 pts</td></tr>
+              <tr><td>Adjusted diluted EPS</td><td class="num">$3.51</td><td class="num">$2.78</td><td class="num">+26.3%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> through 2025 this was a very clean record. The gap to watch is between adjusted EPS ($3.51) and GAAP EPS ($1.67). Most of it is pay given to employees in stock, which is a real cost to shareholders even though the adjusted figure leaves it out.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. IS Q -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">7. Income Statement — Latest Quarter (Q3 2026, ended Sep 30)</h2>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>$ millions except per share</th><th class="num">Q3 2026</th><th class="num">Q3 2025</th><th class="num">Change</th><th class="num">9M 2026</th><th class="num">9M 2025</th></tr></thead>
+            <tbody>
+              <tr><td>Subscription revenue</td><td class="num">3,988</td><td class="num">3,299</td><td class="num">+20.9%</td><td class="num">11,536</td><td class="num">9,417</td></tr>
+              <tr><td><strong>Total revenue</strong></td><td class="num"><strong>4,106</strong></td><td class="num"><strong>3,407</strong></td><td class="num">+20.5%</td><td class="num"><strong>11,863</strong></td><td class="num"><strong>9,710</strong></td></tr>
+              <tr><td>Cost of revenue</td><td class="num">1,211</td><td class="num">774</td><td class="num text-danger">+56.5%</td><td class="num">3,320</td><td class="num">2,149</td></tr>
+              <tr><td>Gross profit</td><td class="num">2,895</td><td class="num">2,633</td><td class="num">+10.0%</td><td class="num">8,543</td><td class="num">7,561</td></tr>
+              <tr><td>Operating expenses</td><td class="num">2,510</td><td class="num">2,061</td><td class="num">+21.8%</td><td class="num">7,493</td><td class="num">6,180</td></tr>
+              <tr><td><strong>GAAP operating income</strong></td><td class="num"><strong>385</strong></td><td class="num"><strong>572</strong></td><td class="num text-danger">−32.7%</td><td class="num"><strong>1,050</strong></td><td class="num"><strong>1,381</strong></td></tr>
+              <tr><td>Interest income</td><td class="num">69</td><td class="num">115</td><td class="num text-danger">−40.0%</td><td class="num">227</td><td class="num">346</td></tr>
+              <tr><td>Interest expense</td><td class="num">(81)</td><td class="num">(6)</td><td class="num text-danger">+$75M</td><td class="num">(153)</td><td class="num">(18)</td></tr>
+              <tr><td>GAAP net income</td><td class="num">277</td><td class="num">502</td><td class="num text-danger">−44.8%</td><td class="num">1,044</td><td class="num">1,347</td></tr>
+              <tr><td>GAAP diluted EPS</td><td class="num">$0.27</td><td class="num">$0.48</td><td class="num text-danger">−43.8%</td><td class="num">$1.01</td><td class="num">$1.29</td></tr>
+              <tr><td>Adjusted operating margin</td><td class="num">32.5%</td><td class="num">33.5%</td><td class="num">−1.0 pt</td><td class="num">31.5%</td><td class="num">31.5%</td></tr>
+              <tr><td>Adjusted diluted EPS</td><td class="num">$1.00</td><td class="num">$0.95</td><td class="num">+5.3%</td><td class="num">$2.87</td><td class="num">$2.57</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="fw-semibold mb-2">Guidance given on Oct 28, 2026</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Item</th><th class="num">Q4 2026</th><th class="num">Full year 2026</th></tr></thead>
+            <tbody>
+              <tr><td>Subscription revenue</td><td class="num">$4,245M – $4,255M</td><td class="num">$15,780M – $15,790M</td></tr>
+              <tr><td>Growth, constant currency</td><td class="num">21.5%</td><td class="num">21%</td></tr>
+              <tr><td>cRPO growth</td><td class="num text-danger"><strong>18.5%</strong></td><td class="num">—</td></tr>
+              <tr><td>Adjusted operating margin</td><td class="num">32%</td><td class="num">31.5%</td></tr>
+              <tr><td>Free cash flow margin</td><td class="num">—</td><td class="num">36% (raised from 35%)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">What the headline beat hides</p>
+        <p class="mb-2">Cost of revenue grew 56% while revenue grew 20.5%. Part of that is accounting: amortization of acquired assets across the company rose from $33M to $198M. But adjusted margins, which exclude it, fell as well.</p>
+        <p class="mb-0">The Armis deal also changed the interest line. ServiceNow went from earning a net $109M to paying a net $12M, a $121M swing worth roughly 9 cents a share after tax. Without it, adjusted EPS would have grown about 15% rather than 5% (this playbook's estimate).</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. BALANCE SHEET -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">8. Balance Sheet &amp; Cash Flow</h2>
+    <div class="row">
+      <div class="col-lg-6">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4"><div class="card-body p-0"><div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Item</th><th class="num">Sep 30, 2026</th><th class="num">Dec 31, 2025</th></tr></thead>
+            <tbody>
+              <tr><td>Cash &amp; marketable securities</td><td class="num">6,961</td><td class="num">10,055</td></tr>
+              <tr><td>Goodwill</td><td class="num">10,012</td><td class="num">3,578</td></tr>
+              <tr><td>Intangible assets</td><td class="num">3,594</td><td class="num">1,121</td></tr>
+              <tr><td><strong>Total assets</strong></td><td class="num"><strong>31,830</strong></td><td class="num"><strong>26,038</strong></td></tr>
+              <tr><td>Deferred revenue, current</td><td class="num">7,600</td><td class="num">8,314</td></tr>
+              <tr><td>Short-term debt</td><td class="num">2,086</td><td class="num">—</td></tr>
+              <tr><td>Long-term debt</td><td class="num">5,438</td><td class="num">1,491</td></tr>
+              <tr><td><strong>Shareholders' equity</strong></td><td class="num"><strong>13,096</strong></td><td class="num"><strong>12,964</strong></td></tr>
+            </tbody>
+          </table>
+        </div></div></div>
+      </div>
+      <div class="col-lg-6">
+        <p class="fw-semibold mb-2">Cash flow — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4"><div class="card-body p-0"><div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Item</th><th class="num">9M 2026</th><th class="num">9M 2025</th></tr></thead>
+            <tbody>
+              <tr><td>Operating cash flow</td><td class="num">3,096</td><td class="num">3,206</td></tr>
+              <tr><td>Capital expenditures</td><td class="num">(346)</td><td class="num">(630)</td></tr>
+              <tr><td><strong>Operating cash flow − capex</strong></td><td class="num"><strong>2,750</strong></td><td class="num"><strong>2,576</strong></td></tr>
+              <tr><td>Free cash flow, as the company reports it</td><td class="num">3,121</td><td class="num">2,604</td></tr>
+              <tr><td>Acquisitions</td><td class="num text-danger">(9,167)</td><td class="num">(215)</td></tr>
+              <tr><td>Share repurchases</td><td class="num">(2,225)</td><td class="num">(1,243)</td></tr>
+              <tr><td>Stock-based compensation</td><td class="num">1,829</td><td class="num">1,461</td></tr>
+            </tbody>
+          </table>
+        </div></div></div>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>From $8.6B net cash to $0.6B net debt in nine months.</strong> The balance sheet is still sound, since a year of cash flow would cover more than half of gross debt. But the cushion is gone, and another large deal would need more borrowing.</li>
+          <li><strong>Reported free cash flow looks better than the plain version.</strong> The company's figure is $371M above operating cash flow minus capex, because it adds back cash costs tied to acquisitions. On the plain definition, nine-month cash flow rose 7%, not 20%, and lower capex explains all of that rise.</li>
+          <li><strong>The buyback was badly timed.</strong> ServiceNow bought about 20.1M shares for $2.2B in Q1, or roughly $111 each.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">9. Business Results / KPIs</h2>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>KPI</th><th class="num">Q4 2025</th><th class="num">Q1 2026</th><th class="num">Q2 2026</th><th class="num">Q3 2026</th><th class="num">Q4 2026 guide</th></tr></thead>
+            <tbody>
+              <tr><td>Subscription growth, constant currency</td><td class="num">19.5%</td><td class="num">19%</td><td class="num">23%</td><td class="num">20.5%</td><td class="num">21.5%</td></tr>
+              <tr><td><strong>cRPO growth, constant currency</strong></td><td class="num">21%</td><td class="num">21%</td><td class="num">21.5%</td><td class="num">21%</td><td class="num text-danger"><strong>18.5%</strong></td></tr>
+              <tr><td>cRPO</td><td class="num">$12.85B</td><td class="num">$12.64B</td><td class="num">$13.20B</td><td class="num">$13.65B</td><td class="num">—</td></tr>
+              <tr><td>Customers above $5M ACV</td><td class="num">603</td><td class="num">630</td><td class="num">658</td><td class="num">680</td><td class="num">—</td></tr>
+              <tr><td>Adjusted subscription gross margin</td><td class="num">—</td><td class="num">81.5%</td><td class="num">80.5%</td><td class="num">80%</td><td class="num">81% (full year)</td></tr>
+              <tr><td>Adjusted operating margin</td><td class="num">—</td><td class="num">32%</td><td class="num">29.5%</td><td class="num">32.5%</td><td class="num">32%</td></tr>
+              <tr><td>AI contract value (ACV)</td><td class="num">—</td><td class="num">—</td><td class="num">above $1B</td><td class="num">—</td><td class="num">$1.7B target</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>How to read it:</strong> customers are getting bigger and AI is selling. The gap between Q4's 21.5% revenue guide and its 18.5% backlog guide is the whole debate. On-premise deals book much of their revenue up front, so they can lift this quarter without saying much about next year.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">10. Valuation Framework — Upside / Downside at $77.27</h2>
+    <div class="card shadow-sm accent-red mb-3">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ The scenarios below are <strong>this playbook's own estimates</strong>, not company guidance or analyst forecasts. Use them to think about risk and reward, not as predictions.</p>
+      </div>
+    </div>
+    <p class="fw-semibold mb-2">Anchors</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Measure</th><th class="num">Value</th><th>Comment</th></tr></thead>
+            <tbody>
+              <tr><td>Market cap at $77.27</td><td class="num"><strong>~$80B</strong></td><td>Down from about $165B on Oct 23. Enterprise value is ~$80.8B including net debt.</td></tr>
+              <tr><td>Price / 2027 adjusted EPS ($4.80)</td><td class="num"><strong>16.1×</strong></td><td>Five-year average forward P/E is 51×. Peers in mid-December: Salesforce 11.1×, Adobe 7.3×.</td></tr>
+              <tr><td>Price / trailing GAAP EPS ($1.39)</td><td class="num"><strong>~56×</strong></td><td>Not cheap once stock pay and deal costs are counted.</td></tr>
+              <tr><td>EV / trailing sales ($15.4B)</td><td class="num"><strong>5.2×</strong></td><td>Market cap was about 20× annual sales in Dec 2021.</td></tr>
+              <tr><td>Cash flow yield (operating cash flow − capex, $4.75B)</td><td class="num"><strong>5.9%</strong></td><td>6.4% on the company's definition.</td></tr>
+              <tr><td>Same yield after stock-based pay ($2.43B)</td><td class="num"><strong>3.0%</strong></td><td>The most conservative view of what owners earn.</td></tr>
+              <tr><td>Growth needed for the 2030 target</td><td class="num"><strong>~17% a year</strong></td><td>To reach $30B from $15.8B. About 19% a year gets to $32B.</td></tr>
+              <tr><td>Average analyst target</td><td class="num"><strong>~$155</strong></td><td>49 analysts, early November. Targets have been falling, so treat it as stale.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">At <strong>$77.27</strong> ServiceNow is worth about <strong>$80 billion</strong>. With 1,038M shares outstanding, <strong>market cap ($B) ≈ share price × 1.038</strong>, so every $1 on the stock is about $1 billion of value. All rows use today's share count, so past values are approximate.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$48</td><td class="num">~$50B</td><td>Bear case</td></tr>
+              <tr><td class="num">$65</td><td class="num">~$67B</td><td>Low-base case</td></tr>
+              <tr><td class="num">$75.48</td><td class="num">~$78B</td><td>52-week low (Dec 11, 2026)</td></tr>
+              <tr><td class="num"><strong>$77.27</strong></td><td class="num"><strong>~$80B</strong></td><td><strong>Price at write-up</strong></td></tr>
+              <tr><td class="num">$91</td><td class="num">~$94B</td><td>Base case</td></tr>
+              <tr><td class="num">$130</td><td class="num">~$135B</td><td>Bull case</td></tr>
+              <tr><td class="num">$155</td><td class="num">~$161B</td><td>Average analyst target (early November)</td></tr>
+              <tr><td class="num">$158.96</td><td class="num">~$165B</td><td>Oct 23, 2026 close, before the collapse</td></tr>
+              <tr><td class="num">$168</td><td class="num">~$174B</td><td>Blue-sky case</td></tr>
+              <tr><td class="num">$234.08</td><td class="num">~$243B</td><td>Record close (Jan 28, 2025)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid — where the stock could trade during 2027</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th class="num">2027 revenue</th><th class="num">Growth</th><th class="num">Adj. EPS</th><th class="num">P/E</th><th class="num">Implied price</th><th class="num">vs $77.27</th><th class="num">Odds</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — backlog growth drops to the mid-teens, customers cut seats, and the stock is valued like Salesforce</td><td class="num">$18.4B</td><td class="num">+14%</td><td class="num">$4.35</td><td class="num">11×</td><td class="num"><strong>$48</strong></td><td class="num">−38%</td><td class="num">20%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — guidance lands around 17%; AI grows but mostly replaces other spending</td><td class="num">$18.9B</td><td class="num">+17%</td><td class="num">$4.65</td><td class="num">14×</td><td class="num"><strong>$65</strong></td><td class="num">−16%</td><td class="num">25%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — consensus is met, the Q4 dip proves to be timing, and sentiment recovers only a little</td><td class="num">$19.3B</td><td class="num">+19%</td><td class="num">$4.80</td><td class="num">19×</td><td class="num"><strong>$91</strong></td><td class="num">+18%</td><td class="num">30%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — backlog growth returns to 20%+, AI clearly adds to growth, and the P/E goes back to its 2026 average</td><td class="num">$19.7B</td><td class="num">+22%</td><td class="num">$5.00</td><td class="num">26×</td><td class="num"><strong>$130</strong></td><td class="num">+68%</td><td class="num">20%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — the promised AI acceleration arrives and software is back in favor</td><td class="num">$20.0B</td><td class="num">+23%</td><td class="num">$5.10</td><td class="num">33×</td><td class="num"><strong>$168</strong></td><td class="num">+117%</td><td class="num">5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>The odds-weighted value is about $88, or 13% above today.</strong> That is a fair but not exceptional payoff for a stock that can lose 27% in a day. The odds are judgment calls, so change them to fit your own view.</li>
+          <li><strong>The multiple matters more than the earnings.</strong> EPS differs by 17% between bear and blue sky; the P/E triples. You are mostly betting on whether the AI-casualty label comes off.</li>
+          <li><strong>A staged entry suits this setup.</strong> One approach is a third of the intended position now, a third after the January guide if growth is 18–19% or better, and the rest once cRPO growth turns up.</li>
+          <li><strong>Better price zone: $55–$65.</strong> At about 12–14× 2027 EPS, the stock needs only mid-to-high-teens growth to work.</li>
+          <li><strong>What would prove this wrong:</strong> cRPO growth below 17% for two quarters, a renewal rate below 97%, or another multibillion-dollar deal.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">11. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="width:50%; color:var(--biz-green);">Bull</th><th style="color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue still growing about 20%, with a 98% renewal rate</td><td>Without acquisitions, growth is under 19% and the backlog guide points lower</td></tr>
+              <tr><td>AI contract target raised twice in 2026, to $1.7B</td><td>AI sales are up sharply while total growth is not, which hints at substitution</td></tr>
+              <tr><td>Half of net new business is already not tied to seats</td><td>The other half, and probably much of the installed base, is still exposed to headcount cuts</td></tr>
+              <tr><td>AI agents need a controlled system to act in, and ServiceNow is one</td><td>AI labs are partners today, but their products keep moving toward the same work</td></tr>
+              <tr><td>16× next year's adjusted EPS, against a 51× five-year average</td><td>About 56× trailing GAAP EPS, and peers are cheaper still</td></tr>
+              <tr><td>Management promises 1 point of margin gain in 2027</td><td>Adjusted subscription gross margin has dropped 3 points in a year</td></tr>
+              <tr><td>2030 plan of $30–32B in revenue described in December as "on track"</td><td>$9.2B of deals in nine months used up the net cash and added interest cost</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 12. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">12. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>About Jan 27, 2027 — Q4 results and 2027 guidance.</strong> The most important date of the year. Look for subscription growth, how much of it is acquired, and Q1 cRPO growth. The date comes from a press report; confirm it with the company.</li>
+          <li><strong>Around late February — Salesforce results.</strong> Its reports have moved NOW sharply in both directions: −12% in May 2024, +10% in August 2026, and lower again this December.</li>
+          <li><strong>April 2027 — Q1 results.</strong> Armis passes its first anniversary on Apr 20, so its contribution starts to drop out of growth.</li>
+          <li><strong>Around May 2027 — Knowledge conference</strong> and any investor update. The 2026 event opened the stock's best month in years.</li>
+          <li><strong>July 2027 — Q2 results.</strong> By then the renewal shift should have washed out. If backlog growth has not recovered, timing was not the reason.</li>
+          <li><strong>Any time:</strong> a new buyback, a large acquisition, a major AI-lab launch aimed at enterprise work, or a securities class action.</li>
+          <li><strong>Tech Mahindra:</strong> named customers or contract values from the new AI center. Useful evidence, unlikely to move the price alone.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 13. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">13. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <p class="fw-semibold mb-1">Company filings and call</p>
+        <ul>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/0001373715/000137371526000095/erq3fy262.htm">Q3 2026 earnings release (8-K/A)</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001373715/000137371526000072/erq2fy26.htm">Q2 2026</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001373715/000137371526000054/erq1fy26.htm">Q1 2026</a> · <a href="https://www.sec.gov/Archives/edgar/data/1373715/000137371526000005/erq4fy25.htm">Q4 and full-year 2025</a></li>
+          <li><a href="https://data.sec.gov/api/xbrl/companyfacts/CIK0001373715.json">SEC company data</a> (FY2021–FY2025 figures and share count)</li>
+          <li><a href="https://www.fool.com/earnings/call-transcripts/2026/10/29/servicenow-now-q3-2026-earnings-call-transcript/">Q3 2026 earnings call transcript</a></li>
+          <li><a href="https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-completes-Armis-acquisition-closing-the-gap-between-asset-visibility-and-cyber-risk/default.aspx">Armis acquisition completed</a></li>
+        </ul>
+        <p class="fw-semibold mb-1">Tech Mahindra</p>
+        <ul>
+          <li><a href="https://newsroom.servicenow.com/press-releases/details/2026/Tech-Mahindra-and-ServiceNow-Expand-Partnership-to-Deliver-Production-Ready-Enterprise-AI-at-Scale/default.aspx">Expanded partnership, Aug 20, 2026</a> · <a href="https://www.techmahindra.com/insights/press-releases/tech-mahindra-and-servicenow-partner-deliver-next-gen-broadband-solutions/">Broadband partnership, Apr 3, 2025</a> · <a href="https://www.techmahindra.com/alliance/servicenow/">Alliance page</a></li>
+          <li><a href="https://hcltech.com/press-releases/hcltech-named-2026-servicenow-partner-year">HCLTech 2026 partner awards</a> · <a href="https://www.businesswire.com/news/home/20250121350262/en">Global Elite tier for Infosys and Cognizant</a></li>
+        </ul>
+        <p class="fw-semibold mb-1">Stock moves, consensus and valuation</p>
+        <ul>
+          <li>Daily prices: Yahoo Finance, split-adjusted, through the Dec 15, 2026 close. Daily percentage moves are calculated from closing prices.</li>
+          <li>Oct–Dec 2026: <a href="https://finance.yahoo.com/markets/stocks/article/fortinet-drags-down-cybersecurity-stocks-as-the-companys-service-revenue-forecast-misses-estimates-124146969.html">worst day ever (Yahoo Finance)</a> · <a href="https://www.tikr.com/blog/servicenow-cfo-calls-ai-disruption-fears-false-the-stock-is-down-32-since-its-report">CFO response (TIKR)</a> · <a href="https://moneymorning.com/2026/10/30/servicenow-worst-day-crpo-outlook-ai-software-october-2026">EPS miss and interest costs (Money Morning)</a> · <a href="https://www.tikr.com/blog/servicenow-sinks-11-in-a-week-to-a-new-52-week-low-after-adobes-guide-is-the-selling-overdone">Adobe fallout (TIKR)</a> · <a href="https://finance.yahoo.com/markets/stocks/articles/servicenow-sinks-5-salesforce-weak-154735376.html">Salesforce fallout</a> · <a href="https://api.finexus.net/api/news/earnings/133186/html">law-firm investigation (Finexus)</a></li>
+          <li>Consensus and P/E history: <a href="https://finance.yahoo.com/markets/stocks/articles/servicenow-trades-19x-forward-earnings-171143709.html">Yahoo Finance / TIKR, Dec 4, 2026</a> · Non-seat pricing: <a href="https://finance.yahoo.com/technology/articles/servicenow-says-half-net-acv-132053569.html">Yahoo Finance</a></li>
+          <li>May–Aug 2026: <a href="https://finance.yahoo.com/markets/stocks/articles/servicenow-just-told-wall-street-160014467.html">2030 target</a> · <a href="https://bleepingcomputer.com/news/security/servicenow-discloses-security-incident-exposing-customer-data/">security incident</a> · <a href="https://www.benzinga.com/markets/tech/26/08/61473602/servicenow-stock-jumps-on-enterprise-ai-momentum">August rally</a></li>
+          <li>Dec 2025 – Apr 2026: <a href="https://www.fool.com/investing/2025/12/15/why-servicenow-plunged-today">Armis report and KeyBanc downgrade</a> · <a href="https://www.deeplearning.ai/the-batch/claude-cowork-plugins-trigger-a-saas-stock-selloff-but-partnerships-lead-to-slight-rebound">software selloff</a> · <a href="https://www.fortune.com/2026/01/28/servicenow-q4-earnings-beat-ceo-bill-mcdermott-interview">Moveworks price and growth questions</a> · <a href="https://howtheymake.money/en/blog/now-q1-2026-ai-beat-armis-hangover">Q1 2026 reaction</a></li>
+          <li>2022 – 2025: <a href="https://www.cnbc.com/2022/07/12/no-global-tech-company-is-going-to-outrun-the-strong-dollar-this-quarter-servicenow-ceo-says-.html">July 2022 dollar warning</a> · <a href="https://siliconangle.com/2022/07/27/servicenow-misses-wall-streets-targets-lowers-fiscal-forecast-stock-falls/">Q2 2022 miss</a> · <a href="https://www.fool.com/investing/2025/01/30/why-servicenow-stock-is-plummeting-today">January 2025 guide</a> · <a href="https://diginomica.com/servicenow-sees-tariffs-opportunity-not-threat-q1-earnings-exceed-expectations-and-federal-business">Q1 2025 and federal business</a></li>
+        </ul>
+        <p class="small text-muted mb-0"><strong>What is fact and what is opinion:</strong> financial figures come from SEC filings. Reasons for price moves come mostly from press coverage, some of it read only in search summaries, and are interpretation. The causes given for the 2022 rate selloff, the 2023–24 AI rally, May 30, 2024, the spring 2025 DOGE and tariff moves, and the 2023 tax benefit rest on general market knowledge rather than a linked source. Thresholds, scenarios, odds and anything marked "this playbook's estimate" are the author's own. This page was drafted with Claude, made by Anthropic, which is a ServiceNow partner and whose Cowork product features in Section 1.5.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Financial figures from ServiceNow, Inc.'s SEC filings through Q3 2026; prices as of the Dec 15, 2026 close. Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+<script>
+(function(){
+  var P=[[47.0, 175.8, "Dec 3, 2021: $122.62"], [50.3, 167.8, "Dec 10, 2021: $129.40"], [53.6, 175.2, "Dec 17, 2021: $123.13"], [56.5, 167.5, "Dec 23, 2021: $129.71"], [60.3, 167.3, "Dec 31, 2021: $129.82"], [63.6, 186.8, "Jan 7, 2022: $113.28"], [67.0, 195.1, "Jan 14, 2022: $106.20"], [70.3, 200.6, "Jan 21, 2022: $101.55"], [73.6, 188.0, "Jan 28, 2022: $112.22"], [77.0, 184.2, "Feb 4, 2022: $115.50"], [80.3, 182.7, "Feb 11, 2022: $116.74"], [83.6, 189.2, "Feb 18, 2022: $111.20"], [87.0, 183.5, "Feb 25, 2022: $116.05"], [90.3, 191.3, "Mar 4, 2022: $109.41"], [93.6, 199.5, "Mar 11, 2022: $102.43"], [97.0, 183.6, "Mar 18, 2022: $115.98"], [100.3, 187.8, "Mar 25, 2022: $112.37"], [103.6, 190.9, "Apr 1, 2022: $109.74"], [107.0, 198.7, "Apr 8, 2022: $103.12"], [109.8, 200.7, "Apr 14, 2022: $101.47"], [113.6, 209.1, "Apr 22, 2022: $94.28"], [117.0, 207.6, "Apr 29, 2022: $95.62"], [120.3, 212.6, "May 6, 2022: $91.35"], [123.6, 213.5, "May 13, 2022: $90.53"], [127.0, 218.2, "May 20, 2022: $86.61"], [130.3, 208.0, "May 27, 2022: $95.26"], [133.6, 204.2, "Jun 3, 2022: $98.50"], [137.0, 208.7, "Jun 10, 2022: $94.63"], [140.3, 215.6, "Jun 17, 2022: $88.76"], [143.6, 201.4, "Jun 24, 2022: $100.82"], [147.0, 206.1, "Jul 1, 2022: $96.87"], [150.3, 203.8, "Jul 8, 2022: $98.83"], [153.6, 217.5, "Jul 15, 2022: $87.12"], [157.0, 214.9, "Jul 22, 2022: $89.35"], [160.3, 214.9, "Jul 29, 2022: $89.33"], [163.6, 203.6, "Aug 5, 2022: $98.97"], [167.0, 200.9, "Aug 12, 2022: $101.30"], [170.3, 208.0, "Aug 19, 2022: $95.25"], [173.6, 215.4, "Aug 26, 2022: $88.94"], [177.0, 217.8, "Sep 2, 2022: $86.90"], [180.3, 209.4, "Sep 9, 2022: $94.01"], [183.6, 219.9, "Sep 16, 2022: $85.16"], [187.0, 231.3, "Sep 23, 2022: $75.41"], [190.3, 231.2, "Sep 30, 2022: $75.52"], [193.7, 225.6, "Oct 7, 2022: $80.24"], [197.0, 239.6, "Oct 14, 2022: $68.35"], [200.3, 235.2, "Oct 21, 2022: $72.13"], [203.7, 221.1, "Oct 28, 2022: $84.08"], [207.0, 234.9, "Nov 4, 2022: $72.35"], [210.3, 223.6, "Nov 11, 2022: $81.98"], [213.7, 226.1, "Nov 18, 2022: $79.88"], [217.0, 224.2, "Nov 25, 2022: $81.44"], [220.3, 222.9, "Dec 2, 2022: $82.57"], [223.7, 227.4, "Dec 9, 2022: $78.72"], [227.0, 227.2, "Dec 16, 2022: $78.87"], [230.3, 230.2, "Dec 23, 2022: $76.37"], [233.7, 228.7, "Dec 30, 2022: $77.65"], [237.0, 233.8, "Jan 6, 2023: $73.31"], [240.3, 222.4, "Jan 13, 2023: $82.98"], [243.7, 216.1, "Jan 20, 2023: $88.37"], [247.0, 212.1, "Jan 27, 2023: $91.77"], [250.3, 208.9, "Feb 3, 2023: $94.44"], [253.7, 212.2, "Feb 10, 2023: $91.67"], [257.0, 216.7, "Feb 17, 2023: $87.80"], [260.3, 219.9, "Feb 24, 2023: $85.12"], [263.7, 215.6, "Mar 3, 2023: $88.80"], [267.0, 222.4, "Mar 10, 2023: $83.02"], [270.3, 216.3, "Mar 17, 2023: $88.20"], [273.7, 218.2, "Mar 24, 2023: $86.58"], [277.0, 210.7, "Mar 31, 2023: $92.94"], [279.9, 208.7, "Apr 6, 2023: $94.63"], [283.7, 211.1, "Apr 14, 2023: $92.61"], [287.0, 208.7, "Apr 21, 2023: $94.66"], [290.3, 211.9, "Apr 28, 2023: $91.88"], [293.7, 217.7, "May 5, 2023: $86.96"], [297.0, 212.9, "May 12, 2023: $91.04"], [300.3, 200.0, "May 19, 2023: $102.06"], [303.7, 193.6, "May 26, 2023: $107.49"], [307.0, 191.1, "Jun 2, 2023: $109.64"], [310.3, 194.4, "Jun 9, 2023: $106.81"], [313.7, 187.0, "Jun 16, 2023: $113.10"], [317.0, 192.3, "Jun 23, 2023: $108.60"], [320.3, 187.8, "Jun 30, 2023: $112.39"], [323.7, 189.9, "Jul 7, 2023: $110.60"], [327.0, 183.5, "Jul 14, 2023: $116.08"], [330.3, 183.1, "Jul 21, 2023: $116.40"], [333.7, 186.0, "Jul 28, 2023: $113.91"], [337.0, 190.3, "Aug 4, 2023: $110.33"], [340.3, 188.9, "Aug 11, 2023: $111.49"], [343.7, 192.6, "Aug 18, 2023: $108.30"], [347.0, 187.4, "Aug 25, 2023: $112.73"], [350.4, 181.0, "Sep 1, 2023: $118.18"], [353.7, 178.9, "Sep 8, 2023: $120.01"], [357.0, 183.7, "Sep 15, 2023: $115.92"], [360.4, 189.7, "Sep 22, 2023: $110.82"], [363.7, 188.5, "Sep 29, 2023: $111.79"], [367.0, 188.1, "Oct 6, 2023: $112.14"], [370.4, 190.7, "Oct 13, 2023: $109.93"], [373.7, 192.4, "Oct 20, 2023: $108.50"], [377.0, 189.7, "Oct 27, 2023: $110.80"], [380.4, 177.3, "Nov 3, 2023: $121.35"], [383.7, 170.7, "Nov 10, 2023: $126.95"], [387.0, 166.1, "Nov 17, 2023: $130.87"], [390.4, 161.5, "Nov 24, 2023: $134.78"], [393.7, 157.5, "Dec 1, 2023: $138.16"], [397.0, 155.6, "Dec 8, 2023: $139.82"], [400.4, 155.8, "Dec 15, 2023: $139.65"], [403.7, 155.9, "Dec 22, 2023: $139.51"], [407.0, 153.8, "Dec 29, 2023: $141.30"], [410.4, 161.0, "Jan 5, 2024: $135.23"], [413.7, 148.5, "Jan 12, 2024: $145.84"], [417.0, 143.8, "Jan 19, 2024: $149.82"], [420.4, 139.0, "Jan 26, 2024: $153.89"], [423.7, 136.2, "Feb 2, 2024: $156.26"], [427.0, 128.8, "Feb 9, 2024: $162.59"], [430.4, 140.1, "Feb 16, 2024: $153.00"], [433.7, 138.7, "Feb 23, 2024: $154.19"], [437.0, 138.0, "Mar 1, 2024: $154.73"], [440.4, 141.8, "Mar 8, 2024: $151.54"], [443.7, 145.0, "Mar 15, 2024: $148.78"], [447.0, 137.9, "Mar 22, 2024: $154.83"], [449.9, 140.7, "Mar 28, 2024: $152.48"], [453.7, 135.7, "Apr 5, 2024: $156.70"], [457.0, 139.2, "Apr 12, 2024: $153.74"], [460.4, 152.1, "Apr 19, 2024: $142.78"], [463.7, 149.8, "Apr 26, 2024: $144.71"], [467.0, 151.4, "May 3, 2024: $143.33"], [470.4, 148.4, "May 10, 2024: $145.96"], [473.7, 140.1, "May 17, 2024: $153.01"], [477.0, 146.3, "May 24, 2024: $147.70"], [480.4, 165.5, "May 31, 2024: $131.39"], [483.7, 155.6, "Jun 7, 2024: $139.76"], [487.0, 148.6, "Jun 14, 2024: $145.72"], [490.4, 143.8, "Jun 21, 2024: $149.87"], [493.7, 135.0, "Jun 28, 2024: $157.33"], [497.0, 130.3, "Jul 5, 2024: $161.29"], [500.4, 141.6, "Jul 12, 2024: $151.70"], [503.7, 143.3, "Jul 19, 2024: $150.24"], [507.1, 125.3, "Jul 26, 2024: $165.52"], [510.4, 134.0, "Aug 2, 2024: $158.13"], [513.7, 129.2, "Aug 9, 2024: $162.22"], [517.1, 125.4, "Aug 16, 2024: $165.51"], [520.4, 125.2, "Aug 23, 2024: $165.65"], [523.7, 118.9, "Aug 30, 2024: $171.00"], [527.1, 126.0, "Sep 6, 2024: $165.01"], [530.4, 113.3, "Sep 13, 2024: $175.79"], [533.7, 99.5, "Sep 20, 2024: $187.47"], [537.1, 112.6, "Sep 27, 2024: $176.36"], [540.4, 104.2, "Oct 4, 2024: $183.54"], [543.7, 99.2, "Oct 11, 2024: $187.72"], [547.1, 103.2, "Oct 18, 2024: $184.35"], [550.4, 96.4, "Oct 25, 2024: $190.17"], [553.7, 98.1, "Nov 1, 2024: $188.68"], [557.1, 82.9, "Nov 8, 2024: $201.62"], [560.4, 82.1, "Nov 15, 2024: $202.28"], [563.7, 70.5, "Nov 22, 2024: $212.12"], [567.1, 73.2, "Nov 29, 2024: $209.89"], [570.4, 55.6, "Dec 6, 2024: $224.87"], [573.7, 56.3, "Dec 13, 2024: $224.22"], [577.1, 63.3, "Dec 20, 2024: $218.25"], [580.4, 65.6, "Dec 27, 2024: $216.29"], [583.7, 67.4, "Jan 3, 2025: $214.75"], [587.1, 79.0, "Jan 10, 2025: $204.91"], [590.4, 68.0, "Jan 17, 2025: $214.30"], [593.7, 55.4, "Jan 24, 2025: $225.00"], [597.1, 80.5, "Jan 31, 2025: $203.68"], [600.4, 82.9, "Feb 7, 2025: $201.66"], [603.7, 87.9, "Feb 14, 2025: $197.33"], [607.1, 99.3, "Feb 21, 2025: $187.68"], [610.4, 101.3, "Feb 28, 2025: $185.95"], [613.7, 119.9, "Mar 7, 2025: $170.13"], [617.1, 121.4, "Mar 14, 2025: $168.87"], [620.4, 125.3, "Mar 21, 2025: $165.55"], [623.7, 132.4, "Mar 28, 2025: $159.55"], [627.1, 150.3, "Apr 4, 2025: $144.33"], [630.4, 135.2, "Apr 11, 2025: $157.13"], [633.3, 138.4, "Apr 17, 2025: $154.43"], [637.1, 97.7, "Apr 25, 2025: $189.05"], [640.4, 90.1, "May 2, 2025: $195.47"], [643.7, 89.5, "May 9, 2025: $196.01"], [647.1, 75.3, "May 16, 2025: $208.04"], [650.4, 83.8, "May 23, 2025: $200.87"], [653.8, 82.2, "May 30, 2025: $202.22"], [657.1, 77.7, "Jun 6, 2025: $206.04"], [660.4, 87.5, "Jun 13, 2025: $197.73"], [663.8, 91.5, "Jun 20, 2025: $194.28"], [667.1, 79.5, "Jun 27, 2025: $204.48"], [669.9, 74.3, "Jul 3, 2025: $208.94"], [673.8, 99.2, "Jul 11, 2025: $187.76"], [677.1, 93.4, "Jul 18, 2025: $192.68"], [680.4, 92.1, "Jul 25, 2025: $193.76"], [683.8, 104.9, "Aug 1, 2025: $182.87"], [687.1, 114.8, "Aug 8, 2025: $174.50"], [690.4, 116.0, "Aug 15, 2025: $173.45"], [693.8, 111.4, "Aug 22, 2025: $177.35"], [697.1, 104.2, "Aug 29, 2025: $183.49"], [700.4, 105.1, "Sep 5, 2025: $182.76"], [703.8, 101.5, "Sep 12, 2025: $185.79"], [707.1, 93.9, "Sep 19, 2025: $192.23"], [710.4, 99.9, "Sep 26, 2025: $187.20"], [713.8, 105.4, "Oct 3, 2025: $182.47"], [717.1, 111.0, "Oct 10, 2025: $177.74"], [720.4, 107.5, "Oct 17, 2025: $180.72"], [723.8, 101.2, "Oct 24, 2025: $186.03"], [727.1, 103.8, "Oct 31, 2025: $183.86"], [730.4, 117.3, "Nov 7, 2025: $172.37"], [733.8, 120.0, "Nov 14, 2025: $170.09"], [737.1, 128.7, "Nov 21, 2025: $162.69"], [740.4, 128.9, "Nov 28, 2025: $162.48"], [743.8, 119.1, "Dec 5, 2025: $170.87"], [747.1, 116.5, "Dec 12, 2025: $173.01"], [750.4, 137.4, "Dec 19, 2025: $155.31"], [753.8, 139.0, "Dec 26, 2025: $153.89"], [757.1, 146.6, "Jan 2, 2026: $147.45"], [760.4, 153.2, "Jan 9, 2026: $141.80"], [763.8, 170.3, "Jan 16, 2026: $127.31"], [767.1, 163.5, "Jan 23, 2026: $133.11"], [770.4, 182.4, "Jan 30, 2026: $117.01"], [773.8, 201.5, "Feb 6, 2026: $100.74"], [777.1, 194.1, "Feb 13, 2026: $107.08"], [780.4, 197.4, "Feb 20, 2026: $104.27"], [783.8, 193.0, "Feb 27, 2026: $108.01"], [787.1, 173.8, "Mar 6, 2026: $124.34"], [790.4, 186.4, "Mar 13, 2026: $113.62"], [793.8, 190.2, "Mar 20, 2026: $110.38"], [797.1, 203.1, "Mar 27, 2026: $99.41"], [800.0, 200.0, "Apr 2, 2026: $102.00"], [803.8, 222.4, "Apr 10, 2026: $83.00"], [807.1, 206.3, "Apr 17, 2026: $96.66"], [810.5, 214.0, "Apr 24, 2026: $90.17"], [813.8, 212.8, "May 1, 2026: $91.16"], [817.1, 212.8, "May 8, 2026: $91.18"], [820.5, 208.2, "May 15, 2026: $95.07"], [823.8, 199.9, "May 22, 2026: $102.13"], [827.1, 173.7, "May 29, 2026: $124.37"], [830.5, 187.8, "Jun 5, 2026: $112.45"], [833.8, 199.9, "Jun 12, 2026: $102.15"], [836.6, 208.2, "Jun 18, 2026: $95.04"], [840.5, 204.4, "Jun 26, 2026: $98.34"], [843.3, 195.0, "Jul 2, 2026: $106.32"], [847.1, 193.3, "Jul 10, 2026: $107.71"], [850.5, 198.6, "Jul 17, 2026: $103.24"], [853.8, 203.8, "Jul 24, 2026: $98.78"], [857.1, 189.2, "Jul 31, 2026: $111.23"], [860.5, 173.1, "Aug 7, 2026: $124.88"], [863.8, 174.2, "Aug 14, 2026: $124.00"], [867.1, 168.9, "Aug 21, 2026: $128.48"], [870.5, 149.8, "Aug 28, 2026: $144.71"], [873.8, 153.9, "Sep 4, 2026: $141.26"], [877.1, 164.1, "Sep 11, 2026: $132.53"], [880.5, 160.7, "Sep 18, 2026: $135.47"], [883.8, 160.5, "Sep 25, 2026: $135.62"], [887.1, 162.0, "Oct 2, 2026: $134.38"], [890.5, 154.3, "Oct 9, 2026: $140.86"], [893.8, 153.0, "Oct 16, 2026: $141.97"], [897.1, 133.1, "Oct 23, 2026: $158.96"], [900.5, 196.4, "Oct 30, 2026: $105.12"], [903.8, 200.1, "Nov 6, 2026: $101.97"], [907.1, 199.8, "Nov 13, 2026: $102.25"], [910.5, 217.0, "Nov 20, 2026: $87.61"], [913.8, 210.9, "Nov 27, 2026: $92.80"], [917.1, 220.7, "Dec 4, 2026: $84.46"], [920.5, 231.2, "Dec 11, 2026: $75.55"], [922.4, 229.1, "Dec 15, 2026: $77.27"]], svg=document.getElementById('px'), g=document.getElementById('pxh'),
+      l=document.getElementById('pxl'), c=document.getElementById('pxc'), r=document.getElementById('pxr'), t=document.getElementById('pxt');
+  function move(e){
+    var b=svg.getBoundingClientRect(), x=(e.clientX-b.left)/b.width*960, p=P[0];
+    P.forEach(function(q){ if(Math.abs(q[0]-x)<Math.abs(p[0]-x)) p=q; });
+    g.style.display=''; l.setAttribute('x1',p[0]); l.setAttribute('x2',p[0]);
+    c.setAttribute('cx',p[0]); c.setAttribute('cy',p[1]);
+    var tx=p[0]>780?p[0]-164:p[0]+8; r.setAttribute('x',tx); r.setAttribute('y',28);
+    t.setAttribute('x',tx+8); t.setAttribute('y',46); t.textContent=p[2];
+  }
+  svg.addEventListener('pointermove',move); svg.addEventListener('pointerdown',move);
+  svg.addEventListener('pointerleave',function(){ g.style.display='none'; });
+})();
+</script>
+</body>
+</html>
