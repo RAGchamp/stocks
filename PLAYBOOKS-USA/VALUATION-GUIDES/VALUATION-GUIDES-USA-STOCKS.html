@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valuation Guides — USA Stocks</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-dark:#084298;
+    --nav-blue:#04264d;
+    --nav-yellow:#ffd60a;
+    --biz-yellow:#ffc107;
+    --pink-bg:#ffe0ec;
+    --pink-border:#e83e8c;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav: deep blue background, yellow font */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{
+    display:inline-flex; align-items:center;
+    font-weight:700; font-size:2.2rem; letter-spacing:.03em;
+    color:var(--nav-yellow); text-decoration:none;
+  }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.15rem; padding:.75rem 1rem; }
+  }
+
+  /* Article overview: pink box */
+  .article-box{
+    background:var(--pink-bg);
+    border:1px solid var(--pink-border);
+    border-radius:.5rem;
+    padding:1.1rem 1.35rem;
+    margin-bottom:1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.08);
+  }
+  .article-meta{
+    font-size:.85rem; font-weight:700; letter-spacing:.05em;
+    color:#8a1a4f; margin-bottom:.35rem;
+  }
+  .article-title{
+    font-weight:700; font-size:1.25rem; color:var(--nav-blue);
+    text-decoration:none;
+  }
+  .article-title:hover{ text-decoration:underline; color:var(--biz-blue-dark); }
+  .article-summary{ margin:.6rem 0 .5rem; color:#212529; }
+  .read-more{ font-weight:700; font-size:.9rem; text-decoration:none; color:var(--pink-border); }
+  .read-more:hover{ text-decoration:underline; }
+
+  .wl-box{ background:#fff3b0; border:1px solid #e6cc4d; border-radius:8px; padding:1rem 1.25rem; margin-bottom:2rem; }
+  .wl-box a{ font-weight:700; color:var(--biz-blue-dark); }
+  .wl-box p{ margin:.35rem 0 0; color:#3d3a1f; }
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <a class="brand" href="../../index.html"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></a>
+  <div class="tagline">Stock Investment Playbook</div>
+</div>
+
+<main class="container my-5">
+
+  <h1 class="h2 fw-bold">Valuation Guides — USA Stocks</h1>
+  <p class="mb-4">Each guide explains how one type of business makes money, which numbers matter, and how to value its stock, with worked examples, calculators and a scorecard.</p>
+
+  <!-- DEVELOPMENT PLAN LINK BOX -->
+  <div class="wl-box">
+    <a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html" target="_blank" rel="noopener">Valuation Guides Development Plan &rarr;</a>
+    <p>The full list of 41 guides planned to cover all 670 watch list stocks, what each will contain, the order to build them, and a search to find the guide for any stock.</p>
+  </div>
+
+  <section id="guides">
+    <h2 class="h4 fw-bold mb-3">Finished guides</h2>
+
+    <!-- Add each new guide as an <article> block at the end of this list. Numbers match the development plan. -->
+
+    <article class="article-box">
+      <div class="article-meta">GUIDE 1 &middot; 14 watch list stocks &middot; Data through Q3 2026</div>
+      <a class="article-title" href="GUIDE-FOR-VALUING-BANKS.html" target="_blank" rel="noopener">Guide for Valuing Banks</a>
+      <p class="article-summary">Splits a major bank into pure banking (deposits and loans) and other financial businesses (deals, trading, payments and wealth), then values the parts. Worked examples: JPM, BAC, WFC and C.</p>
+      <a class="read-more" href="GUIDE-FOR-VALUING-BANKS.html" target="_blank" rel="noopener">Open the guide &rarr;</a>
+    </article>
+
+    <article class="article-box">
+      <div class="article-meta">GUIDE 7 &middot; 21 watch list stocks &middot; Data through Q3 2026</div>
+      <a class="article-title" href="GUIDE-FOR-VALUING-PROPERTY-CASUALTY-INSURERS.html" target="_blank" rel="noopener">Guide for Valuing Property &amp; Casualty Insurers</a>
+      <p class="article-summary">Splits an insurer into underwriting (price, claims and reserves) and the float (investing premiums before claims are paid), then values it on a normal catastrophe year. Also covers title and mortgage insurers. Worked examples: PGR, TRV, CB and FNF.</p>
+      <a class="read-more" href="GUIDE-FOR-VALUING-PROPERTY-CASUALTY-INSURERS.html" target="_blank" rel="noopener">Open the guide &rarr;</a>
+    </article>
+
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — research notes for education only, not investment advice.
+  </div>
+</footer>
+
+</body>
+</html>
