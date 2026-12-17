@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travelers Commercial Insurance Analysis</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --nav-blue:#1a0b3d;
+    --nav-yellow:#ffd60a;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #180a35 0%, #3a1470 45%, #6f42c1 85%, #0d6efd 130%);
+    color:#fff;
+  }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-purple);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-purple); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+  table thead th{ background:#eef3fb; }
+  tr.total-row td{ font-weight:700; background:#f3eefc; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; color:#ffffff; font-weight:700; }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#c9a8ff;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  /* Bar meters for growth */
+  .meter{ height:.6rem; background:#e9ecef; border-radius:.3rem; overflow:hidden; min-width:80px; }
+  .meter > span{ display:block; height:100%; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="../AI/logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">BUSINESS OF INSURANCE</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Company Analysis · P&amp;C Insurance · Travelers (NYSE: TRV) · FY2025 10-K (filed 12 Feb 2026) · 8 Nov 2026</span>
+        <h1 class="display-6 fw-bold">Travelers' Commercial Insurance Engine: Record Profits, Slowing Growth</h1>
+        <p class="lead mb-0">Travelers' <strong>Business Insurance</strong> segment, its commercial P&amp;C business, writes <strong>$22.7 billion</strong> of net premiums. That is 51% of the company's premiums and <strong>55% of its segment income</strong>. In 2025 segment income rose 12% to a record <strong>$3.70 billion</strong> and the combined ratio improved to <strong>91.7%</strong>. Underneath, the picture is less clear. Premium growth slowed from 8% to under 3%, the underlying margin stopped improving, and more of the profit now comes from investment income and reserve releases than from the core underwriting result. This note walks through the segment using the FY2025 10-K.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — strengths</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — risks / watch items</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — mix &amp; structure</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#scale">Scale — How Much of Travelers This Segment Is</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#structure">How the Business Is Organized</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#earnings">Earnings — The Income Statement</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#growth">Premium Growth Is Slowing</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">5</span><a href="#reserves">Reserves and Risks</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#strategy">Strategic Notes</a></div>
+            <div class="toc-item"><span class="toc-num">7</span><a href="#bottomline">Bottom Line</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. SCALE -->
+  <section id="scale" class="mb-5">
+    <h2 class="section-title">1. Scale — How Much of Travelers This Segment Is</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Travelers reports three segments: <strong>Business Insurance</strong> (commercial P&amp;C), <strong>Bond &amp; Specialty Insurance</strong> (surety, management liability) and <strong>Personal Insurance</strong> (auto, homeowners). Business Insurance is the largest by every measure. Because commercial casualty claims take years to settle, it also holds most of the company's loss reserves and invested assets. So it drives both Travelers' underwriting result and its investment income.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Business Insurance vs. total Travelers (2025)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Business Insurance</th><th class="num">Total Travelers</th><th class="num">Share</th></tr></thead>
+            <tbody>
+              <tr><td>Gross written premiums</td><td class="num">$25.25B</td><td class="num">$47.73B</td><td class="num">53%</td></tr>
+              <tr><td>Net written premiums</td><td class="num">$22.68B</td><td class="num">$44.39B</td><td class="num">51%</td></tr>
+              <tr><td>Earned premiums</td><td class="num">$22.41B</td><td class="num">$43.91B</td><td class="num">51%</td></tr>
+              <tr><td>Net investment income</td><td class="num">$2.78B</td><td class="num">$3.96B</td><td class="num">70%</td></tr>
+              <tr><td>Fee income</td><td class="num">$445M</td><td class="num">$495M</td><td class="num">90%</td></tr>
+              <tr><td>Segment income (after tax)</td><td class="num">$3.70B</td><td class="num">$6.70B</td><td class="num">55%</td></tr>
+              <tr><td>Segment assets</td><td class="num">$106.1B</td><td class="num">$142.5B</td><td class="num">74%</td></tr>
+              <tr><td>Goodwill</td><td class="num">$2.60B</td><td class="num">—</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">business_insurance_2025.txt</span></div>
+<pre><code>Net written premiums     $22,679M   (+2.7% y/y,  2024: +8.1%)
+Segment income            $3,695M   (+11.8% y/y)
+Combined ratio               91.7%  (2024: 92.5%  2023: 94.7%)
+Underlying combined ratio   ~88.0%  (2024: ~88.1%)   [derived]
+Catastrophe losses        $1,070M   (4.8 pts)
+Net favorable PYD           $233M   (1.1 pts)
+Asbestos reserve charge     $277M</code></pre>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. STRUCTURE -->
+  <section id="structure" class="mb-5">
+    <h2 class="section-title">2. How the Business Is Organized</h2>
+
+    <div class="step-box">
+      <div class="step-bar">2.1 <span class="step-title">— Select Accounts (small business) · 17% of NWP</span></div>
+      <div class="step-body"><p>Packaged property and casualty coverage for small businesses: commercial multi-peril, workers' comp, commercial auto, general liability and property. It is high-volume and largely automated, and much of it runs through Travelers' centralized business centers.</p></div>
+    </div>
+    <div class="step-box">
+      <div class="step-bar">2.2 <span class="step-title">— Middle Market · 55% of NWP</span></div>
+      <div class="step-body"><p>The core of the franchise. It serves mid-sized businesses through Commercial Accounts and through industry verticals: Construction, Technology &amp; Life Sciences, Public Sector Services and Energy. It also writes mono-line umbrella and excess casualty, and provides risk-management and claims services.</p></div>
+    </div>
+    <div class="step-box">
+      <div class="step-bar">2.3 <span class="step-title">— National Accounts (large companies) · 6% of NWP</span></div>
+      <div class="step-body"><p>Casualty coverage for large companies, mostly workers' comp, auto and general liability, often written with <strong>large-deductible or retrospectively rated (loss-sensitive)</strong> policies. It also runs the commercial residual-market business. It is the main source of the segment's $445M of fee income, which comes from claims administration, loss control and services to workers' comp residual-market pools.</p></div>
+    </div>
+    <div class="step-box">
+      <div class="step-bar">2.4 <span class="step-title">— National Property &amp; Other · 14% of NWP</span></div>
+      <div class="step-body"><p>Large and mid-sized commercial property programs (National Property), plus specialty units: Northland Transportation (trucking), Agribusiness (farms and ranches), Northfield and National Programs.</p></div>
+    </div>
+    <div class="step-box">
+      <div class="step-bar">2.5 <span class="step-title">— International · 9% of NWP, plus Simply Business and run-off</span></div>
+      <div class="step-body"><p>Operations in the UK and Ireland, Global Services, and Lloyd's Syndicate 5000, for which Travelers provides 100% of the capital. International also includes Travelers' 20% quota share of Fidelis's gross written premiums. The segment also holds <strong>Simply Business</strong>, a UK small-business insurance platform, and <strong>Business Insurance Other</strong>, which holds asbestos and other run-off liabilities.</p></div>
+    </div>
+
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Distribution and geography</p>
+        <ul class="mb-0">
+          <li>Sold through <strong>thousands of independent agents and brokers</strong>, supported by 80 field offices. International business goes mainly through brokers, including Lloyd's wholesale and retail brokers.</li>
+          <li>96% of direct written premiums are domestic. The largest states are <strong>California 13.2%</strong>, New York 8.0%, Texas 7.5%, Illinois 4.4% and Florida 4.2%. No other state reaches 3%.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. EARNINGS -->
+  <section id="earnings" class="mb-5">
+    <h2 class="section-title">3. Earnings — The Income Statement</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>($ millions)</th><th class="num">2025</th><th class="num">2024</th><th class="num">2023</th><th class="num">Δ 2025</th></tr></thead>
+            <tbody>
+              <tr><td>Earned premiums</td><td class="num">22,412</td><td class="num">21,345</td><td class="num">19,144</td><td class="num">+5%</td></tr>
+              <tr><td>Net investment income</td><td class="num">2,782</td><td class="num">2,560</td><td class="num">2,085</td><td class="num">+9%</td></tr>
+              <tr><td>Fee income</td><td class="num">445</td><td class="num">430</td><td class="num">400</td><td class="num">+3%</td></tr>
+              <tr><td>Other revenues</td><td class="num">379</td><td class="num">322</td><td class="num">232</td><td class="num">+18%</td></tr>
+              <tr><td>Total revenues</td><td class="num">26,018</td><td class="num">24,657</td><td class="num">21,861</td><td class="num">+6%</td></tr>
+              <tr><td>Total claims and expenses</td><td class="num">21,432</td><td class="num">20,570</td><td class="num">18,910</td><td class="num">+4%</td></tr>
+              <tr><td>Pre-tax segment income</td><td class="num">4,586</td><td class="num">4,087</td><td class="num">2,951</td><td class="num">+12%</td></tr>
+              <tr class="total-row"><td>Segment income (after tax)</td><td class="num">3,695</td><td class="num">3,306</td><td class="num">2,583</td><td class="num">+12%</td></tr>
+              <tr><td>Loss &amp; LAE ratio</td><td class="num">62.2%</td><td class="num">63.1%</td><td class="num">65.3%</td><td class="num">−0.9 pts</td></tr>
+              <tr><td>Underwriting expense ratio</td><td class="num">29.5%</td><td class="num">29.4%</td><td class="num">29.4%</td><td class="num">+0.1 pts</td></tr>
+              <tr class="total-row"><td>Combined ratio</td><td class="num">91.7%</td><td class="num">92.5%</td><td class="num">94.7%</td><td class="num">−0.8 pts</td></tr>
+              <tr><td>Underlying combined ratio (derived)</td><td class="num">~88.0%</td><td class="num">~88.1%</td><td class="num">—</td><td class="num">−0.1 pts</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted">Underlying combined ratio = reported combined ratio minus catastrophe points plus prior-year development points (2025: 91.7 − 4.8 + 1.1; 2024: 92.5 − 4.8 + 0.4). The 10-K confirms the 0.1-point year-over-year improvement.</p>
+
+    <div class="step-box">
+      <div class="step-bar">3.1 <span class="step-title">— Segment income has risen 43% in two years</span></div>
+      <div class="step-body"><p>The 2025 gain came mainly from higher investment income (+$222M) and larger favorable reserve releases on prior years: <strong>$233M in 2025 vs. $90M in 2024</strong>. Earned pricing and higher volumes helped too, partly offset by catastrophe losses and higher G&amp;A.</p></div>
+    </div>
+    <div class="step-box">
+      <div class="step-bar">3.2 <span class="step-title">— The underlying margin stopped improving</span></div>
+      <div class="step-body"><p>Excluding catastrophes and prior-year development, the combined ratio improved only <strong>0.1 points</strong>. Earned price increases were mostly offset by loss-cost trends and general and administrative expenses, which rose 5% "in support of business growth." The years of steady margin gains from hard-market pricing appear to be ending.</p></div>
+    </div>
+    <div class="step-box">
+      <div class="step-bar">3.3 <span class="step-title">— Investment income is the bigger profit engine</span></div>
+      <div class="step-body"><p>Pre-tax underwriting profit was roughly <strong>$1.86B</strong> (earned premiums × (1 − 91.7%), derived). Net investment income was <strong>$2.78B</strong>. Like most commercial-lines carriers, Travelers earns more from investing the float on its long-tail reserves than from underwriting itself. Higher reinvestment yields have been a major tailwind, and that tailwind is sensitive to interest rates.</p></div>
+    </div>
+    <div class="step-box">
+      <div class="step-bar">3.4 <span class="step-title">— Catastrophe losses were steady</span></div>
+      <div class="step-body"><p>Catastrophe losses were <strong>$1.07B</strong> in 2025 (4.8 points), against $1.03B in 2024 (also 4.8 points). The January 2025 California wildfires and severe wind and hail storms in several states were the main events.</p></div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. GROWTH -->
+  <section id="growth" class="mb-5">
+    <h2 class="section-title">4. Premium Growth Is Slowing</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Net written premiums grew <strong>+2.7%</strong> in 2025, after <strong>+8.1%</strong> in 2024. Gross written premiums rose 3%. In every domestic market, renewal premium changes stayed positive but were smaller than in 2024. Retention stayed strong. This fits a commercial pricing cycle that is easing from its peak rather than turning soft.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Net written premiums by market</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Market</th><th class="num">2025</th><th class="num">2024</th><th class="num">Growth</th><th class="num">Mix</th><th>Retention / rate / new business</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Middle Market</strong></td><td class="num">$12,541M</td><td class="num">$12,023M</td><td class="num text-success">+4.3%</td><td class="num">55.3%</td><td>Retention strong and steady; rate increases smaller; new business up</td></tr>
+              <tr><td><strong>Select Accounts</strong></td><td class="num">$3,830M</td><td class="num">$3,727M</td><td class="num text-success">+2.8%</td><td class="num">16.9%</td><td>Retention strong but lower; rate increases slightly smaller; new business up</td></tr>
+              <tr><td><strong>National Property &amp; Other</strong></td><td class="num">$3,112M</td><td class="num">$3,134M</td><td class="num text-danger">−0.7%</td><td class="num">13.7%</td><td>Retention up; rate increases smaller; new business down (softer property market)</td></tr>
+              <tr><td><strong>National Accounts</strong></td><td class="num">$1,262M</td><td class="num">$1,259M</td><td class="num">+0.2%</td><td class="num">5.6%</td><td>Retention steady; rate increases smaller; new business down</td></tr>
+              <tr><td><strong>International</strong></td><td class="num">$1,934M</td><td class="num">$1,935M</td><td class="num">0.0%</td><td class="num">8.5%</td><td>Flat</td></tr>
+              <tr class="total-row"><td>Total Business Insurance</td><td class="num">$22,679M</td><td class="num">$22,078M</td><td class="num">+2.7%</td><td class="num">100%</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Domestic net written premiums by product line</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Product</th><th class="num">2025</th><th class="num">2024</th><th class="num">2023</th><th class="num">Growth 2025</th><th style="width:22%">Growth</th></tr></thead>
+            <tbody>
+              <tr><td>Commercial auto</td><td class="num">$4,096M</td><td class="num">$3,778M</td><td class="num">$3,346M</td><td class="num text-success">+8.4%</td><td><div class="meter"><span style="width:84%;background:var(--biz-green);"></span></div></td></tr>
+              <tr><td>Commercial multi-peril</td><td class="num">$5,926M</td><td class="num">$5,537M</td><td class="num">$5,000M</td><td class="num text-success">+7.0%</td><td><div class="meter"><span style="width:70%;background:var(--biz-green);"></span></div></td></tr>
+              <tr><td>Commercial property</td><td class="num">$3,705M</td><td class="num">$3,698M</td><td class="num">$3,494M</td><td class="num">+0.2%</td><td><div class="meter"><span style="width:3%;background:var(--biz-blue);"></span></div></td></tr>
+              <tr><td>General liability</td><td class="num">$3,596M</td><td class="num">$3,591M</td><td class="num">$3,264M</td><td class="num">+0.1%</td><td><div class="meter"><span style="width:2%;background:var(--biz-blue);"></span></div></td></tr>
+              <tr><td>Workers' compensation</td><td class="num">$3,349M</td><td class="num">$3,469M</td><td class="num">$3,492M</td><td class="num text-danger">−3.5%</td><td><div class="meter"><span style="width:35%;background:var(--biz-red);"></span></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <p class="mb-0"><strong>The mix shift to watch:</strong> workers' comp premiums have shrunk two years in a row. Workers' comp is Travelers' most profitable line and keeps producing favorable reserve releases. Commercial auto, meanwhile, is the fastest-growing line, and it carries the highest loss-cost inflation (repair costs, litigation and social inflation). Over time the book is moving away from its best line toward harder ones.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. RESERVES & RISKS -->
+  <section id="reserves" class="mb-5">
+    <h2 class="section-title">5. Reserves and Risks</h2>
+
+    <p class="fw-semibold mb-2">Net claim reserves by product line (Dec 31, 2025)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Product line</th><th class="num">Net reserves</th><th class="num">Reinsurance recoverable</th><th class="num">Gross reserves</th></tr></thead>
+            <tbody>
+              <tr><td>Workers' compensation (net of $870M discount)</td><td class="num">$14,690M</td><td class="num">$531M</td><td class="num">$15,221M</td></tr>
+              <tr><td>General liability</td><td class="num">$11,942M</td><td class="num">$1,496M</td><td class="num">$13,438M</td></tr>
+              <tr><td>Commercial multi-peril</td><td class="num">$6,275M</td><td class="num">$317M</td><td class="num">$6,592M</td></tr>
+              <tr><td>Commercial automobile</td><td class="num">$5,474M</td><td class="num">$324M</td><td class="num">$5,798M</td></tr>
+              <tr><td>Commercial property</td><td class="num">$1,299M</td><td class="num">$296M</td><td class="num">$1,595M</td></tr>
+              <tr class="total-row"><td>Total (these five lines)</td><td class="num">~$39.7B</td><td class="num">~$3.0B</td><td class="num">~$42.6B</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="small text-muted">Net reserves are about 1.8× annual earned premium. This is a long-tail book, which is why investment income matters so much and why reserve adequacy is the main balance-sheet risk.</p>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <div class="card shadow-sm accent-green h-100">
+          <div class="card-body">
+            <p class="fw-semibold mb-2">Reserve releases: workers' comp</p>
+            <ul class="mb-0 small">
+              <li>Net favorable prior-year development: <strong>+$233M (2025)</strong>, +$90M (2024), −$289M (2023).</li>
+              <li>Workers' comp loss experience has come in better than expected across many accident years. It has been the steady source of reserve releases.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card shadow-sm accent-red h-100">
+          <div class="card-body">
+            <p class="fw-semibold mb-2">Reserve additions: asbestos and general liability</p>
+            <ul class="mb-0 small">
+              <li><strong>Asbestos charges every year:</strong> $277M (2025), $242M (2024), $284M (2023). Net asbestos reserves are $1.36B, and paid asbestos losses were $261M in 2025.</li>
+              <li><strong>General liability (excluding asbestos):</strong> losses for accident years 2022–23 came in higher than expected, a 2% reserve change in 2025. This continues adverse development seen in 2023–24, including claims from extended statutes of limitations for childhood sexual molestation cases.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Other risk exposures</p>
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Catastrophe and geographic concentration:</strong> California is 13.2% of direct written premiums. A corporate catastrophe treaty covers up to $575M above a $2.89B retention, and a separate Business Insurance earthquake treaty covers $775M within a $1.0B layer above a $350M retention.</li>
+          <li><strong>Credit risk on large-deductible policies:</strong> Travelers pays claims in full and then collects the deductible from the policyholder. About $3.01B of such receivables are outstanding, backed mainly by letters of credit. Premiums receivable on retrospectively rated policies are another $53M.</li>
+          <li><strong>Retentions:</strong> about $6.7M per insured per occurrence for third-party liability and $20M per risk for property. Workers' comp exposure is generally kept in full.</li>
+          <li><strong>Reinsurance use:</strong> about 10% of gross premium is ceded overall ($25.25B gross → $22.68B net). The share is 29% in National Accounts and 16% in National Property &amp; Other.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. STRATEGY -->
+  <section id="strategy" class="mb-5">
+    <h2 class="section-title">6. Strategic Notes</h2>
+
+    <div class="step-box">
+      <div class="step-bar">6.1 <span class="step-title">— Canada sale to Definity</span></div>
+      <div class="step-body"><p>On May 27, 2025, Travelers agreed to sell its Canadian personal insurance business and most of its Canadian commercial business to Definity Financial for about <strong>US$2.4B</strong>. These operations are classified as held for sale. Canada is only <strong>1.4%</strong> of Business Insurance direct written premiums, so the effect on this segment is small. Most of the deal's impact falls on Personal Insurance.</p></div>
+    </div>
+    <div class="step-box">
+      <div class="step-bar">6.2 <span class="step-title">— Simply Business</span></div>
+      <div class="step-body"><p>Growth at Simply Business drove an <strong>18% rise in other revenues</strong>, to $379M. It is a small but growing digital distribution and fee-like income stream in UK small-business insurance.</p></div>
+    </div>
+    <div class="step-box">
+      <div class="step-bar">6.3 <span class="step-title">— Fidelis quota share and Lloyd's</span></div>
+      <div class="step-body"><p>Travelers renewed its quota share with Fidelis for 2026. It takes <strong>20% of Fidelis's gross written premiums</strong> on a risk-attaching basis, subject to a loss-ratio cap, and also holds a minority equity stake in Fidelis. Together with Lloyd's Syndicate 5000, this gives Travelers specialty and global reach without building a large standalone platform.</p></div>
+    </div>
+    <div class="step-box">
+      <div class="step-bar">6.4 <span class="step-title">— Agent technology and data</span></div>
+      <div class="step-body"><p>The 10-K highlights continued investment in real-time connections with independent agents and brokers, and in proprietary underwriting and claims data. This matters most in Select Accounts, where speed and automation decide who wins small-business submissions.</p></div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. BOTTOM LINE -->
+  <section id="bottomline" class="mb-5">
+    <h2 class="section-title">7. Bottom Line</h2>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <div class="card shadow-sm accent-green h-100">
+          <div class="card-body">
+            <p class="fw-semibold mb-2">Strengths</p>
+            <ul class="mb-0">
+              <li>Record segment income of $3.70B, up 43% in two years</li>
+              <li>Combined ratio of 91.7%, improving for two straight years</li>
+              <li>Investment income rising with reinvestment yields (+9%)</li>
+              <li>Strong retention in every domestic market</li>
+              <li>Leading position in Middle Market, which is 55% of premiums and still growing about 4%</li>
+              <li>Workers' comp reserves keep releasing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card shadow-sm accent-red h-100">
+          <div class="card-body">
+            <p class="fw-semibold mb-2">Watch items</p>
+            <ul class="mb-0">
+              <li>Premium growth fell to about 3% as rate increases shrink</li>
+              <li>The underlying margin has stopped improving, so earnings growth depends on investment income and reserve releases</li>
+              <li>Asbestos and general liability reserve additions keep recurring</li>
+              <li>Mix is moving from workers' comp toward commercial auto</li>
+              <li>California concentration and catastrophe volatility</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body">
+        <p class="mb-0"><strong>Overall:</strong> Travelers' commercial business is close to its peak in this pricing cycle. It is very profitable, well reserved in workers' comp, and has strong distribution. But the hard-market tailwind behind 2023–25 is fading. The questions for 2026 are whether Middle Market growth can hold up as rate increases shrink, whether loss trends in auto and general liability stay ahead of pricing, and whether investment income can keep rising if rates fall. The two numbers to track each quarter are the <strong>underlying combined ratio</strong> (currently about 88%) and <strong>renewal premium change</strong>.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">8. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.sec.gov/Archives/edgar/data/86312/000008631226000065/trv-20251231.htm">The Travelers Companies, Inc. — Form 10-K for fiscal year ended Dec 31, 2025 (SEC EDGAR, filed 12 Feb 2026)</a>. Sections used: Item 1 Business (Business Insurance; Selected Market and Product Information; Principal Markets; Reinsurance), Item 7 MD&amp;A (Consolidated and Business Insurance Results of Operations; Asbestos Claims and Litigation), and Notes 2 (Segment Information), 7 (Goodwill) and 8 (Insurance Claim Reserves)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Company Analysis — Travelers (TRV) Business Insurance segment. Figures are from the FY2025 Form 10-K. Ratios marked "derived" are calculated from 10-K figures. Prepared 8 Nov 2026. Research aid only, not investment advice.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

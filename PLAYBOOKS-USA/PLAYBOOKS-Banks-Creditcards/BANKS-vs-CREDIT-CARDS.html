@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banks vs. Credit Cards — Why JPMorgan Fell and Visa Rose</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --brand:#0b4a9e;
+    --nav-blue:#04264d;
+    --nav-yellow:#ffd60a;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #5c1010 0%, #1d1b45 50%, var(--brand) 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-brand{ border-left:5px solid var(--brand); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--brand);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--brand); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  .badge-tool{ background:#04264d; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#5BF527;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+
+  /* Charts */
+  .chart-wrap{ position:relative; width:100%; }
+  .chart-wrap svg{ display:block; touch-action:pan-y; }
+  .chart-wrap text{ font-family:system-ui,'Segoe UI',Roboto,sans-serif; }
+  .chart-wrap .ax{ font-size:12px; fill:#6c757d; }
+  .chart-wrap .lb{ font-size:13px; font-weight:600; fill:#212529; }
+  .chart-wrap .ev{ font-size:11px; font-weight:700; fill:#ffd60a; }
+  .chart-legend{ display:flex; flex-wrap:wrap; gap:.25rem 1.1rem; }
+  .chart-legend i, .chart-tip i{ display:inline-block; width:.75rem; height:.75rem; border-radius:2px; margin-right:.35rem; vertical-align:-1px; }
+  .chart-tip{ position:absolute; pointer-events:none; background:#fff; border:1px solid #ced4da; border-radius:.35rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.15); padding:.45rem .65rem; font-size:.8rem; white-space:nowrap; z-index:5; }
+  .event-key{ columns:2; padding-left:1.4rem; }
+  @media (max-width:576px){ .event-key{ columns:1; } }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-10">
+        <span class="badge rounded-pill bg-warning text-dark mb-3 text-wrap">Sector Comparison · JPM vs V · Financials · 13 Aug → 16 Dec 2026</span>
+        <h1 class="display-6 fw-bold">Banks vs. Credit Cards — Same Sector, Opposite Directions</h1>
+        <p class="lead mb-0">In four months JPMorgan fell from $363 to $292 (<strong>−19.6%</strong>) while Visa rose from $365 to $419 (<strong>+14.6%</strong>). The short answer: <strong>they share a sector label, not a business.</strong> JPMorgan lends its own balance sheet, so it carries funding cost and credit loss. Visa lends nothing; it collects a fee each time a card is used. The clearest evidence is the card companies that <em>do</em> lend: American Express, Capital One and Synchrony fell 16–27%, right alongside the banks.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-brand mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Window:</strong> close of Aug 13, 2026 → close of Dec 16, 2026</div>
+          <div class="col-md-4"><strong>JPM:</strong> $363.11 → $292.01 &nbsp;·&nbsp; <strong>−19.6%</strong></div>
+          <div class="col-md-4"><strong>V:</strong> $365.45 → $418.96 &nbsp;·&nbsp; <strong>+14.6%</strong></div>
+          <div class="col-md-4"><strong>S&amp;P 500 (SPY):</strong> −10.5%</div>
+          <div class="col-md-4"><strong>Fed funds range:</strong> 3.50–3.75% → 4.00–4.25% (hikes Sep 16, Dec 9)</div>
+          <div class="col-md-4"><strong>10-yr minus 2-yr Treasury:</strong> 0.48 pt → 0.19 pt (flatter)</div>
+        </div>
+        <hr>
+        <p class="mb-0 small"><strong>On the starting numbers:</strong> the round figures of $360 → $292 for JPM work out to −18.9%, not −22%; actual closes give −19.6%. Peak to trough (Aug 12 close $365.18 → Dec 15 close $290.41) is −20.5%. Visa's $360 → $418 is +16.1%; actual closes give +14.6%. The gap is real either way: about <strong>34 percentage points</strong>.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ <strong>What is fact and what is interpretation.</strong> Prices, yields and company results below are sourced. <em>Why</em> a stock moved is always a judgement: press coverage names several causes at once, and no one can measure exactly how much each contributed. Price changes exclude dividends. Figures marked <strong>derived</strong> are calculated here. This is a research aid, not investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how it works</div>
+          <div class="col-6 col-md"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — positives</div>
+          <div class="col-6 col-md"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — risks</div>
+          <div class="col-6 col-md"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#chart">The Divergence in One Chart</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#scoreboard">Scoreboard — Banks, Card Lenders, Networks</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#models">Two Business Models Under One Sector Label</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#rates">Same Rate Hike, Two Different Outcomes</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#reasons">Why They Split — Six Reasons</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">6</span><a href="#timeline">Timeline — When the Gap Opened</a></div>
+            <div class="toc-item"><span class="toc-num">7</span><a href="#valuation">Earnings or Multiple? What Was Repriced</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#scenarios">What Would Close or Widen the Gap</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bullbear">Bull vs. Bear — JPM and Visa From Here</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. CHART -->
+  <section id="chart" class="mb-5">
+    <h2 class="section-title">1. The Divergence in One Chart</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <p class="fw-semibold mb-1">JPMorgan, Visa and the S&amp;P 500 — closing price, Aug 13, 2026 = 100</p>
+        <div class="chart-legend small mb-2">
+          <span><i style="background:#0d6efd"></i>Visa (V)</span>
+          <span><i style="background:#dc3545"></i>JPMorgan (JPM)</span>
+          <span><i style="background:#868e96"></i>S&amp;P 500 (SPY)</span>
+        </div>
+        <div id="lineWrap" class="chart-wrap"><svg id="lineChart" role="img" aria-label="Indexed price lines: Visa ends at 115, S&amp;P 500 at 89, JPMorgan at 80"></svg><div class="chart-tip" hidden></div></div>
+        <ol class="event-key small text-muted mt-2 mb-0">
+          <li>Sep 16 — Fed's first hike since 2023</li>
+          <li>Oct 13 — JPM Q3 results</li>
+          <li>Oct 27 — Visa fiscal Q4 results</li>
+          <li>Nov 3 — US midterm elections</li>
+          <li>Nov 20 — bank index ends worst week since Apr 2025</li>
+          <li>Dec 9 — second Fed hike</li>
+        </ol>
+      </div>
+    </div>
+    <p class="small text-muted mt-2">Hover or tap the chart for each day's closing prices. The table in Section 6 gives the same story as numbers.</p>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. SCOREBOARD -->
+  <section id="scoreboard" class="mb-5">
+    <h2 class="section-title">2. Scoreboard — Banks, Card Lenders, Networks</h2>
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>"Credit cards" is really two businesses.</strong> Visa and Mastercard run <em>networks</em>: no loans to cardholders. American Express, Capital One and Synchrony are <em>lenders</em> that use cards to lend (AmEx and Capital One also own networks). Sort the stocks by who holds the loan, and the puzzle mostly disappears.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-1">Price change, Aug 13 → Dec 16, 2026</p>
+        <div class="chart-legend small mb-2">
+          <span><i style="background:#0d6efd"></i>Networks (no loans)</span>
+          <span><i style="background:#b8860b"></i>Card lenders</span>
+          <span><i style="background:#dc3545"></i>Banks</span>
+          <span><i style="background:#868e96"></i>S&amp;P 500</span>
+        </div>
+        <div id="barWrap" class="chart-wrap"><svg id="barChart" role="img" aria-label="Bar chart of price change by stock; the same values are in the table below"></svg><div class="chart-tip" hidden></div></div>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0"><div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+          <thead><tr><th>Stock</th><th>Group</th><th class="num">Aug 13</th><th class="num">Dec 16</th><th class="num">Change</th></tr></thead>
+          <tbody id="scoreRows"></tbody>
+        </table>
+      </div></div>
+    </div>
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> banks averaged <strong>−23.3%</strong> and card lenders <strong>−22.6%</strong>, almost identical. Networks averaged <strong>+14.0%</strong>. The dividing line is not "bank vs. card". It is <strong>"owns the loan" vs. "doesn't"</strong>. The broad financials ETF (XLF) fell only 8.7%, partly because it holds both sides of the split, which is why a sector-level view hides it.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. MODELS -->
+  <section id="models" class="mb-5">
+    <h2 class="section-title">3. Two Business Models Under One Sector Label</h2>
+    <div class="step-box">
+      <div class="step-bar">3.1 <span class="step-title">— Follow one $100 card purchase</span></div>
+      <div class="step-body">
+        <p>You buy $100 of groceries on a Chase Visa card.</p>
+        <ul class="mb-0">
+          <li><strong>JPMorgan (the issuer)</strong> pays for the groceries up front. It must fund that $100 with deposits or debt, earns interchange, and earns interest <em>if</em> you carry a balance. If you never pay, <strong>JPMorgan takes the loss</strong>.</li>
+          <li><strong>Visa (the network)</strong> carries the message between the banks and takes a small fee. If you never pay, Visa still keeps its fee. Its own credit exposure is limited to settlement between member banks.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fw-semibold mb-2">The two companies side by side</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0"><div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+          <thead><tr><th>Quarter ended Sep 30, 2026</th><th>JPMorgan</th><th>Visa</th></tr></thead>
+          <tbody>
+            <tr><td>Net revenue</td><td>$50.9B (managed), +8%</td><td>$12.1B, +13%</td></tr>
+            <tr><td>Main source of revenue</td><td>Net interest income $27.1B, ~53% of revenue <span class="text-muted">(derived)</span></td><td>Fees on payment volume, transactions and cross-border spending</td></tr>
+            <tr><td>Loans on the balance sheet</td><td><strong>$1,585B</strong></td><td><strong>None to cardholders</strong></td></tr>
+            <tr><td>Deposits to be paid for</td><td>$2,781B</td><td>None</td></tr>
+            <tr><td>Provision for credit losses</td><td><strong>$2.7B in the quarter</strong></td><td><strong>No card-loan losses</strong></td></tr>
+            <tr><td>Debt</td><td>$460B long-term</td><td>~$22.1B total, against $14.2B of cash and securities</td></tr>
+            <tr><td>Expense growth</td><td>+12% (faster than revenue)</td><td>+12% adjusted (slower than revenue)</td></tr>
+            <tr><td>EPS growth</td><td>+10% ($5.57)</td><td>+17% adjusted ($3.48)</td></tr>
+            <tr><td>Capital rules</td><td>Must hold regulatory capital (CET1 14.0%)</td><td>No bank-style capital rules; returned $25.6B to holders in FY2026</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+    <div class="step-box">
+      <div class="step-bar">3.2 <span class="step-title">— The twist: JPMorgan has been a Visa owner all along</span></div>
+      <div class="step-body">
+        <p>JPMorgan's Q2 2026 profit of $21.2B, far above its other recent quarters, included a <strong>$4.6B pre-tax gain on Visa shares</strong>, about 17% of that quarter's pre-tax income. It was the fourth large payout from a stake the bank never bought on the open market.</p>
+        <p class="mb-0"><strong>Where the stake came from:</strong> Visa used to be owned by the banks that issued its cards. When it went public in March 2008, those banks became shareholders, and JPMorgan was the largest, with roughly 13% before the IPO. Visa bought back part of each bank's stake with IPO money. The rest became <strong>Class B shares</strong>, which banks cannot freely sell until Visa's <a href="#lawsuits">long-running US merchant-fee lawsuits</a> are resolved (explained in 3.4).</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-1">JPMorgan's four big Visa paydays — disclosed pre-tax gain, $ billions</p>
+        <p class="small text-muted mb-2">Together: about $15.3B, roughly equal to JPMorgan's entire Q3 2026 net income.</p>
+        <div id="payWrap" class="chart-wrap"><svg id="payChart" role="img" aria-label="Bars: 2008 $1.5B, 2013 $1.3B, 2024 $7.9B, 2026 $4.6B"></svg></div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-yellow mb-3">
+      <div class="card-body p-0"><div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+          <thead><tr><th>When</th><th>What happened</th><th class="num">Pre-tax gain</th><th>What JPM still held afterwards</th></tr></thead>
+          <tbody>
+            <tr><td class="text-nowrap"><strong>Mar 2008</strong></td><td>Visa IPO at $44 a share ($11 after the 2015 4-for-1 split). Visa redeems part of JPM's stake for cash</td><td class="num"><strong>$1.5B</strong></td><td>Restricted Class B shares</td></tr>
+            <tr><td class="text-nowrap"><strong>Dec 2013</strong></td><td>JPM sells 20M Class B shares, but agrees to keep covering the buyers for litigation-related changes in share value</td><td class="num"><strong>$1.3B</strong></td><td>~40M Class B shares</td></tr>
+            <tr><td class="text-nowrap"><strong>May 2024</strong></td><td>Visa's first exchange offer: JPM swaps 37.2M Class B-1 shares for B-2 (still restricted) plus Class C (sellable). It sells the C shares, apart from $1.0B worth given to the JPMorgan Chase Foundation</td><td class="num"><strong>$7.9B</strong></td><td>18.6M Class B-2 shares</td></tr>
+            <tr><td class="text-nowrap"><strong>May 2026</strong></td><td>Second exchange: 18.6M B-2 shares become B-3 plus Class C. All Class C shares sold by Sep 30, 2026</td><td class="num"><strong>$4.6B</strong></td><td>9.3M Class B-3 shares</td></tr>
+            <tr><td><strong>Total</strong></td><td>Major disclosed gains; dividends and smaller items are not included</td><td class="num"><strong>~$15.3B</strong></td><td><strong>Still worth ~$5.8B</strong> <span class="text-muted">(derived, see below)</span></td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+    <p class="small text-muted mb-4"><strong>How the ~$5.8B is derived:</strong> 9.3M B-3 shares × 1.4773 Class A shares each (rate at Sep 30, 2026) × $418.96. This is a ceiling-style estimate, not a company figure: the shares can't be freely sold yet, and the conversion rate drops whenever Visa sets aside more money for the lawsuits. JPMorgan carries them at a "nominal" value, so almost none of this is in its reported book value.</p>
+
+    <div class="step-box">
+      <div class="step-bar">3.3 <span class="step-title">— How good an investment was it?</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>The shares did extraordinarily well.</strong> Visa has gone from a split-adjusted $11 at IPO to $419, about <strong>38×</strong>, or ~21% a year before dividends.</li>
+          <li><strong>The payoff came from waiting, partly by force.</strong> The two exchanges since 2024 produced $12.5B of the ~$15.3B. The sale restrictions that frustrated the banks also stopped them from selling too early.</li>
+          <li><strong>The 2013 sale shows the cost of selling early.</strong> Those 20M Class B shares earned a $1.3B gain. At Visa's current Class B-1 conversion rate (1.5400) and price, the same block would be worth about <strong>$12.9B</strong> <span class="text-muted">(derived; ignores what JPM earned on the cash)</span>.</li>
+          <li><strong>It doesn't protect JPM's stock.</strong> The remaining ~$5.8B is only about 0.7% of JPMorgan's ~$775B market value. Visa's 14.6% rise added well under $1B to that stake while JPM lost roughly $190B of market value.</li>
+          <li><strong>Treat the gains as one-offs.</strong> They lift reported profit in the quarter they land, then vanish. Strip out Q2's Visa and other equity gains and JPM's trailing P/E is ~13.1×, not 12.2×.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box" id="lawsuits" style="scroll-margin-top:84px;">
+      <div class="step-bar">3.4 <span class="step-title">— The merchant-fee lawsuits, explained</span></div>
+      <div class="step-body">
+        <p><strong>The complaint.</strong> Each time a customer pays by credit card, the store gives up a "swipe fee". The largest part, <strong>interchange</strong>, goes to the bank that issued the card, not to Visa; but Visa and Mastercard set the standard rates. Since May 2005 merchants have argued that this amounts to price-fixing by the networks and banks, backed by rules such as "honor all cards" (accept every Visa credit card or none). The sums are large: a merchant trade group puts US Visa and Mastercard swipe fees at $118.8B in 2025.</p>
+        <p class="mb-0"><strong>Why bank shares got locked up.</strong> The conduct began while banks owned Visa. So at the IPO, Visa arranged for its former owners, not new public shareholders, to pay for these cases. The banks' Class B shares are the collateral: <strong>they convert to ordinary shares only when all the covered lawsuits are finally resolved.</strong></p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">How a loss in court reaches JPMorgan's Visa shares</p>
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <ol class="mb-2">
+          <li>Visa puts cash into a litigation escrow account, which pays merchants.</li>
+          <li>Each deposit lowers the number of ordinary shares that a Class B share converts into.</li>
+          <li>So the banks holding Class B absorb the cost, while ordinary Visa shareholders are largely shielded from these damages.</li>
+        </ol>
+        <p class="mb-0"><strong>Real example:</strong> Visa's June and September 2026 deposits ($250M and $405M) cut the Class B-3 rate from 1.5075 to 1.4773. On JPMorgan's 9.3M shares, that is worth about <strong>$118M</strong> at today's price <span class="text-muted">(derived)</span>. JPMorgan could also owe Visa cash under "makewhole" agreements if the rate ever fell to zero, which is remote at current levels.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Twenty-one years of litigation</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0"><div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+          <thead><tr><th>Date</th><th>What happened</th></tr></thead>
+          <tbody>
+            <tr><td class="text-nowrap"><strong>May 2005</strong></td><td>First merchant suits filed; combined in federal court in Brooklyn as case "MDL 1720"</td></tr>
+            <tr><td class="text-nowrap"><strong>2012</strong></td><td>First class settlement, valued at about $7.25B</td></tr>
+            <tr><td class="text-nowrap"><strong>Jun 2016</strong></td><td>Appeals court throws it out: the same lawyers could not fairly represent merchants wanting cash and merchants wanting rule changes. The case splits into two classes</td></tr>
+            <tr><td class="text-nowrap"><strong>2018–2023</strong></td><td><strong>Money class settles</strong> for about $5.5B, covering Jan 2004 – Jan 2019. Approved Dec 2019, upheld on appeal Mar 2023</td></tr>
+            <tr><td class="text-nowrap"><strong>Jun 2024</strong></td><td>Judge rejects a ~$30B settlement with the <strong>rules class</strong> as inadequate</td></tr>
+            <tr><td class="text-nowrap"><strong>Nov 2025</strong></td><td>Revised rules settlement, valued at ~$38B by the plaintiffs' experts</td></tr>
+            <tr><td class="text-nowrap"><strong>Spring–fall 2026</strong></td><td>Large merchants that had opted out to sue alone settle, clearing the cases set for trial in April and September</td></tr>
+            <tr><td class="text-nowrap"><strong>Jun 9, 2026</strong></td><td>Judge Brian Cogan gives the $38B deal <em>preliminary</em> approval</td></tr>
+            <tr><td class="text-nowrap"><strong>Nov 16, 2026</strong></td><td>Final hearing, with 1,000+ objections including Walmart and the National Retail Federation. <strong>No ruling reported as of mid-December</strong></td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+
+    <p class="fw-semibold mb-2">What is settled and what is still open</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0"><div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+          <thead><tr><th>Piece</th><th>Status</th><th>What it means</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Past damages (class)</strong></td><td>Settled; money being paid out. One challenge to its release of future claims is on appeal</td><td>Mostly behind Visa and the banks</td></tr>
+            <tr><td><strong>Past damages (opt-outs)</strong></td><td>~96% settled by Visa sales volume. Cases brought by Intuit and Block are still active</td><td>Visa's escrow paid out $3.6B in fiscal 2026 and held $628M at Sep 30</td></tr>
+            <tr><td><strong>Future rules and rates</strong></td><td>$38B deal awaiting a final ruling; appeal likely if approved</td><td>Would cut average credit interchange by 0.10 point for 5 years, cap standard consumer credit at 1.25% for 8 years, and let stores refuse some card types</td></tr>
+            <tr><td><strong>New damages suit</strong></td><td>Filed Oct 2026 against JPMorgan and others, for merchants that began taking cards after Jan 2019</td><td>Early stage; could extend the fight</td></tr>
+            <tr><td><strong>US Justice Department debit case</strong></td><td>Filed Sep 2024; motion to dismiss denied Jun 2025</td><td>A <em>separate</em> monopoly case against Visa, which Visa lists outside the lawsuits its bank holders cover</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">3.5 <span class="step-title">— What it means for each stock</span></div>
+      <div class="step-body">
+        <ul class="mb-0">
+          <li><strong>JPMorgan is on both sides of the outcome.</strong> A full resolution would unlock its ~$5.8B of Visa shares, a one-time benefit. But the rate cuts come out of <em>interchange, which is bank income</em>, and recur every year. JPMorgan is also a named defendant in some of the cases.</li>
+          <li><strong>Visa is better shielded, not immune.</strong> Class B absorbs the covered damages, and Visa does not keep the interchange being cut. Its real exposure is rule changes that let stores refuse or steer away from its cards, plus the Justice Department case.</li>
+          <li><strong>The remaining money at stake has shrunk sharply.</strong> Interchange fees in dispute in unresolved covered damages claims fell to $15.9B at Oct 1, 2026, from $49.6B three years earlier. That is the fee volume being argued over, <em>not</em> the expected payout.</li>
+          <li><strong>Next possible payday:</strong> Visa may offer another share exchange once that figure has fallen at least 50% from its May 2026 level of $17.4B, meaning to about $8.7B. Until then, or until everything is resolved, JPMorgan's B-3 shares stay locked.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0"><strong>The irony:</strong> banks built Visa, then sold it. JPMorgan kept the part of the card business that carries loans and losses, and has been cashing out of the part that collects fees without them. The last four months show which half the market currently prefers.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. RATES -->
+  <section id="rates" class="mb-5">
+    <h2 class="section-title">4. Same Rate Hike, Two Different Outcomes</h2>
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">The natural assumption is that interest cost hits both the same way. It doesn't. For a bank, interest is <strong>both the product and the raw material</strong>. For Visa, it is a minor line on a modest amount of debt. And for a bank, the <em>level</em> of rates often matters less than the <strong>gap between short and long rates</strong>: it pays short-term rates on deposits and earns longer-term rates on many of its loans and bonds.</p>
+      </div>
+    </div>
+    <p class="fw-semibold mb-2">The yield curve flattened: short rates rose about twice as much as long rates</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0"><div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+          <thead><tr><th>US Treasury yield</th><th class="num">Aug 13</th><th class="num">Sep 16</th><th class="num">Nov 3</th><th class="num">Dec 9</th><th class="num">Dec 16</th><th class="num">Change</th></tr></thead>
+          <tbody>
+            <tr><td>3-month</td><td class="num">3.87%</td><td class="num">4.14%</td><td class="num">4.21%</td><td class="num">4.38%</td><td class="num">4.39%</td><td class="num">+0.52 pt</td></tr>
+            <tr><td>2-year</td><td class="num">4.15%</td><td class="num">4.74%</td><td class="num">4.61%</td><td class="num">4.78%</td><td class="num">4.71%</td><td class="num">+0.56 pt</td></tr>
+            <tr><td>10-year</td><td class="num">4.63%</td><td class="num">5.01%</td><td class="num">4.95%</td><td class="num">4.92%</td><td class="num">4.90%</td><td class="num">+0.27 pt</td></tr>
+            <tr><td><strong>10-year minus 2-year</strong></td><td class="num"><strong>0.48</strong></td><td class="num"><strong>0.27</strong></td><td class="num"><strong>0.34</strong></td><td class="num"><strong>0.14</strong></td><td class="num"><strong>0.19</strong></td><td class="num"><strong>−0.29 pt</strong></td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+    <p class="fw-semibold mb-2">JPMorgan's own numbers show why the <em>kind</em> of rate rise matters</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0"><div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+          <thead><tr><th>Effect of a 1-point move on JPM's next 12 months (earnings-at-risk, 10-Q)</th><th class="num">At Sep 30, 2026</th><th class="num">At Dec 31, 2025</th></tr></thead>
+          <tbody>
+            <tr><td>All rates rise (parallel)</td><td class="num">+$1.4B</td><td class="num">+$2.1B</td></tr>
+            <tr><td>Only long rates rise (steeper curve)</td><td class="num">+$1.3B</td><td class="num">+$1.4B</td></tr>
+            <tr><td><strong>Only short rates rise (flatter curve)</strong></td><td class="num"><strong>+$0.1B</strong></td><td class="num"><strong>+$0.7B</strong></td></tr>
+            <tr><td>Only long rates fall (flatter curve)</td><td class="num">−$1.4B</td><td class="num">−$1.4B</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p><strong>Read-through:</strong> on this table, hikes that flatten the curve earn JPMorgan almost nothing extra (+$0.1B), while still raising the odds that borrowers default. Two caveats: management says it is probably somewhat more rate-sensitive than the table shows, and its 2027 guide for net interest income excluding Markets (~$107B) is still <em>up</em>. But only about a quarter of that ~$5B increase comes from the rate outlook; the rest is balance-sheet growth.</p>
+        <p class="mb-0"><strong>Meanwhile at Visa:</strong> the Fed is hiking because prices are rising (November CPI +3.7%) and the economy is strong. Much of Visa's revenue scales with the <em>dollar value</em> of spending, so inflation lifts it without extra effort. The force hurting one stock helps the other.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. REASONS -->
+  <section id="reasons" class="mb-5">
+    <h2 class="section-title">5. Why They Split — Six Reasons</h2>
+    <p class="small text-muted">Listed by the weight each seems to deserve. The order is a judgement, not a measurement.</p>
+
+    <div class="step-box">
+      <div class="step-bar">5.1 <span class="step-title">— Credit risk: JPM owns it, Visa doesn't</span></div>
+      <div class="step-body">
+        <p>Markets fear that continued hikes will slow the economy and push up defaults. Every lender in the scoreboard fell; neither network did.</p>
+        <p class="mb-0"><strong>So far this is fear, not reported damage.</strong> JPMorgan's charge-offs <em>fell</em> to $2.2B from $2.6B a year earlier. Capital One's charge-off rate fell to 2.73%, and AmEx's to 1.8% in Q3. The caution signs are newer: AmEx's US consumer write-off rate rose 0.2 point from September to 1.7% in November, and Jamie Dimon said JPMorgan is "tightening up a little bit" on credit.</p>
+      </div>
+    </div>
+    <div class="step-box">
+      <div class="step-bar">5.2 <span class="step-title">— The flatter yield curve threatens lending margins</span></div>
+      <div class="step-body"><p class="mb-0">Covered in Section 4, and a leading explanation in mid-December coverage. Banks may also pay more for deposits: JPMorgan flagged the possibility of customers moving into higher-paying CDs. Industry margins had not cracked, though. The FDIC reported the average net interest margin <em>rose</em> to 3.39% in Q3, so the market is pricing what it expects next.</p></div>
+    </div>
+    <div class="step-box">
+      <div class="step-bar">5.3 <span class="step-title">— Visa's earnings news was simply better</span></div>
+      <div class="step-body"><p class="mb-0">Visa's Oct 27 report showed revenue +13%, adjusted EPS +17%, cross-border volume +14% and a 16% dividend increase. JPMorgan's Oct 13 report was solid (EPS +10%) but included a $658M securities loss, and expenses grew 12% against 8% revenue growth. It also slowed buybacks to $664M net for the quarter, while Visa bought back $4.0B.</p></div>
+    </div>
+    <div class="step-box">
+      <div class="step-bar">5.4 <span class="step-title">— AI, deal-making and cyber worries landed on banks</span></div>
+      <div class="step-body"><p class="mb-0">In the week to Nov 20 the KBW Bank Index fell 9.5% as AI stocks sold off; Goldman and Morgan Stanley, which depend on deal and financing fees, each lost more than 13%. Cyber incidents added to it. Visa and Mastercard were <em>also</em> named in the Nov 19 vendor breach, yet held up far better over the window, which suggests the breach itself was not the main driver. Some investors also worry that AI agents could move customers' idle cash out of low-paying deposits.</p></div>
+    </div>
+    <div class="step-box">
+      <div class="step-bar">5.5 <span class="step-title">— Deregulation hopes faded after the midterms</span></div>
+      <div class="step-body"><p class="mb-0">Some Wall Street analysts say Democratic gains on Nov 3 dimmed the prospect of further bank deregulation. The timing fits, since about two-thirds of JPM's loss came after the election, but the evidence is circumstantial.</p></div>
+    </div>
+    <div class="step-box">
+      <div class="step-bar">5.6 <span class="step-title">— Starting point: JPM had already had its run</span></div>
+      <div class="step-body"><p class="mb-0">On Aug 13 JPMorgan was one day past its peak close and traded at ~3.2× tangible book value, a very full price for a bank. It was up 15% since mid-December 2025, against 6% for Visa. One had more room to disappoint, the other more room to catch up.</p></div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. TIMELINE -->
+  <section id="timeline" class="mb-5">
+    <h2 class="section-title">6. Timeline — When the Gap Opened</h2>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0"><div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+          <thead><tr><th>Phase (close to close)</th><th class="num">JPM</th><th class="num">Visa</th><th class="num">S&amp;P 500</th><th>What was happening</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A.</strong> Aug 13 → Sep 15</td><td class="num">−2.9%</td><td class="num">+2.8%</td><td class="num">−2.6%</td><td>Yields climb ahead of the first hike; Visa hits a record in late August on strong consumer spending</td></tr>
+            <tr><td><strong>B.</strong> Sep 15 → Nov 3</td><td class="num">−4.1%</td><td class="num"><strong>+11.9%</strong></td><td class="num">−0.4%</td><td>First hike; both report earnings. <strong>Visa makes most of its gain here</strong></td></tr>
+            <tr><td><strong>C.</strong> Nov 3 → Dec 8</td><td class="num"><strong>−7.8%</strong></td><td class="num">+4.1%</td><td class="num">−4.0%</td><td>Midterms, AI sell-off, vendor breach, worst bank week since April 2025</td></tr>
+            <tr><td><strong>D.</strong> Dec 8 → Dec 16</td><td class="num"><strong>−6.3%</strong></td><td class="num"><strong>−4.2%</strong></td><td class="num">−3.9%</td><td>Second hike, hot core producer prices; banks enter a bear market. <strong>Visa falls too</strong></td></tr>
+            <tr><td><strong>Full window</strong></td><td class="num"><strong>−19.6%</strong></td><td class="num"><strong>+14.6%</strong></td><td class="num"><strong>−10.5%</strong></td><td>JPM lagged the market by ~9 points; Visa beat it by ~25</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>The moves came at different times.</strong> Visa's gain was mostly an earnings-season story (phase B). JPM's loss was mostly a November–December macro story (C and D).</li>
+          <li><strong>More of the 34-point gap is Visa's strength than JPM's weakness.</strong> Against the S&amp;P 500, Visa was ~25 points ahead and JPM ~9 points behind.</li>
+          <li><strong>Visa is not immune.</strong> In phase D it fell slightly more than the market. When fear shifts from "lenders will suffer" to "consumers will stop spending", Visa is exposed as well.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">7. Earnings or Multiple? What Was Repriced</h2>
+    <div class="card shadow-sm accent-purple mb-3">
+      <div class="card-body p-0"><div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+          <thead><tr><th>Derived from closing prices and reported EPS</th><th class="num">JPM Aug 13</th><th class="num">JPM Dec 16</th><th class="num">Change</th><th class="num">Visa Aug 13</th><th class="num">Visa Dec 16</th><th class="num">Change</th></tr></thead>
+          <tbody>
+            <tr><td>Price</td><td class="num">$363.11</td><td class="num">$292.01</td><td class="num">−19.6%</td><td class="num">$365.45</td><td class="num">$418.96</td><td class="num">+14.6%</td></tr>
+            <tr><td>Trailing 12-month EPS</td><td class="num">$23.34</td><td class="num">$23.84</td><td class="num">+2%</td><td class="num">~$12.77</td><td class="num">$13.27</td><td class="num">+4%</td></tr>
+            <tr><td><strong>Trailing P/E</strong></td><td class="num"><strong>15.6×</strong></td><td class="num"><strong>12.2×</strong></td><td class="num"><strong>−21%</strong></td><td class="num"><strong>~28.6×</strong></td><td class="num"><strong>31.6×</strong></td><td class="num"><strong>+10%</strong></td></tr>
+            <tr><td>Price / tangible book</td><td class="num">3.2×</td><td class="num">2.6×</td><td class="num">−19%</td><td class="num">n/a</td><td class="num">n/a</td><td class="num">n/a</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+    <p class="small text-muted mb-4">JPM uses reported diluted EPS for the last four reported quarters at each date (tangible book $113.35 at Jun 30, $112.64 at Sep 30). Both JPM totals include Q2 gains on Visa shares and other equity stakes ($5.6B pre-tax); without them the P/E goes from roughly 16.7× to 13.1×, with the same conclusion. Visa uses adjusted (non-GAAP) EPS; on GAAP EPS of $12.32 its current P/E is ~34×.</p>
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>This is the most useful finding for an investor.</strong> Trailing earnings rose at <em>both</em> companies. All of JPM's decline, and roughly 70% of Visa's gain, came from what investors were willing to <em>pay</em> per dollar of earnings. The market is forecasting trouble for lenders, not reacting to reported trouble. If it doesn't arrive, JPM's markdown should prove overdone. If it does, today's 12× is on earnings that are about to shrink.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. SCENARIOS -->
+  <section id="scenarios" class="mb-5">
+    <h2 class="section-title">8. What Would Close or Widen the Gap</h2>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0"><div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0 scenario-grid">
+          <thead><tr><th>Scenario</th><th>JPMorgan</th><th>Visa</th><th>Likely effect on the gap</th></tr></thead>
+          <tbody>
+            <tr class="row-bull"><td><strong>Soft landing</strong> — inflation cools, Fed stops, curve steepens, defaults stay low</td><td><strong>Strong rebound.</strong> Margin and credit fears lift together; the P/E has the most room to recover</td><td>Modest gain; already priced for good news</td><td><strong>Closes</strong> — JPM catches up</td></tr>
+            <tr class="row-base"><td><strong>Higher for longer</strong> — two more hikes in 2027, flat curve, consumer keeps spending</td><td>Stuck. Earnings grow slowly, P/E stays low</td><td>Keeps compounding on volume and inflation</td><td><strong>Persists or widens</strong></td></tr>
+            <tr class="row-bear"><td><strong>Recession</strong> — unemployment rises, spending falls</td><td>Large provisions cut earnings directly</td><td>Volume growth slows and ~32× leaves room to fall, but no loan losses</td><td><strong>Both fall;</strong> JPM's earnings likely fall harder</td></tr>
+            <tr class="row-lowbase"><td><strong>Network-specific shock</strong> — the Justice Department case, or payments moving to stablecoins or bank transfers</td><td>Smaller effect overall, but not zero: banks collect the interchange, so fee caps would cost JPM directly</td><td><strong>Multiple at risk</strong></td><td><strong>Closes</strong> — Visa comes down</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">What to watch</p>
+        <ul class="mb-0">
+          <li><strong>The 10-year minus 2-year gap</strong> (0.19 pt now). Below zero would be bad for banks; back above 0.50 would remove one of the main worries.</li>
+          <li><strong>Q4 bank earnings in January:</strong> JPM provisions, whether the ~3.2% card charge-off guide holds, and the ~$107B 2027 guide.</li>
+          <li><strong>Monthly card data</strong> from AmEx, Capital One and Synchrony: the earliest hard evidence on whether the credit fear is right.</li>
+          <li><strong>Visa's next quarterly report:</strong> payment volume growth (9% last quarter) and client incentives, which grew 21%, faster than revenue.</li>
+          <li><strong>The Fed's January meeting,</strong> where markets were leaning toward another hike in mid-December.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BULL BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">9. Bull vs. Bear — JPM and Visa From Here</h2>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0"><div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+          <thead><tr><th>&nbsp;</th><th>Bull</th><th>Bear</th></tr></thead>
+          <tbody>
+            <tr><td><strong>JPM</strong><br><span class="small text-muted text-nowrap">$292 · 12.2×</span></td><td>P/E down by a fifth while trailing EPS rose. Return on tangible equity is 20%, charge-offs are falling, and 2027 interest income is guided higher</td><td>2.6× tangible book is still not cheap for a bank. Expenses are growing faster than revenue (2027 consensus ~$114B), and more hikes could turn credit fear into real losses</td></tr>
+            <tr><td><strong>Visa</strong><br><span class="small text-muted text-nowrap">$419 · 31.6×</span></td><td>No loan losses, inflation-linked revenue, value-added services +30% in FY2026, and $24.4B of buyback authorization left</td><td>Revenue growth is guided to slow from 15% to low double digits. About 25% of volume is up for contract renewal in FY2027, and the price already pays for quality</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Lessons to keep</p>
+        <ul class="mb-0">
+          <li><strong>Ask "who holds the loan?" before "what sector is it?"</strong> In this window that one question correctly sorted all 13 stocks on the scoreboard.</li>
+          <li><strong>"Rates up" is not one event.</strong> Long rates rising helps a bank like JPM; short rates rising alone barely does.</li>
+          <li><strong>Owning both JPM and Visa diversifies</strong> against a credit scare, but not against a general sell-off, as Dec 8–16 showed.</li>
+          <li><strong>Four months is one episode.</strong> Over the past 12 months JPM is down ~7% and Visa up ~22%, but a soft landing could easily reverse the order.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">10. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Company filings &amp; releases</p>
+        <ul>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/0000019617/000162828026065582/a3q26erfexhibit991narrative.htm">JPMorgan Q3 2026 earnings release</a> (Oct 13, 2026)</li>
+          <li><a href="https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2026/3rd-quarter/corp-q3-2026.pdf">JPMorgan 10-Q, Sep 30, 2026</a> — rate sensitivity, quarterly EPS, balance sheet, Visa share gain</li>
+          <li><a href="https://www.aol.com/articles/jpmorgan-chase-jpm-q3-2026-235924000.html">JPMorgan Q3 2026 call transcript</a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/0001403161/000140316126000126/q42026earningsrelease.htm">Visa fiscal Q4 2026 earnings release</a> (Oct 27, 2026)</li>
+          <li>Visa FY2027 guidance, via <a href="https://finance.yahoo.com/markets/stocks/articles/visa-inc-v-q4-2026-050455649.html">Yahoo Finance</a> and <a href="https://www.tradingview.com/news/zacks:bb3f87b94094b:0-visa-q4-earnings-call-highlights-fy27-outlook-and-growth-priorities/">TradingView/Zacks</a> call summaries</li>
+          <li><a href="https://www.investor.capitalone.com/news-releases/news-release-details/capital-one-reports-third-quarter-2026-net-income-35-billion-or/">Capital One Q3 2026 release</a> <span class="text-muted">(charge-off rate taken from a search summary, not read in the release itself; re-verify)</span></li>
+        </ul>
+        <p class="fw-semibold mb-2">JPMorgan's Visa stake</p>
+        <ul>
+          <li>2026 exchange and remaining B-3 shares: JPMorgan 10-Q above · <a href="https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2025/4th-quarter/corp-10k-2025.pdf">JPMorgan 2025 10-K</a> (B-2 shares, nominal carrying value, obligations to past buyers)</li>
+          <li>2024 exchange: <a href="https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2024/2nd-quarter/0c34d80d-4a60-46ad-9bb9-cfdb3a51c12d.pdf">JPMorgan Q2 2024 supplement</a></li>
+          <li>2013 sale: <a href="https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2013/4th-quarter/4q13-earnings-press-release.pdf">JPMorgan Q4 2013 release</a> (gain) · <a href="https://www.sec.gov/Archives/edgar/data/19617/000001961714000289/corp10k2013.htm">2013 10-K</a> <span class="text-muted">(share counts taken from a search excerpt of the filing; re-verify)</span></li>
+          <li>2008 IPO: <a href="https://www.sec.gov/Archives/edgar/data/0000019617/000095012308004183/y54615exv99w1.htm">JPMorgan Q1 2008 release</a> (gain) · <a href="https://www.sec.gov/Archives/edgar/data/0000019617/000095012309003840/y74757e10vk.htm">2008 10-K</a> <span class="text-muted">(13% stake taken from a search excerpt of the filing; re-verify)</span></li>
+          <li><a href="https://investor.visa.com/stock-information/class-b-c-stock-info/default.aspx">Visa — Class B and C conversion rates</a> (latest listed: Sep 18, 2026)</li>
+        </ul>
+        <p class="fw-semibold mb-2">Merchant-fee lawsuits</p>
+        <ul>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/0001403161/000130817926000455/v015762-ars.pdf">Visa fiscal 2026 annual report</a> — Notes 5 and 20: case history, escrow, conversion mechanics, open claims, Justice Department case</li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1403161/000119312526152096/d128262d424b3.htm">Visa 2026 exchange offer prospectus</a> <span class="text-muted">($49.6B figure at Oct 1, 2023 taken from a summary of the filing; re-verify)</span></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/0001403161/000140316126000121/v-20260918.htm">Visa 8-K, Sep 18, 2026</a> — $405M escrow deposit and new conversion rates</li>
+          <li>JPMorgan 10-Q above — "Interchange Litigation" note, including the Oct 2026 suit</li>
+          <li><a href="https://www.spokesman.com/stories/2026/nov/16/visa-mastercard-urge-approval-of-38-billion-swipe-/">Reuters via The Spokesman-Review — Nov 16 hearing</a> · <a href="https://www.paymentsdive.com/news/visa-mastercard-settle-merchant-claims/817693/">Payments Dive — opt-out settlements</a> · <a href="https://en.wikipedia.org/wiki/Payment_card_interchange_fee_and_merchant_discount_antitrust_litigation">Wikipedia — 2012 settlement value</a></li>
+        </ul>
+        <p class="fw-semibold mb-2">Rates &amp; industry data</p>
+        <ul>
+          <li><a href="https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf">FOMC statement, Dec 9, 2026</a> · <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm">FOMC statement, Sep 16, 2026</a></li>
+          <li><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2026">US Treasury daily par yield curve rates, 2026</a></li>
+          <li><a href="https://www.fxbrokertrust.com/insights/us-bank-stocks-enter-bear-market-as-kbw-index-falls-nearly-25">FXBrokerTrust</a> — KBW index, FDIC Q3 profile and CPI figures</li>
+        </ul>
+        <p class="fw-semibold mb-2">News (explanations for the moves)</p>
+        <ul>
+          <li><a href="https://qz.com/bank-stocks-bear-market-record-losing-streak-121626">Quartz — bank stocks enter bear market</a> (Dec 16) · <a href="https://qz.com/bank-stocks-worst-week-april-2025-kbw-index-112026">Quartz — worst week since April 2025</a> (Nov 20)</li>
+          <li><a href="https://stockanalysis.com/news/bank-stocks-bear-market-record-losing-streak">StockAnalysis — record 12-day slide as yield curve flattens</a> (Dec 16)</li>
+          <li><a href="https://ceoeconomy.com/article/bank-stocks-worst-week-since-april-2025">CEO Economy — KBW −9.5% week, vendor breach details</a> (Nov 20)</li>
+          <li><a href="https://www.morningbrew.com/stories/bank-stocks-plunge-due-to-cybersecurity-concerns">Morning Brew — cyber concerns and the midterms</a></li>
+          <li><a href="https://www.tradingkey.com/analysis/stocks/us-stocks/262349164-jpmorgan-stock-ppi-today-jpm-290-94-support-trendline-break-bank-selloff-december-15-2026-tradingkey">TradingKey — JPM, hikes and loan quality</a> (Dec 15)</li>
+          <li><a href="https://www.fool.com/investing/2026/12/08/american-express-calls-its-credit-quality-excellent-its-stock-is-down-18-in-2026-anyway/">Motley Fool — AmEx credit quality</a> (Dec 8) · <a href="https://finance.yahoo.com/markets/stocks/articles/american-express-falls-2-8-200931804.html">Investing.com — AmEx November write-offs</a> (Dec 15)</li>
+          <li><a href="https://www.fxleaders.com/news/2026/08/24/visa-v-and-mastercard-ma-stock-surge-to-record-highs-as-trump-accounts-buying-fuels-the-momentum/">FX Leaders — Visa, Mastercard records</a> (Aug 24) · <a href="https://kalkine.com/news/general-news/payments-stocks-under-pressure-as-visa-mastercard-and-american-express-all-drop">Kalkine — payments stocks drop</a> (Dec 15)</li>
+        </ul>
+        <p class="fw-semibold mb-2">Prices</p>
+        <ul class="mb-0"><li>Yahoo Finance daily closes for all tickers, Aug 13 – Dec 16, 2026. Not adjusted for dividends.</li></ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Prices are closes through Dec 16, 2026. Figures marked derived are calculated from filed or market data; explanations for price moves are interpretation. Research aid only, not investment advice — verify every number against primary sources.
+  </div>
+</footer>
+
+<script>
+const S = {"AXP":[343.65,342.48,336.21,338.52,339.9,331.15,336.0,337.33,335.95,336.15,334.16,333.2,330.17,324.19,329.98,329.82,326.16,326.1,321.8,320.71,324.69,327.78,324.43,312.43,311.17,311.56,313.59,305.07,301.96,305.66,308.89,306.33,305.4,304.1,302.09,302.78,304.02,304.55,304.25,308.1,308.17,311.53,309.84,306.95,313.87,313.59,316.41,318.34,323.61,325.17,313.22,315.05,312.91,317.94,323.71,319.11,327.98,325.5,332.59,324.97,320.99,324.31,323.46,323.11,318.06,320.6,319.05,315.78,315.4,311.11,301.7,306.9,308.63,312.39,316.4,315.85,314.51,320.43,313.06,309.04,308.43,309.88,311.72,302.18,300.52,300.11,289.59,289.07],"BAC":[64.09,64.49,63.89,64.23,63.17,61.86,61.69,62.33,62.43,62.23,61.17,62.32,61.94,61.99,62.6,63.04,62.68,62.39,62.67,62.56,62.69,59.47,59.52,57.9,58.18,57.73,57.96,56.2,56.0,56.03,56.7,55.47,54.96,54.43,53.73,53.75,54.0,54.09,53.52,53.61,54.32,54.58,53.96,51.39,51.7,51.23,50.39,50.64,50.78,51.08,50.56,50.52,50.68,50.85,51.14,50.01,49.57,49.66,51.63,49.76,49.42,50.55,50.68,50.67,50.51,51.02,50.08,49.44,48.91,48.57,47.04,48.14,48.56,48.54,49.07,48.64,48.7,48.5,47.49,46.8,46.54,46.54,46.44,45.32,45.33,44.26,44.21,44.78],"C":[138.73,139.33,138.51,137.65,132.89,129.67,131.65,131.72,133.25,133.56,132.68,132.9,131.62,132.54,134.34,138.14,137.72,136.74,137.8,138.5,138.82,136.18,136.17,132.95,132.7,131.77,135.05,132.47,131.93,132.1,134.28,131.31,130.8,129.48,127.0,128.5,128.55,128.52,127.32,128.08,129.64,131.92,124.53,122.27,123.21,124.26,121.69,122.51,123.85,122.51,120.62,121.04,122.69,124.11,125.76,122.64,123.1,122.71,124.74,118.45,119.05,121.97,122.27,124.21,124.06,124.01,121.32,119.94,117.34,115.28,110.62,114.35,113.85,113.33,115.59,117.12,119.09,119.17,117.62,116.59,115.24,113.36,112.55,108.99,107.68,106.32,104.29,105.46],"COF":[223.83,227.34,221.45,221.47,220.73,212.48,217.91,216.27,216.24,217.21,216.67,215.67,214.51,211.34,216.6,220.5,219.6,213.96,210.86,207.11,208.3,206.68,206.85,203.19,202.04,202.43,204.92,200.55,196.1,196.61,200.2,196.46,196.46,193.07,194.48,194.72,195.14,195.82,195.91,199.4,199.26,201.14,198.07,194.35,198.86,201.74,199.83,201.56,206.66,203.43,201.34,202.35,203.44,204.88,208.74,204.85,210.77,208.71,206.31,203.84,201.87,198.58,195.84,197.11,193.6,195.08,193.22,186.78,184.3,181.76,178.66,180.01,181.36,182.52,184.93,183.87,182.54,182.88,179.46,177.09,177.74,176.17,173.66,170.0,169.67,168.14,163.96,163.51],"GS":[1042.63,1039.42,1051.31,1040.47,1021.65,1001.95,1039.28,1036.28,1058.88,1040.46,1040.87,1033.99,1025.9,1002.56,1004.42,1037.93,1038.61,1036.53,1028.78,1019.77,1029.18,988.45,976.67,937.98,951.47,942.0,959.39,949.49,936.36,923.29,935.45,916.28,916.24,900.36,896.67,902.56,893.46,897.18,887.21,882.59,895.32,893.95,891.91,878.72,891.28,881.26,875.78,884.81,904.72,891.3,875.68,893.28,911.77,925.17,927.73,894.55,898.72,896.09,928.0,868.95,865.82,906.22,910.19,926.81,913.6,916.56,891.54,877.52,873.18,847.53,790.69,823.62,806.02,801.03,812.87,830.53,849.02,846.95,842.57,819.5,801.5,806.23,816.21,790.64,792.53,778.32,773.76,792.94],"JPM":[363.11,362.84,360.96,363.25,357.26,351.55,351.58,356.39,356.69,356.5,354.22,357.62,356.02,354.95,356.22,362.06,358.64,353.51,354.71,353.56,356.23,350.13,352.49,348.92,349.31,349.67,352.04,340.0,337.53,338.56,343.06,336.59,334.98,330.83,333.18,332.38,332.38,331.28,329.58,331.42,332.99,334.3,331.43,335.28,335.53,339.72,333.53,335.26,335.19,336.54,331.58,334.04,335.79,339.3,343.58,337.04,340.58,337.98,352.11,337.34,334.49,342.08,342.07,343.39,342.82,346.19,338.21,329.96,324.11,320.22,310.53,316.66,317.1,316.74,322.96,322.31,324.11,325.1,320.91,317.85,314.78,311.53,312.69,303.18,302.9,294.09,290.41,292.01],"MA":[567.04,569.29,562.26,574.31,573.72,573.85,580.63,599.86,599.37,598.47,591.73,595.3,589.31,581.1,588.14,585.71,579.21,570.89,567.5,565.37,569.19,574.42,573.27,567.75,565.73,565.24,567.65,555.89,559.92,566.08,567.65,568.26,563.58,551.47,550.0,552.26,564.59,566.58,570.06,574.76,589.14,595.09,604.8,603.24,616.32,617.42,616.4,620.42,622.62,633.21,623.6,613.5,609.85,610.31,635.7,638.01,658.1,647.18,672.68,655.92,652.7,655.81,658.84,660.73,652.6,661.19,661.71,645.73,643.37,626.5,625.59,635.48,647.44,659.97,666.96,663.77,661.42,672.19,666.83,668.06,674.55,677.43,676.7,663.34,661.33,656.65,639.88,642.64],"MS":[218.38,217.36,218.21,217.55,214.23,207.45,214.2,214.08,216.77,214.08,214.86,214.77,213.32,211.04,211.82,217.15,217.72,216.24,215.35,212.66,214.38,206.58,206.28,202.42,203.52,202.58,206.12,200.18,198.39,196.32,196.31,193.64,192.76,188.08,188.01,190.31,190.19,191.02,189.71,187.44,190.02,190.02,186.64,181.51,182.1,180.57,178.47,180.4,187.01,183.97,179.49,183.49,186.91,190.13,190.0,184.3,185.73,186.09,193.97,182.44,181.44,187.1,187.56,190.61,189.17,190.65,185.57,183.53,181.17,174.98,165.67,172.6,168.79,167.55,170.88,172.13,174.82,174.79,173.73,169.9,167.29,168.5,168.44,162.37,162.16,160.43,158.24,161.36],"PNC":[255.2,256.97,254.55,254.28,246.46,241.62,243.13,243.68,244.11,244.67,243.51,242.22,239.63,237.49,242.46,245.18,245.6,242.91,240.69,242.98,244.24,242.72,240.78,231.49,232.01,233.17,233.25,227.96,224.03,223.34,225.64,223.67,221.65,222.26,220.75,221.03,220.28,220.16,217.72,219.68,219.21,221.26,219.48,215.8,214.94,217.39,216.21,220.99,222.89,225.53,224.46,225.84,227.54,228.25,231.83,227.86,231.66,229.41,233.45,226.75,225.38,231.3,231.3,232.0,231.03,232.29,229.61,224.33,221.14,218.0,213.12,217.13,218.62,220.33,222.7,220.03,218.17,219.56,214.38,212.82,210.85,209.59,207.95,200.75,197.44,193.5,190.41,191.48],"SPY":[777.88,776.34,772.67,767.45,769.06,762.6,765.72,763.47,765.91,766.08,771.1,769.35,767.05,761.78,765.16,773.17,770.19,765.96,762.4,757.83,764.29,760.88,757.39,754.05,762.6,761.69,773.5,773.38,767.81,767.18,771.35,765.61,764.2,762.63,763.99,769.64,774.83,779.09,777.22,773.93,778.57,778.1,778.01,769.6,771.79,763.25,766.48,769.05,773.09,763.96,759.97,765.37,769.66,772.31,769.36,755.72,752.1,754.35,766.81,733.0,735.29,752.69,749.92,759.81,757.12,754.37,739.95,732.44,730.2,715.87,689.81,722.29,718.78,716.7,728.32,732.92,739.05,738.86,739.18,728.08,721.14,724.36,724.75,703.5,705.29,697.43,688.57,696.15],"SYF":[80.08,81.0,80.75,80.58,79.62,76.71,79.47,80.02,80.77,79.78,79.93,78.05,77.08,76.62,78.39,79.85,79.92,78.62,77.35,75.44,75.99,75.88,76.06,74.88,74.41,75.04,75.0,72.67,70.67,71.55,72.94,71.52,71.72,70.97,71.51,71.77,71.88,72.16,71.93,73.72,72.8,73.62,73.59,71.72,74.04,73.68,74.24,73.36,74.11,75.09,73.64,74.83,74.97,75.36,76.97,75.35,76.82,75.18,75.03,74.07,73.74,73.22,71.7,72.02,71.66,72.25,71.76,70.5,70.16,68.94,67.76,67.96,67.91,68.73,69.77,68.2,67.06,67.27,66.55,66.01,66.47,65.85,65.72,63.32,62.47,61.55,59.35,60.06],"USB":[65.17,65.42,64.87,64.79,62.82,61.78,62.05,62.42,62.41,62.8,62.4,62.47,61.58,61.21,62.77,63.53,63.37,62.49,62.11,62.41,62.84,62.68,62.22,59.73,60.25,60.06,60.44,59.44,58.48,58.4,59.33,58.78,58.14,57.76,57.36,57.51,57.27,57.29,56.17,57.03,57.08,57.42,56.89,56.26,57.39,58.73,57.85,59.09,59.05,60.02,59.58,59.7,59.74,59.6,60.64,59.45,60.49,59.89,61.03,59.75,59.45,60.95,60.75,60.7,60.47,60.99,60.43,59.18,58.28,57.26,56.05,57.41,58.07,58.55,59.29,58.68,58.18,58.49,56.94,56.72,56.15,56.01,55.37,53.42,52.49,51.39,50.49,50.74],"V":[365.45,364.15,358.84,364.25,365.54,365.73,371.04,382.41,384.14,383.9,379.66,381.6,379.37,372.67,378.4,378.75,375.07,368.64,367.39,367.21,370.45,375.28,375.62,370.93,369.93,368.29,369.95,362.04,361.52,367.98,367.38,367.74,365.88,359.33,359.85,360.66,369.71,370.64,372.1,375.1,385.45,389.27,396.06,391.43,399.75,402.61,402.92,406.57,407.85,414.34,407.92,404.16,401.86,400.6,410.54,413.59,425.51,420.42,436.57,422.59,422.65,422.16,423.0,425.55,420.31,425.76,426.46,416.77,415.22,402.25,401.87,409.4,416.78,424.39,429.56,428.75,424.97,433.11,430.33,430.97,433.56,437.47,439.72,430.51,429.4,428.69,417.06,418.96],"WFC":[88.11,88.82,87.54,87.4,85.94,83.7,83.84,84.72,84.79,85.23,84.97,86.69,86.39,87.04,89.27,89.19,89.97,87.96,89.67,89.45,90.29,88.71,89.72,87.05,86.89,86.12,86.54,83.15,81.9,82.18,82.97,80.81,80.48,80.05,80.25,80.45,81.44,81.51,80.26,82.03,83.55,83.32,80.74,80.9,82.75,83.87,81.8,82.2,82.42,83.01,82.39,82.65,82.66,83.67,84.81,83.4,85.89,85.53,87.43,84.8,83.94,85.49,85.76,85.8,85.76,86.05,84.84,82.69,80.92,80.61,78.62,80.0,81.19,80.94,82.28,81.39,81.49,81.86,81.06,80.59,79.85,79.4,79.37,76.81,75.61,73.94,73.23,74.24],"D":["2026-08-13","2026-08-14","2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-25","2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16"]};
+const C = {net:'#0d6efd', lend:'#b8860b', bank:'#dc3545', mkt:'#868e96'};
+const NAMES = {V:'Visa',MA:'Mastercard',AXP:'American Express',COF:'Capital One',SYF:'Synchrony',JPM:'JPMorgan',BAC:'Bank of America',C:'Citigroup',WFC:'Wells Fargo',GS:'Goldman Sachs',MS:'Morgan Stanley',USB:'U.S. Bancorp',PNC:'PNC',SPY:'S&P 500'};
+const GROUPS = [['net','Network',['V','MA']],['lend','Card lender',['AXP','SYF','COF']],['bank','Bank',['WFC','JPM','USB','GS','C','PNC','MS','BAC']]];
+const last = S.D.length-1;
+const chg = k => (S[k][last]/S[k][0]-1)*100;
+const pct = x => (x<0?'−':'+')+Math.abs(x).toFixed(1)+'%';
+const usd = x => '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const day = s => new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const esc = s => s.replace('&','&amp;');
+const NS='http://www.w3.org/2000/svg';
+function el(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e;}
+function showTip(tip,wrap,html,x,y){tip.innerHTML=html;tip.hidden=false;const w=tip.offsetWidth,W=wrap.clientWidth;tip.style.left=Math.max(0,Math.min(W-w,x+14+w>W?x-w-14:x+14))+'px';tip.style.top=Math.max(0,y)+'px';}
+
+/* Scoreboard table */
+const row=(k,n)=>`<tr><td>${esc(NAMES[k])} (${k})</td><td>${n}</td><td class="num">${usd(S[k][0])}</td><td class="num">${usd(S[k][last])}</td><td class="num">${pct(chg(k))}</td></tr>`;
+document.getElementById('scoreRows').innerHTML = GROUPS.map(([g,n,ks])=>{
+  const avg=ks.reduce((a,k)=>a+chg(k),0)/ks.length;
+  return ks.map(k=>row(k,n)).join('')+`<tr><td colspan="4"><strong>${n}s — simple average</strong></td><td class="num"><strong>${pct(avg)}</strong></td></tr>`;
+}).join('')+row('SPY','Market');
+
+function drawLine(){
+  const wrap=document.getElementById('lineWrap'),svg=document.getElementById('lineChart'),tip=wrap.querySelector('.chart-tip');
+  const W=wrap.clientWidth,H=W<600?320:400,m={t:26,r:70,b:28,l:34};
+  svg.innerHTML='';svg.setAttribute('width',W);svg.setAttribute('height',H);
+  const lo=75,hi=125,X=i=>m.l+i*(W-m.l-m.r)/last,Y=v=>m.t+(hi-v)*(H-m.t-m.b)/(hi-lo);
+  for(let v=80;v<=120;v+=10){el(svg,'line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:v===100?'#adb5bd':'#e9ecef'});el(svg,'text',{x:m.l-6,y:Y(v)+4,'text-anchor':'end',class:'ax'},v);}
+  ['2026-09-01','2026-10-01','2026-11-02','2026-12-01'].forEach(d=>el(svg,'text',{x:X(S.D.indexOf(d)),y:H-8,'text-anchor':'middle',class:'ax'},day(d)));
+  ['2026-09-16','2026-10-13','2026-10-27','2026-11-03','2026-11-20','2026-12-09'].forEach((d,i)=>{const x=X(S.D.indexOf(d));
+    el(svg,'line',{x1:x,x2:x,y1:m.t,y2:H-m.b,stroke:'#ced4da','stroke-dasharray':'2 4'});
+    const r=W<600?6.5:8;el(svg,'circle',{cx:x,cy:m.t-11,r,fill:'#04264d'});el(svg,'text',{x,y:m.t-7,'text-anchor':'middle',class:'ev'},i+1);});
+  const L=[['SPY',C.mkt,'S&P'],['JPM',C.bank,'JPM'],['V',C.net,'Visa']],ix=(k,i)=>S[k][i]/S[k][0]*100;
+  L.forEach(([k,c,n])=>{
+    el(svg,'path',{d:S.D.map((_,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(ix(k,i)).toFixed(1)).join(''),fill:'none',stroke:c,'stroke-width':2,'stroke-linejoin':'round'});
+    el(svg,'circle',{cx:X(last),cy:Y(ix(k,last)),r:4,fill:c,stroke:'#fff','stroke-width':2});
+    el(svg,'text',{x:X(last)+8,y:Y(ix(k,last))+4,class:'lb'},n+' '+Math.round(ix(k,last)));});
+  const cur=el(svg,'line',{y1:m.t,y2:H-m.b,stroke:'#495057',visibility:'hidden'});
+  const dots=L.map(([k,c])=>el(svg,'circle',{r:4,fill:c,stroke:'#fff','stroke-width':2,visibility:'hidden'}));
+  const move=e=>{const r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(last,Math.round((e.clientX-r.left-m.l)/((W-m.l-m.r)/last)))),x=X(i);
+    cur.setAttribute('x1',x);cur.setAttribute('x2',x);cur.setAttribute('visibility','visible');
+    L.forEach(([k],j)=>{dots[j].setAttribute('cx',x);dots[j].setAttribute('cy',Y(ix(k,i)));dots[j].setAttribute('visibility','visible');});
+    showTip(tip,wrap,`<strong>${day(S.D[i])}</strong>`+[...L].reverse().map(([k,c,n])=>`<div><i style="background:${c}"></i>${esc(n)} <b>${usd(S[k][i])}</b> (${pct(ix(k,i)-100)})</div>`).join(''),x,m.t+6);};
+  svg.onpointermove=move;svg.onpointerdown=move;
+  svg.onpointerleave=()=>{tip.hidden=true;cur.setAttribute('visibility','hidden');dots.forEach(d=>d.setAttribute('visibility','hidden'));};
+}
+function drawBars(){
+  const wrap=document.getElementById('barWrap'),svg=document.getElementById('barChart'),tip=wrap.querySelector('.chart-tip');
+  const rows=[...GROUPS.flatMap(([g,,ks])=>ks.map(k=>[k,g])),['SPY','mkt']].sort((a,b)=>chg(b[0])-chg(a[0]));
+  const W=wrap.clientWidth,rh=27,H=rows.length*rh+8,nar=W<600,l=nar?48:150,lo=nar?-44:-36,hi=nar?32:21;
+  const X=v=>l+(v-lo)*(W-l-8)/(hi-lo);
+  svg.innerHTML='';svg.setAttribute('width',W);svg.setAttribute('height',H);
+  rows.forEach(([k,g],i)=>{const v=chg(k),y=4+i*rh,x0=X(0),x1=X(v),h=17,s=v<0?-1:1,R=4;
+    el(svg,'text',{x:l-8,y:y+14,'text-anchor':'end',class:'lb'},nar?k:NAMES[k]);
+    el(svg,'path',{d:`M${x0},${y}H${x1-s*R}Q${x1},${y} ${x1},${y+R}V${y+h-R}Q${x1},${y+h} ${x1-s*R},${y+h}H${x0}Z`,fill:C[g]});
+    el(svg,'text',{x:x1+s*6,y:y+13,'text-anchor':v<0?'end':'start',class:'lb'},pct(v));
+    const hit=el(svg,'rect',{x:0,y:y-5,width:W,height:rh,fill:'transparent'});
+    hit.onpointermove=hit.onpointerdown=e=>showTip(tip,wrap,`<strong>${esc(NAMES[k])} (${k})</strong><div>${usd(S[k][0])} → ${usd(S[k][last])}</div><div>${pct(v)}</div>`,e.clientX-svg.getBoundingClientRect().left,y);
+  });
+  el(svg,'line',{x1:X(0),x2:X(0),y1:0,y2:H,stroke:'#6c757d'});
+  svg.onpointerleave=()=>tip.hidden=true;
+}
+function drawPay(){
+  const wrap=document.getElementById('payWrap'),svg=document.getElementById('payChart'),W=wrap.clientWidth,l=W<600?92:210,rh=34;
+  const P=[['Mar 2008','IPO redemption',1.5],['Dec 2013','block sale',1.3],['May 2024','first exchange',7.9],['May 2026','second exchange',4.6]];
+  svg.innerHTML='';svg.setAttribute('width',W);svg.setAttribute('height',P.length*rh+4);
+  P.forEach(([d,w,v],i)=>{const y=6+i*rh,h=20,x1=l+v/7.9*(W-l-64);
+    el(svg,'text',{x:l-10,y:y+15,'text-anchor':'end',class:'lb'},W<600?d:d+' · '+w);
+    const p=el(svg,'path',{d:`M${l},${y}H${x1-4}Q${x1},${y} ${x1},${y+4}V${y+h-4}Q${x1},${y+h} ${x1-4},${y+h}H${l}Z`,fill:C.net});
+    el(p,'title',{},`${d}, ${w}: $${v.toFixed(1)}B pre-tax`);
+    el(svg,'text',{x:x1+8,y:y+15,class:'lb'},'$'+v.toFixed(1)+'B');});
+  el(svg,'line',{x1:l,x2:l,y1:0,y2:P.length*rh,stroke:'#6c757d'});
+}
+const draw=()=>{drawLine();drawBars();drawPay();};draw();addEventListener('resize',draw);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
