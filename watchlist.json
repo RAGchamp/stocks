@@ -1,7 +1,8 @@
 {
-  "source": "watchlist.html",
+  "source": "WATCHLIST/watchlist.html",
   "generated": "2026-09-03",
-  "count": 669,
+  "count": 670,
+  "updated": "2026-12-16",
   "stocks": [
     {
       "name": "Nvidia",
@@ -64,6 +65,12 @@
       "cik": "1318605"
     },
     {
+      "name": "Space X",
+      "ticker": "SPCX",
+      "industry": "Space",
+      "cik": "1181412"
+    },
+    {
       "name": "Disney",
       "ticker": "DIS",
       "industry": "Media",
@@ -112,8 +119,8 @@
       "cik": "909832"
     },
     {
-      "name": "BJs",
-      "ticker": "BJs",
+      "name": "BJ's Wholesale",
+      "ticker": "BJ",
       "industry": "Retail",
       "cik": "1531152"
     },
@@ -173,7 +180,7 @@
     },
     {
       "name": "Victoria's Secret",
-      "ticker": "VSCO",
+      "ticker": "VSXY",
       "industry": "Retail",
       "cik": "1856437"
     },
@@ -200,6 +207,12 @@
       "ticker": "TJX",
       "industry": "Retail",
       "cik": "109198"
+    },
+    {
+      "name": "Gap-Old Navy",
+      "ticker": "GAP",
+      "industry": "Retail",
+      "cik": "39911"
     },
     {
       "name": "Louis Vuitton",
@@ -242,6 +255,18 @@
       "ticker": "LQDT",
       "industry": "Retail",
       "cik": "1235468"
+    },
+    {
+      "name": "Neighborhood Intelligence (Previously Bed Bath and Beyond)",
+      "ticker": "NXH",
+      "industry": "Retail",
+      "cik": "1130713"
+    },
+    {
+      "name": "QVC Group (Previously Qurate Retail)",
+      "ticker": "QVCG",
+      "industry": "Retail",
+      "cik": "1254699"
     },
     {
       "name": "1800-Flowers.",
@@ -394,12 +419,6 @@
       "cik": "1670076"
     },
     {
-      "name": "Air Lease",
-      "ticker": "AL",
-      "industry": "Airlines",
-      "cik": "1487712"
-    },
-    {
       "name": "Marriott",
       "ticker": "MAR",
       "industry": "Hotels",
@@ -460,10 +479,22 @@
       "cik": "884887"
     },
     {
-      "name": "SeaWorld",
-      "ticker": "SEAS",
+      "name": "TKO Group (WWE and UFC)",
+      "ticker": "TKO",
+      "industry": "Entertainment-Gen",
+      "cik": "1973266"
+    },
+    {
+      "name": "United Parks & Resorts (SeaWorld)",
+      "ticker": "PRKS",
       "industry": "Entertainment-Gen",
       "cik": "1564902"
+    },
+    {
+      "name": "Six Flags",
+      "ticker": "FUN",
+      "industry": "Entertainment-Gen",
+      "cik": "1999001"
     },
     {
       "name": "LasVegas Sands",
@@ -544,10 +575,10 @@
       "cik": "1166691"
     },
     {
-      "name": "Warner Bros Media",
-      "ticker": "WBD",
+      "name": "Skydance (Paramount and Warner Bros)",
+      "ticker": "SKYD",
       "industry": "Media",
-      "cik": "1437107"
+      "cik": "2041610"
     },
     {
       "name": "Charter",
@@ -562,10 +593,10 @@
       "cik": "1754301"
     },
     {
-      "name": "Tegna",
-      "ticker": "TGNA",
+      "name": "Lionsgate Studios",
+      "ticker": "LION",
       "industry": "Media",
-      "cik": "39899"
+      "cik": "2052959"
     },
     {
       "name": "Nexstar Media Group",
@@ -592,14 +623,14 @@
       "cik": "912752"
     },
     {
-      "name": "Echostar",
-      "ticker": "SATS",
+      "name": "EchoStar",
+      "ticker": "ECHO",
       "industry": "Telecom - Satellite",
       "cik": "1415404"
     },
     {
-      "name": "IAC Interactive",
-      "ticker": "IAC",
+      "name": "People Incorporated (Previously IAC)",
+      "ticker": "PPLI",
       "industry": "Media",
       "cik": "1800227"
     },
@@ -620,12 +651,6 @@
       "ticker": "NWSA",
       "industry": "Media",
       "cik": "1564708"
-    },
-    {
-      "name": "Roku",
-      "ticker": "ROKU",
-      "industry": "Media-Tech",
-      "cik": "1428439"
     },
     {
       "name": "IMAX",
@@ -857,7 +882,7 @@
     },
     {
       "name": "Callaway Golf",
-      "ticker": "MODG",
+      "ticker": "CALY",
       "industry": "Consumer-Sports Products",
       "cik": "837465"
     },
@@ -994,16 +1019,10 @@
       "cik": "16160"
     },
     {
-      "name": "Fresh Delmonte",
-      "ticker": "FDP",
+      "name": "Del Monte Corporation (Previously Fresh Del Monte)",
+      "ticker": "DMC",
       "industry": "Agriculture",
       "cik": "1047340"
-    },
-    {
-      "name": "Calavo Growers",
-      "ticker": "CVGW",
-      "industry": "Agriculture",
-      "cik": "1133470"
     },
     {
       "name": "Chewy",
@@ -1162,12 +1181,6 @@
       "cik": "1065088"
     },
     {
-      "name": "Global Payments",
-      "ticker": "GPN",
-      "industry": "Tech-Fintech",
-      "cik": "1123360"
-    },
-    {
       "name": "WorkDay",
       "ticker": "WDAY",
       "industry": "Tech-Enterprise",
@@ -1202,6 +1215,12 @@
       "ticker": "FTNT",
       "industry": "Tech-Enterprise",
       "cik": "1262039"
+    },
+    {
+      "name": "Gen Digital (Norton Lifelock)",
+      "ticker": "GEN",
+      "industry": "Tech-Enterprise",
+      "cik": "849399"
     },
     {
       "name": "Atlassian",
@@ -1294,8 +1313,8 @@
       "cik": "1283699"
     },
     {
-      "name": "United States Cellular Corporation",
-      "ticker": "USM",
+      "name": "Array Digital Infrastructure (Previously US Cellular)",
+      "ticker": "AD",
       "industry": "Telecom - Major",
       "cik": "821130"
     },
@@ -1498,10 +1517,10 @@
       "cik": "1402057"
     },
     {
-      "name": "Confluent",
-      "ticker": "CFLT",
+      "name": "NCR Voyix",
+      "ticker": "VYX",
       "industry": "Tech-Enterprise",
-      "cik": "1699838"
+      "cik": "70866"
     },
     {
       "name": "Samsara",
@@ -1672,34 +1691,16 @@
       "cik": "1111928"
     },
     {
-      "name": "Electronic Arts",
-      "ticker": "EA",
-      "industry": "Tech-Gaming",
-      "cik": "712515"
-    },
-    {
       "name": "Take Two Interactive",
       "ticker": "TTWO",
       "industry": "Tech-Gaming",
       "cik": "946581"
     },
     {
-      "name": "Agilent Tech",
-      "ticker": "A",
-      "industry": "Tech-Scientific Instruments",
-      "cik": "1090872"
-    },
-    {
       "name": "Bruker",
       "ticker": "BRKR",
       "industry": "Tech-Scientific Instruments",
       "cik": "1109354"
-    },
-    {
-      "name": "Ametek",
-      "ticker": "AME",
-      "industry": "Tech-Misc",
-      "cik": "1037868"
     },
     {
       "name": "Arrow Electronics",
@@ -1750,7 +1751,7 @@
       "cik": "1478242"
     },
     {
-      "name": "IQVIA",
+      "name": "Sanmina",
       "ticker": "SANM",
       "industry": "Tech-Misc",
       "cik": "897723"
@@ -1811,7 +1812,7 @@
     },
     {
       "name": "BMW",
-      "ticker": "BMWYY",
+      "ticker": "BMWKY",
       "industry": "Auto-Mfg",
       "cik": null
     },
@@ -1912,8 +1913,8 @@
       "cik": "1411207"
     },
     {
-      "name": "American Axle",
-      "ticker": "AXL",
+      "name": "Dauch (Previously American Axle)",
+      "ticker": "DCH",
       "industry": "Auto-Parts-Mfg",
       "cik": "1062231"
     },
@@ -2122,6 +2123,12 @@
       "cik": "882835"
     },
     {
+      "name": "Ametek",
+      "ticker": "AME",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "1037868"
+    },
+    {
       "name": "Eaton",
       "ticker": "ETN",
       "industry": "Industrial-Gen-Mfg",
@@ -2194,6 +2201,12 @@
       "cik": "1699150"
     },
     {
+      "name": "Smurfit Westrock",
+      "ticker": "SW",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "2005951"
+    },
+    {
       "name": "Vontier",
       "ticker": "VNT",
       "industry": "Industrial-Gen-Mfg",
@@ -2242,6 +2255,12 @@
       "cik": "1524472"
     },
     {
+      "name": "Ball",
+      "ticker": "BALL",
+      "industry": "Industrial-Gen-Mfg",
+      "cik": "9389"
+    },
+    {
       "name": "Avery Dennison",
       "ticker": "AVY",
       "industry": "Industrial-Gen-Mfg",
@@ -2264,12 +2283,6 @@
       "ticker": "SLVM",
       "industry": "Industrial-Gen-Mfg",
       "cik": "1856485"
-    },
-    {
-      "name": "Sealed Air",
-      "ticker": "SEE",
-      "industry": "Industrial-Gen-Mfg",
-      "cik": "1012100"
     },
     {
       "name": "Rogers Corp",
@@ -2326,12 +2339,6 @@
       "cik": "851968"
     },
     {
-      "name": "Leggett",
-      "ticker": "LEG",
-      "industry": "Realestate-Homefurnishings",
-      "cik": "58492"
-    },
-    {
       "name": "Ethan Allen",
       "ticker": "ETD",
       "industry": "Realestate-Homefurnishings",
@@ -2344,14 +2351,8 @@
       "cik": "922864"
     },
     {
-      "name": "Avalon Bay",
-      "ticker": "AVB",
-      "industry": "Realestate-REIT",
-      "cik": "915912"
-    },
-    {
-      "name": "Equity Residential",
-      "ticker": "EQR",
+      "name": "Vivmark Residential (AvalonBay and Equity Residential)",
+      "ticker": "VMRK",
       "industry": "Realestate-REIT",
       "cik": "906107"
     },
@@ -2416,6 +2417,12 @@
       "cik": "62996"
     },
     {
+      "name": "Fortune Brands",
+      "ticker": "FBIN",
+      "industry": "Realestate-Home-Products",
+      "cik": "1519751"
+    },
+    {
       "name": "Fastenel",
       "ticker": "FAST",
       "industry": "Realestate-Home-Products",
@@ -2470,10 +2477,16 @@
       "cik": "94344"
     },
     {
-      "name": "Madison Square Garden",
-      "ticker": "MSGS",
+      "name": "MSG Knicks (Previously Madison Square Garden Sports)",
+      "ticker": "MSGK",
       "industry": "Misc-Sports-Arena",
-      "cik": "1795250"
+      "cik": "1636519"
+    },
+    {
+      "name": "MSG Rangers",
+      "ticker": "MSGR",
+      "industry": "Misc-Sports-Arena",
+      "cik": "2132873"
     },
     {
       "name": "TexasPacLand",
@@ -2510,12 +2523,6 @@
       "ticker": "OVV",
       "industry": "Energy-Exploration",
       "cik": "1792580"
-    },
-    {
-      "name": "Coterra Energy",
-      "ticker": "CTRA",
-      "industry": "Energy-Exploration",
-      "cik": "858470"
     },
     {
       "name": "Devon",
@@ -2692,6 +2699,12 @@
       "cik": "64803"
     },
     {
+      "name": "Cencora (Previously AmerisourceBergen)",
+      "ticker": "COR",
+      "industry": "Healthcare-Pharma-Dist",
+      "cik": "1140859"
+    },
+    {
       "name": "Bristol Myers",
       "ticker": "BMY",
       "industry": "Healthcare-Pharma-Mfg",
@@ -2782,12 +2795,6 @@
       "cik": "1099800"
     },
     {
-      "name": "Hologic",
-      "ticker": "HOLX",
-      "industry": "Healthcare-Mfg",
-      "cik": "859737"
-    },
-    {
       "name": "Idexx Lab",
       "ticker": "IDXX",
       "industry": "Healthcare-Mfg",
@@ -2806,16 +2813,16 @@
       "cik": "200406"
     },
     {
-      "name": "Kenvue",
-      "ticker": "KVUE",
-      "industry": "Healthcare-Mfg",
-      "cik": "1944048"
-    },
-    {
       "name": "Medtronic",
       "ticker": "MDT",
       "industry": "Healthcare-Mfg",
       "cik": "1613103"
+    },
+    {
+      "name": "Revvity (Previously Perkin Elmer)",
+      "ticker": "RVTY",
+      "industry": "Healthcare-Mfg",
+      "cik": "31791"
     },
     {
       "name": "Resmed",
@@ -2878,6 +2885,12 @@
       "cik": "860730"
     },
     {
+      "name": "Healthpeak Properties",
+      "ticker": "DOC",
+      "industry": "Healthcare-Services",
+      "cik": "765880"
+    },
+    {
       "name": "Ventas",
       "ticker": "VTR",
       "industry": "Healthcare-Services",
@@ -2938,12 +2951,6 @@
       "cik": "36104"
     },
     {
-      "name": "Comerica",
-      "ticker": "CMA",
-      "industry": "Financial-Banks",
-      "cik": "28412"
-    },
-    {
       "name": "Truist Financial",
       "ticker": "TFC",
       "industry": "Financial-Banks",
@@ -2966,12 +2973,6 @@
       "ticker": "HBAN",
       "industry": "Financial-Banks",
       "cik": "49196"
-    },
-    {
-      "name": "Webster Bank",
-      "ticker": "WBS",
-      "industry": "Financial-Banks",
-      "cik": "801337"
     },
     {
       "name": "Key Bank",
@@ -3082,16 +3083,10 @@
       "cik": "59558"
     },
     {
-      "name": "Chubb current Parent ACE",
+      "name": "Chubb",
       "ticker": "CB",
       "industry": "Financial-Insurance",
       "cik": "896159"
-    },
-    {
-      "name": "Chubb original",
-      "ticker": "CB",
-      "industry": "Financial-Insurance",
-      "cik": "20171"
     },
     {
       "name": "Cincinnati Financial",
@@ -3104,6 +3099,12 @@
       "ticker": "L",
       "industry": "Financial-Insurance",
       "cik": "60086"
+    },
+    {
+      "name": "Everest Group",
+      "ticker": "EG",
+      "industry": "Financial-Insurance",
+      "cik": "1095073"
     },
     {
       "name": "Metlife",
@@ -3154,8 +3155,8 @@
       "cik": "354190"
     },
     {
-      "name": "Marsh & McMellan",
-      "ticker": "MMC",
+      "name": "Marsh & McLennan",
+      "ticker": "MRSH",
       "industry": "Financial-Insurance Brokers",
       "cik": "62709"
     },
@@ -3244,6 +3245,18 @@
       "cik": "1633917"
     },
     {
+      "name": "Block (Square)",
+      "ticker": "XYZ",
+      "industry": "Financial-Payments",
+      "cik": "1512673"
+    },
+    {
+      "name": "Fiserv",
+      "ticker": "FISV",
+      "industry": "Financial-Tech",
+      "cik": "798354"
+    },
+    {
       "name": "Factset",
       "ticker": "FDS",
       "industry": "Financial-Data",
@@ -3274,6 +3287,12 @@
       "cik": "723531"
     },
     {
+      "name": "Global Payments",
+      "ticker": "GPN",
+      "industry": "Financial-Payments",
+      "cik": "1123360"
+    },
+    {
       "name": "Evercore Inc",
       "ticker": "EVR",
       "industry": "Financial-Inv Banking",
@@ -3293,7 +3312,7 @@
     },
     {
       "name": "Bank of NY Mellon",
-      "ticker": "BK",
+      "ticker": "BNY",
       "industry": "Financial-Services",
       "cik": "1390777"
     },
@@ -3332,12 +3351,6 @@
       "ticker": "LPLA",
       "industry": "Financial-Services",
       "cik": "1397911"
-    },
-    {
-      "name": "Janus Henderson",
-      "ticker": "JHG",
-      "industry": "Financial-Services",
-      "cik": "1274173"
     },
     {
       "name": "Allianz",
@@ -3382,8 +3395,8 @@
       "cik": "96223"
     },
     {
-      "name": "Interactive Group",
-      "ticker": "IAC",
+      "name": "Interactive Brokers",
+      "ticker": "IBKR",
       "industry": "Financial-Services",
       "cik": "1381197"
     },
@@ -3419,7 +3432,7 @@
     },
     {
       "name": "London Stock Exchange",
-      "ticker": "LNSTY",
+      "ticker": "LSEGY",
       "industry": "Financial-Exchanges",
       "cik": null
     },
@@ -3527,7 +3540,7 @@
     },
     {
       "name": "Associated Capital",
-      "ticker": "AC",
+      "ticker": "ACGP",
       "industry": "Financial-Services",
       "cik": "1642122"
     },
@@ -3536,12 +3549,6 @@
       "ticker": "FIS",
       "industry": "Financial-Services",
       "cik": "1136893"
-    },
-    {
-      "name": "AES Corp",
-      "ticker": "AES",
-      "industry": "Utilities",
-      "cik": "874761"
     },
     {
       "name": "NRG Energy",
