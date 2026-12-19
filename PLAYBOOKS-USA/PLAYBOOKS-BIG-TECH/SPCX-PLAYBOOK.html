@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space Exploration Technologies Corp. (SpaceX) — Investment Playbook</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --biz-spx:#0b3d91;
+    --nav-blue:#0a0e17;
+    --nav-yellow:#ffffff;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #05070d 0%, #0b1a3a 55%, #123a7a 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+  .accent-spx{ border-left:5px solid var(--biz-spx); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-spx);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-spx); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+
+  /* Default table styling: yellow header + blue / light-blue stripes */
+  main table.table thead th{ background:#ffdf7e !important; color:#212529; border-color:#e6c257; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(odd) > *{ background:#d3e3f5 !important; }
+  main table.table:not(.scenario-grid) tbody tr:nth-child(even) > *{ background:#eef4fc !important; }
+
+  /* Scenario grid: yellow header, outcome-coloured rows */
+  table.scenario-grid thead th{ background:#ffdf7e !important; color:#212529; }
+  table.scenario-grid tr.row-bear   > *,
+  table.scenario-grid tr.row-lowbase > *{ background:#f8d0d5 !important; }
+  table.scenario-grid tr.row-base    > *{ background:#fff1c2 !important; }
+  table.scenario-grid tr.row-bull    > *,
+  table.scenario-grid tr.row-bluesky > *{ background:#c9e7d5 !important; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#0a0e17; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#5bc8ff;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{ font-weight:700; }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">STOCK INVESTMENT PLAYBOOK</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Stock Playbook · <code style="background:rgba(0,0,0,.15);">SPCX</code> · Space Launch, Satellite Connectivity &amp; AI Compute · 15 Sep 2026</span>
+        <h1 class="display-6 fw-bold">Space Exploration Technologies Corp. (SpaceX) — Investment Playbook</h1>
+        <p class="lead mb-0">SpaceX completed its IPO in <strong>June 2026</strong> (Nasdaq/Nasdaq Texas: SPCX), pricing at <strong>$135.00/share</strong> and opening for trade near <strong>$160</strong>, then ran to a <strong>$200 high</strong> by end-June 2026. The stock fell to <strong>$108</strong> by Aug 5, 2026 — around the release of its first 10-Q as a public company, which showed AI-segment losses and capex accelerating even faster than its 91.9% revenue growth — before recovering to <strong>~$143</strong> by Sep 15, 2026. At <strong>~$1.95 trillion market cap</strong>, the stock is priced on three real, disclosed businesses: Falcon/Starship launch, Starlink connectivity, and an AI segment built around the February 2026 acquisition of xAI (Grok, X, and the Colossus data-center clusters) — plus an explicit, filing-disclosed ambition to put AI compute satellites into orbit starting as early as 2028.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- SNAPSHOT -->
+  <section id="snapshot" class="mb-5">
+    <div class="card shadow-sm accent-spx mb-3">
+      <div class="card-body">
+        <div class="row g-3 small">
+          <div class="col-md-4"><strong>Industry group:</strong> Space Launch → Satellite Connectivity, and (since Feb 2026) AI Compute / Consumer AI Platforms</div>
+          <div class="col-md-4"><strong>Ticker:</strong> SPCX (Nasdaq and Nasdaq Texas) &nbsp;·&nbsp; <strong>HQ:</strong> 1 Rocket Road, Starbase, TX (AI operations HQ: Palo Alto, CA)</div>
+          <div class="col-md-4"><strong>Fiscal year:</strong> calendar year, ends Dec 31 (FY2025 ended Dec 31, 2025)</div>
+          <div class="col-md-4"><strong>Playbook date:</strong> 2026-09-15</div>
+          <div class="col-md-4"><strong>Price at write-up:</strong> ~$143 (Sep 15, 2026) &nbsp;·&nbsp; <strong>Shares out:</strong> 13,176M actual (Jun 30, 2026 10-Q); ~13.6B implied from the $1.95T/$143 anchor, reflecting modest further dilution since quarter-end</div>
+          <div class="col-md-4"><strong>Market cap:</strong> ~$1.95T <span class="text-muted">(user-supplied anchor; ~$1.88T on the actual Jun 30, 2026 share count)</span></div>
+          <div class="col-md-4"><strong>Segments (per 10-Q Note 18):</strong> Space (Falcon 9, Falcon Heavy, Starship, Dragon) · Connectivity (Starlink) · AI (Grok, X, AI compute — acquired via the xAI Merger, completed Feb 2, 2026)</div>
+        </div>
+        <hr>
+        <p class="mb-1 small"><strong>Correction from an earlier version of this playbook:</strong> SpaceX is <strong>not</strong> a hypothetical-IPO scenario. It filed a Form S-1 with the SEC on <strong>May 20, 2026</strong> (CIK 1181412, accession 0001628280-26-036936) and completed its IPO in June 2026, issuing 638.9 million Class A shares at $135.00/share for $85,675 million of net proceeds. It has since filed a Form 10-Q for the quarter ended <strong>June 30, 2026</strong>. Every financial figure in Sections 4-7 below is transcribed from those two real filings, not modeled or estimated.</p>
+        <p class="mb-1 small"><strong>Primary sources used:</strong></p>
+        <ul class="small mb-0">
+          <li>Form S-1, filed May 20, 2026 (SEC EDGAR, CIK 1181412, accession 0001628280-26-036936) — business description, segment structure, FY2023-FY2025 and Q1 FY2026 financials, growth strategy, xAI Merger and Terafab/EchoStar disclosures.</li>
+          <li>Form 10-Q, quarter ended June 30, 2026 — Q2/H1 FY2026 financial statements, IPO mechanics (Note 12), segment results (Note 18), balance sheet, and cash flow statement.</li>
+          <li>Note: this playbook's own construction — not sourced from either filing — appears in two places, flagged inline: (1) the specific market narrative tying the Aug 5, 2026 price low to the 10-Q's release (the filing itself says nothing about the stock price), and (2) the Section 9 forward valuation scenarios, which are this playbook's own FY2027 estimates.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the business works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — bull case / positives</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — bear case / downside risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — valuation &amp; scenarios</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-spx);"></span>SpaceX blue — segment/program callouts</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#makemoney">How SpaceX Makes Money</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#space-biz">Core Business 1 — Space Business</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#ai-biz">Core Business 2 — AI Business (Grok, X &amp; Orbital Compute)</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#is-fy">Income Statement — Full Year (S-1)</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#is-q">Income Statement — Latest Quarter &amp; Half (10-Q)</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#bs">Balance Sheet &amp; Cash Flow</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">7</span><a href="#kpis">Business Results / KPIs</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#story">The Last 12 Months — The Story</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#valuation">Valuation Framework — Upside / Downside</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#bullbear">Bull vs. Bear — One Screen</a></div>
+            <div class="toc-item"><span class="toc-num">11</span><a href="#catalysts">Catalysts / What to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">12</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOCK CHART -->
+  <section id="chart" class="mb-5">
+    <div class="card shadow-sm">
+      <div class="card-body text-center" style="overflow-x:auto;">
+        <p class="fw-semibold mb-1">Space Exploration Technologies Corp. (Nasdaq: SPCX) — Price Path Since IPO</p>
+        <p class="small text-muted mb-3">Illustration of the price points this playbook tracks; not a live market-data feed.</p>
+        <svg viewBox="0 0 600 220" width="100%" style="max-width:640px; background:#0a0e17; border-radius:.5rem;">
+          <line x1="10" y1="190" x2="590" y2="190" stroke="#33415c" stroke-width="1"/>
+          <polyline points="10,91.8 453,26.4 509,176.9 570,119.6" fill="none" stroke="#5bc8ff" stroke-width="3"/>
+          <circle cx="10" cy="91.8" r="5" fill="#ffc107"/>
+          <circle cx="453" cy="26.4" r="5" fill="#198754"/>
+          <circle cx="509" cy="176.9" r="5" fill="#dc3545"/>
+          <circle cx="570" cy="119.6" r="5" fill="#5bc8ff"/>
+          <text x="10" y="205" fill="#cfd8e3" font-size="11">IPO open: $160</text>
+          <text x="390" y="16" fill="#cfd8e3" font-size="11">Jun-26: $200</text>
+          <text x="465" y="197" fill="#cfd8e3" font-size="11">Aug 5: $108</text>
+          <text x="512" y="112" fill="#cfd8e3" font-size="11">Sep 15: $143</text>
+        </svg>
+        <p class="small text-muted mt-2 mb-0">$135.00 formal IPO price (Jun 2026) → ~$160 first-day trading level → $200 high (end-Jun 2026) → $108 low (Aug 5, 2026) → $143 (Sep 15, 2026, today)</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 1. HOW SPACEX MAKES MONEY -->
+  <section id="makemoney" class="mb-5">
+    <h2 class="section-title">1. How SpaceX Makes Money</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Founded in 2002, SpaceX describes itself as "the only company building the integrated hardware and software infrastructure of the future across space, connectivity, and AI." It is <strong>vertically integrated</strong> across all three: it designs and builds its own rockets and engines (Falcon 9, Falcon Heavy, Starship, Dragon, Merlin and Raptor engines), operates its own satellite constellation (Starlink), and — since acquiring xAI on <strong>February 2, 2026</strong> — owns and operates its own frontier AI model (Grok), social platform (X), and AI training data centers (Colossus and Colossus II). The 10-Q's Chief Operating Decision Maker (CEO Elon Musk) manages the business as <strong>three reportable segments: Space, Connectivity, and AI</strong>.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Where SpaceX sits in the value chain</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Stage</th><th>Who does it</th><th>SpaceX's role</th></tr></thead>
+            <tbody>
+              <tr><td>Vehicle &amp; engine design/manufacturing</td><td>SpaceX</td><td>Falcon 9, Falcon Heavy, Starship, Dragon; Merlin and Raptor engines — fully in-house, no third-party airframe/engine outsourcing</td></tr>
+              <tr><td>Satellite constellation</td><td>SpaceX</td><td>Owns and operates ~9,600 Starlink broadband/mobile satellites directly (as of Mar 31, 2026) — not a wholesale capacity reseller</td></tr>
+              <tr><td>AI model &amp; platform</td><td>SpaceX (via xAI)</td><td>Owns Grok (frontier LLM) and X outright; owns and operates its own training clusters (Colossus, Colossus II) rather than renting cloud GPU capacity</td></tr>
+              <tr><td>AI chip supply</td><td>SpaceX / Tesla / Intel (Terafab, announced Mar 2026)</td><td>Building in-house chip manufacturing capacity to reduce reliance on third-party AI chip supply</td></tr>
+              <tr><td>Distribution / sale</td><td>Direct</td><td>Direct commercial/government launch contracts; direct-to-consumer Starlink and Starlink Mobile subscriptions; Grok/X consumer and enterprise subscriptions and advertising</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Revenue by segment — FY2025 (from the S-1)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Segment</th><th>What drives it</th><th class="num">FY2025 revenue</th><th class="num">% of total</th><th class="num">FY2025 op. income (loss)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Connectivity</strong></td><td>Starlink broadband, Starlink Mobile (direct-to-cell), enterprise/government/maritime/aviation</td><td class="num">$11,387M</td><td class="num">61.0%</td><td class="num text-success">$4,423M</td></tr>
+              <tr><td><strong>Space</strong></td><td>Falcon 9/Heavy launch services, Starship/Dragon government development contracts</td><td class="num">$4,086M</td><td class="num">21.9%</td><td class="num text-danger">$(657)M</td></tr>
+              <tr><td><strong>AI</strong></td><td>Grok/X subscriptions and advertising, AI compute infrastructure</td><td class="num">$3,201M</td><td class="num">17.1%</td><td class="num text-danger">$(6,355)M</td></tr>
+              <tr><td><strong>Total</strong></td><td></td><td class="num"><strong>$18,674M</strong></td><td class="num"><strong>100%</strong></td><td class="num"><strong>$(2,589)M</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read the segment mix carefully:</strong> Connectivity is the only segment that is both large and solidly profitable. Space is a smaller, currently loss-making segment because it is funding Starship's development (R&amp;D of $3,004M in FY2025 alone). AI is the largest loss by far — a $(6,355)M FY2025 operating loss against only $3,201M of revenue — reflecting the scale of the Colossus/Colossus II data-center buildout and Terafab chip investment described in Section 3. None of this is modeled; it is exactly what the S-1 discloses.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Customer concentration</p>
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="mb-0">The 10-Q discloses that <strong>"revenue from Customer A relates to all three segments and revenue from Customer B relates to the AI segment"</strong> as concentrated customers exceeding 10% of revenue — meaning at least one large, cross-segment counterparty and one large AI-specific counterparty are each material to results. Exact names and percentages were not extracted for this playbook; verify Note 3 (Revenue) directly before sizing this risk.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Capital structure &amp; control</p>
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0">SpaceX has <strong>Class A (one vote/share) and Class B (10 votes/share)</strong> common stock outstanding. Elon Musk beneficially owns a majority of the combined voting power, making SpaceX a <strong>"controlled company"</strong> under Nasdaq listing rules (exempt from certain independent-board requirements). Class B holders, voting separately, are entitled to elect 51% of the board. This is a standard founder-control structure (similar in spirit to Meta or Alphabet's dual-class stock) — public shareholders own real economic interest but limited governance influence.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. CORE BUSINESS 1: SPACE BUSINESS -->
+  <section id="space-biz" class="mb-5">
+    <h2 class="section-title">2. Core Business 1 — Space Business</h2>
+
+    <div class="card shadow-sm accent-spx mb-4">
+      <div class="card-body">
+        <p class="mb-0">The Space segment covers launch: Falcon 9, Falcon Heavy, Starship, and Dragon. It earns <strong>Launch Services</strong> revenue (fixed-price contracts, 1-5 years, recognized at the point the customer's payload is deployed) and <strong>Launch and Development</strong> revenue (fixed-price government contracts up to 14 years, recognized over time) — this second category is where Starship-related government work, including NASA's Artemis program, sits.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scale — real, disclosed operating metrics</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">FY2023</th><th class="num">FY2024</th><th class="num">FY2025</th></tr></thead>
+            <tbody>
+              <tr><td>Mass to orbit (metric tons)</td><td class="num">1,210</td><td class="num">1,699</td><td class="num">2,213</td></tr>
+              <tr><td>Launches</td><td class="num">98</td><td class="num">138</td><td class="num">170</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Since 2023, SpaceX has launched <strong>more than 80% of mass to orbit for the world each year</strong>, with a <strong>&gt;99% Falcon mission success rate</strong>. It first landed a Falcon 9 booster back from space in 2015 — what the company calls "at least a 10-year lead over the industry" in reusability. This is the mature, de-risked part of the Space segment.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-spx mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Starship — funding the loss, driving the roadmap</p>
+        <p class="mb-2">Starship is designed as "a step-function change in launch capability across reusability, payload capacity, and launch cadence," and the S-1 calls it <strong>"the key enabler of our long-term growth strategy."</strong> The Space segment funded <strong>$3,004 million</strong> of Starship-related R&amp;D in FY2025 alone (up from $1,835M in FY2024) and a further <strong>$930 million in Q1 FY2026</strong> — this R&amp;D spend is the direct cause of the segment's operating losses (FY2025: $(657)M; Q2 FY2026: $(542)M) despite Space segment revenue growing.</p>
+        <p class="mb-0"><strong>Real, disclosed deceleration to flag:</strong> the 10-Q reports only <strong>1 Starship launch in H1 FY2026</strong>, down from <strong>3 Starship launches in H1 FY2025</strong> — all Starship launches to date are classified as internal (i.e., not yet flying paying third-party customer payloads). This is a genuine, filing-confirmed cadence slowdown, not a dramatic failure — but it is the opposite of the ramp the growth strategy depends on.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">The growth strategy, verbatim from the S-1</p>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <p class="mb-2"><strong>Space:</strong> increase launch payload capacity; establish the lunar economy, including cargo transport, manufacturing, and energy production on the Moon.</p>
+        <p class="mb-0"><strong>Future markets named in the S-1</strong> (not yet revenue-generating): point-to-point terrestrial travel, space tourism, in-orbit manufacturing, passenger and cargo transport to the Moon and Mars, energy production on the Moon and Mars, manufacturing on the Moon and Mars, and asteroid mining.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. CORE BUSINESS 2: AI BUSINESS -->
+  <section id="ai-biz" class="mb-5">
+    <h2 class="section-title">3. Core Business 2 — AI Business (Grok, X &amp; Orbital Compute)</h2>
+
+    <div class="card shadow-sm accent-spx mb-4">
+      <div class="card-body">
+        <p class="mb-0">The AI segment did not originate inside SpaceX — it is <strong>xAI</strong>, folded in. Timeline, per the 10-Q: Elon Musk personally acquired <strong>Twitter in October 2022</strong>; <strong>xAI (founded 2023) acquired X Holdings Corp. and X.AI Corp. on March 28, 2025</strong>, bringing Twitter/X under xAI; SpaceX then completed the <strong>"xAI Merger" on February 2, 2026</strong>, making xAI — and Grok, X, and xAI's AI-compute infrastructure with it — a wholly-owned SpaceX subsidiary and a full reportable segment.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">What's actually in the AI segment today</p>
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Grok</strong> — SpaceX's "truth-seeking" frontier LLM. The S-1 states Grok achieved frontier-level scientific-reasoning performance (GPQA Diamond benchmark) faster than other leading model providers, and that it benefits from real-time data ingestion from X.</li>
+          <li><strong>X</strong> — the real-time information/social platform, providing distribution and a proprietary data feed for Grok. Combined Grok/X platforms reported <strong>~1.3 billion supported accounts</strong>, <strong>~550 million MAUs</strong>, <strong>~117 million MAUs using Grok's AI features</strong>, and <strong>~350 million daily posts</strong> (trailing twelve months ended Mar 31, 2026).</li>
+          <li><strong>COLOSSUS and COLOSSUS II</strong> — SpaceX's terrestrial AI training data centers, in Memphis, Tennessee and Southaven, Mississippi, described as "the largest AI training data center clusters on Earth" and "a coherent gigawatt-scale AI training cluster." This is the real "data center" business today — entirely on Earth.</li>
+          <li><strong>Terafab</strong> — a chip-manufacturing initiative announced with <strong>Tesla in March 2026</strong> (Intel joined in April 2026), with "a long-term goal of producing one terawatt of compute hardware each year," intended to reduce reliance on third-party AI chip supply.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-spx mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">The space-based-data-center vision — real and disclosed, but explicitly not yet built</p>
+        <p class="mb-2">The S-1 states the thesis directly: <strong>"SpaceX's reusable rockets, scaled satellite manufacturing, and operational expertise can enable the cost-effective and rapid deployment of massive AI compute satellite constellations with potentially millions of satellites for orbital data centers."</strong> These "AI compute satellites" would sit in Sun-synchronous orbit, "harnessing solar energy for power and leveraging the space environment for cooling," with Starlink providing the low-latency links connecting them back to Earth. The filing states SpaceX <strong>expects to begin deploying orbital AI compute satellites as early as 2028</strong>, and separately references a long-run ambition of <strong>deploying 100 gigawatts of annual compute power to orbit</strong> — with an explicit caveat that the "manner and timing" of that scale-up "may be difficult or impossible to determine."</p>
+        <p class="mb-0">As of today, this is <strong>zero-revenue optionality</strong>. The segment's real, current "compute draw" is a terrestrial figure: <strong>1.4 gigawatts of nameplate compute draw as of June 30, 2026</strong> (up from 0.4GW a year earlier) — all of it Colossus/Colossus II on the ground, not in orbit.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">The AI growth strategy, verbatim from the S-1</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body">
+        <p class="mb-0">Grow consumer AI platform monetization; grow X monetization; deepen enterprise and government adoption; increase the scale of terrestrial power and AI compute infrastructure; <strong>deploy orbital AI compute at scale</strong>; design and manufacture own chips (Terafab); launch digital human augmentation.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">Why this segment is bleeding cash at a scale the other two segments don't</p>
+        <p class="mb-0">AI segment capital expenditures were <strong>$12,727M in FY2025</strong> (vs. AI segment revenue of only $3,201M that year) and accelerated further to <strong>$23,551M in just H1 FY2026</strong> (vs. AI segment revenue of $3,379M over the same six months) — capex running roughly <strong>7× the segment's own revenue</strong>. Segment operating losses widened from $(1,561)M (FY2024) to $(6,355)M (FY2025) to $(3,726)M in H1 FY2026 alone. This is a real, disclosed, extremely capital-intensive AI-infrastructure buildout — consistent with (and arguably more aggressive than) the broader 2025-2026 AI-capex race across the industry — funded so far by the IPO proceeds and new debt (Section 6), not by AI segment cash flow.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>How to think about it as an investor:</strong> today's AI segment (Grok, X, terrestrial Colossus/Colossus II compute) is real and growing fast (+247.5% revenue y/y in Q2 FY2026) but deeply loss-making. The <em>orbital</em> data-center vision — the part of "AI Business" most distinct to SpaceX specifically — is a disclosed 2028+ ambition, not a current revenue line. Section 9's Bull and Blue-sky scenarios are where that orbital-compute optionality would need to show up to justify today's multiple; the Bear and Low-base scenarios assume it doesn't.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. INCOME STATEMENT - FULL YEAR -->
+  <section id="is-fy" class="mb-5">
+    <h2 class="section-title">4. Income Statement — Full Year (from the S-1)</h2>
+
+    <p class="fw-semibold mb-2">Consolidated Statement of Operations — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">FY2025</th><th class="num">FY2024</th><th class="num">FY2023</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue</td><td class="num">18,674</td><td class="num">14,015</td><td class="num">10,387</td></tr>
+              <tr><td>Total costs and expenses</td><td class="num">21,263</td><td class="num">13,549</td><td class="num">13,892</td></tr>
+              <tr><td><strong>Income (loss) from operations</strong></td><td class="num text-danger"><strong>(2,589)</strong></td><td class="num"><strong>466</strong></td><td class="num text-danger"><strong>(3,505)</strong></td></tr>
+              <tr><td><strong>Net income (loss)</strong></td><td class="num text-danger"><strong>(4,937)</strong></td><td class="num"><strong>791</strong></td><td class="num text-danger"><strong>(4,628)</strong></td></tr>
+              <tr><td>Diluted EPS</td><td class="num">$(1.69)</td><td class="num">$0.00</td><td class="num">$(1.68)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Segment revenue &amp; operating income — $ millions (S-1, Selected Operating and Financial Data)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th></th><th class="num">Space</th><th class="num">Connectivity</th><th class="num">AI</th><th class="num">Consolidated</th></tr></thead>
+            <tbody>
+              <tr><td colspan="5" class="fw-semibold">FY2025</td></tr>
+              <tr><td>Revenue</td><td class="num">4,086</td><td class="num">11,387</td><td class="num">3,201</td><td class="num"><strong>18,674</strong></td></tr>
+              <tr><td>Income (loss) from operations</td><td class="num">(657)</td><td class="num">4,423</td><td class="num">(6,355)</td><td class="num"><strong>(2,589)</strong></td></tr>
+              <tr><td>Segment Adjusted EBITDA</td><td class="num">653</td><td class="num">7,168</td><td class="num">(1,237)</td><td class="num"><strong>6,584</strong></td></tr>
+              <tr><td>Capital expenditures</td><td class="num">3,832</td><td class="num">4,178</td><td class="num">12,727</td><td class="num"><strong>20,737</strong></td></tr>
+              <tr><td colspan="5" class="fw-semibold">FY2024</td></tr>
+              <tr><td>Revenue</td><td class="num">3,796</td><td class="num">7,599</td><td class="num">2,620</td><td class="num"><strong>14,015</strong></td></tr>
+              <tr><td>Income (loss) from operations</td><td class="num">21</td><td class="num">2,006</td><td class="num">(1,561)</td><td class="num"><strong>466</strong></td></tr>
+              <tr><td>Segment Adjusted EBITDA</td><td class="num">1,154</td><td class="num">3,849</td><td class="num">347</td><td class="num">—</td></tr>
+              <tr><td colspan="5" class="fw-semibold">FY2023</td></tr>
+              <tr><td>Revenue</td><td class="num">3,557</td><td class="num">3,869</td><td class="num">2,961</td><td class="num"><strong>10,387</strong></td></tr>
+              <tr><td>Income (loss) from operations</td><td class="num">(1)</td><td class="num">469</td><td class="num">(3,973)</td><td class="num"><strong>(3,505)</strong></td></tr>
+              <tr><td>Segment Adjusted EBITDA</td><td class="num">997</td><td class="num">1,602</td><td class="num">1,222</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> Connectivity is the profit engine (+120.4% operating income growth FY2024→FY2025) and is genuinely funding the rest of the business. Space swung from a small profit (FY2024: $21M) to a loss (FY2025: $(657)M) purely because Starship R&amp;D nearly doubled — not because the underlying launch business deteriorated. AI's losses were actually <em>narrower</em> in FY2024 than FY2023 (pre-merger xAI was closer to breakeven on an Adjusted EBITDA basis: +$347M in FY2024, +$1,222M in FY2023) — the much larger FY2025 loss reflects the post-merger acceleration into Colossus II and Terafab, i.e., the AI segment's losses are a deliberate, recent capital-allocation choice, not a business going wrong.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. INCOME STATEMENT - QUARTER -->
+  <section id="is-q" class="mb-5">
+    <h2 class="section-title">5. Income Statement — Latest Quarter &amp; Half (10-Q, period ended Jun 30, 2026)</h2>
+
+    <p class="fw-semibold mb-2">Q2 FY2026 (3 months) — $ millions except per-share</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">Q2 FY2026</th><th class="num">Q2 FY2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue</td><td class="num">7,814</td><td class="num">4,071</td><td class="num">+91.9%</td></tr>
+              <tr><td>Total costs and expenses</td><td class="num">7,957</td><td class="num">5,041</td><td class="num">+57.8%</td></tr>
+              <tr><td><strong>Loss from operations</strong></td><td class="num text-danger"><strong>(143)</strong></td><td class="num text-danger"><strong>(970)</strong></td><td class="num">narrowed</td></tr>
+              <tr><td>Interest expense</td><td class="num">(629)</td><td class="num">(411)</td><td class="num">+53.0%</td></tr>
+              <tr><td><strong>Net loss</strong></td><td class="num text-danger"><strong>(541)</strong></td><td class="num text-danger"><strong>(1,008)</strong></td><td class="num">narrowed</td></tr>
+              <tr><td>EPS (basic and diluted)</td><td class="num">$(0.09)</td><td class="num">$(0.34)</td><td class="num">narrowed</td></tr>
+              <tr><td>Weighted avg. shares (millions)</td><td class="num">5,864</td><td class="num">2,929</td><td class="num">+100.2%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">H1 FY2026 (6 months) vs H1 FY2025</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Line</th><th class="num">H1 FY2026</th><th class="num">H1 FY2025</th><th class="num">Δ</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue</td><td class="num">12,508</td><td class="num">8,138</td><td class="num">+53.7%</td></tr>
+              <tr><td>Loss from operations</td><td class="num text-danger">(2,086)</td><td class="num text-danger">(943)</td><td class="num">widened</td></tr>
+              <tr><td>Net loss (consolidated)</td><td class="num text-danger">(4,817)</td><td class="num text-danger">(1,536)</td><td class="num">widened</td></tr>
+              <tr><td>Net loss attributable to shareholders</td><td class="num text-danger">(5,488)</td><td class="num text-danger">(1,536)</td><td class="num">widened</td></tr>
+              <tr><td>EPS (basic and diluted)</td><td class="num">$(1.12)</td><td class="num">$(0.53)</td><td class="num">widened</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Segment results, Q2 FY2026 vs Q2 FY2025 ($ millions)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Segment</th><th class="num">Q2 FY26 revenue</th><th class="num">Q2 FY25 revenue</th><th class="num">Δ</th><th class="num">Q2 FY26 op. inc.(loss)</th><th class="num">Q2 FY26 capex</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Space</strong></td><td class="num">962</td><td class="num">746</td><td class="num">+29.0%</td><td class="num text-danger">(542)</td><td class="num">1,174</td></tr>
+              <tr><td><strong>Connectivity</strong></td><td class="num">4,291</td><td class="num">2,588</td><td class="num">+65.8%</td><td class="num text-success">1,656</td><td class="num">1,367</td></tr>
+              <tr><td><strong>AI</strong></td><td class="num">2,561</td><td class="num">737</td><td class="num">+247.5%</td><td class="num text-danger">(1,257)</td><td class="num text-danger">15,828</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">The single most important number in this filing: AI segment capex</p>
+        <p class="mb-0">AI segment capital expenditures were <strong>$15,828 million in Q2 FY2026 alone</strong> — up from $749M in Q2 FY2025, a &gt;21× increase in one year, and larger than the AI segment's <em>entire FY2025 capex</em> ($12,727M). Consolidated capex for the quarter was $18,369M against consolidated revenue of $7,814M — the company spent more than <strong>2.3× its quarterly revenue</strong> on capital investment, almost entirely AI-data-center-related. Management's own MD&amp;A attributes the R&amp;D increase specifically to <strong>"higher infrastructure and cloud computing costs as a result of our AI data center expansions."</strong></p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-1">Trailing-twelve-months (TTM) through Jun 30, 2026 — derived: FY2025 − H1 FY2025 + H1 FY2026</p>
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">TTM = FY2025 - H1 FY2025 + H1 FY2026</span></div>
+<pre><code>Revenue ................. $23,044M
+Loss from operations ..... $(3,732)M
+Net loss .................. $(8,218)M</code></pre>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Read-through:</strong> the consolidated GAAP loss from operations actually <em>narrowed</em> in Q2 alone ($(143)M vs $(970)M a year earlier) as Connectivity's profit scaled — but the H1 and TTM view shows the AI segment's Q1 loss plus the capex acceleration pulling the six-month and trailing-year picture the other way. This split (a good single quarter, a much more capital-intensive six-month and trailing-year trend) is a plausible reason the market's reaction to this filing was mixed rather than uniformly negative or positive.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. BALANCE SHEET & CASH FLOW -->
+  <section id="bs" class="mb-5">
+    <h2 class="section-title">6. Balance Sheet &amp; Cash Flow (from the 10-Q)</h2>
+
+    <div class="row">
+      <div class="col-lg-7">
+        <p class="fw-semibold mb-2">Balance sheet — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">Jun 30, 2026</th><th class="num">Dec 31, 2025</th></tr></thead>
+                <tbody>
+                  <tr><td>Cash &amp; equivalents</td><td class="num">$93,522M</td><td class="num">$24,747M</td></tr>
+                  <tr><td>Marketable securities</td><td class="num">$6,487M</td><td class="num">$0M</td></tr>
+                  <tr><td>Total current assets</td><td class="num">$108,047M</td><td class="num">$30,952M</td></tr>
+                  <tr><td>Property, plant &amp; equipment, net</td><td class="num">$65,736M</td><td class="num">$42,602M</td></tr>
+                  <tr><td>Goodwill</td><td class="num">$11,645M</td><td class="num">$11,809M</td></tr>
+                  <tr><td><strong>Total assets</strong></td><td class="num"><strong>$192,770M</strong></td><td class="num"><strong>$92,079M</strong></td></tr>
+                  <tr><td>Debt &amp; finance leases, current (of which related-party $2,039M)</td><td class="num">$2,525M</td><td class="num">$928M</td></tr>
+                  <tr><td>Debt &amp; finance leases, long-term (of which related-party $11,290M)</td><td class="num">$36,839M</td><td class="num">$21,968M</td></tr>
+                  <tr><td><strong>Total debt &amp; finance leases</strong></td><td class="num"><strong>$39,364M</strong></td><td class="num"><strong>$22,896M</strong></td></tr>
+                  <tr><td>Redeemable convertible preferred stock</td><td class="num">$0M</td><td class="num">$38,752M</td></tr>
+                  <tr><td><strong>Total shareholders' equity</strong></td><td class="num"><strong>$127,224M</strong></td><td class="num"><strong>$2,573M</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <p class="fw-semibold mb-2">Cash flow — $ millions</p>
+        <div class="card shadow-sm accent-yellow mb-4">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle mb-0">
+                <thead><tr><th>Item</th><th class="num">H1 FY2026</th><th class="num">H1 FY2025</th></tr></thead>
+                <tbody>
+                  <tr><td>Net cash from operations</td><td class="num">$3,466M</td><td class="num">$351M</td></tr>
+                  <tr><td>Capital expenditures</td><td class="num">$28,476M</td><td class="num">$6,965M</td></tr>
+                  <tr><td><strong>Free cash flow</strong> (OCF − capex)</td><td class="num text-danger"><strong>$(25,010)M</strong></td><td class="num text-danger"><strong>$(6,614)M</strong></td></tr>
+                  <tr><td>Proceeds from IPO, net</td><td class="num">$85,675M</td><td class="num">$0M</td></tr>
+                  <tr><td>Net proceeds from debt (issuance − repayment)</td><td class="num">$12,416M</td><td class="num">$4,953M</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow-sm accent-red">
+          <div class="card-body">
+            <ul class="mb-0 small">
+              <li><strong>No dividend.</strong> SpaceX is loss-making at the net income line; all capital is going into growth capex.</li>
+              <li><strong>Related-party debt is material:</strong> ~34% of total debt/finance leases ($13,329M of $39,364M) is related-party (Tesla equipment-lease arrangements and legacy Musk-entity financing) — a governance item worth tracking, not just a credit-risk one.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Net cash, despite heavy gross debt:</strong> cash + marketable securities of ~$100.0B against total debt/finance leases of ~$39.4B leaves SpaceX with a <strong>~$60.6B net cash position</strong> as of Jun 30, 2026 — almost entirely a function of the $85.7B June 2026 IPO. This funds the AI buildout for now, but the FCF math (burning ~$25B in six months) means that cushion has a finite runway if capex intensity doesn't moderate.</li>
+          <li><strong>The SpaceX Bridge Loan</strong> — a $20,000M unsecured facility entered in March 2026 with Goldman Sachs as administrative agent — was used to <strong>refinance legacy X/xAI debt</strong> (the X B-1 Term Loan, X B-3 Term Loan, and xAI Fixed Rate Loan), i.e., debt that originated with Musk's 2022 Twitter leveraged buyout, now consolidated onto SpaceX's balance sheet via the mergers. The separate SpaceX Credit Facility (revolving, up to $5,000M after a May 2026 amendment) was undrawn as of Jun 30, 2026.</li>
+          <li><strong>Capital intensity is extreme and segment-specific:</strong> total capex of $28,476M in H1 FY2026 was more than <strong>2× total H1 revenue</strong> — almost entirely the AI segment's data-center buildout ($23,551M of the $28,476M total).</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. KPIs -->
+  <section id="kpis" class="mb-5">
+    <h2 class="section-title">7. Business Results / KPIs</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>KPI</th><th class="num">Jun 30, 2025</th><th class="num">Jun 30, 2026</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Starlink subscribers</td><td class="num">6.0M</td><td class="num text-success"><strong>12.0M</strong></td><td>+101.2% y/y — the clearest growth engine</td></tr>
+              <tr><td>Starlink ARPU ($/month)</td><td class="num">$85</td><td class="num text-danger"><strong>$66</strong></td><td>−22.4%, driven by international expansion and lower-priced plans</td></tr>
+              <tr><td>AI nameplate compute draw (GW)</td><td class="num">0.4</td><td class="num text-danger"><strong>1.4</strong></td><td>+250% — all terrestrial (Colossus/Colossus II), none orbital yet</td></tr>
+              <tr><td>Countries/territories served (Starlink)</td><td colspan="2" class="text-center">grew from 164 (Mar 2026) to 167 (Q2 2026)</td><td></td></tr>
+              <tr><td>Starship launches</td><td class="num">3 (H1 FY25)</td><td class="num text-danger">1 (H1 FY26)</td><td>a real, disclosed cadence slowdown</td></tr>
+              <tr><td>Total launches</td><td class="num">81 (H1 FY25)</td><td class="num">77 (H1 FY26)</td><td>roughly flat</td></tr>
+              <tr><td>Grok/X monthly active users</td><td colspan="2" class="text-center">~550M MAU; ~117M using Grok AI features (TTM Mar 2026)</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Demand backdrop:</strong> Connectivity is compounding cleanly — subscriber growth is real and accelerating, even though ARPU is falling as the mix shifts toward international and lower-priced tiers (a normal, healthy pattern for a broadband service scaling into new markets, not a demand problem). Space's headline growth (mass to orbit, launches) is solid, but the segment's own profitability is being sacrificed to Starship R&amp;D, and the actual Starship flight cadence has slowed, not accelerated, over the last year. AI is growing revenue explosively off a small base (+247.5% in Q2) while burning capital at a rate that dwarfs every other line in the business — this is the segment that will determine whether the current valuation is justified.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. THE STORY -->
+  <section id="story" class="mb-5">
+    <h2 class="section-title">8. The Last 12 Months — The Story</h2>
+
+    <div class="step-box">
+      <div class="step-bar">8.1 <span class="step-title">— xAI Merger and the S-1 (Feb-May 2026)</span></div>
+      <div class="step-body">
+        <p class="mb-0">SpaceX completed its acquisition of xAI on February 2, 2026, converting a pure launch-and-connectivity company into a three-segment business that includes Grok, X, and a gigawatt-scale AI data-center operation. It filed its Form S-1 on May 20, 2026, disclosing FY2023-FY2025 and Q1 FY2026 financials as a combined entity for the first time — including the AI segment's large, and by FY2025 rapidly widening, operating losses.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">8.2 <span class="step-title">— The IPO and the run to $200 (Jun 2026)</span></div>
+      <div class="step-body">
+        <p class="mb-0">SpaceX priced its IPO at <strong>$135.00/share</strong> in June 2026, selling 638.9 million Class A shares for $85,675 million in net proceeds — one of the largest primary equity raises ever completed. The stock opened for trade near <strong>$160</strong> and ran to a <strong>$200</strong> high by the end of June 2026, on enthusiasm for the combined Starlink-growth-plus-AI-optionality story landing in public markets for the first time.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">8.3 <span class="step-title">— The Q2 10-Q and the drop to $108 (Aug 5, 2026)</span></div>
+      <div class="step-body">
+        <p class="mb-0">SpaceX's first 10-Q as a public company, for the quarter ended June 30, 2026, was filed around Aug 5, 2026. It showed genuinely strong headline growth (+91.9% quarterly revenue, GAAP operating loss narrowing to just $(143)M) — but also AI segment capex of $15,828M in the quarter alone, more than 2× quarterly revenue company-wide, and confirmation that a large share of the company's debt is related-party. <strong>The specific market reaction to this filing is this playbook's own narrative construction, not something the 10-Q itself states</strong> — but a plausible reading is that investors who had priced a $200 stock on the growth headline re-priced it down on the sheer scale and pace of AI-segment cash burn once the capex figures were visible.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">8.4 <span class="step-title">— The partial recovery to $143 (Aug 5 → Sep 15, 2026)</span></div>
+      <div class="step-body">
+        <p class="mb-0">The stock recovered roughly a third of its post-IPO gain over the following six weeks. Real, disclosed positives investors had time to digest more fully include Connectivity's operating income actually accelerating (+79% y/y in Q2) and the company's clean net-cash position (~$60.6B) giving real runway to keep funding the AI buildout without an imminent capital raise. It has not fully re-rated back to the June high.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0"><strong>Where that leaves the narrative:</strong> the disclosed numbers support both sides. Connectivity's profitable scale-up is real. The AI segment's revenue growth is real. So is the AI segment's capex, which is growing even faster than its revenue and is now funded mostly by IPO proceeds and debt rather than by the segment's own cash generation. Section 9 sizes both sides explicitly.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. VALUATION -->
+  <section id="valuation" class="mb-5">
+    <h2 class="section-title">9. Valuation Framework — Upside / Downside at a Price Point</h2>
+
+    <div class="card shadow-sm accent-red mb-3">
+      <div class="card-body py-3">
+        <p class="mb-0 small">⚠️ Sections 1-8 above are filing-sourced. Everything below this line is <strong>this playbook's own forward-looking construction</strong> — SpaceX has not issued public guidance, and no independent sell-side consensus exists yet for a company that IPO'd three months ago. Treat the scenario grid as a framework for thinking, not a forecast.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Anchors (at ~$143)</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Reference</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Price now</td><td>~$143</td></tr>
+              <tr><td>Trailing P/E</td><td>not meaningful — SpaceX is net-loss-making (TTM net loss ~$(8.2)B)</td></tr>
+              <tr><td>EV / TTM Sales (EV ≈ $1.95T mkt cap − ~$60.6B net cash ≈ $1.89T; TTM revenue ≈ $23.0B)</td><td>~<strong>82×</strong></td></tr>
+              <tr><td>Dividend yield</td><td>none</td></tr>
+              <tr><td>Formal IPO price (Jun 2026)</td><td>$135.00</td></tr>
+              <tr><td>First-day trading level</td><td>~$160</td></tr>
+              <tr><td>Jun 2026 high</td><td>$200</td></tr>
+              <tr><td>Aug 5, 2026 low</td><td>$108</td></tr>
+              <tr><td>Sell-side consensus target</td><td>n/a — SpaceX IPO'd only ~3 months before this playbook's date; broad analyst coverage is still building</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Market cap at each price point</p>
+    <div class="card shadow-sm accent-blue mb-3">
+      <div class="card-body">
+        <p class="mb-0">Using the user-provided anchor of <strong>~$1.95T market cap at $143</strong> (implied ~13.6B shares, modestly above the 13,176M shares actually reported as of Jun 30, 2026), <strong>market cap ($B) ≈ share price ($) × 13.6</strong>.</p>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th class="num">Share price</th><th class="num">Market cap</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td class="num">$28</td><td class="num">~$381B</td><td>Bear-case</td></tr>
+              <tr><td class="num">$67</td><td class="num">~$911B</td><td>Low-base</td></tr>
+              <tr><td class="num">$108</td><td class="num">~$1,469B</td><td>Aug 5, 2026 low</td></tr>
+              <tr><td class="num">$126</td><td class="num">~$1,714B</td><td>Base-case</td></tr>
+              <tr><td class="num">$135</td><td class="num">~$1,836B</td><td>Formal IPO price</td></tr>
+              <tr><td class="num">$143</td><td class="num">~$1,945B</td><td>Price at write-up</td></tr>
+              <tr><td class="num">$160</td><td class="num">~$2,176B</td><td>First-day trading level</td></tr>
+              <tr><td class="num">$200</td><td class="num">~$2,720B</td><td>Jun 2026 high</td></tr>
+              <tr><td class="num">$225</td><td class="num">~$3,060B</td><td>Bull-case</td></tr>
+              <tr><td class="num">$343</td><td class="num">~$4,665B</td><td>Blue-sky</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Scenario grid</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0 scenario-grid">
+            <thead><tr><th>Scenario</th><th>Assumption</th><th class="num">FY2027E revenue</th><th class="num">EV/Sales</th><th class="num">Implied price</th><th class="num">vs $143</th></tr></thead>
+            <tbody>
+              <tr class="row-bear"><td><strong>Bear</strong> — AI capex proves unsustainable relative to revenue, a capital raise or debt refinancing on worse terms is forced, Starship's cadence slowdown persists, market re-prices off a much more conventional multiple</td><td>AI buildout stalls or is scaled back</td><td class="num">$26B</td><td class="num">12×</td><td class="num"><strong>$28</strong></td><td class="num">−80.4%</td></tr>
+              <tr class="row-lowbase"><td><strong>Low base</strong> — Connectivity keeps compounding, but AI segment losses/capex stay this large indefinitely with no clear path to the orbital-compute vision materializing</td><td>AI stays large, loss-making, and grounded on Earth</td><td class="num">$33B</td><td class="num">25×</td><td class="num"><strong>$67</strong></td><td class="num">−53.1%</td></tr>
+              <tr class="row-base"><td><strong>Base</strong> — Connectivity margin expansion continues, AI segment revenue keeps compounding at a triple-digit-then-decelerating pace, capex intensity moderates from H1 FY2026's extreme pace without yet reaching orbital deployment</td><td>Terrestrial AI buildout matures into a real, still sub-scale profit contributor</td><td class="num">$40B</td><td class="num">40×</td><td class="num"><strong>$126</strong></td><td class="num">−11.9%</td></tr>
+              <tr class="row-bull"><td><strong>Bull</strong> — AI segment approaches breakeven as Colossus II/Terafab investments mature, Starship cadence re-accelerates, first orbital AI-compute demonstration mission proceeds roughly on the 2028 timeline</td><td>Orbital-compute vision starts converting from thesis to program</td><td class="num">$50B</td><td class="num">58×</td><td class="num"><strong>$225</strong></td><td class="num">+57.3%</td></tr>
+              <tr class="row-bluesky"><td><strong>Blue sky</strong> — orbital AI compute begins scaling toward the disclosed 100GW long-run ambition, Terafab resolves chip-supply constraints, Connectivity and Space both continue compounding alongside it</td><td>The full three-segment thesis plays out roughly as management describes it</td><td class="num">$62B</td><td class="num">72×</td><td class="num"><strong>$343</strong></td><td class="num">+139.9%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">How to use it</p>
+        <ul class="mb-0">
+          <li><strong>Downside risk from $143 ≈ 12-80%</strong> — wide because so much of today's ~82× EV/Sales multiple is implicitly pricing AI-segment optionality (including the orbital-compute vision) that has not yet produced a dollar of revenue.</li>
+          <li><strong>Upside potential from $143 ≈ 57-140%</strong> if the AI buildout starts converting toward profitability and/or the orbital-compute roadmap starts hitting real milestones on schedule.</li>
+          <li><strong>Skew: downside-weighted at the current price</strong>, but less extreme than a purely hypothetical story stock would be — because Connectivity's real, profitable, accelerating growth provides a genuine earnings floor the AI segment alone does not.</li>
+          <li><strong>The capex-to-revenue ratio in the AI segment is the single number to track</strong> — it needs to start compressing from H1 FY2026's ~7× level for the Base case to hold, let alone the Bull case.</li>
+          <li><strong>Better entry:</strong> the Low-base zone (~$60-75) is roughly the level where the multiple stops requiring any of the orbital-compute thesis to be right — closer to a pure Connectivity-plus-Space-plus-terrestrial-AI valuation.</li>
+          <li><strong>Trim / avoid zone:</strong> back above the $200 June high without a subsequent quarter showing AI segment capex growing more slowly than AI segment revenue.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. BULL VS BEAR -->
+  <section id="bullbear" class="mb-5">
+    <h2 class="section-title">10. Bull vs. Bear — One Screen</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="background:#e6f4ec; color:var(--biz-green);">Bull</th><th style="background:#fbe9eb; color:var(--biz-red);">Bear</th></tr></thead>
+            <tbody>
+              <tr><td>Connectivity is a real, large, accelerating, and highly profitable segment (+65.8% revenue, +79% operating income in Q2 alone) that funds the rest of the business</td><td>AI segment capex ($15.8B in Q2 alone) is running at ~7× the segment's own revenue — an extraordinary burn rate even by 2025-2026 AI-infrastructure-race standards</td></tr>
+              <tr><td>The orbital-AI-compute vision is a real, filing-disclosed strategic target (2028 first deployment, 100GW long-run ambition) backed by genuinely unique assets — reusable heavy-lift (Starship) and a deployed satellite laser-mesh network (Starlink)</td><td>That same vision is explicitly pre-revenue and the S-1 itself flags that the "manner and timing" of scaling it "may be difficult or impossible to determine"</td></tr>
+              <tr><td>Net cash position of ~$60.6B, built almost entirely from the $85.7B June 2026 IPO, gives real runway to keep funding the buildout</td><td>Free cash flow was $(25.0)B in just six months — the cash cushion has a finite, calculable runway at the current burn rate if capex intensity doesn't moderate</td></tr>
+              <tr><td>Grok/X (~550M MAU) gives the AI segment a real, already-monetizing consumer and enterprise distribution base most AI-infrastructure buildouts don't have</td><td>Roughly a third of total debt (~$13.3B of ~$39.4B) is related-party, tied to Musk's original 2022 Twitter LBO debt now consolidated onto SpaceX's balance sheet — a governance and structure complexity public shareholders inherited, not chose</td></tr>
+              <tr><td>Falcon's launch business remains the highest-cadence, most reliable heavy-lift operation in the world, funding Starship development from a position of real operating strength</td><td>Starship — the enabling technology for both the lunar economy and orbital AI compute — actually flew <em>less</em> in H1 FY2026 (1 launch) than H1 FY2025 (3 launches), the opposite of the cadence ramp the thesis requires</td></tr>
+              <tr><td>Elon Musk's concentrated control (Class B super-voting shares) means the person most aligned with the long-run, capital-intensive vision is also the person making the capital-allocation calls</td><td>That same concentrated control means public Class A shareholders have limited ability to check capital-allocation decisions if the AI buildout's returns disappoint</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 11. CATALYSTS -->
+  <section id="catalysts" class="mb-5">
+    <h2 class="section-title">11. Catalysts / What to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Q3 FY2026 10-Q</strong> — the first real read on whether AI segment capex intensity is moderating from H1's ~7×-revenue pace, or continuing to accelerate.</li>
+          <li><strong>Starship launch cadence</strong> — H1 FY2026's single Starship launch (vs. three in H1 FY2025) needs to reverse for the lunar-economy and orbital-AI-compute roadmap to stay credible on its stated timeline.</li>
+          <li><strong>Terafab progress</strong> — any concrete output or delay from the Tesla/Intel chip-manufacturing initiative directly affects the AI segment's chip-supply and cost trajectory.</li>
+          <li><strong>Any concrete step toward the 2028 orbital-AI-compute deployment target</strong> — a named mission, contract, or test article would be the clearest signal the vision is moving from thesis to program.</li>
+          <li><strong>EchoStar spectrum transaction close</strong> — approved by the FCC on May 12, 2026 but not expected to close until November 2027; delays would slow international Starlink Mobile expansion.</li>
+          <li><strong>Starlink ARPU trend</strong> — watch whether the decline (−22.4% y/y) stabilizes as international mix matures, or keeps falling faster than subscriber growth can offset.</li>
+          <li><strong>Related-party debt refinancing</strong> — how and when the Musk-entity-linked debt inherited from the Twitter/xAI mergers gets refinanced or repaid is a governance item to track, separate from ordinary credit risk.</li>
+          <li><strong>Cursor and Mesh Optical</strong> — SpaceX has flagged a potential Cursor acquisition (an AI coding-tool company) and closed the smaller Mesh Optical deal (optical transceivers for data centers) on Jul 6, 2026; further AI-infrastructure-adjacent M&amp;A would confirm the segment's build-vs-buy strategy is still active.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 12. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">12. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li>Form S-1, Space Exploration Technologies Corp., filed May 20, 2026 — SEC EDGAR, CIK 1181412, accession 0001628280-26-036936.</li>
+          <li>Form 10-Q, Space Exploration Technologies Corp., quarter ended June 30, 2026 — investor-relations PDF (Notes 12 and 18 for IPO mechanics and segment results; Consolidated Balance Sheets, Statements of Operations, and Statements of Cash Flows for the financial-statement figures in Sections 4-6).</li>
+          <li><a href="https://www.sec.gov">sec.gov</a> — SEC EDGAR, for the S-1 and any subsequent filings (10-K, proxy, 8-Ks) under CIK 1181412.</li>
+        </ul>
+        <p class="small text-muted mt-3 mb-0">Sections 1-8 are transcribed from the two filings above. Section 9's forward scenario grid and Section 8.3's specific narrative link between the 10-Q's release and the Aug 5, 2026 price low are this playbook's own construction — re-verify against the filings and against actual market data before acting.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — company research notes. Figures from Space Exploration Technologies Corp.'s SEC Form S-1 (filed May 20, 2026) and Form 10-Q (quarter ended Jun 30, 2026); fiscal year is the calendar year. Research aid only, not investment advice — verify every number against primary filings.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

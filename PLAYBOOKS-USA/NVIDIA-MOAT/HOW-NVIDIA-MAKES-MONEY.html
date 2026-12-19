@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How NVIDIA Makes Money — Revenue to Free Cash Flow</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --nav-blue:#04264d;
+    --nav-yellow:#ffd60a;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #1a5c1a 0%, #198754 55%, #2ea043 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-green);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-green); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table thead th{ background:#eef3fb; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.82rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; white-space:pre; }
+
+  .badge-tool{ background:#04264d; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#5BF527;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{
+    font-weight:700;
+  }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  /* Real source-code blocks */
+  main pre{ border-radius:.5rem; margin:0 0 1rem; overflow-x:auto; box-shadow:0 .15rem .5rem rgba(0,0,0,.18); }
+  main pre code.hljs{ padding:1rem 1.25rem; border-radius:.5rem; font-size:.82rem; line-height:1.55; font-family:'Fira Code',Consolas,Monaco,monospace; }
+  .lib-table{ font-size:.85rem; }
+  .lib-table td, .lib-table th{ vertical-align:top; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">BUSINESS OF AI</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Company Analysis · <code style="background:rgba(0,0,0,.15);">NVDA</code> · FY ending Jan 2026</span>
+        <h1 class="display-6 fw-bold">How NVIDIA Makes Money</h1>
+        <p class="lead mb-0">A plain-English guide to how NVIDIA turned <strong>~$215.9B</strong> of FY2026 revenue into <strong>~$102B</strong> of operating cash flow and <strong>~$80–95B</strong> of free cash flow. The moat explains why the margin holds; the <strong>fabless, platform, customer-funded</strong> model explains why that margin becomes this much cash.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the money mechanics work</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — the cash result</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — risks to the money</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — the demand example</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#oneline">The One-Paragraph Version</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#overview">Business Overview (from the 10-K)</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#parameters">The Parameters That Drive the Money</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">4</span><a href="#unit">The Basic Unit of Sales — "a GPU"</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#picture">How to Read the FY2026 Result in One Picture</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. ONE-PARAGRAPH VERSION -->
+  <section id="oneline" class="mb-5">
+    <h2 class="section-title">1. The One-Paragraph Version</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p>NVIDIA sells <strong>AI data-center systems</strong> — GPUs, CPUs, networking, and the software to run them — to a small number of very large buyers (cloud providers, AI labs, sovereigns, enterprises). In the fiscal year ending January 2026, revenue was <strong>~$215.9 billion</strong>, roughly 88–90% of it Data Center. Because NVIDIA <strong>designs but does not manufacture</strong> (TSMC makes the chips, SK Hynix / Micron / Samsung make the memory, Foxconn / Wistron / Fabrinet assemble the systems), it keeps a very high gross margin (~70–75%) and needs almost no factories of its own. It spends heavily on <strong>R&amp;D</strong> (roughly $18B and rising) but only <strong>~$7.5B on physical capital expenditure</strong>.</p>
+      </div>
+    </div>
+
+    <div class="code-window">
+      <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">free-cash-flow.identity</span></div>
+      <pre><code>Free cash flow = cash from sales  −  cash operating costs  −  cash R&amp;D  −  capital expenditure
+              ≈ operating cash flow  −  capex
+              ≈ $102B  −  $7.5B   ≈   $94–95B
+              ≈ $81B  after also paying ~$13B to acquire Groq</code></pre>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0">Almost half of every revenue dollar becomes free cash because the product is a ~75%-margin platform, the capital-intensive manufacturing is outsourced, and NVIDIA's <strong>customers</strong> — not NVIDIA — pay for the data centers.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. BUSINESS OVERVIEW -->
+  <section id="overview" class="mb-5">
+    <h2 class="section-title">2. Business Overview (from the 10-K)</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th style="width:22%;">Dimension</th><th>What it is</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Four markets</strong></td><td>Data Center (dominant), Gaming, Professional Visualization, Automotive</td></tr>
+              <tr><td><strong>What is actually sold</strong></td><td>Increasingly not a chip but a <strong>rack-scale system</strong> — e.g. GB200 / GB300 NVL72 = 72 GPUs + 36 Grace CPUs + NVLink switches + networking, delivered as one liquid-cooled unit — plus software (AI Enterprise, NIM, NeMo) and services</td></tr>
+              <tr><td><strong>Platform strategy</strong></td><td>One programmable architecture (GPU + CPU + DPU + CUDA + networking) serves many multi-billion-dollar markets; <strong>7.5M+ CUDA developers</strong> and a huge installed base compound the value</td></tr>
+              <tr><td><strong>Manufacturing</strong></td><td><strong>Fabless.</strong> Wafers from TSMC and Samsung; HBM memory from SK Hynix, Micron, Samsung; <strong>CoWoS</strong> advanced packaging; assembly / test by Hon Hai (Foxconn), Wistron, Fabrinet</td></tr>
+              <tr><td><strong>Customers</strong></td><td>All major cloud service providers (CSPs), AI model makers, enterprises and startups, public sector / sovereigns; sold directly and through OEMs, ODMs, system integrators, distributors, add-in-board partners</td></tr>
+              <tr><td><strong>Product cadence</strong></td><td>Annual: Hopper → Blackwell (FY2025) → Blackwell Ultra (FY2026) → <strong>Rubin</strong> (production H2 FY2027, ~10× lower cost per token vs Blackwell)</td></tr>
+              <tr><td class="text-danger"><strong>Key risk to the money</strong></td><td><strong>Export controls / China</strong> — as of end FY2026 NVIDIA is effectively foreclosed from China's data-center market; a $4.5B H20 inventory charge was taken in Q1 FY2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0">The strategic point for the cash: NVIDIA is <strong>"a data center scale AI infrastructure company,"</strong> and the data center — not the chip — is <em>"the new unit of computing."</em></p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. PARAMETERS -->
+  <section id="parameters" class="mb-5">
+    <h2 class="section-title">3. The Parameters That Drive the Money</h2>
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Free cash flow has four moving parts. Here is what actually moves each one.</p>
+      </div>
+    </div>
+
+    <!-- 3.1 -->
+    <div class="step-box">
+      <div class="step-bar">3.1 <span class="step-title">— Parameters that drive SALES (→ cash generated from sales)</span></div>
+      <div class="step-body">
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped lib-table mb-0">
+            <thead><tr><th>#</th><th>Parameter</th><th>Effect on revenue</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><strong>Customer capital budgets</strong> (hyperscaler + neocloud + sovereign + enterprise AI spend)</td><td>The single biggest external driver</td><td>The top ~5 end customers are ~40–50% of revenue; NVIDIA's revenue ≈ a slice of everyone else's AI capex. <strong>See 3.2 for who they are.</strong></td></tr>
+              <tr><td>2</td><td><strong>Units shipped</strong> (GPUs / systems / racks)</td><td>Volume</td><td>Constrained on the upside by supply (see #9)</td></tr>
+              <tr><td>3</td><td><strong>Average selling price</strong> per GPU / per rack</td><td>Price × mix</td><td>A Blackwell GPU is tens of $thousands; a GB200 NVL72 rack is ~$3M. Selling <strong>systems</strong> instead of <strong>chips</strong> raises ASP sharply</td></tr>
+              <tr><td>4</td><td><strong>Product mix</strong> — chip vs module vs full rack-scale system</td><td>Higher up the stack = more revenue per GPU</td><td>Blackwell shifted NVIDIA toward selling the whole machine</td></tr>
+              <tr><td>5</td><td><strong>Networking attach</strong> (NVLink, InfiniBand, Spectrum-X, DPUs)</td><td>Adds ~10–15%+ on top of compute</td><td>From the 2020 Mellanox acquisition; grows as clusters get bigger</td></tr>
+              <tr><td>6</td><td><strong>Software &amp; services</strong> (AI Enterprise licenses per-GPU/year; DGX Cloud)</td><td>Small today, high-margin, recurring</td><td>Optionality on future margin</td></tr>
+              <tr><td>7</td><td><strong>Generation cadence &amp; perf-per-dollar gains</strong></td><td>Grows the market (Jevons paradox) and drives replacement</td><td>Each generation lowers cost per token → more workloads become economic → more total GPUs</td></tr>
+              <tr><td>8</td><td><strong>Gross margin</strong></td><td>Converts revenue → gross profit</td><td>Set by TSMC wafer pricing, HBM pricing, CoWoS yield, system mix, and one-off inventory write-downs (e.g. the $4.5B H20 charge)</td></tr>
+              <tr><td>9</td><td><strong>Supply availability</strong> (CoWoS packaging, HBM output)</td><td>Hard ceiling on revenue</td><td>NVIDIA pre-pays and commits billions to lock capacity ahead of demand</td></tr>
+              <tr><td>10</td><td><strong>Export controls / geographable demand</strong> (China, D:1 / D:4 / D:5 groups)</td><td>Removes addressable market; aids competitors' ecosystems</td><td>China data-center revenue ≈ zero at end FY2026</td></tr>
+              <tr><td>11</td><td><strong>Competition &amp; share</strong> (AMD MI-series; custom ASICs — Google TPU, AWS Trainium, Meta MTIA, MS Maia)</td><td>Pressures price and unit share, mostly in inference</td><td>Hyperscalers buy NVIDIA <em>and</em> build their own</td></tr>
+              <tr><td>12</td><td><strong>Macro / financing conditions</strong></td><td>Gates how fast customers can build</td><td>AI build-outs are debt- and equity-financed; rates and power availability matter</td></tr>
+              <tr><td>13</td><td><strong>Installed base &amp; developer count</strong></td><td>Raises switching costs, makes the next sale easier</td><td>7.5M+ developers, multi-hundred-$billion installed base</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.2 -->
+    <div class="step-box">
+      <div class="step-bar">3.2 <span class="step-title">— Who those customers actually are</span></div>
+      <div class="step-body">
+        <div class="card shadow-sm accent-yellow mb-3">
+          <div class="card-body">
+            <p class="mb-0"><strong>NVIDIA does not name its largest customers.</strong> Its filings disclose only that, in the most recent periods, one or more <strong>direct customers</strong> each exceeded 10% of revenue (one reached the high-teens percent), and that additional <strong>indirect customers</strong> — the end buyers who purchase through partners — each exceeded 10% as well. The names and shares below are the market's consensus mapping from analysts (Bloomberg supply-chain analysis, sell-side research) cross-checked against the companies' <em>own</em> disclosed capex — <strong>not</strong> NVIDIA disclosures.</p>
+          </div>
+        </div>
+
+        <p><strong>Direct vs. indirect customers.</strong> NVIDIA mostly invoices <strong>OEMs, ODMs, system integrators, and distributors</strong> — Super Micro, Dell, HPE, Hon Hai (Foxconn), Wistron, Quanta — who assemble the servers and resell them. Historically Super Micro has been a named &gt;10% direct customer. But the compute is really <em>for</em> the <strong>indirect / end customers</strong> below, and that is where the concentration sits.</p>
+
+        <p class="mb-1"><strong>Estimated top end customers</strong> (calendar 2025, share of NVIDIA revenue — analyst estimates, not disclosed):</p>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Rank</th><th>End customer</th><th class="text-nowrap">Est. share of NVIDIA revenue</th><th>What they buy it for</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><strong>Microsoft</strong></td><td>~15–20%</td><td>Azure AI cloud; hosting OpenAI; Copilot; internal workloads</td></tr>
+              <tr><td>2</td><td><strong>Meta Platforms</strong></td><td>~9–13%</td><td>Llama training, feed / ads ranking, AI features across Facebook / Instagram / WhatsApp — internal use only, not resold</td></tr>
+              <tr><td>3</td><td><strong>Amazon (AWS)</strong></td><td>~6–10%</td><td>EC2 GPU instances for cloud customers; Anthropic; internal — <em>alongside</em> its own Trainium / Inferentia chips</td></tr>
+              <tr><td>4</td><td><strong>Alphabet (Google Cloud)</strong></td><td>~5–8%</td><td>Google Cloud GPU instances; some internal — <em>alongside</em> its own TPUs</td></tr>
+              <tr><td>5</td><td><strong>Oracle (OCI)</strong></td><td>~5–7%</td><td>OCI Superclusters; a large block earmarked for OpenAI / "Stargate"</td></tr>
+              <tr><td>—</td><td><strong>CoreWeave</strong></td><td>~5–7%</td><td>"Neocloud" — buys GPUs almost entirely to rent back out (to Microsoft, OpenAI, and others)</td></tr>
+              <tr><td>—</td><td><strong>Tesla / xAI, OpenAI (direct), Nebius, Crusoe, Lambda, sovereign AI programs</strong></td><td>rising, individually smaller</td><td>Frontier training clusters; national "sovereign AI" build-outs (Saudi Arabia, UAE, EU states, India, Japan)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-3">Add the top four or five names and you are already at <strong>~40–50% of NVIDIA's revenue</strong> concentrated in a handful of buyers.</p>
+
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="card shadow-sm accent-green h-100">
+              <div class="card-body">
+                <p class="mb-0"><strong>Engine.</strong> These are among the most cash-rich companies on earth, and every one has publicly guided AI capex <em>up</em>. Combined hyperscaler capex is tracking well above <strong>$500B in 2026</strong>, and NVIDIA takes the single largest slice of it.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card shadow-sm accent-red h-100">
+              <div class="card-body">
+                <p class="mb-0"><strong>Risk.</strong> Every one of the top five is <strong>building its own accelerator</strong> (Trainium, TPU, MTIA, Maia, plus Microsoft/OpenAI custom silicon with Broadcom) to reduce NVIDIA dependence. A few buyers with this much weight can lean on <strong>price, allocation, and payment terms</strong>. If two or three trim capex in the same quarter, revenue moves hard — concentration cuts both ways.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card shadow-sm accent-blue h-100">
+              <div class="card-body">
+                <p class="mb-0"><strong>Countermeasure.</strong> Widen the buyer base: champion <strong>open models</strong> (thousands of enterprises buy GPUs, not just five labs), take <strong>equity stakes and purchase commitments</strong> in neoclouds and AI labs (CoreWeave, OpenAI, xAI, Nebius, Mistral, Lambda), and push <strong>sovereign AI</strong>. Critics call this "circular financing" — NVIDIA invests in customers who then spend it on NVIDIA GPUs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.3 -->
+    <div class="step-box">
+      <div class="step-bar">3.3 <span class="step-title">— Parameters that drive OPERATING EXPENSES</span></div>
+      <div class="step-body">
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped lib-table mb-0">
+            <thead><tr><th>#</th><th>Parameter</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><strong>R&amp;D spend</strong> (the largest opex)</td><td>&gt; half of engineers work on <strong>software</strong>; annual chip cadence means multiple expensive tape-outs per year; internal compute to train NVIDIA's own models (Nemotron, Cosmos). Cumulative R&amp;D since inception: <strong>$76.7B</strong></td></tr>
+              <tr><td>2</td><td><strong>R&amp;D headcount &amp; compensation</strong></td><td>AI / chip talent is scarce and expensive; salaries + equity</td></tr>
+              <tr><td>3</td><td><strong>SG&amp;A</strong> (much smaller than R&amp;D)</td><td>Global sales engineers, solution architects, Deep Learning Institute, marketing, Inception startup program</td></tr>
+              <tr><td>4</td><td><strong>Stock-based compensation</strong></td><td>A large <strong>non-cash</strong> expense — it depresses reported operating income but is <strong>added back</strong> in operating cash flow, which is part of why OCF &gt; net income</td></tr>
+              <tr><td>5</td><td><strong>One-off charges</strong></td><td>e.g. the <strong>$4.5B H20</strong> excess-inventory and purchase-obligation charge in Q1 FY2026</td></tr>
+              <tr><td>6</td><td><strong>Acquisitions</strong> (not opex, but they consume cash)</td><td>Mellanox (2020, ~$7B); <strong>Groq (~$13B)</strong>. May carry in-process-R&amp;D write-offs and later amortization of intangibles</td></tr>
+              <tr><td>7</td><td><strong>Effective tax rate</strong></td><td>NVIDIA's is low-teens %; large interest income on its cash pile lifts pre-tax income</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.3 -->
+    <div class="step-box">
+      <div class="step-bar">3.4 <span class="step-title">— Parameters that drive CAPITAL EXPENDITURE</span></div>
+      <div class="step-body">
+        <p>The headline: <strong>NVIDIA is fabless, so capex is tiny relative to its size</strong> — ~$7.5B on ~$216B of revenue (~3.5%). A hyperscaler at similar revenue spends 10–15× that.</p>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped lib-table mb-0">
+            <thead><tr><th>#</th><th>Parameter</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><strong>Internal R&amp;D compute</strong></td><td>NVIDIA runs its own research supercomputers / DGX Cloud instances to develop chips, CUDA, and models — the biggest single capex line</td></tr>
+              <tr><td>2</td><td><strong>Test, lab, and bring-up equipment</strong></td><td>Validating each new architecture; some assembly / test tooling at partners</td></tr>
+              <tr><td>3</td><td><strong>Engineering facilities &amp; offices</strong></td><td>Campus build-out (e.g. Santa Clara), design centers</td></tr>
+              <tr><td>4</td><td><strong>Data-center fit-out for internal use</strong></td><td>Power, cooling, racks for the above</td></tr>
+              <tr><td class="text-danger">5</td><td class="text-danger"><strong>NOT in NVIDIA's capex</strong> — and this is the whole point</td><td>❌ Chip fabs (that is <strong>TSMC's</strong> ~$40B+/yr capex) &nbsp; ❌ Memory plants (<strong>SK Hynix / Micron / Samsung</strong>) &nbsp; ❌ Packaging lines (<strong>TSMC CoWoS</strong>) &nbsp; ❌ The AI data centers themselves (<strong>hyperscaler / neocloud</strong> capex, $300B+/yr industry-wide). NVIDIA's growth is <strong>funded by other companies' capital budgets.</strong></td></tr>
+              <tr><td>6</td><td><strong>Supply prepayments &amp; capacity deposits</strong></td><td>Billions committed to secure wafers, HBM, and CoWoS — these mostly land in <strong>working capital / other assets / purchase commitments</strong>, not in the capex line, but they <em>are</em> cash out the door</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.4 -->
+    <div class="step-box">
+      <div class="step-bar">3.5 <span class="step-title">— Putting it together: the free-cash-flow bridge</span></div>
+      <div class="step-body">
+        <div class="code-window mb-3">
+          <div class="code-titlebar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="code-filename">FY-ending-January-2026 · approximate</span></div>
+          <pre><code>  Revenue                                          ~$215.9 B
+    − Cost of goods (chips, HBM, packaging,        ~ (65) B
+      assembly; incl. the $4.5B H20 charge)
+  ─────────────────────────────────────────────────────────
+  Gross profit                    (~70% margin)    ~$151  B
+    − Research &amp; development                       ~ (18) B
+    − Sales, general &amp; admin                       ~  (5) B
+  ─────────────────────────────────────────────────────────
+  Operating income                                 ~$128  B
+    + Interest income on the cash pile             ~   5  B
+    − Tax (~low-teens %)                           ~ (18) B
+  ─────────────────────────────────────────────────────────
+  Net income                                       ~$115  B
+    + Depreciation &amp; amortization                  ~   2  B
+    + Stock-based compensation (non-cash)          ~   5  B
+    − Build in working capital (inventory,         ~ (25) B
+      receivables, and supply prepayments grow
+      as the business scales)
+  ─────────────────────────────────────────────────────────
+  CASH FLOW FROM OPERATIONS                         ~$102  B   ← the number to explain
+    − Capital expenditure (fabless!)               ~ (7.5) B
+  ─────────────────────────────────────────────────────────
+  FREE CASH FLOW (standard definition)             ~$94–95 B
+    − Acquisition of Groq (investing outflow)      ~ (13) B
+  ─────────────────────────────────────────────────────────
+  Net cash generated after the acquisition         ~$81–82 B   → "over $80 billion"
+    → returned via buybacks &amp; dividends, or added to
+      the ~$60B+ cash &amp; investments balance</code></pre>
+        </div>
+        <p class="small text-muted"><em>Line items other than the four anchors — OCF ~$102B, capex ~$7.5B, Groq ~$13B, revenue ~$215.9B — are round estimates to show the shape of the bridge, not audited numbers.</em></p>
+
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <p class="mb-1"><strong>Why operating cash flow is so large and so close to net income:</strong></p>
+            <ol class="mb-0">
+              <li><strong>~70–75% gross margin</strong> — the platform, not the chip, is the product.</li>
+              <li><strong>Low capital intensity</strong> — fabless; the ~$7.5B capex is a rounding error against $102B of OCF.</li>
+              <li><strong>Stock-based comp add-back</strong> — a real cost to shareholders, but non-cash, so it lifts OCF above net income.</li>
+              <li><strong>The only meaningful drag is the working-capital build</strong> — inventory, receivables, prepayments all grow when a company is doubling; margin overwhelms it.</li>
+              <li>Net effect: <strong>roughly $0.47 of operating cash for every $1 of revenue.</strong></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. THE UNIT -->
+  <section id="unit" class="mb-5">
+    <h2 class="section-title">4. The Basic Unit of Sales: "a GPU" — and How Its Demand Compounds</h2>
+
+    <!-- 4.1 -->
+    <div class="step-box">
+      <div class="step-bar">4.1 <span class="step-title">— Defining the unit</span></div>
+      <div class="step-body">
+        <p>Call the basic unit <strong>one AI GPU</strong> (e.g. one Blackwell GPU). Today it is almost never sold alone — it ships inside a system — but it is the right unit to think in, because <strong>demand for compute ultimately resolves into "how many GPUs need to exist."</strong></p>
+        <p class="mb-1"><strong>Rough economics:</strong></p>
+        <ul>
+          <li>1 Blackwell-class GPU ≈ <strong>$30–40k</strong> (as part of a system)</li>
+          <li>1 GB200 <strong>NVL72 rack</strong> = 72 GPUs ≈ <strong>~$3M</strong></li>
+          <li>A 100,000-GPU cluster ≈ <strong>~$4–5B</strong> of NVIDIA revenue</li>
+        </ul>
+        <p class="mb-1"><strong>Two demand modes for a GPU:</strong></p>
+        <ul class="mb-0">
+          <li><strong>Training</strong> — build a model once: a large, bursty block of GPU-hours.</li>
+          <li><strong>Inference</strong> — run the model forever: a steady stream of GPU-hours that <strong>grows with usage</strong> and never stops. <em>Inference is where the compounding lives.</em></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 4.2 -->
+    <div class="step-box">
+      <div class="step-bar">4.2 <span class="step-title">— Worked example: an insurance company automates one manual task</span></div>
+      <div class="step-body">
+        <div class="card shadow-sm accent-purple mb-3">
+          <div class="card-body">
+            <p class="mb-0"><strong>The step.</strong> An insurer has <strong>500 claims adjusters</strong>. Each spends about an hour a day summarizing free-text claim notes into a structured summary. They deploy an AI assistant to draft that summary. <strong>Does this create incremental GPU demand? Let's do the arithmetic.</strong></p>
+          </div>
+        </div>
+
+        <p><strong>Step 1 — they don't buy a GPU.</strong> They call a hosted LLM API, or run an open model (e.g. Nemotron) on <strong>rented</strong> GPU capacity from a cloud or an inference provider. The demand is real but <em>pooled</em>.</p>
+
+        <p class="mb-1"><strong>Step 2 — size the workload.</strong></p>
+        <ul>
+          <li>500 adjusters × 40 claims/day × 250 working days = <strong>5,000,000 summaries/year</strong></li>
+          <li>Per summary ≈ 4,000 input tokens (the notes) + 500 output tokens ≈ <strong>4,500 tokens</strong></li>
+          <li>Total ≈ <strong>22.5 billion tokens/year</strong> for this one workflow</li>
+        </ul>
+
+        <p class="mb-1"><strong>Step 3 — convert tokens to GPU-time.</strong></p>
+        <ul>
+          <li>A modern inference GPU serving a mid-size model does on the order of <strong>10,000 tokens/second</strong> (with batching)</li>
+          <li>22.5B ÷ 10,000 = 2.25M seconds ≈ <strong>625 GPU-hours/year</strong></li>
+          <li>A GPU has 8,760 hours/year → this workflow needs <strong>≈ 0.07 of one GPU</strong></li>
+        </ul>
+
+        <div class="card shadow-sm accent-yellow">
+          <div class="card-body">
+            <p class="mb-0"><strong>So one insurer automating one task ≈ one-tenth of a GPU.</strong> On its own: negligible. That is the honest starting point — and also why the interesting part is what happens next.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4.3 -->
+    <div class="step-box">
+      <div class="step-bar">4.3 <span class="step-title">— Why 0.07 of a GPU becomes millions of GPUs</span></div>
+      <div class="step-body">
+        <p>The single workflow is a <strong>seed</strong>. Each of the following is a multiplier that stacks on top of the others:</p>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Compounding factor</th><th>Why it happens</th><th class="text-nowrap">Rough multiplier</th></tr></thead>
+            <tbody>
+              <tr><td><strong>More tasks per company</strong></td><td>The insurer doesn't stop at claim summaries: fraud detection, subrogation review, document intake / OCR, underwriting assistants, customer chat, actuarial modeling, complaints triage…</td><td><strong>×10–20</strong></td></tr>
+              <tr><td><strong>Reasoning models</strong></td><td>"Thinking" models emit 10–50× more tokens per answer (internal chain-of-thought) for higher accuracy — and adjusters will want the accurate version</td><td><strong>×10–30</strong></td></tr>
+              <tr><td><strong>Agentic workflows</strong></td><td>Instead of one model call per claim, an agent makes many: plan → retrieve policy docs → draft → check against guidelines → revise → cite</td><td><strong>×10–30</strong></td></tr>
+              <tr><td><strong>Companies per industry</strong></td><td>There are thousands of insurers worldwide</td><td><strong>×1,000s</strong></td></tr>
+              <tr><td><strong>Industries</strong></td><td>Insurance is one of dozens: banks, hospitals, retailers, governments, law firms, manufacturers, logistics…</td><td><strong>×20+</strong></td></tr>
+              <tr><td><strong>Peak provisioning + redundancy</strong></td><td>You size an inference deployment for peak load and for failover, not for the average</td><td><strong>×2–3</strong></td></tr>
+              <tr><td><strong>Training &amp; continuous fine-tuning</strong></td><td>Someone had to train the base model, and the insurer will fine-tune it on its own claims data and re-tune it as products change</td><td><strong>+ upstream layer</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card shadow-sm accent-purple mt-3">
+          <div class="card-body">
+            <p class="mb-0">Multiply even conservatively and the "0.07 of a GPU" workflow is one drop in a demand pool measured in <strong>hundreds of thousands to millions of GPUs</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4.4 -->
+    <div class="step-box">
+      <div class="step-bar">4.4 <span class="step-title">— The flywheel back to NVIDIA's cash flow</span></div>
+      <div class="step-body">
+        <ol>
+          <li>The insurer's usage pushes up utilization at the <strong>cloud / neocloud</strong> serving it.</li>
+          <li>That provider orders <strong>more Blackwell (then Rubin) racks</strong> from NVIDIA → <strong>NVIDIA revenue</strong>.</li>
+          <li>NVIDIA books it at <strong>~70–75% gross margin</strong>, and because capex is tiny, most of the gross profit becomes <strong>operating cash flow</strong>.</li>
+          <li>NVIDIA spends that cash on <strong>R&amp;D for the next generation</strong>, which delivers ~10× better performance per dollar.</li>
+          <li>Cheaper tokens make <strong>workflows that weren't worth automating suddenly worth automating</strong> — the insurer now does 30 tasks instead of 5. <strong>(Jevons paradox: efficiency raises total consumption.)</strong></li>
+          <li>More workflows → more tokens → more GPUs → back to step 1.</li>
+        </ol>
+        <div class="card shadow-sm accent-green">
+          <div class="card-body">
+            <p class="mb-0"><strong>So: yes.</strong> The insurance company's small step does create incremental GPU demand. Not as a single purchase order — as one input to a compounding process that NVIDIA has arranged to capture at ~75% margin with almost no capital of its own. This loop — millions of small automation decisions, compounded by reasoning and agents, multiplied across the economy, and re-accelerated every year by a cheaper-per-token GPU generation — is the demand engine underneath NVIDIA's ~$190B/year Data Center revenue and ~$102B of operating cash.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. ONE PICTURE -->
+  <section id="picture" class="mb-5">
+    <h2 class="section-title">5. How to Read the FY2026 Result in One Picture</h2>
+    <div class="card shadow-sm accent-green mb-4">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li>NVIDIA sold <strong>~$216B</strong> of an ~75%-margin AI-infrastructure platform.</li>
+          <li>It <strong>outsourced everything capital-intensive</strong> — fabs, memory, packaging, assembly — so its own capex was just <strong>~$7.5B</strong>.</li>
+          <li>Its <strong>customers financed the data centers</strong>, not NVIDIA.</li>
+          <li>R&amp;D (~$18B) and a working-capital build (~$25B) were the main uses of cash inside operations.</li>
+          <li>Result: <strong>~$102B cash from operations</strong>, <strong>~$94–95B free cash flow</strong>, <strong>~$81B</strong> left even after a <strong>$13B acquisition of Groq</strong> — added to a cash pile already north of $60B.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0">The moat (CUDA, systems, networking, cadence, installed base) is <em>why</em> the margin holds. The <strong>fabless, platform, customer-funded</strong> business model is <em>why</em> that margin turns into this much cash.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">6. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="NVIDIA-biz-overview.txt">NVIDIA business overview</a> (the 10-K excerpt this guide is built on) — fabless model, four markets, $76.7B cumulative R&amp;D, 7.5M developers, export-control history, $4.5B H20 charge</li>
+          <li><a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026">NVIDIA Q4 &amp; FY2026 results — $215.9B FY revenue</a></li>
+          <li><a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2026">NVIDIA Q1 FY2026 results</a> — the H20 charge quarter</li>
+          <li><a href="https://investor.nvidia.com/">NVIDIA investor relations — cash flow statements &amp; 10-K</a></li>
+          <li>Companion analyses: <a href="NVIDIA-CORE-COMPETENCE.html">NVIDIA-CORE-COMPETENCE</a>, <a href="CUDA-ECOSYSTEM.html">CUDA-ECOSYSTEM</a></li>
+        </ul>
+        <p class="small text-muted mt-3 mb-0"><em>The anchor figures — ~$102B cash flow from operations, ~$7.5B capex, ~$13B for Groq, and revenue of ~$215.9B — are taken as given for FY ending January 2026. Intermediate income-statement and cash-flow lines in §3.5 are rounded estimates for illustration.</em></p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Business of AI — company research notes. Figures from NVIDIA filings and press releases; fiscal year ends late January (FY2026 ≈ calendar 2025 – Jan 2026).
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

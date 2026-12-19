@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Circular Flow of AI Capital</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --nav-blue:#1a0b3d;
+    --nav-yellow:#ffd60a;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #180a35 0%, #3a1470 45%, #6f42c1 85%, #0d6efd 130%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-purple);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-purple); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table td.num, table th.num{ text-align:right; white-space:nowrap; }
+  table thead th{ background:#eef3fb; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#1a0b3d; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#c9a8ff;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{
+    font-weight:700;
+  }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">BUSINESS OF AI</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Industry Analysis · AI Capital Flows · 11 Sep 2026 · Updated 2 Nov 2026 with Anthropic S-1</span>
+        <h1 class="display-6 fw-bold">The Circular Flow of AI Capital: Who Is Really Paying for the Buildout?</h1>
+        <p class="lead mb-0">Nvidia invests up to $100B in OpenAI, which spends it on data centers built by Oracle, Microsoft, Amazon and CoreWeave — filled with Nvidia chips. AMD hands OpenAI a warrant for up to 10% of AMD stock in exchange for a 6-gigawatt GPU commitment. Nvidia takes a ~5% stake in CoreWeave, its own customer. Trackers now tally <strong>over $800 billion</strong> in these overlapping arrangements, against <strong>~$725 billion</strong> of combined 2026 hyperscaler capex and <strong>over $1.1 trillion</strong> of OpenAI's committed spending through 2035. Anthropic's S-1 now gives the first audited view from inside one of these nodes: <strong>~$637 billion</strong> of compute and infrastructure agreements it names (and up to ~$800B counting estimated variable purchases), with Amazon, Google, Microsoft and Broadcom each acting as its investor, supplier and, in most cases, customer at once. Is this ordinary vertical-partnership financing for a capital-intensive build-out, or the same "vendor financing" loop that inflated — and then imploded — the telecom industry in 1999-2001?</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the flows work</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — the bull case / rebuttal</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — the bear case / risk</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — the deal map</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#setup">The Setup — What "Circular" Means, and the Numbers</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#map">The Map — Tracing the Loops</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#anthropic-s1">Inside a Node — What Anthropic's S-1 Discloses</a></div>
+            <div class="toc-item"><span class="toc-num">4</span><a href="#why">Why Everyone Is Doing This</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#bear">The Bear Case — Echoes of the Telecom Vendor-Financing Bubble</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">6</span><a href="#bull">The Bull Case — Nvidia's Rebuttal, and What's Actually Different</a></div>
+            <div class="toc-item"><span class="toc-num">7</span><a href="#risk">Who Is Actually Holding the Risk</a></div>
+            <div class="toc-item"><span class="toc-num">8</span><a href="#break">What Would Break the Circle — Signs to Watch</a></div>
+            <div class="toc-item"><span class="toc-num">9</span><a href="#bottomline">Bottom Line</a></div>
+            <div class="toc-item"><span class="toc-num">10</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. THE SETUP -->
+  <section id="setup" class="mb-5">
+    <h2 class="section-title">1. The Setup — What "Circular" Means, and the Numbers</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">"Circular financing" describes a specific pattern: a chipmaker or cloud provider sends money out as an <strong>equity investment or a capacity commitment</strong>, that money (or a contractual promise of future money) lands at an AI lab or a "neocloud" GPU-rental company, and it comes back to the <em>original company's own income statement as revenue</em> — sometimes after a single hop (Nvidia invests in OpenAI, OpenAI buys Nvidia chips), sometimes after two or three (Microsoft funds OpenAI, OpenAI pays Oracle, Oracle buys Nvidia chips to fulfil the contract). Every company involved is happy to describe its own piece as a "strategic partnership." Critics describe the whole graph as a closed loop that lets a handful of companies report growth off capital that never left the group.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">The headline numbers</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th class="num">Figure</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Total tallied "circular financing" arrangements (2025-26)</td><td class="num">&gt;$800B</td><td>Various trackers (Bloomberg and others); the number moves as new deals are announced</td></tr>
+              <tr><td>OpenAI's total committed forward spending (through 2035)</td><td class="num">&gt;$1.1T</td><td>Across Microsoft, Oracle, Amazon, Nvidia, AMD, Broadcom, CoreWeave and others combined</td></tr>
+              <tr><td>Anthropic's compute &amp; infrastructure agreements named in its S-1</td><td class="num">~$637B</td><td>Google $114.5B, Amazon $110.0B, Microsoft $44.9B, Broadcom leases $161.2B, SpaceXAI up to $120.5B, Nscale up to $44.6B, Lambda ~$41.3B. Adding estimated variable TPU (~$125-150B) and AMD (&gt;$20B) purchases gives ~$780-810B. The S-1's aggregate total was left blank pending pricing. See §3</td></tr>
+              <tr><td>Financing capacity offered to Anthropic by its own suppliers and CSPs</td><td class="num">~$82B</td><td>Undrawn note facilities from Google ($20B), Amazon ($15B) and Broadcom ($42B), plus AMD's $5B equity commitment. All of it is tied to compute deployment or rent payments</td></tr>
+              <tr><td>Combined 2026 hyperscaler capex (Microsoft, Google, Amazon, Meta)</td><td class="num">~$725B</td><td>Up from ~$410B in 2025 — roughly +77% y/y</td></tr>
+              <tr><td>Nvidia's disclosed AI-ecosystem investments/commitments</td><td class="num">~$50B</td><td>Per CFO Colette Kress — described as a small fraction of expected free cash flow; rises toward $100B+ if the OpenAI tranches complete</td></tr>
+              <tr><td>Nvidia's share of hyperscaler capex / AI-accelerator market</td><td class="num">~40% / ~80-88%</td><td>Share of hyperscaler capex captured, and estimated AI-accelerator revenue share</td></tr>
+              <tr><td>Top-5 tech companies' share of S&amp;P 500 market cap (mid-2026)</td><td class="num">~30%</td><td>Highest concentration in ~50 years, per IMF/ECB commentary</td></tr>
+              <tr><td>Global semiconductor market-cap decline, Jun-Jul 2026 correction</td><td class="num">~$3.3T</td><td>Micron -13% in a single session, Intel -9%, AMD -7%, amid valuation-concentration concerns</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body">
+        <p class="mb-0"><strong>The paradox, framed plainly:</strong> capital-intensive industries have always used vendor financing, supplier equity stakes, and take-or-pay contracts — utilities, aircraft leasing, and auto supply chains all do versions of this, and it isn't automatically fraud or a bubble. But the AI graph is unusual in <em>density</em> (a small number of companies are simultaneously each other's investor, supplier, and customer) and in <em>scale relative to any one company's balance sheet</em> — OpenAI alone has committed over $1.1 trillion against revenue that, as of 2026, is nowhere near that scale. Section 3 uses Anthropic's S-1 to show what these loops look like in audited numbers. Sections 5-7 lay out exactly why that combination worries some of the most prominent skeptics in markets, and what the companies at the center say in response.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. THE MAP -->
+  <section id="map" class="mb-5">
+    <h2 class="section-title">2. The Map — Tracing the Loops</h2>
+
+    <p class="fw-semibold mb-2">The major spokes, company by company</p>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>From</th><th>To</th><th>Structure</th><th class="num">Approx. size</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Nvidia</strong></td><td>OpenAI</td><td>Equity investment, released in tranches ($10B per gigawatt deployed) as OpenAI builds out compute on Nvidia's Vera Rubin platform; first gigawatt targeted H2 2026</td><td class="num">up to $100B</td></tr>
+              <tr><td><strong>Nvidia</strong></td><td>Intel</td><td>Equity investment (Sep 2025) alongside a joint x86 CPU / NVLink data-center and PC chip development program</td><td class="num">$5B</td></tr>
+              <tr><td><strong>Nvidia</strong></td><td>CoreWeave</td><td>Equity stake; Nvidia is simultaneously CoreWeave's lead investor and its primary GPU supplier</td><td class="num">~5% stake</td></tr>
+              <tr><td><strong>Nvidia</strong></td><td>xAI, Mistral, and other labs</td><td>Minority equity investments alongside compute/supply arrangements</td><td class="num">multi-billion, undisclosed in full</td></tr>
+              <tr><td><strong>Microsoft</strong></td><td>OpenAI</td><td>~$13B invested (much of it Azure cloud credits, not cash) for a 27% stake (~$135B implied value); OpenAI commits an incremental $250B back to Azure; Microsoft's IP rights extended to 2032</td><td class="num">$13B in / $250B commitment out</td></tr>
+              <tr><td><strong>Oracle</strong></td><td>OpenAI</td><td>5-year cloud-capacity contract (part of the Stargate build-out) starting 2027, ~4.5GW; Oracle is financing the underlying data centers substantially with debt</td><td class="num">$300B contract / $18B+ bonds raised</td></tr>
+              <tr><td><strong>Amazon (AWS)</strong></td><td>OpenAI</td><td>7-year multi-cloud deal (Nov 2025) giving OpenAI access to hundreds of thousands of Nvidia GB200/GB300 GPUs via AWS</td><td class="num">$38B</td></tr>
+              <tr><td><strong>AMD</strong></td><td>OpenAI</td><td>6-gigawatt GPU deployment commitment; AMD issues OpenAI a warrant for up to 160M AMD shares at $0.01, vesting with deployment milestones and AMD share-price targets escalating to $600</td><td class="num">6GW deal / up to ~10% of AMD</td></tr>
+              <tr><td><strong>Broadcom</strong></td><td>OpenAI</td><td>Co-development of custom AI accelerators and networking (10GW), production starting H2 2026, full deployment targeted by 2029</td><td class="num">"multiple billions" (not the full $10B some reports implied)</td></tr>
+              <tr><td><strong>SoftBank</strong></td><td>OpenAI + Oracle (Stargate JV)</td><td>Joint infrastructure initiative exploring debt-heavy project financing; SoftBank separately invested in Intel</td><td class="num">Stargate ~$500B initiative; $2B into Intel</td></tr>
+              <tr><td><strong>Amazon</strong></td><td>Anthropic</td><td>Per the S-1: ~$8.6B of convertible notes (2023-25; $6.2B still outstanding as rollover notes above Amazon's 12% ownership cap), a committed Series G-2 purchase (~$5B), $5B in Series H, and a $15B facility released in $5B steps as compute-capacity milestones are reached. In return, Anthropic must spend at least <strong>$110.0B on AWS from 2026 to 2036, regardless of usage</strong></td><td class="num">~$18B in + $15B available / $110B out</td></tr>
+              <tr><td><strong>Google</strong></td><td>Anthropic</td><td>Per the S-1: ~$3.3B of notes (all converted), a committed Series G-2 purchase (~$10B), $10B in Series H, a $20B facility through 2030 tied to compute agreements and revenue targets (14.99% ownership cap), and an option to buy $10B more at the IPO price. In return, Anthropic must spend at least <strong>$114.5B from 2026 to 2033</strong>, plus an estimated $125-150B on additional TPU compute from 2028 to 2031</td><td class="num">~$23B in + $20B available / $114.5B (+$125-150B) out</td></tr>
+              <tr><td><strong>Broadcom</strong></td><td>Anthropic</td><td>Five-year leases of TPU-based hardware with <strong>$161.2B of rent</strong>. Broadcom also offers up to <strong>$42B of 9% payment-in-kind convertible notes</strong> that can be used <em>only to pay that rent</em>. This is vendor financing in its clearest form</td><td class="num">$161.2B leases / $42B financing</td></tr>
+              <tr><td><strong>Microsoft</strong></td><td>Anthropic</td><td>Equity investor (S-1: "significant equity investments") and Azure distribution partner. Anthropic must spend at least <strong>$44.9B on Azure from Nov 2026 to May 2033</strong>, regardless of usage</td><td class="num">$44.9B commitment</td></tr>
+              <tr><td><strong>AMD</strong></td><td>Anthropic</td><td>Helios/MI450 supply deal (Jul 2026) expected to exceed $20B. AMD commits to buy up to <strong>$5B of Anthropic stock</strong>, released as AMD GPUs are delivered and deployed. Here the chipmaker buys equity in its customer, the reverse of the AMD-OpenAI warrant</td><td class="num">&gt;$20B purchases / $5B equity in</td></tr>
+              <tr><td><strong>SpaceXAI (ex-xAI), Nscale, Lambda</strong></td><td>Anthropic</td><td>Rentals of NVIDIA-GPU capacity. SpaceXAI: up to $120.5B into 2029 (~$3.1B a month at full capacity, cancellable on 90 days' notice after early 2027). Nscale: up to $44.6B. Lambda: ~$41.3B. A rival lab and two neoclouds are now selling Nvidia capacity to Anthropic</td><td class="num">~$206B combined</td></tr>
+              <tr><td><strong>Microsoft, Google, Amazon, Meta</strong></td><td>The ecosystem broadly (capex)</td><td>Combined 2026 data-center/AI capital spending, a large share of which becomes chip-vendor (mostly Nvidia) revenue</td><td class="num">~$725B combined</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">Five loops worth tracing in full</p>
+
+    <div class="step-box">
+      <div class="step-bar">2.1 <span class="step-title">— The Nvidia↔OpenAI loop</span></div>
+      <div class="step-body">
+        <p class="mb-0">Nvidia commits up to $100B of equity to OpenAI, paid out $10B at a time as each gigawatt of capacity goes live on Nvidia's own next-generation platform. OpenAI uses that capital (plus its Microsoft, Oracle, Amazon and SoftBank commitments) to build data centers that are filled with — Nvidia GPUs. As of February 2026, five months after the announcement, no contract had been signed and no cash had changed hands, underscoring that much of this "circularity" so far exists as <em>letters of intent and press releases</em>, not settled cash flow — a distinction that matters for how much of the $800B+ headline figure is actually at risk today versus contingent on future execution.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">2.2 <span class="step-title">— The Microsoft↔OpenAI loop</span></div>
+      <div class="step-body">
+        <p class="mb-0">Microsoft's ~$13B stake in OpenAI was funded substantially in Azure cloud credits rather than cash — meaning OpenAI's "capital" from Microsoft often arrives already spent on Microsoft's own cloud. In the October 2025 restructuring, OpenAI additionally committed an incremental $250B to Azure. Microsoft now holds a 27% stake (~$135B paper value) it can mark up as OpenAI's private valuation rises — a valuation that is itself supported, in part, by the revenue OpenAI has promised to send back to Microsoft.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">2.3 <span class="step-title">— The Nvidia↔CoreWeave loop</span></div>
+      <div class="step-body">
+        <p class="mb-0">Nvidia is a ~5% equity holder in CoreWeave, a "neocloud" that rents out GPU capacity — and Nvidia is also CoreWeave's principal chip supplier. CoreWeave has raised ~$28B of combined equity and debt over the twelve months to March 2026 (with 2026 capex guidance of $31-35B implying still more), much of it secured against the GPUs themselves as collateral. By mid-2026, Microsoft alone was ~67% of CoreWeave's FY2025 revenue, with OpenAI (~$22.4B backlog) and Meta (~$35.2B implied) diversifying the customer base — but concentration in a handful of the same names that also supply CoreWeave's chips and capital remains extreme.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">2.4 <span class="step-title">— The AMD↔OpenAI loop</span></div>
+      <div class="step-body">
+        <p class="mb-0">OpenAI commits to deploying 6 gigawatts of AMD GPUs. In exchange, AMD hands OpenAI a warrant for up to 160 million AMD shares (almost 10% of the company) at a strike price of one cent, vesting in tranches as OpenAI hits deployment milestones <em>and</em> as AMD's own stock price climbs to escalating targets — up to $600/share for the final tranche. This directly aligns OpenAI's financial interest with AMD's stock price: the more OpenAI's own purchase commitments help the market re-rate AMD, the more valuable OpenAI's warrant becomes — a structure that ties a customer's incentives to a supplier's share price in a way no ordinary purchase order does.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">2.5 <span class="step-title">— The Oracle↔OpenAI debt loop</span></div>
+      <div class="step-body">
+        <p class="mb-0">Oracle's $300B, five-year cloud-capacity contract with OpenAI is a <em>future revenue commitment</em>, not cash Oracle has today. To build the data centers OpenAI's contract requires, Oracle has raised $18B+ in bonds and needed a $16.3B financing for a single Michigan campus — a deal traditional US banks reportedly retreated from, leaving PIMCO to anchor roughly $10B of it. The debt sits on Oracle's (and its financing partners') balance sheets now; the revenue that is supposed to repay it depends on OpenAI's own, still-unprofitable business scaling as projected over the next five-plus years.</p>
+      </div>
+    </div>
+
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. ANTHROPIC S-1 -->
+  <section id="anthropic-s1" class="mb-5">
+    <h2 class="section-title">3. Inside a Node — What Anthropic's S-1 Discloses</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p class="mb-0">Most of the circular graph is made of press releases and letters of intent. Anthropic's Form S-1 (Anthropic, PBC; financials through June 30, 2026, with operating metrics through Sep 30, 2026) is different. It is the first <strong>audited, line-by-line disclosure</strong> from a frontier lab of who funds it, who it must pay, and on what terms. The filing says it plainly: <em>"certain of the CSPs on which we rely for compute are also strategic investors in us, are our customers, and offer AI models and services that compete with ours,"</em> and <em>"a portion of our compute and infrastructure build-out has been funded or supported by capital or credit support provided or facilitated by certain of our CSPs and chip partners."</em> Several S-1 totals (the aggregate commitment figure, Q3 revenue, and the IPO price) are still blank in this draft. The figures below are the ones the filing does state.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">The operating picture: real revenue, growing fast</p>
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric (S-1)</th><th class="num">Figure</th><th>Note</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue: 2023 / 2024 / 2025</td><td class="num">$41M / $386M / ~$4.6B</td><td>2025 = $3.8B consumption + $789M subscription</td></tr>
+              <tr><td>Revenue, 6 months to Jun 30, 2026</td><td class="num">$16.3B</td><td>vs $1.2B a year earlier (+1,300%). Q2 2026 revenue grew 1,368% y/y while compute and infrastructure expense grew 300%</td></tr>
+              <tr><td>Compute &amp; infrastructure expense, H1 2026</td><td class="num">$8.9B (55% of rev.)</td><td>vs $2.3B (201% of revenue) in H1 2025</td></tr>
+              <tr><td>Operating loss / Adjusted operating income, H1 2026</td><td class="num">-$693M / +$1.6B</td><td>Management warns margins will compress as large new compute blocks come online and as it uses more expensive short-term compute</td></tr>
+              <tr><td>Net loss, H1 2026</td><td class="num">-$80.7B</td><td>Includes <strong>$72.4B of non-cash fair-value losses</strong> on convertible notes, mostly held by Amazon. The higher Anthropic's valuation goes, the larger this paper loss becomes</td></tr>
+              <tr><td>Cash flow, H1 2026: operating / investing / financing</td><td class="num">+$3.9B / -$17.2B / +$110.8B</td><td>First period with positive operating cash flow. Capex is ramping. Series G ($23.5B) and Series H ($45.7B) closed in H1 2026</td></tr>
+              <tr><td>Capital raised to date; cash + short-term investments (Jun 30, 2026)</td><td class="num">$141.1B; $131.7B</td><td>Plus a $3.25B revolving credit facility, undrawn</td></tr>
+              <tr><td>Customers with &gt;$100K TTM revenue; Net Revenue Retention</td><td class="num">&gt;11,900; ~900%</td><td>As of Sep 30, 2026. No customer exceeds 10% of revenue, and the top five are ~25%</td></tr>
+              <tr><td>Share of revenue sold through CSP marketplaces (AWS/GCP/Azure)</td><td class="num">11% → 32% → 47% → 48%</td><td>2023, 2024, 2025 and H1 2026. CSP receivables are 58% of net accounts receivable</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">3.1 <span class="step-title">— The Amazon↔Anthropic and Google↔Anthropic loops, now in audited form</span></div>
+      <div class="step-body">
+        <p class="mb-2">Both hyperscalers sit on every side of the relationship:</p>
+        <ul class="mb-2">
+          <li><strong>Investor:</strong> Amazon ~$18B and Google ~$23B put in so far.</li>
+          <li><strong>Lender of future capital:</strong> $15B and $20B facilities, respectively.</li>
+          <li><strong>Supplier:</strong> Anthropic owes them at least $110.0B and $114.5B in take-or-pay contracts. If its spending falls short, it must pay Google or Amazon the difference ("true-up").</li>
+          <li><strong>Distributor:</strong> they bill nearly half of Anthropic's revenue through their marketplaces.</li>
+          <li><strong>Customer:</strong> they buy Claude for internal use and their own products.</li>
+        </ul>
+        <p class="mb-0">The new facilities tie the loop together directly. Amazon releases funds in $5B steps only as <em>compute-capacity milestones under its commercial agreements with Anthropic</em> are reached. Any note balance left unconverted at maturity can be repaid by <em>set-off against amounts Amazon owes Anthropic</em> under those same agreements. Google's draws are likewise triggered by conditions in Anthropic's compute agreements. In practice, the investor's capital goes in as the capacity it sells comes online, and the investor's own cloud revenue is what the capital funds.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">3.2 <span class="step-title">— The Broadcom loop: the supplier lends the customer its rent</span></div>
+      <div class="step-body">
+        <p class="mb-0">Broadcom leases TPU-based hardware to two Anthropic special-purpose subsidiaries, with $161.2B of rent over five-year terms. Anthropic guarantees the leases, and the leased equipment secures them. Separately, Broadcom offers up to <strong>$42B of convertible notes that can be used solely to pay quarterly rent on the 2026 lease</strong>. Interest is 9% paid in kind (13% if revenue conditions are missed). The notes convert into stock at a 10-15% discount, and Broadcom receives 150% of principal if Anthropic is acquired. Broadcom can assign the notes to a "designated financial partner." This is the closest structure in the AI graph to Lucent-era vendor financing: the hardware seller extends credit so the buyer can pay for the seller's hardware. The difference is that the borrower has $130B+ of cash and positive operating cash flow, and the note facility is a backstop that has not been drawn.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">3.3 <span class="step-title">— AMD, Microsoft and the NVIDIA-capacity web</span></div>
+      <div class="step-body">
+        <p class="mb-0">AMD will buy up to $5B of Anthropic stock as its own GPUs are deployed, against more than $20B of Anthropic purchases. The direction is the mirror image of the AMD-OpenAI warrant: there, the customer received the supplier's equity. Microsoft is both an equity investor and owed $44.9B in non-cancellable Azure spending. NVIDIA capacity reaches Anthropic through an NVIDIA "strategic partnership" and through intermediaries: Microsoft, <strong>SpaceXAI (formerly xAI, a competing lab that Nvidia has also backed)</strong>, Nscale and Lambda. The intermediaries add ~$206B of commitments. Because the Nscale and Lambda deals depend on those providers securing their own financing and facility leases, the debt behind this capacity sits in the neocloud layer covered in §2.3 and §7.</p>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <div class="card shadow-sm accent-green h-100">
+          <div class="card-body">
+            <p class="fw-semibold mb-2">What the S-1 adds to the bull case</p>
+            <ul class="mb-0 small">
+              <li>Audited revenue of $16.3B in H1 2026 and positive operating cash flow. A frontier lab is now showing real end-demand that is broad (no customer &gt;10% of revenue), not a promise.</li>
+              <li>Revenue is growing ~4-5x faster than compute expense. If that holds, commitments get easier to cover over time.</li>
+              <li>$131.7B of cash and short-term investments before the IPO. Most of the partner financing facilities are undrawn backstops.</li>
+              <li>Nscale and Lambda fees accrue only as capacity is delivered, and SpaceXAI capacity can be cancelled on 90 days' notice after early 2027, so not all ~$637B is fixed.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card shadow-sm accent-red h-100">
+          <div class="card-body">
+            <p class="fw-semibold mb-2">What the S-1 adds to the bear case</p>
+            <ul class="mb-0 small">
+              <li>The named commitments (~$637B) are roughly <strong>20x annualized H1 2026 revenue</strong> (~$33B). Most of the Google, Amazon and Microsoft spending is owed "regardless of actual usage," and some obligations run to 2045.</li>
+              <li>SpaceXAI alone is expected to cost ~$3.1B a month (~$37B a year) once fully delivered in Dec 2026. That is about twice the annualized H1 2026 compute expense of ~$18B.</li>
+              <li>The filing admits reliance on CSPs and chip partners for capital and credit support, and on partners who <em>guarantee the lease obligations</em> for data centers that will host their own chips. It says reducing that reliance depends on building "our own credit."</li>
+              <li>The investors who supply the capital also book the resulting backlog. Amazon's and Google's cloud backlogs now carry $225B+ of exposure to a single, newly public customer.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <p class="mb-0"><strong>How Anthropic compares with OpenAI:</strong> both labs follow the same playbook. Each spreads take-or-pay compute contracts across every major cloud and chip vendor, and each accepts equity or credit from the same vendors. The difference the S-1 makes visible is evidence. Anthropic's commitment-to-revenue gap is still very large, but it is now documented, audited, and moving with revenue growth that currently outpaces compute cost growth. OpenAI's &gt;$1.1T stack has no equivalent public disclosure. The S-1 neither proves nor disproves the circularity thesis. It does move one major node from "trust us" to "show us," and it hands markets a quarterly scorecard (revenue versus compute expense versus commitments) for tracking whether the loop is closing on real demand.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. WHY EVERYONE IS DOING THIS -->
+  <section id="why" class="mb-5">
+    <h2 class="section-title">4. Why Everyone Is Doing This</h2>
+
+    <div class="step-box">
+      <div class="step-bar">4.1 <span class="step-title">— The chicken-and-egg capacity problem</span></div>
+      <div class="step-body">
+        <p class="mb-0">Nobody wants to be the first to speculatively build a multi-gigawatt data center (a multi-year, multi-billion-dollar commitment) without a committed buyer, and no lab wants to sign a take-or-pay contract without confidence the compute will actually get built and delivered on time. Vendor equity stakes and committed offtake let both sides de-risk an otherwise circular chicken-and-egg problem simultaneously — this is the same logic that has financed pipelines, semiconductor fabs, and aircraft orders for decades.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">4.2 <span class="step-title">— Locking a customer's roadmap to your silicon</span></div>
+      <div class="step-body">
+        <p class="mb-0">A warrant like AMD's gives OpenAI a direct financial stake in AMD's success — not just as a customer, but as a shareholder whose payoff grows if AMD's stock re-rates. That is a powerful incentive to keep buying AMD chips, to publicly validate AMD's roadmap, and to avoid actions that would hurt AMD's stock — exactly the kind of durable demand signal a chipmaker wants locked in before a multi-year capacity build.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">4.3 <span class="step-title">— Underwriting a single, capital-constrained customer</span></div>
+      <div class="step-body">
+        <p class="mb-0">OpenAI is not yet consistently profitable and cannot easily borrow $1T+ against its own credit. Vendor equity (Nvidia, Microsoft), cloud-provider-financed debt (Oracle, and SoftBank's Stargate structure), and GPU-collateralized loans (CoreWeave) collectively let capital-rich strategics effectively underwrite OpenAI's build-out piece by piece — spreading a bet no single lender would take onto a balance sheet in one place.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">4.4 <span class="step-title">— Multi-sourcing as leverage</span></div>
+      <div class="step-body">
+        <p class="mb-0">By spreading commitments across Microsoft, Oracle, Amazon, Google, Nvidia, AMD and Broadcom, OpenAI avoids single-vendor lock-in and gains negotiating leverage on price and capacity — the same multi-sourcing logic any large enterprise applies to critical suppliers, just at a historically unprecedented scale. Anthropic, xAI and other labs are following the identical multi-cloud, multi-chip playbook. Anthropic's S-1 describes this explicitly: it trains and serves models across AWS Trainium, Google TPUs, NVIDIA GPUs and AMD GPUs, treats all of it as one "fungible pool," and uses "Anthropic Direct" (leasing chips itself and hosting them in dedicated facilities) to reduce its dependence on any single cloud (§3).</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">4.5 <span class="step-title">— Deepening system-wide dependence on your own platform</span></div>
+      <div class="step-body">
+        <p class="mb-0">For Nvidia specifically, recycling profit into equity stakes across labs and neoclouds (OpenAI, CoreWeave, xAI, Mistral, Intel) widens the number of independent parties whose success is tied to buying Nvidia chips — reinforcing the ecosystem flywheel described in <a href="NVIDIA-CORE-COMPETENCE.html#competences">NVIDIA-CORE-COMPETENCE.html</a>'s discussion of NVIDIA's financial-plus-ecosystem flywheel, rather than concentrating risk (or leverage) in a small number of very large, potentially demanding customers.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. THE BEAR CASE -->
+  <section id="bear" class="mb-5">
+    <h2 class="section-title">5. The Bear Case — Echoes of the Telecom Vendor-Financing Bubble</h2>
+
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">The 1999-2001 precedent</p>
+        <p class="mb-0">In the dot-com/telecom bubble, equipment makers <strong>Lucent, Nortel and Cisco lent tens of billions of dollars directly to pre-revenue telecom and dot-com startups</strong> (Global Crossing, Qwest, and dozens of others) so those startups could buy the lenders' own fiber-optic and switching equipment. Some of those same telecoms also swapped unused network capacity with each other to book inflated "revenue" on both sides of barter deals. The equipment makers recorded the loans as sales; when the startups couldn't generate enough real revenue to repay the debt, they defaulted, the vendor-financing losses hit Lucent's and Nortel's own balance sheets, credit dried up across the sector, and a multi-trillion-dollar wipeout followed.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">The specific warnings on the table today</p>
+    <div class="card shadow-sm accent-red mb-4">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Michael Burry</strong> (of "The Big Short") has flagged that roughly <strong>$879 billion in hyperscaler commitments circle through Nvidia</strong>, arguing this inflates reported revenue without necessarily multiplying real end-customer demand, and has compared the risk profile to Enron — "dozens of times higher," in his words — warning that "circular deals, like their cousin the Ponzi scheme, require constant activity in the way of new funds, continuous hype, and the stoking of FOMO."</li>
+          <li><strong>David Cahn of Sequoia Capital</strong> has tracked what he calls "AI's $600 billion question" — the revenue gap that must be filled annually to justify current AI infrastructure spending. His estimate grew from an initial $125B to $500-600B, and by mid-2026 he and other investors reported that a large share of their AI portfolio companies were missing Q2 2026 revenue targets by significant margins.</li>
+          <li><strong>The IMF and European Central Bank</strong> both warned in mid-2026 that risk-asset valuations look stretched and that concentration in a handful of AI-linked mega-caps (~30% of S&amp;P 500 market cap, the highest in roughly 50 years) raises the odds of a "disorderly correction" that could spill beyond the tech sector.</li>
+          <li>The <strong>June-July 2026 market reaction</strong> was a live test of these concerns: a selloff wiped roughly <strong>$3.3 trillion</strong> off global semiconductor market capitalization, with Micron falling ~13% in a single session (~$138B of value), and Intel and AMD falling ~9% and ~7% respectively, as investors reassessed how much AI-linked revenue reflects durable end-demand versus vendor-financed round-tripping.</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">The debt is not hypothetical, even where the equity story is optimistic</p>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Oracle</strong> has taken on $18B+ in bonds and needed a $16.3B financing (anchored by PIMCO after banks reportedly balked) for a single Michigan data-center campus — a sign that some traditional lenders are already pricing real doubt into specific AI-infrastructure credits, even for an investment-grade issuer.</li>
+          <li><strong>CoreWeave's</strong> credit default swaps priced a roughly <strong>50% five-year default probability</strong> in July 2026. Roughly $7.5B of its debt is secured against GPUs as collateral, and analysts expect loan covenants could trip as early as 2027 if chip valuations decline faster than the depreciation schedules assumed when the debt was written.</li>
+          <li>The mechanical concern in its simplest form: <strong>cash leaves a chipmaker's balance sheet as an "investment" and returns to its income statement as "revenue,"</strong> after passing through one or two AI labs and cloud providers along the way — a pattern that, unlike an ordinary customer relationship, lets each company's growth partly reflect capital that started inside the same small group of counterparties.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. THE BULL CASE -->
+  <section id="bull" class="mb-5">
+    <h2 class="section-title">6. The Bull Case — Nvidia's Rebuttal, and What's Actually Different</h2>
+
+    <div class="card shadow-sm accent-green mb-4">
+      <div class="card-body">
+        <p class="fw-semibold mb-2">What the companies at the center say</p>
+        <p class="mb-2">Nvidia CFO <strong>Colette Kress</strong>, addressing the "circular financing" label directly on an earnings call: <em>"We recognize the scale of this support, and we know some will call this circular financing. We see it differently. We're going through a major computing platform shift... the creation of one of the most important technologies in human history."</em> She noted Nvidia's ~$50B of AI-ecosystem investments and commitments represents a small fraction of the company's expected free cash flow.</p>
+        <p class="mb-0">CEO <strong>Jensen Huang</strong> has dismissed the "circular financing" framing outright, arguing the sums involved are immaterial next to the business they generate, and points to a <strong>~$600B compute opportunity</strong> — using a similar figure to Cahn's "revenue gap," but framing it as addressable upside rather than a shortfall to be filled. On chip-depreciation skepticism specifically, Huang has proposed guaranteeing a portion of residual chip value and cites Nvidia's A100 — released six years ago and still in commercial use — as evidence that GPU economic life runs closer to ten years than the shorter schedules some critics assume.</p>
+      </div>
+    </div>
+
+    <p class="fw-semibold mb-2">What genuinely differs from the 1999-2001 telecom playbook</p>
+    <div class="card shadow-sm accent-green mb-4">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>Most of the capex is funded from real free cash flow, not credit extended to insolvent shells.</strong> The ~$725B of combined 2026 hyperscaler capex is coming substantially from Microsoft, Google, Amazon and Meta — all extremely profitable, cash-generative businesses with large non-AI revenue bases — not from lenders' balance sheets propping up pre-revenue customers the way Lucent and Nortel did.</li>
+          <li><strong>There is a large, measurable, real end-user base consuming the compute</strong> (hundreds of millions of ChatGPT/Gemini/Copilot users, enterprise API traffic), unlike Global Crossing's largely idle "dark fiber" that was built years ahead of any real usage.</li>
+          <li><strong>Equity stakes create real, disclosed, mark-to-market claims</strong> on the recipient's future value — visible in filings and subject to normal impairment accounting — rather than the fabricated barter-swap "revenue" that firms like Global Crossing booked without any real value changing hands.</li>
+          <li><strong>The chip-depreciation debate is unresolved, not disproven</strong> — Huang's A100 example is a real data point in Nvidia's favor, even though it does not settle how faster-depreciating newer-generation silicon (Blackwell, Rubin) built for a more competitive market will hold up.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <p class="mb-0"><strong>The honest counterpoint to the bull case:</strong> OpenAI itself — the single largest node in this graph, with over $1.1 trillion of committed forward spending — is <em>not</em> one of the cash-generative giants funding the buildout from its own free cash flow. It is the one party whose own revenue must grow by an order of magnitude for the whole structure to be self-financing rather than reliant on continued external capital-raising — which is exactly the assumption David Cahn's "$600 billion question" (§5) is asking markets to test.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. WHO IS HOLDING THE RISK -->
+  <section id="risk" class="mb-5">
+    <h2 class="section-title">7. Who Is Actually Holding the Risk</h2>
+
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Company</th><th>Nature of exposure</th><th>Relative severity</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Nvidia</strong></td><td>Equity-stake mark-to-market risk (OpenAI, CoreWeave, xAI, Intel valuations); minimal direct debt exposure; core P&amp;L only moves if real GPU order volume shrinks</td><td>Moderate — cushioned by ~75% gross margins and the largest cash-generation base in the group</td></tr>
+              <tr><td><strong>Microsoft</strong></td><td>Partial equity write-down risk on its 27% OpenAI stake; revenue-recognition dependency on OpenAI's $250B Azure commitment actually materializing on schedule</td><td>Moderate — diversified by a large non-AI enterprise/cloud business</td></tr>
+              <tr><td><strong>Oracle</strong></td><td>Highest leverage/debt exposure in the group — has borrowed heavily against long-dated OpenAI contracts to fund data-center construction ahead of the revenue arriving</td><td>High — the closest structural analog to Lucent/Nortel-style vendor financing</td></tr>
+              <tr><td><strong>CoreWeave</strong></td><td>Extreme customer concentration (Microsoft ~67% of FY2025 revenue), GPU-collateralized debt, market-priced ~50% five-year default probability</td><td>Very high — the most fragile balance sheet in the graph</td></tr>
+              <tr><td><strong>AMD</strong></td><td>Contingent dilution risk (up to 160M warrant shares, ~10% of AMD) tied to OpenAI's deployment follow-through and AMD's own stock price — not a cash-loss risk</td><td>Low-to-moderate — dilution risk, not credit risk</td></tr>
+              <tr><td><strong>OpenAI</strong></td><td>The central node: no public equity or independent debt rating of its own scale, &gt;$1.1T of committed future spend against still-unprofitable current operations</td><td>Highest in absolute terms — effectively underwritten collectively by every other party in the graph</td></tr>
+              <tr><td><strong>Anthropic</strong></td><td>~$637B of named compute agreements (up to ~$800B including variable purchases), much of it owed regardless of usage and running to 2045. Partly funded by facilities from its own suppliers. Offset by audited revenue of $16.3B in H1 2026, positive operating cash flow, and $131.7B of cash and short-term investments</td><td>High in absolute terms, but now the best-documented node. Watch revenue growth versus compute expense each quarter (§3)</td></tr>
+              <tr><td><strong>Broadcom</strong></td><td>Lessor on $161.2B of TPU-hardware leases to Anthropic and potential lender of up to $42B in rent-financing notes. Exposure is secured by the equipment and a restricted cash deposit, and part has already been assigned to a third party</td><td>Moderate. This is classic vendor financing, but the counterparty is well capitalized and the notes convert into equity</td></tr>
+              <tr><td><strong>Amazon, Google, Meta</strong></td><td>Fund capex mainly from their own free cash flow and have diversified revenue well outside AI infrastructure. However, Amazon ($110B) and Google ($114.5B, plus an estimated $125-150B of TPU purchases) now carry large backlog exposure to Anthropic, a company they have also funded</td><td>Lower relative risk. Still the closest thing to "real money" in the structure, though more tied to the labs than before</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0">The pattern across this table: risk is concentrated where a party (a) has borrowed against future revenue rather than spent retained earnings, and (b) depends on a small number of counterparties inside the same circular graph for most of its revenue. Oracle and CoreWeave score high on both counts; Amazon, Google and Meta score low on both. Nvidia and Microsoft sit in between — genuinely large, diversified, and cash-rich, but carrying real equity-stake exposure to the graph's weakest link, OpenAI itself.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 8. WHAT WOULD BREAK THE CIRCLE -->
+  <section id="break" class="mb-5">
+    <h2 class="section-title">8. What Would Break the Circle — Signs to Watch</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><strong>A named lab materially missing a deployment or usage milestone</strong> tied to a specific deal — e.g., a gigawatt tranche slipping in the Nvidia-OpenAI or AMD-OpenAI structures — would be the clearest, earliest signal.</li>
+          <li><strong>An actual neocloud default or distressed debt restructuring</strong> (CoreWeave is the name markets are already pricing risk into via CDS) would test whether GPU-collateralized lending was underwritten on realistic depreciation assumptions.</li>
+          <li><strong>Chip useful-life assumptions proving too generous</strong> — if Blackwell/Rubin-generation GPUs depreciate faster in practice than the 5-6 year schedules many hyperscalers currently assume, expect write-downs to ripple across multiple balance sheets simultaneously, not just one company's.</li>
+          <li><strong>Credit-market repricing spreading beyond CoreWeave</strong> to investment-grade AI-linked issuers (Oracle is the name to watch, given its bond issuance pace) would signal the debt side of the graph, not just the equity side, is under stress.</li>
+          <li><strong>A slowdown in the underlying demand story</strong> — enterprise AI adoption or consumer usage growth (ChatGPT, Gemini, Copilot) decelerating meaningfully — would undercut the "real end-demand" argument that separates this cycle from 1999's largely unused dark fiber.</li>
+          <li><strong>Anthropic's post-IPO quarterly reports</strong> will be the graph's first recurring public scorecard. Watch three things. First, whether revenue keeps outgrowing compute and infrastructure expense, which management expects to compress margins as capacity arrives. Second, whether Anthropic draws on the Broadcom rent-financing notes or the Amazon and Google facilities: needing the vendor's money to pay the vendor would be a warning sign. Third, whether Google exercises its $10B IPO purchase option.</li>
+          <li><strong>Cancellation and delivery flex in the neocloud layer:</strong> the SpaceXAI capacity becomes cancellable on 90 days' notice from early 2027, and the Nscale and Lambda deals depend on those providers securing their own financing and leases. Cancellations or failed financings there would be an early sign that GPU-backed debt is under stress.</li>
+          <li><strong>Regulatory or antitrust scrutiny</strong> of equity-for-offtake structures (a chipmaker taking a stake in, and simultaneously selling to, the same customer) is a live tail risk independent of the financial mechanics.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 9. BOTTOM LINE -->
+  <section id="bottomline" class="mb-5">
+    <h2 class="section-title">9. Bottom Line</h2>
+    <div class="card shadow-sm accent-purple">
+      <div class="card-body">
+        <p>Circular AI financing is not, on the evidence gathered here, the same thing as Enron's or Global Crossing's fabricated barter revenue — most of these arrangements are disclosed, most of the capex is funded by genuinely profitable hyperscalers spending real free cash flow, and there is a large, measurable base of real end-users consuming the resulting compute. That is a meaningful, structural difference from 1999-2001, when equipment vendors lent money directly to insolvent shell companies to buy hardware nobody was actually using.</p>
+        <p>But the label is fair in a narrower and more important sense: <strong>the whole graph's growth ultimately depends on one unproven bet</strong> — that AI-model revenue, concentrated today in a handful of labs led by a not-yet-consistently-profitable OpenAI, scales fast and broadly enough over the next several years to service &gt;$1.1 trillion of committed spending and repay the real debt (Oracle's bonds, CoreWeave's GPU-collateralized loans) that specific parties have already taken on to build the capacity. Every equity stake, warrant, and cloud-capacity contract in this map is, in effect, a side bet on that single outcome. The June-July 2026 selloff — which erased $3.3 trillion of global semiconductor market value in weeks — was the market's first serious attempt to price the possibility that the bet resolves badly before the revenue shows up. As of this writing, that question remains open, and both sides — Michael Burry's Ponzi-scheme framing and Jensen Huang's platform-shift framing — are describing the same set of contracts, just with opposite priors about which one arrives first: the revenue, or the reckoning.</p>
+        <p class="mb-0"><strong>November 2026 update:</strong> Anthropic's S-1 adds the first hard data to that debate, and it supports both sides. The bear case gains documentary proof that the loops are real. Amazon, Google, Microsoft, Broadcom and AMD are each Anthropic's investor or lender <em>and</em> its supplier. Funding is released as compute milestones are hit. Broadcom stands ready to lend Anthropic the rent on Broadcom hardware. Commitments are about 20x annualized revenue. The bull case gains something the 1999 telecom startups never had: audited revenue of $16.3B in six months, growing faster than compute costs, positive operating cash flow, and $130B+ of cash. For the circularity question, the key consequence is that one of the graph's two largest AI labs now has to report quarterly. Markets will no longer have to guess which arrives first, the revenue or the reckoning; for Anthropic at least, they will see it every quarter.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 10. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">10. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://www.bloomberg.com/graphics/2026-ai-circular-deals/">Bloomberg — "AI Circular Deals: How Microsoft, OpenAI and Nvidia Keep Paying Each Other"</a></li>
+          <li><a href="https://www.noahpinion.blog/p/should-we-worry-about-ais-circular">Noah Smith — "Should we worry about AI's circular deals?"</a></li>
+          <li><a href="https://www.cnbc.com/2025/09/22/nvidia-openai-data-center.html">CNBC — Nvidia to invest up to $100B in OpenAI, 10GW data-center build-out</a></li>
+          <li><a href="https://openai.com/index/openai-nvidia-systems-partnership/">OpenAI / Nvidia — strategic partnership announcement (10GW)</a></li>
+          <li><a href="https://www.cnbc.com/2026/02/03/nvidia-openai-stalled-on-their-mega-deal-ai-giants-need-each-other.html">CNBC — Nvidia-OpenAI deal stalled as of Feb 2026, no contract signed</a></li>
+          <li><a href="https://openai.com/index/openai-amd-strategic-partnership/">OpenAI / AMD — 6GW strategic partnership and warrant structure</a></li>
+          <li><a href="https://www.tomshardware.com/pc-components/gpus/openai-signs-6gw-amd-gpu-deal">Tom's Hardware — OpenAI-AMD warrant terms (160M shares, $600 strike escalation)</a></li>
+          <li><a href="https://builtin.com/articles/openai-300b-cloud-deal-oracle-20250911">Built In — OpenAI's $300B Oracle cloud deal (Stargate)</a></li>
+          <li><a href="https://www.datacenterdynamics.com/en/news/oracle-takes-on-18bn-in-debt-ahead-of-ai-data-center-build-out/">Data Center Dynamics — Oracle's $18B debt raise for AI data-center build-out</a></li>
+          <li><a href="https://thenextweb.com/news/oracle-data-centre-16-billion-financing-stargate">The Next Web — Oracle's $16.3B Michigan data-center financing, PIMCO anchor</a></li>
+          <li><a href="https://www.datacenterdynamics.com/en/news/openai-completes-for-profit-move-microsoft-given-27-stake-and-250bn-azure-contract-but-no-longer-has-cloud-right-of-first-refusal/">Data Center Dynamics — OpenAI restructuring, Microsoft's 27% stake and $250B Azure commitment</a></li>
+          <li><a href="https://www.cnbc.com/2025/11/03/open-ai-amazon-aws-cloud-deal.html">CNBC — OpenAI's $38B, 7-year AWS deal</a></li>
+          <li><a href="https://techstrong.ai/articles/openai-teams-with-broadcom-to-develop-custom-ai-chips-in-10-billion-deal/">Techstrong.ai — OpenAI-Broadcom custom chip co-development (10GW)</a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm">Anthropic, PBC — Form S-1 Registration Statement (SEC EDGAR)</a>. Sources for §3: MD&amp;A (Compute Investments, Liquidity and Capital Resources, Convertible Notes, Contractual Obligations), the Risk Factors on CSP relationships, Certain Relationships and Related Person Transactions, and Notes 4 and 9 to the financial statements</li>
+          <li><a href="https://www.forbes.com/sites/jonmarkman/2026/04/22/amazon-33-billion-anthropic-deal-and-the-limits-of-ai-infrastructure/">Forbes — Amazon's Anthropic investment and AI infrastructure limits</a></li>
+          <li><a href="https://theinvestorchannel.substack.com/p/coreweaves-22b-gamble-why-the-market-now-sees-40-default-risk">The Investor Channel — CoreWeave's debt, customer concentration, and default-risk pricing</a></li>
+          <li><a href="https://www.techtimes.com/articles/322222/20260730/coreweave-cds-hits-50-default-odds-bond-market-calls-time-gpu-debt-spiral.htm">Tech Times — CoreWeave CDS pricing ~50% five-year default odds (Jul 2026)</a></li>
+          <li><a href="https://finance.yahoo.com/technology/ai/articles/michael-burry-sounds-alarm-again-144154784.html">Yahoo Finance — Michael Burry on circular financing and Nvidia, $879B figure</a></li>
+          <li><a href="https://tomtunguz.com/nvidia_nortel_vendor_financing_comparison/">Tomasz Tunguz — Nvidia/Nortel vendor-financing telecom-bubble comparison</a></li>
+          <li><a href="https://sequoiacap.com/people/david-cahn">Sequoia Capital — David Cahn, "AI's $600 Billion Question"</a></li>
+          <li><a href="https://finance.yahoo.com/technology/ai/articles/nvidia-openai-deal-isnt-circular-172204839.html">Yahoo Finance — Jensen Huang rejects "circular financing" label, cites $600B compute opportunity</a></li>
+          <li><a href="https://fortune.com/2026/08/26/nvidia-q2-growth-results-jensen-huang/">Fortune — Nvidia Q2 FY2027 results and CFO Colette Kress's response to circular-financing criticism</a></li>
+          <li><a href="https://finance.yahoo.com/news/sky-high-stock-valuations-increasing-001836854.html">Yahoo Finance — IMF warning on stretched valuations and concentration risk</a></li>
+          <li><a href="https://intellectia.ai/blog/ai-chip-stocks-july-2026-selloff">Intellectia — July 2026 AI chip stock selloff, $3.3T semiconductor market-cap decline</a></li>
+          <li><a href="NVIDIA-CORE-COMPETENCE.html">NVIDIA-CORE-COMPETENCE.html</a> — companion piece on NVIDIA's ecosystem flywheel (this site)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Industry Analysis — AI capital-flow research notes. Figures from company press releases, SEC filings, and press coverage cited in Section 9; deal terms and disclosed figures as of ~Sep 11, 2026, with Anthropic figures updated from its S-1 on Nov 2, 2026 (financials through Jun 30, 2026; some S-1 totals still blank pending pricing), and subject to change as agreements are finalized or amended. Research aid only, not investment advice.
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

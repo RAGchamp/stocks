@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NVIDIA — The Core Competence Others Cannot Copy</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/vs2015.min.css">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-light:#6ea8fe;
+    --biz-blue-dark:#084298;
+    --biz-yellow:#ffc107;
+    --biz-red:#dc3545;
+    --biz-green:#198754;
+    --biz-purple:#6f42c1;
+    --nav-blue:#04264d;
+    --nav-yellow:#ffd60a;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{ display:inline-flex; align-items:center; text-decoration:none; }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.4rem; padding:.75rem 1rem; }
+  }
+
+  section[id]{ scroll-margin-top:84px; }
+  html{ scroll-behavior:smooth; }
+
+  .hero{
+    background:linear-gradient(120deg, #1a5c1a 0%, #198754 55%, #2ea043 100%);
+    color:#fff;
+  }
+  .hero code{ color:#fff; background:rgba(255,255,255,.15); }
+  .accent-blue{ border-left:5px solid var(--biz-blue); }
+  .accent-green{ border-left:5px solid var(--biz-green); }
+  .accent-red{ border-left:5px solid var(--biz-red); }
+  .accent-yellow{ border-left:5px solid var(--biz-yellow); }
+  .accent-purple{ border-left:5px solid var(--biz-purple); }
+
+  .section-title{
+    display:inline-flex; align-items:center; gap:.6rem;
+    padding-bottom:.4rem; border-bottom:3px solid var(--biz-green);
+    margin-bottom:1.25rem;
+  }
+  .toc-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--biz-yellow); color:#2b2b2b; font-weight:700; font-size:.85rem;
+    margin-right:.5rem; flex:none;
+  }
+  .toc-list a{ text-decoration:none; color:#212529; }
+  .toc-list a:hover{ color:var(--biz-green); text-decoration:underline; }
+  .toc-item{ display:flex; align-items:center; padding:.4rem 0; }
+  .back-to-top{ font-size:.85rem; }
+  .color-key-dot{ width:.9rem; height:.9rem; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  table thead th{ background:#eef3fb; }
+
+  /* Numbers / stat callout windows */
+  .code-window{ background:#084298; border-radius:.5rem; overflow:hidden; margin:1rem 0 1.5rem; box-shadow:0 .25rem .75rem rgba(0,0,0,.3); }
+  .code-window .code-titlebar{
+    background:#323233; color:#cccccc; padding:.45rem .9rem; font-size:.8rem;
+    display:flex; align-items:center; gap:.4rem; font-family:'Segoe UI',Roboto,sans-serif;
+  }
+  .code-window .dot{ width:.7rem; height:.7rem; border-radius:50%; display:inline-block; }
+  .dot-red{ background:#ff5f56; } .dot-yellow{ background:#ffbd2e; } .dot-green{ background:#27c93f; }
+  .code-window .code-filename{ margin-left:.5rem; opacity:.85; }
+  .code-window pre{ margin:0 !important; padding:1rem 1.25rem !important; background:#084298 !important; overflow-x:auto; }
+  .code-window code, .code-window code *{ font-family:'Fira Code',Consolas,Monaco,monospace; font-size:.85rem; background:transparent !important; color:#ffffff !important; font-weight:700 !important; text-shadow:none; }
+
+  .badge-tool{ background:#04264d; color:var(--nav-yellow); }
+
+  /* Step-by-step walkthrough boxes */
+  .step-box{
+    background:#e9ecef;
+    border-radius:.5rem;
+    overflow:hidden;
+    margin:0 0 1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.12);
+  }
+  .step-box .step-bar{
+    background:var(--nav-blue);
+    color:#5BF527;
+    font-weight:700;
+    padding:.5rem 1.1rem;
+    font-size:.95rem;
+    letter-spacing:.02em;
+  }
+  .step-box .step-bar .step-title{
+    font-weight:700;
+  }
+  .step-box .step-body{ padding:1rem 1.25rem; }
+  .step-box .step-body p:last-child{ margin-bottom:0; }
+
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <span class="brand"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></span>
+  <div class="tagline">BUSINESS OF AI</div>
+</div>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-9">
+        <span class="badge rounded-pill bg-warning text-dark mb-3">Company Analysis · <code style="background:rgba(0,0,0,.15);">NVDA</code> · 30 Aug 2026</span>
+        <h1 class="display-6 fw-bold">NVIDIA: What Is the Core Competence That Others Cannot Copy?</h1>
+        <p class="lead mb-0">NVIDIA is now the most valuable company on earth, and ~90% of its revenue comes from data-center GPUs it designs but <strong>does not manufacture</strong>. It owns no fab, no memory, no final assembly. So what does it own that a well-funded rival — AMD, Intel, Google, Amazon, Microsoft, Broadcom, a Chinese national champion — cannot simply replicate? The answer is a layered, compounding moat measured in developer-years, not dollars.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+
+  <!-- COLOR KEY -->
+  <div class="mb-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-3">
+        <div class="row g-2 small text-center text-md-start">
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-blue);"></span>Blue — how the moat works</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-green);"></span>Green — business value / proof</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-red);"></span>Red — what could erode it</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-yellow);"></span>Yellow — context &amp; numbers</div>
+          <div class="col-6 col-md-2"><span class="color-key-dot" style="background:var(--biz-purple);"></span>Purple — the competitive landscape</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <section id="toc" class="mb-5">
+    <h2 class="section-title">Table of Contents</h2>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="row toc-list">
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">1</span><a href="#setup">The Setup — The Numbers and the Paradox</a></div>
+            <div class="toc-item"><span class="toc-num">2</span><a href="#competences">The Core Competences — A Layered, Compounding Moat</a></div>
+            <div class="toc-item"><span class="toc-num">3</span><a href="#challengers">Why the Obvious Challengers Still Haven't Broken Through</a></div>
+          </div>
+          <div class="col-md-6">
+            <div class="toc-item"><span class="toc-num">4</span><a href="#erode">What Could Erode the Moat</a></div>
+            <div class="toc-item"><span class="toc-num">5</span><a href="#openmodels">Open Models — Why NVIDIA Champions Them</a></div>
+            <div class="toc-item"><span class="toc-num">6</span><a href="#bottomline">Bottom Line</a></div>
+            <div class="toc-item"><span class="toc-num">7</span><a href="#sources">Sources</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. THE SETUP -->
+  <section id="setup" class="mb-5">
+    <h2 class="section-title">1. The Setup — The Numbers and the Paradox</h2>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Metric</th><th>H1 FY2027 (Feb–Jul 2026)</th><th>H1 FY2026 (Feb–Jul 2025)</th><th>Change</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Total revenue</strong></td><td>~$177B ($80.8B + $96.2B)</td><td>~$90B ($44.1B + $46.7B)</td><td>~2&times;</td></tr>
+              <tr><td>Data Center revenue</td><td>~$164B (~$75B + $89B)</td><td>~$78B</td><td>~2&times;</td></tr>
+              <tr><td>Data Center as % of revenue</td><td>~90%+ (Q2: 92%)</td><td>~87%</td><td>&mdash;</td></tr>
+              <tr><td>Gross margin</td><td>~75%</td><td>~70–72%</td><td>&mdash;</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p>NVIDIA does not own the fab (TSMC), the high-bandwidth memory (SK Hynix / Micron / Samsung), or the final server assembly (Foxconn, Quanta, Dell, Supermicro). It designs the chip and the system, and outsources the atoms.</p>
+        <p class="mb-0"><strong>The paradox:</strong> if the physical product is built by third parties, why can't a third party — or a hyperscaler with unlimited capital — just build the same thing? The short answer: <strong>NVIDIA does not sell a chip. It sells a full-stack, continuously-improving computing platform</strong> — and the moat is the accumulated software, the systems integration, and the developer ecosystem wrapped around the silicon, none of which can be bought or reverse-engineered on a product-launch timescale.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 2. CORE COMPETENCES -->
+  <section id="competences" class="mb-5">
+    <h2 class="section-title">2. The Core Competences — A Layered, Compounding Moat</h2>
+
+    <div class="step-box">
+      <div class="step-bar">2.1 <span class="step-title">— CUDA and the software ecosystem (the primary moat)</span></div>
+      <div class="step-body">
+        <p>CUDA is the programming layer NVIDIA has funded and expanded for <strong>~18 years</strong> (launched 2007), through a full decade with no obvious payoff. On top of the language sit hundreds of NVIDIA-maintained libraries — cuDNN, cuBLAS, CUTLASS, TensorRT, TensorRT-LLM, NCCL, Triton Inference Server, RAPIDS — plus domain stacks (Omniverse, Clara, DRIVE, Isaac, Parabricks, cuQuantum).</p>
+        <p class="mb-1"><strong>Why it can't be copied:</strong></p>
+        <ul class="mb-0">
+          <li><strong>Network effect / chicken-and-egg.</strong> Almost every AI paper, GitHub repo, model checkpoint, and tutorial assumes CUDA. Researchers write CUDA because everyone else does. AMD's ROCm and Intel's oneAPI have been "one generation away" for years for exactly this reason.</li>
+          <li><strong>Accumulated, battle-tested optimization.</strong> A decade of kernel-level tuning across thousands of production deployments is institutional knowledge encoded in code — not a feature you ship.</li>
+          <li><strong>Switching cost &gt; hardware savings.</strong> Porting a training/inference stack costs months and carries performance risk. A rival chip that is 20–30% cheaper per FLOP usually does not clear that bar. Margins compress only at <em>ecosystem</em> parity, not <em>hardware</em> parity.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">2.2 <span class="step-title">— Full-stack systems integration: selling the "AI factory," not the GPU</span></div>
+      <div class="step-body">
+        <p>NVIDIA's real product today is a <strong>rack-scale computer</strong>: GB200 / GB300 NVL72 integrates 72 GPUs + 36 Grace CPUs into a single liquid-cooled unit that behaves as one giant accelerator — co-designed hardware-and-software from transistor to data-center floor. Competitors sell components; NVIDIA sells the integrated machine plus the software to operate it (Base Command, Run:ai, NIM microservices, AI Enterprise).</p>
+        <p class="mb-0">Doing this requires simultaneous world-class capability in GPU architecture, CPU design, high-speed interconnect, switch silicon, power and thermal engineering, system software, and reference data-center design. <strong>Very few organizations can execute all of these at once, on the same clock.</strong></p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">2.3 <span class="step-title">— Interconnect and networking: the scale-up / scale-out advantage</span></div>
+      <div class="step-body">
+        <p>Modern AI models don't fit on one chip, so the bottleneck is how fast thousands of GPUs talk to each other:</p>
+        <ul>
+          <li><strong>NVLink / NVLink Switch</strong> — a proprietary GPU-to-GPU fabric with roughly an order of magnitude more bandwidth than PCIe, enabling the 72-GPU "single accelerator."</li>
+          <li><strong>InfiniBand + Spectrum-X Ethernet</strong> (from the 2020 Mellanox acquisition) — the scale-out fabric connecting racks into clusters of 100,000+ GPUs.</li>
+          <li><strong>BlueField DPUs</strong> — offloading networking, storage and security from the CPU.</li>
+        </ul>
+        <p class="mb-0">This is deep, hard-won IP. Mellanox took ~20 years to build; NVIDIA bought it early and fused it into the platform. Rivals are now trying to reproduce it via the UALink and Ultra Ethernet consortia — years behind.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">2.4 <span class="step-title">— Execution cadence and hardware/software co-design</span></div>
+      <div class="step-body">
+        <p>NVIDIA moved the industry to an <strong>annual architecture cadence</strong> (Ampere → Hopper → Blackwell → Blackwell Ultra → Rubin → Rubin Ultra), each roughly doubling performance per dollar and per watt. Because it controls the whole stack, each new chip ships <strong>with a mature software stack on day one</strong>, and the software keeps extracting more performance from installed hardware for years (e.g. large inference throughput gains on Hopper purely from TensorRT-LLM updates).</p>
+        <p class="mb-0">Matching this pace forces a competitor to out-execute NVIDIA on silicon <em>and</em> close a multi-year software gap <em>simultaneously</em> — while NVIDIA reinvests $15B+/year of R&amp;D, funded by 75% gross margins, to widen the lead.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">2.5 <span class="step-title">— Supply-chain orchestration (fabless as a strength)</span></div>
+      <div class="step-body">
+        <p>Fabless is an advantage <em>if</em> you can command priority access to scarce capacity. NVIDIA has:</p>
+        <ul>
+          <li>A 15+ year co-development relationship with <strong>TSMC</strong>, and first call on <strong>CoWoS advanced packaging</strong> — the true bottleneck for AI accelerators.</li>
+          <li>Long-term purchase and prepayment commitments ($30B+) that lock up <strong>HBM</strong> output and packaging lines before competitors can.</li>
+          <li>The volume and margin to outbid everyone for the same wafers.</li>
+        </ul>
+        <p class="mb-0">Owning a fab would be a <em>disadvantage</em> — a capital sink and a slower path through node transitions. The competence is <strong>orchestrating</strong> a supply chain it doesn't own.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">2.6 <span class="step-title">— Installed base and de-facto-standard status</span></div>
+      <div class="step-body">
+        <p class="mb-0">There is a multi-hundred-billion-dollar installed base of NVIDIA GPUs. Every tool, cloud instance, MLOps platform, and model-serving framework targets it first. NVIDIA is the <strong>reference platform</strong> against which all AI work is benchmarked. New entrants must not only match it but overcome the inertia of an entire industry that has standardized on it.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">2.7 <span class="step-title">— The financial + ecosystem flywheel</span></div>
+      <div class="step-body">
+        <p class="mb-0">75% gross margins → the largest AI R&amp;D budget in the world → a wider hardware/software lead → more demand → more margin. NVIDIA also recycles cash into the ecosystem that depends on it: equity stakes and commitments across CoreWeave, OpenAI, xAI, Mistral, Nebius, Lambda and dozens of startups — deepening demand for its own platform and raising switching costs system-wide.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">2.8 <span class="step-title">— Founder-led, long-horizon strategy and organizational design</span></div>
+      <div class="step-body">
+        <p class="mb-0">Jensen Huang has run the company for 30+ years and made the AI bet a decade before it paid off. The organization is deliberately flat, mission-oriented, and technically deep, optimized for fast cross-domain decision-making ("speed of light" as an internal standard). This let NVIDIA pivot from graphics to accelerated computing to AI infrastructure faster than larger, more siloed rivals — and a culture plus a 30-year strategic memory is genuinely hard to copy.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0"><strong>The point is the stacking.</strong> Each layer alone could eventually be matched. What others cannot copy is the <strong>compounding of all eight layers at once</strong>, because the binding constraint is accumulated developer adoption and institutional execution capability — things that take a decade to build and cannot be acquired, funded, or reverse-engineered on the timescale over which chip generations turn.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 3. CHALLENGERS -->
+  <section id="challengers" class="mb-5">
+    <h2 class="section-title">3. Why the Obvious Challengers Still Haven't Broken Through</h2>
+    <div class="card shadow-sm accent-purple mb-4">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle mb-0">
+            <thead><tr><th>Challenger</th><th>Has</th><th>Missing</th></tr></thead>
+            <tbody>
+              <tr><td><strong>AMD</strong> (MI300 / MI350 / MI400)</td><td>Competitive silicon, strong HBM capacity, price</td><td>Mature software (ROCm), rack-scale interconnect, ecosystem trust</td></tr>
+              <tr><td><strong>Intel</strong> (Gaudi)</td><td>Fabs, price</td><td>Performance, software, roadmap credibility</td></tr>
+              <tr><td><strong>Google TPU</strong></td><td>Best non-NVIDIA stack, JAX / XLA, internal scale</td><td>Not sold as merchant silicon at scale; ecosystem is Google-centric</td></tr>
+              <tr><td><strong>AWS Trainium / MS Maia / Meta MTIA</strong></td><td>Captive demand, cost control for internal workloads</td><td>General-purpose ecosystem; these <em>supplement</em> NVIDIA, don't replace it — hyperscalers keep buying NVIDIA at record levels <em>while</em> building their own</td></tr>
+              <tr><td><strong>Broadcom / Marvell</strong> (custom ASICs)</td><td>Packaging, SerDes, design services</td><td>Own no software platform; enable customers' point solutions, not a competing ecosystem</td></tr>
+              <tr><td><strong>Chinese vendors</strong> (Huawei Ascend etc.)</td><td>State backing, captive domestic market</td><td>Node access, HBM, and ~a decade of software; strong only inside China due to export controls</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card shadow-sm accent-blue">
+      <div class="card-body">
+        <p class="mb-0">The consistent pattern: rivals can reach <strong>hardware parity on a spec sheet in 1–2 generations</strong>, but the moat is everything <em>around</em> the hardware, and that is measured in <strong>developer-years and calendar-years, not dollars</strong>.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 4. WHAT COULD ERODE THE MOAT -->
+  <section id="erode" class="mb-5">
+    <h2 class="section-title">4. What Could Erode the Moat</h2>
+    <div class="card shadow-sm accent-red">
+      <div class="card-body">
+        <ul class="mb-2">
+          <li><strong>A "good enough" open software layer.</strong> PyTorch 2.x compilation, OpenAI Triton, MLIR, and vendor-neutral inference runtimes are slowly abstracting CUDA away. If the framework layer becomes truly hardware-agnostic, the switching cost drops.</li>
+          <li><strong>Inference commoditization.</strong> Inference is less software-sensitive than training and increasingly price-driven — this is where AMD, custom ASICs, and hyperscaler silicon gain share first.</li>
+          <li><strong>Hyperscaler vertical integration.</strong> The top 5 customers are ~40%+ of revenue and every one is building alternatives for its own fleet.</li>
+          <li><strong>Interconnect standards.</strong> UALink + Ultra Ethernet aim to neutralize the NVLink advantage.</li>
+          <li><strong>Regulation / export controls / concentration risk.</strong> Government action and customer concentration are real tail risks independent of technology.</li>
+        </ul>
+        <p class="mb-0">None of these is imminent, but all are directions the industry is deliberately pushing.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 5. OPEN MODELS -->
+  <section id="openmodels" class="mb-5">
+    <h2 class="section-title">5. Open Models — Why NVIDIA Champions Them</h2>
+
+    <div class="card shadow-sm accent-blue mb-4">
+      <div class="card-body">
+        <p>An apparent contradiction: if an open, hardware-agnostic software layer (§4) is the thing that could erode NVIDIA's moat, why does Jensen Huang so loudly promote <em>open models</em>?</p>
+        <p class="mb-0">Because <strong>"open models" and "an open compute layer" are two different things that cut in opposite directions for NVIDIA.</strong> The §4 risk is <em>portability of the compute layer</em> — if PyTorch / Triton / MLIR make the GPU backend a swappable detail, an AMD or Google TPU becomes a drop-in and NVIDIA loses pricing power. Open <em>model weights</em> do the opposite: they enlarge the market for GPUs and diversify who buys them.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-yellow mb-4">
+      <div class="card-body">
+        <p class="mb-0"><strong>Note what Jensen does <em>not</em> promote:</strong> UALink, Ultra Ethernet, a vendor-neutral kernel standard, or "write once, run on any accelerator." He does the opposite — CUDA is pushed everywhere, free to use, on every NVIDIA GPU from laptop to data center, with new proprietary libraries (cuLitho, cuDF, cuOpt, Dynamo, NIM) added every year. The compute layer stays proprietary; it is just made ubiquitous.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">5.1 <span class="step-title">— Open models sell more shovels</span></div>
+      <div class="step-body">
+        <p class="mb-0">Every open-weight model (Llama, DeepSeek, Mistral, NVIDIA's own Nemotron) gets fine-tuned and run by thousands of companies on their own infrastructure — which means buying GPUs. Closed models concentrate inference inside three or four labs; open models spread compute demand across the whole economy.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">5.2 <span class="step-title">— The open model is still built and optimized on CUDA</span></div>
+      <div class="step-body">
+        <p class="mb-0">NVIDIA ships TensorRT-LLM kernels, NIM microservices, and Nemotron itself — all CUDA-anchored. "Open" here means open <em>weights</em>, not a portable runtime. The best place to run the open model is still an NVIDIA GPU.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">5.3 <span class="step-title">— It defuses NVIDIA's real concentration risk</span></div>
+      <div class="step-body">
+        <p class="mb-0">NVIDIA's most dangerous customers are the handful of closed frontier labs — big enough to negotiate hard and to design their own silicon (Google already has TPU; OpenAI is doing custom chips with Broadcom). A thriving open ecosystem means many independent buyers, none with leverage over NVIDIA.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">5.4 <span class="step-title">— Jevons paradox</span></div>
+      <div class="step-body">
+        <p class="mb-0">After the DeepSeek scare, Jensen's consistent argument: cheaper and more-efficient models don't reduce compute spend, they increase it by making more use cases economic. Open models accelerate that.</p>
+      </div>
+    </div>
+
+    <div class="step-box">
+      <div class="step-bar">5.5 <span class="step-title">— Geopolitics</span></div>
+      <div class="step-body">
+        <p class="mb-0">If the open-model default is American (built on NVIDIA), the world keeps building on NVIDIA's stack instead of Huawei's. An open Western ecosystem is a moat against the one competitor NVIDIA can't out-execute — a state-backed one.</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p class="mb-0"><strong>No contradiction.</strong> Jensen wants the <em>model layer</em> open — it grows the pie and diversifies his buyers — and the <em>compute layer</em> proprietary-but-free (CUDA everywhere). The erosion risk in §4 is specifically about the second one, and that is the thing he is fighting hardest to keep locked.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 6. BOTTOM LINE -->
+  <section id="bottomline" class="mb-5">
+    <h2 class="section-title">6. Bottom Line</h2>
+    <div class="card shadow-sm accent-green">
+      <div class="card-body">
+        <p>NVIDIA's core competence is <strong>not the chip and not manufacturing</strong>. It is the ability to deliver, and improve on an annual clock, an <strong>entire vertically-integrated computing platform</strong> — silicon + interconnect + systems + a ~18-year software ecosystem + supply-chain command + an installed base that has become the industry's default.</p>
+        <p class="mb-0">Each layer alone could eventually be matched. The competence others cannot copy is the <strong>compounding of all layers at once</strong>, because the binding constraint is accumulated developer adoption and institutional execution capability — things that take a decade to build and cannot be acquired, funded, or reverse-engineered on the timescale over which chip generations turn.</p>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+  <!-- 7. SOURCES -->
+  <section id="sources" class="mb-5">
+    <h2 class="section-title">7. Sources</h2>
+    <div class="card shadow-sm accent-yellow">
+      <div class="card-body">
+        <ul class="mb-0">
+          <li><a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-second-quarter-fiscal-2027">NVIDIA Q2 FY2027 financial results</a> — $96.2B revenue, $89.0B Data Center, 75% gross margin</li>
+          <li><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2027/default.aspx">NVIDIA Q1 FY2027 financial results</a></li>
+          <li><a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026">NVIDIA Q4 &amp; FY2026 results — $215.9B FY revenue</a></li>
+          <li><a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2026">NVIDIA Q1 FY2026 results</a></li>
+          <li><a href="https://medium.com/@productbrief/nvidias-cuda-moat-how-developer-lock-in-built-a-trillion-dollar-ai-empire-40d2f7f7dca2">The CUDA Moat: developer lock-in analysis</a></li>
+          <li><a href="https://pitchgrade.com/research/nvidia-competitive-moat">NVIDIA's moat: CUDA lock-in, supply chain, or something deeper (PitchGrade)</a></li>
+          <li><a href="https://www.mayhemcode.com/2026/08/nvidia-cuda-moat-vs-custom-ai-chips-2026.html">NVIDIA CUDA moat vs custom AI chips 2026</a></li>
+          <li><a href="https://www.cnbc.com/2026/08/26/nvidia-nvda-earnings-report-q2-2027-live-updates.html">CNBC: Huang forecasts 70% FY2028 revenue growth</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="back-to-top mt-2"><a href="#toc">↑ Back to Table of Contents</a></p>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Analysis — company research notes. Figures from NVIDIA filings and press releases; fiscal year ends late January (FY2027 ≈ calendar 2026).
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+</body>
+</html>
