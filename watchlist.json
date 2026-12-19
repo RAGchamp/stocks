@@ -1,8 +1,8 @@
 {
   "source": "WATCHLIST/watchlist.html",
   "generated": "2026-09-03",
-  "count": 670,
-  "updated": "2026-12-16",
+  "count": 671,
+  "updated": "2026-12-19",
   "stocks": [
     {
       "name": "Nvidia",
@@ -51,6 +51,12 @@
       "ticker": "TSM",
       "industry": "Big-Tech",
       "cik": "1046179"
+    },
+    {
+      "name": "Anthropic",
+      "ticker": "ANT",
+      "industry": "Big-Tech",
+      "cik": "2130357"
     },
     {
       "name": "Berkshire Hathaway",
