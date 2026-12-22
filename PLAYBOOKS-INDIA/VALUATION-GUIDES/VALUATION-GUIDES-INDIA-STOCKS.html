@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valuation Guides — India Stocks</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --biz-blue:#0d6efd;
+    --biz-blue-dark:#084298;
+    --nav-blue:#04264d;
+    --nav-yellow:#ffd60a;
+    --biz-yellow:#ffc107;
+    --pink-bg:#ffe0ec;
+    --pink-border:#e83e8c;
+  }
+  body{ background:#f7f8fa; margin:0; }
+
+  /* Sticky top nav: deep blue background, yellow font */
+  .topnav{
+    position:sticky; top:0; z-index:1030;
+    background:var(--nav-blue);
+    color:var(--nav-yellow);
+    padding:.9rem 1.5rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.25);
+  }
+  .topnav .brand{
+    display:inline-flex; align-items:center;
+    font-weight:700; font-size:2.2rem; letter-spacing:.03em;
+    color:var(--nav-yellow); text-decoration:none;
+  }
+  .topnav .brand-logo{ height:44px; width:auto; display:block; }
+  .topnav .tagline{
+    font-weight:600; font-size:1.05rem; color:var(--nav-yellow);
+    letter-spacing:.15em; word-spacing:.6em; font-style:italic;
+  }
+  @media (max-width:576px){
+    .topnav{ flex-direction:column; text-align:center; gap:.15rem; padding:.75rem 1rem; }
+  }
+
+  /* Article overview: pink box */
+  .article-box{
+    background:var(--pink-bg);
+    border:1px solid var(--pink-border);
+    border-radius:.5rem;
+    padding:1.1rem 1.35rem;
+    margin-bottom:1.25rem;
+    box-shadow:0 .15rem .5rem rgba(0,0,0,.08);
+  }
+  .article-meta{
+    font-size:.85rem; font-weight:700; letter-spacing:.05em;
+    color:#8a1a4f; margin-bottom:.35rem;
+  }
+  .article-title{
+    font-weight:700; font-size:1.25rem; color:var(--nav-blue);
+    text-decoration:none;
+  }
+  .article-title:hover{ text-decoration:underline; color:var(--biz-blue-dark); }
+  .article-summary{ margin:.6rem 0 .5rem; color:#212529; }
+  .read-more{ font-weight:700; font-size:.9rem; text-decoration:none; color:var(--pink-border); }
+  .read-more:hover{ text-decoration:underline; }
+
+  .wl-box{ background:#fff3b0; border:1px solid #e6cc4d; border-radius:8px; padding:1rem 1.25rem; margin-bottom:2rem; }
+  .wl-box a{ font-weight:700; color:var(--biz-blue-dark); }
+  .wl-box p{ margin:.35rem 0 0; color:#3d3a1f; }
+  /* Planned guides table: yellow header, blue stripes */
+  .planned th{ background:#ffdf7e; border-color:#e6c257; }
+  .planned tbody tr:nth-child(odd) > *{ background:#d3e3f5; }
+  .planned tbody tr:nth-child(even) > *{ background:#eef4fc; }
+  .planned .num{ text-align:right; }
+  .planned a{ font-weight:700; color:var(--biz-blue-dark); }
+  footer{ background:var(--nav-blue); }
+  footer a{ color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- STICKY TOP NAV -->
+<div class="topnav">
+  <a class="brand" href="../../index.html"><img class="brand-logo" src="logo.svg" alt="RAG Champ"></a>
+  <div class="tagline">Stock Investment Playbook</div>
+</div>
+
+<main class="container my-5">
+
+  <h1 class="h2 fw-bold">Valuation Guides — India Stocks</h1>
+  <p class="mb-4">Each guide explains how one type of Indian business makes money, which numbers matter, and how to value its stock, with worked examples, calculators and a scorecard. Start with Guide 1, which covers what is different about the Indian market.</p>
+
+  <!-- DEVELOPMENT PLAN LINK BOX: update the count when a guide is finished -->
+  <div class="wl-box">
+    <a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html" target="_blank" rel="noopener">India Valuation Guides Development Plan &rarr;</a>
+    <p>The full list of 28 guides planned to cover all 209 watch list stocks, what each will contain, the order to build them, and a search to find the guide for any stock. <strong>As of December 22, 2026, 1 of 28 guides is finished: the market guide. The 27 industry guides are still to come.</strong></p>
+  </div>
+
+  <section id="guides">
+    <h2 class="h4 fw-bold mb-3">Finished guides</h2>
+
+    <!-- Keep guides in number order, lowest first. Numbers match the development plan.
+         When a guide is finished, add its box here and delete its row from the planned table below. -->
+
+    <article class="article-box">
+      <div class="article-meta">GUIDE 1 &middot; Applies to all 209 watch list stocks &middot; Data through Dec 22, 2026</div>
+      <a class="article-title" href="GUIDE-TO-INDIAN-MARKET-NUANCES.html" target="_blank" rel="noopener">Guide to Indian Market Nuances</a>
+      <p class="article-summary">Shows what changes when you value an Indian stock instead of a US one. Covers foreign investors (FIIs) and whether their selling is a time to buy, how the rupee changes your return in dollars, US-listed shares, and why rupee profits need a rupee discount rate. Then covers controlling owners, state-owned companies, high P/Es, accounts, trading rules, taxes and how a US investor can buy. Shows how all 27 industries react, with a one-page India check for any stock. Five calculators. Worked examples: HDFC Bank, Infosys, InterGlobe Aviation and Coal India. Tested on Jio Platforms.</p>
+      <a class="read-more" href="GUIDE-TO-INDIAN-MARKET-NUANCES.html" target="_blank" rel="noopener">Open the guide &rarr;</a>
+    </article>
+  </section>
+
+  <section id="planned" class="mt-5">
+    <h2 class="h4 fw-bold mb-2">Planned guides</h2>
+    <p>These 27 industry guides are not written yet. Each name opens its outline in the development plan. Wave 1 will be built first. Methods and examples may change as each guide is researched.</p>
+
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle small planned">
+        <thead><tr><th class="num">#</th><th>Guide</th><th class="num">Stocks</th><th>Main valuation method</th><th>Worked examples</th><th class="num">Wave</th></tr></thead>
+        <tbody>
+          <tr><td class="num">2</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-banks" target="_blank" rel="noopener">Banks</a></td><td class="num">19</td><td>Price / book vs return on equity, with subsidiaries valued separately</td><td>HDB, IBN, SBIN, AUBANK</td><td class="num">1</td></tr>
+          <tr><td class="num">3</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-lenders" target="_blank" rel="noopener">Non-Bank Lenders (NBFCs)</a></td><td class="num">10</td><td>Price / book vs return on equity</td><td>BAJFINANCE, CHOLAFIN, MUTHOOTFIN, PFC</td><td class="num">1</td></tr>
+          <tr><td class="num">4</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-insurers" target="_blank" rel="noopener">Life &amp; General Insurers</a></td><td class="num">7</td><td>Life: price / embedded value. General: P/E and price / book vs return on equity</td><td>LICI, SBILIFE, ICICIGI, GICRE</td><td class="num">2</td></tr>
+          <tr><td class="num">5</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-ratings" target="_blank" rel="noopener">Ratings, Exchanges &amp; Fund Managers</a></td><td class="num">1</td><td>P/E vs growth and own history</td><td>CRISIL</td><td class="num">5</td></tr>
+          <tr><td class="num">6</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-itserv" target="_blank" rel="noopener">IT Services &amp; Engineering</a></td><td class="num">12</td><td>P/E vs growth in constant currency</td><td>TCS, INFY, PERSISTENT, KPITTECH</td><td class="num">1</td></tr>
+          <tr><td class="num">7</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-telecom" target="_blank" rel="noopener">Telecom, Digital Platforms &amp; Towers</a></td><td class="num">4</td><td>EV / EBITDA, with digital and Africa units valued separately</td><td>JPL, BHARTIARTL, INDUSTOWER, IDEA</td><td class="num">2</td></tr>
+          <tr><td class="num">8</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-internet" target="_blank" rel="noopener">Internet Platforms</a></td><td class="num">6</td><td>Value by segment, using steady-state margins</td><td>ETERNAL, NAUKRI, PAYTM, POLICYBZR</td><td class="num">3</td></tr>
+          <tr><td class="num">9</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-media" target="_blank" rel="noopener">Media &amp; Entertainment</a></td><td class="num">2</td><td>P/E on normal advertising income</td><td>ZEEL, NETWORK18</td><td class="num">5</td></tr>
+          <tr><td class="num">10</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-pharma" target="_blank" rel="noopener">Drug Makers &amp; Contract Research</a></td><td class="num">14</td><td>P/E on earnings without one-off US launches</td><td>SUNPHARMA, RDY, DIVISLAB, BIOCON</td><td class="num">2</td></tr>
+          <tr><td class="num">11</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-hospitals" target="_blank" rel="noopener">Hospitals &amp; Diagnostics</a></td><td class="num">2</td><td>EV / EBITDA, mature and new hospitals apart</td><td>APOLLOHOSP, FORTIS</td><td class="num">5</td></tr>
+          <tr><td class="num">12</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-staples" target="_blank" rel="noopener">Food, Beverage &amp; Household Brands</a></td><td class="num">15</td><td>P/E vs volume growth and own history</td><td>HINDUNILVR, ITC, VBL, UNITDSPR</td><td class="num">1</td></tr>
+          <tr><td class="num">13</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-retail" target="_blank" rel="noopener">Retailers, Jewellery &amp; Apparel</a></td><td class="num">5</td><td>P/E vs store growth and return on capital</td><td>DMART, TRENT, TITAN, PAGEIND</td><td class="num">1</td></tr>
+          <tr><td class="num">14</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-home" target="_blank" rel="noopener">Paints, Pipes, Cables &amp; Appliances</a></td><td class="num">10</td><td>P/E on mid-cycle margins</td><td>ASIANPAINT, PIDILITIND, POLYCAB, HAVELLS</td><td class="num">3</td></tr>
+          <tr><td class="num">15</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-vehicles" target="_blank" rel="noopener">Vehicle Makers</a></td><td class="num">11</td><td>P/E on mid-cycle volumes and margins, plus cash and stakes</td><td>MARUTI, M&amp;M, BAJAJ-AUTO, OLAELEC</td><td class="num">2</td></tr>
+          <tr><td class="num">16</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-parts" target="_blank" rel="noopener">Auto Parts &amp; Tyres</a></td><td class="num">10</td><td>P/E on mid-cycle earnings</td><td>BHARATFORG, MOTHERSON, SONACOMS, MRF</td><td class="num">3</td></tr>
+          <tr><td class="num">17</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-leisure" target="_blank" rel="noopener">Hotels, Travel &amp; Restaurants</a></td><td class="num">3</td><td>EV / EBITDA on a mid-cycle year</td><td>INDHOTEL, IRCTC, JUBLFOOD</td><td class="num">5</td></tr>
+          <tr><td class="num">18</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-capgoods" target="_blank" rel="noopener">Capital Goods &amp; Engineering</a></td><td class="num">12</td><td>P/E on normal margins, checked against the order book</td><td>LT, SIEMENS, ABB, CUMMINSIND</td><td class="num">2</td></tr>
+          <tr><td class="num">19</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-defence" target="_blank" rel="noopener">Defence &amp; Aerospace</a></td><td class="num">2</td><td>P/E vs order book growth</td><td>HAL, BEL</td><td class="num">4</td></tr>
+          <tr><td class="num">20</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-transport" target="_blank" rel="noopener">Airlines, Airports, Ports &amp; Logistics</a></td><td class="num">5</td><td>Ports and airports: discounted cash flow to the end of the concession</td><td>ADANIPORTS, GMRAIRPORT, INDIGO, DELHIVERY</td><td class="num">4</td></tr>
+          <tr><td class="num">21</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-cement" target="_blank" rel="noopener">Cement</a></td><td class="num">6</td><td>EV per tonne of capacity vs EBITDA per tonne</td><td>ULTRACEMCO, SHREECEM, AMBUJACEM, JKCEMENT</td><td class="num">3</td></tr>
+          <tr><td class="num">22</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-realestate" target="_blank" rel="noopener">Property Developers &amp; REITs</a></td><td class="num">8</td><td>Net asset value: projects plus rental property</td><td>DLF, LODHA, PHOENIXLTD, EMBASSY</td><td class="num">4</td></tr>
+          <tr><td class="num">23</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-oilgas" target="_blank" rel="noopener">Oil Producers &amp; Refiners</a></td><td class="num">5</td><td>Producers: discounted cash flow of reserves. Refiners: price / book and mid-cycle EV / EBITDA</td><td>ONGC, OIL, IOC, BPCL</td><td class="num">3</td></tr>
+          <tr><td class="num">24</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-gas" target="_blank" rel="noopener">Gas Pipelines, LNG &amp; City Gas</a></td><td class="num">5</td><td>Discounted cash flow of tolls and volumes</td><td>GAIL, PETRONET, IGL, GUJENERGY</td><td class="num">4</td></tr>
+          <tr><td class="num">25</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-power" target="_blank" rel="noopener">Power Producers, Grids &amp; Renewables</a></td><td class="num">9</td><td>Price / book vs allowed return on equity</td><td>NTPC, POWERGRID, TATAPOWER, ADANIGREEN</td><td class="num">2</td></tr>
+          <tr><td class="num">26</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-metals" target="_blank" rel="noopener">Metals &amp; Mining</a></td><td class="num">10</td><td>EV / EBITDA on mid-cycle prices</td><td>TATASTEEL, HINDALCO, HINDZINC, COALINDIA</td><td class="num">3</td></tr>
+          <tr><td class="num">27</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-chem" target="_blank" rel="noopener">Chemicals &amp; Farm Inputs</a></td><td class="num">9</td><td>P/E on mid-cycle margins</td><td>SRF, PIIND, COROMANDEL, UPL</td><td class="num">4</td></tr>
+          <tr><td class="num">28</td><td><a href="VALUATION-GUIDES-DEVELOPMENT-PLAN.html#g-holdcos" target="_blank" rel="noopener">Conglomerates &amp; Holding Companies</a></td><td class="num">7</td><td>Sum of the parts, less a holding-company discount</td><td>RELIANCE, ADANIENT, GRASIM, BAJAJHLDNG</td><td class="num">1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer class="text-white py-4 mt-5">
+  <div class="container text-center small">
+    Stock Investment Playbook — research notes for education only, not investment advice.
+  </div>
+</footer>
+
+</body>
+</html>
