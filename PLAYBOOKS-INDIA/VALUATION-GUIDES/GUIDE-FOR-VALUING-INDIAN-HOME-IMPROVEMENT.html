@@ -434,7 +434,7 @@ wire(CI,['ck'],()=>D.C[$('ck').value],()=>run('co',CI,'Enter a number in every b
  return row(out('Our value a share',v>0?inr(v):'Below zero',v>0?`${usd(v/92.78)}; ${gap(v,X)}. Fair P/E ${z.toFixed(1)}`:'Below zero'),out('Growth the price needs',g>-29.9&&g<79.9?pr(g):'Out of reach',`A year, for ${q[2]} years. You entered ${neg(q[1])}%`),out('Your return at this price',k>q[5]+.1&&k<59.9?pr(k):'Out of range',`A year in rupees, if ${neg(q[1])}% growth comes true. You want ${q[6]}%`));}));
 
 const SI=ids('s',7),chk=()=>{const v=SI.map(i=>parseInt($(i).value));if(v.some(isNaN))return msg('so','Score all seven rows to see the result.');
- const t=Math.floor(v.reduce((a,z,i)=>a+z*D.W[i],0)/10+.5)/10,lo=D.TN.filter((_,i)=>v[i]<=2),stop=v[5]==1,bear=v[3]==1;
+ const t=Math.floor(v.reduce((a,z,i)=>a+z*D.W[i],0)/10+.5)/10,lo=D.TN.filter((_,i)=>v[i]<=2),stop=v[5]==1,bear=v[2]==1;
  $('so').innerHTML=row(out('Quality',t.toFixed(1)+' of 5',t>=4?'A strong business':t>=3?'A sound business':'Needs a low price'),out('Verdict',stop?'Stop':bear?'Bear case first':'Go on',stop?'A 1 on the owner':bear?'A 1 on new rivals':'Now value it with calculator 5'),out('Weak rows',lo.length||'None',lo.join(', ')));};
 $('sk').onchange=()=>{const q=D.SC[$('sk').value];SI.forEach((i,j)=>$(i).value=q?q[j]:'');chk();};SI.forEach(i=>$(i).onchange=chk);$('sk').onchange();
 
